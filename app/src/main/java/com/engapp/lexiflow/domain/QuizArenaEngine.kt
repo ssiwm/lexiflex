@@ -1,0 +1,678 @@
+package com.engapp.lexiflow.domain
+
+import com.engapp.lexiflow.data.local.TrackWordCrossRef
+import com.engapp.lexiflow.data.local.VocabEntryEntity
+import com.engapp.lexiflow.data.local.examples
+import com.engapp.lexiflow.data.local.hasUniqueArt
+import com.engapp.lexiflow.data.local.synonyms
+import com.engapp.lexiflow.ui.components.findHighlightRanges
+import com.engapp.lexiflow.ui.i18n.AppLang
+import kotlin.random.Random
+
+enum class QuizMode(
+    val key: String,
+    val title: String,
+    val subtitlePl: String,
+    val defaultQuestions: Int,
+    val isTimed: Boolean = false,
+    val titleEn: String = title,
+    val subtitleEn: String = subtitlePl
+) {
+    BLITZ_60S("BLITZ_60S", "60s Blitz", "Szybkie EN ↔ PL na czas z combo", 30, isTimed = true, "60s Blitz", "Rapid EN ↔ PL with streak combo"),
+    VISUAL_3D("VISUAL_3D", "Zgadnij z grafiki 3D", "Rozpoznaj hasło po ilustracji 1:1 3D", 10, false, "Guess from 3D Art", "Identify the term from its 1:1 3D scene"),
+    MATCH_PAIRS("MATCH_PAIRS", "Dopasuj pary", "Połącz 3 rundy po 5 par EN ↔ PL", 15, false, "Match Pairs", "Connect 3 rounds of 5 EN ↔ PL pairs"),
+    SYNONYMS_REGISTER("SYNONYMS_REGISTER", "Synonimy i rejestr", "Precyzyjne synonimy C2 i rejestr", 10, false, "Synonyms & Register", "Precise C2 synonyms & register"),
+    CPE_USE_OF_ENGLISH("CPE_USE_OF_ENGLISH", "Mini-test CPE", "Luki Cloze i naturalne kolokacje C1–C2", 10, false, "CPE Mini-Test", "Cloze gaps & natural C1–C2 collocations"),
+    UPGRADE_B2_C2("UPGRADE_B2_C2", "Upgrade B2 → C2", "Podnieś proste zdanie B2 na precyzyjne C2", 10, false, "Upgrade B2 → C2", "Elevate plain B2 wording to crisp C2"),
+    DAILY_CHALLENGE("DAILY_CHALLENGE", "Wyzwanie Dnia", "5 mieszanych pytań w 90 s • bonus +50 pkt", 5, isTimed = true, "Daily Challenge", "5 mixed questions in 90s • +50 pt bonus");
+
+    fun title(lang: AppLang): String = lang.pick(title, titleEn)
+    fun subtitle(lang: AppLang): String = lang.pick(subtitlePl, subtitleEn)
+}
+
+enum class QuizScope(val key: String, val label: String, val labelEn: String = label) {
+    ALL("ALL", "Wszystkie", "All"),
+    TO_LEARN("TO_LEARN", "W nauce", "Learning"),
+    PRIORITY_TRACKS("PRIORITY_TRACKS", "Priorytety", "Priority"),
+    C1_ONLY("C1_ONLY", "Poziom C1", "Level C1"),
+    C2_ONLY("C2_ONLY", "Poziom C2", "Level C2"),
+    UNIQUE_ART("UNIQUE_ART", "Unikalne 3D", "Unique 3D");
+
+    fun label(lang: AppLang): String = lang.pick(label, labelEn)
+}
+
+data class ArenaMcqQuestion(
+    val entry: VocabEntryEntity,
+    val badge: String,
+    val promptTitle: String,
+    val promptSubtitle: String,
+    val showImage: Boolean,
+    val speakText: String?,
+    val options: List<String>,
+    val correctOption: String,
+    val explanationPl: String
+)
+
+data class MatchPairItem(
+    val wordId: Long,
+    val term: String,
+    val translationPl: String,
+    val phoneticUk: String
+)
+
+data class MatchPairsRound(
+    val roundNumber: Int,
+    val pairs: List<MatchPairItem>,
+    val shuffledTerms: List<MatchPairItem>,
+    val shuffledTranslations: List<MatchPairItem>
+)
+
+object QuizArenaEngine {
+
+    fun filterPool(
+        allEntries: List<VocabEntryEntity>,
+        scope: QuizScope,
+        focusTrackIds: List<String> = emptyList(),
+        crossRefs: List<TrackWordCrossRef> = emptyList()
+    ): List<VocabEntryEntity> {
+        if (allEntries.isEmpty()) return emptyList()
+        val filtered = when (scope) {
+            QuizScope.ALL -> allEntries
+            QuizScope.TO_LEARN -> allEntries.filter { it.knowledgeState == com.engapp.lexiflow.data.local.KnowledgeState.TO_LEARN }
+            QuizScope.PRIORITY_TRACKS -> {
+                val trackSet = focusTrackIds.toSet()
+                if (trackSet.isEmpty()) emptyList()
+                else {
+                    val wordIds = crossRefs.filter { it.trackId in trackSet }.map { it.wordId }.toSet()
+                    allEntries.filter { it.id in wordIds }
+                }
+            }
+            QuizScope.C1_ONLY -> allEntries.filter { it.cefrLevel.contains("C1", ignoreCase = true) }
+            QuizScope.C2_ONLY -> allEntries.filter { it.cefrLevel.contains("C2", ignoreCase = true) }
+            QuizScope.UNIQUE_ART -> allEntries.filter { it.hasUniqueArt() }
+        }
+        return if (filtered.size >= 4) filtered else allEntries
+    }
+
+    fun buildMcqQuestions(
+        mode: QuizMode,
+        pool: List<VocabEntryEntity>,
+        allEntries: List<VocabEntryEntity>,
+        count: Int = mode.defaultQuestions,
+        seed: Int = 42,
+        lang: AppLang = AppLang.PL
+    ): List<ArenaMcqQuestion> {
+        val safeAll = if (allEntries.size >= 4) allEntries else pool
+        if (safeAll.size < 4 || count <= 0) return emptyList()
+
+        val rng = Random(seed)
+        val distractorSource = (pool + safeAll).distinctBy { it.id }
+
+        val baseCandidates = when (mode) {
+            QuizMode.VISUAL_3D -> {
+                val poolUnique = pool.filter { it.hasUniqueArt() }.shuffled(rng)
+                val otherUnique = safeAll.filter { it.hasUniqueArt() }.shuffled(rng)
+                val rest = pool.filterNot { it.hasUniqueArt() }.shuffled(rng)
+                (poolUnique + otherUnique + rest + safeAll.shuffled(rng)).distinctBy { it.id }
+            }
+            QuizMode.SYNONYMS_REGISTER -> {
+                val poolSyn = pool.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
+                val allSyn = safeAll.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
+                val rest = (pool.shuffled(rng) + safeAll.shuffled(rng))
+                (poolSyn + allSyn + rest).distinctBy { it.id }
+            }
+            QuizMode.UPGRADE_B2_C2 -> {
+                val allCatalogTerms = safeAll.map { it.term.trim().lowercase() }.toSet()
+                val withContrast = (pool + safeAll).distinctBy { it.id }.filter {
+                    extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it)
+                }.shuffled(rng)
+                val withSynAndEx = (pool + safeAll).distinctBy { it.id }.filter {
+                    it.synonyms().isNotEmpty() && hasMaskableExample(it)
+                }.shuffled(rng)
+                val rest = (pool.shuffled(rng) + safeAll.shuffled(rng))
+                (withContrast + withSynAndEx + rest).distinctBy { it.id }
+            }
+            else -> {
+                val shuffledPool = pool.shuffled(rng)
+                (shuffledPool + safeAll.shuffled(rng)).distinctBy { it.id }
+            }
+        }
+
+        val selected = mutableListOf<VocabEntryEntity>()
+        var cursor = 0
+        while (selected.size < count && baseCandidates.isNotEmpty()) {
+            selected.add(baseCandidates[cursor % baseCandidates.size])
+            cursor++
+        }
+
+        return selected.mapIndexedNotNull { idx, entry ->
+            when (mode) {
+                QuizMode.BLITZ_60S -> buildBlitzQuestion(entry, distractorSource, idx, rng)
+                QuizMode.VISUAL_3D -> buildVisual3dQuestion(entry, distractorSource, rng, lang)
+                QuizMode.SYNONYMS_REGISTER -> buildSynonymQuestion(entry, distractorSource, idx, rng, lang)
+                QuizMode.CPE_USE_OF_ENGLISH -> buildCpeQuestion(entry, distractorSource, idx, seed + idx * 17, rng, lang)
+                QuizMode.UPGRADE_B2_C2 -> buildUpgradeB2C2Question(entry, distractorSource, seed + idx * 19, rng, lang)
+                QuizMode.DAILY_CHALLENGE -> buildBlitzQuestion(entry, distractorSource, idx, rng)
+                QuizMode.MATCH_PAIRS -> null
+            }
+        }
+    }
+
+    fun buildDailyChallengeQuestions(
+        pool: List<VocabEntryEntity>,
+        allEntries: List<VocabEntryEntity>,
+        daySeed: Int,
+        lang: AppLang = AppLang.PL
+    ): List<ArenaMcqQuestion> {
+        val safeAll = if (allEntries.size >= 4) allEntries else pool
+        if (safeAll.size < 4) return emptyList()
+        val rng = Random(daySeed * 97 + 13)
+        val distractorSource = (pool + safeAll).distinctBy { it.id }
+
+        // Prioritise Polish traps, due/to-learn words, unique 3D art, and high-frequency C1-C2 items
+        val trapPool = distractorSource.filter { it.polishTrap.isNotBlank() }.shuffled(rng)
+        val artPool = distractorSource.filter { it.hasUniqueArt() }.shuffled(rng)
+        val synPool = distractorSource.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
+        val allCatalogTerms = safeAll.map { it.term.trim().lowercase() }.toSet()
+        val upgradePool = distractorSource.filter { extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it) }.shuffled(rng)
+        val basePool = (pool.shuffled(rng) + safeAll.shuffled(rng)).distinctBy { it.id }
+
+        val chosenIds = mutableSetOf<Long>()
+        fun pickNext(primary: List<VocabEntryEntity>): VocabEntryEntity? =
+            primary.firstOrNull { it.id !in chosenIds }?.also { chosenIds.add(it.id) }
+                ?: basePool.firstOrNull { it.id !in chosenIds }?.also { chosenIds.add(it.id) }
+
+        val questions = mutableListOf<ArenaMcqQuestion>()
+        // 1. Polish trap / Blitz
+        pickNext(trapPool)?.let { entry ->
+            val q = buildBlitzQuestion(entry, distractorSource, 0, rng)
+            if (q != null) {
+                questions.add(
+                    if (entry.polishTrap.isNotBlank()) q.copy(
+                        badge = lang.pick("PUŁAPKA PL • ${entry.cefrLevel}", "PL TRAP • ${entry.cefrLevel}"),
+                        explanationPl = entry.polishTrap
+                    ) else q
+                )
+            }
+        }
+        // 2. 3D Visual
+        pickNext(artPool)?.let { entry ->
+            buildVisual3dQuestion(entry, distractorSource, rng, lang)?.let(questions::add)
+        }
+        // 3. CPE Cloze
+        pickNext(basePool)?.let { entry ->
+            buildCpeQuestion(entry, distractorSource, 0, daySeed + 31, rng, lang)?.let(questions::add)
+        }
+        // 4. Synonym / Register
+        pickNext(synPool)?.let { entry ->
+            buildSynonymQuestion(entry, distractorSource, 0, rng, lang)?.let(questions::add)
+        }
+        // 5. Upgrade B2 -> C2
+        pickNext(upgradePool)?.let { entry ->
+            buildUpgradeB2C2Question(entry, distractorSource, daySeed + 53, rng, lang)?.let(questions::add)
+        }
+        // Backfill if any slot returned null
+        var safety = 0
+        while (questions.size < 5 && safety < 10) {
+            safety++
+            val entry = pickNext(basePool) ?: break
+            buildBlitzQuestion(entry, distractorSource, safety, rng)?.let(questions::add)
+        }
+        return questions.take(5)
+    }
+
+    private fun buildBlitzQuestion(
+        entry: VocabEntryEntity,
+        source: List<VocabEntryEntity>,
+        idx: Int,
+        rng: Random
+    ): ArenaMcqQuestion? {
+        val enToPl = idx % 2 == 0
+        return if (enToPl) {
+            val distractors = source
+                .filter { it.id != entry.id && !it.translationPl.equals(entry.translationPl, ignoreCase = true) && it.translationPl.isNotBlank() }
+                .shuffled(rng)
+                .map { it.translationPl }
+                .distinctBy { it.lowercase() }
+                .take(3)
+            if (distractors.size < 3) return null
+            ArenaMcqQuestion(
+                entry = entry,
+                badge = "EN → PL • ${entry.cefrLevel}",
+                promptTitle = entry.term,
+                promptSubtitle = entry.phoneticUk.ifBlank { entry.partOfSpeech },
+                showImage = false,
+                speakText = entry.term,
+                options = (distractors + entry.translationPl).shuffled(rng),
+                correctOption = entry.translationPl,
+                explanationPl = "${entry.translationPl} — ${entry.definitionEn}"
+            )
+        } else {
+            val distractors = source
+                .filter { it.id != entry.id && !it.term.equals(entry.term, ignoreCase = true) }
+                .shuffled(rng)
+                .map { it.term }
+                .distinctBy { it.lowercase() }
+                .take(3)
+            if (distractors.size < 3) return null
+            ArenaMcqQuestion(
+                entry = entry,
+                badge = "PL → EN • ${entry.cefrLevel}",
+                promptTitle = entry.translationPl,
+                promptSubtitle = "${entry.cefrLevel} • ${entry.partOfSpeech}",
+                showImage = false,
+                speakText = null,
+                options = (distractors + entry.term).shuffled(rng),
+                correctOption = entry.term,
+                explanationPl = "${entry.term} (${entry.phoneticUk}) — ${entry.definitionEn}"
+            )
+        }
+    }
+
+    private fun buildVisual3dQuestion(
+        entry: VocabEntryEntity,
+        source: List<VocabEntryEntity>,
+        rng: Random,
+        lang: AppLang
+    ): ArenaMcqQuestion? {
+        val sameType = source.filter {
+            it.id != entry.id && it.entryType == entry.entryType && !it.term.equals(entry.term, ignoreCase = true)
+        }.shuffled(rng)
+        val fallback = source.filter {
+            it.id != entry.id && it.entryType != entry.entryType && !it.term.equals(entry.term, ignoreCase = true)
+        }.shuffled(rng)
+        val distractors = (sameType + fallback)
+            .map { it.term }
+            .distinctBy { it.lowercase() }
+            .take(3)
+        if (distractors.size < 3) return null
+        return ArenaMcqQuestion(
+            entry = entry,
+            badge = if (entry.hasUniqueArt()) "1:1 3D ART • ${entry.cefrLevel}" else lang.pick("SCENA 3D • ${entry.cefrLevel}", "3D SCENE • ${entry.cefrLevel}"),
+            promptTitle = lang.pick("Co przedstawia ta ilustracja?", "What does this illustration show?"),
+            promptSubtitle = "${entry.cefrLevel} • ${entry.partOfSpeech}",
+            showImage = true,
+            speakText = null,
+            options = (distractors + entry.term).shuffled(rng),
+            correctOption = entry.term,
+            explanationPl = "${entry.translationPl} — ${entry.definitionEn}"
+        )
+    }
+
+    private fun buildSynonymQuestion(
+        entry: VocabEntryEntity,
+        source: List<VocabEntryEntity>,
+        idx: Int,
+        rng: Random,
+        lang: AppLang
+    ): ArenaMcqQuestion? {
+        val ownSyns = entry.synonyms().map { it.trim() }.filter { it.isNotBlank() }
+        if (ownSyns.isEmpty()) return buildBlitzQuestion(entry, source, 1, rng)
+        val targetSyn = ownSyns[idx % ownSyns.size]
+        val forbidden = (ownSyns + entry.term).map { it.lowercase() }.toSet()
+
+        return if (idx % 2 == 0) {
+            val distractors = source
+                .filter { it.id != entry.id }
+                .shuffled(rng)
+                .flatMap { it.synonyms() }
+                .map { it.trim() }
+                .filter { it.isNotBlank() && it.lowercase() !in forbidden }
+                .distinctBy { it.lowercase() }
+                .take(3)
+            if (distractors.size < 3) return buildBlitzQuestion(entry, source, 0, rng)
+            ArenaMcqQuestion(
+                entry = entry,
+                badge = lang.pick("SYNONIM • ${entry.registerTag}", "SYNONYM • ${entry.registerTag}"),
+                promptTitle = lang.pick("Najlepszy synonim dla: „${entry.term}”", "Best synonym for: “${entry.term}”"),
+                promptSubtitle = "${entry.cefrLevel} • ${entry.partOfSpeech} • ${entry.translationPl}",
+                showImage = false,
+                speakText = entry.term,
+                options = (distractors + targetSyn).shuffled(rng),
+                correctOption = targetSyn,
+                explanationPl = lang.pick("Synonimy „${entry.term}”: ", "Synonyms for “${entry.term}”: ") + ownSyns.joinToString(", ")
+            )
+        } else {
+            val distractors = source
+                .filter {
+                    it.id != entry.id &&
+                        !it.term.equals(entry.term, ignoreCase = true) &&
+                        it.term.trim().lowercase() !in forbidden
+                }
+                .shuffled(rng)
+                .map { it.term }
+                .distinctBy { it.lowercase() }
+                .take(3)
+            if (distractors.size < 3) return buildBlitzQuestion(entry, source, 0, rng)
+            ArenaMcqQuestion(
+                entry = entry,
+                badge = lang.pick("REJESTR • ${entry.registerTag}", "REGISTER • ${entry.registerTag}"),
+                promptTitle = lang.pick(
+                    "Które hasło (${entry.registerTag}) zastąpi: „$targetSyn”?",
+                    "Which ${entry.registerTag} term replaces “$targetSyn”?"
+                ),
+                promptSubtitle = "${entry.cefrLevel} • ${entry.translationPl}",
+                showImage = false,
+                speakText = null,
+                options = (distractors + entry.term).shuffled(rng),
+                correctOption = entry.term,
+                explanationPl = "${entry.term} (${entry.registerTag}) — ${entry.definitionEn}"
+            )
+        }
+    }
+
+    private fun buildCpeQuestion(
+        entry: VocabEntryEntity,
+        source: List<VocabEntryEntity>,
+        idx: Int,
+        seed: Int,
+        rng: Random,
+        lang: AppLang
+    ): ArenaMcqQuestion? {
+        if (idx % 2 == 0) {
+            val cloze = PracticeExerciseGenerator.buildClozeQuestion(entry, source, seed)
+            if (cloze != null) {
+                return ArenaMcqQuestion(
+                    entry = entry,
+                    badge = "CPE CLOZE • ${entry.cefrLevel}",
+                    promptTitle = cloze.maskedSentence,
+                    promptSubtitle = "${cloze.contextLabel} • ${entry.translationPl}",
+                    showImage = false,
+                    speakText = null,
+                    options = cloze.options,
+                    correctOption = cloze.correctAnswer,
+                    explanationPl = cloze.fullSentence
+                )
+            }
+        } else {
+            val colloc = PracticeExerciseGenerator.buildCollocationQuestion(entry, source, seed)
+            if (colloc != null) {
+                return ArenaMcqQuestion(
+                    entry = entry,
+                    badge = lang.pick("KOLOKACJA • ${entry.cefrLevel}", "COLLOCATION • ${entry.cefrLevel}"),
+                    promptTitle = lang.pick(
+                        "Wybierz naturalną kolokację dla: „${entry.term}”",
+                        "Pick the natural collocation for “${entry.term}”"
+                    ),
+                    promptSubtitle = "${entry.phoneticUk} • ${entry.translationPl}",
+                    showImage = false,
+                    speakText = entry.term,
+                    options = colloc.options,
+                    correctOption = colloc.correctCollocation,
+                    explanationPl = lang.pick("Poprawna kolokacja: „${colloc.correctCollocation}”", "Correct collocation: “${colloc.correctCollocation}”")
+                )
+            }
+        }
+        val distractors = source
+            .filter { it.id != entry.id && !it.term.equals(entry.term, ignoreCase = true) }
+            .shuffled(rng)
+            .map { it.term }
+            .distinctBy { it.lowercase() }
+            .take(3)
+        if (distractors.size < 3) return null
+        return ArenaMcqQuestion(
+            entry = entry,
+            badge = lang.pick("DEFINICJA • ${entry.cefrLevel}", "DEFINITION • ${entry.cefrLevel}"),
+            promptTitle = entry.definitionEn,
+            promptSubtitle = entry.translationPl,
+            showImage = false,
+            speakText = null,
+            options = (distractors + entry.term).shuffled(rng),
+            correctOption = entry.term,
+            explanationPl = "${entry.term} (${entry.phoneticUk}) — ${entry.translationPl}"
+        )
+    }
+
+    private val NUANCE_B2_REGEX = Regex(
+        "(?:than|replace|instead of|over)\\s+(?:[a-z]+\\s+)?(?:\u2018([^\u2019]{2,36})\u2019|'([^']{2,36})')",
+        RegexOption.IGNORE_CASE
+    )
+
+    private fun extractNuanceB2Phrase(
+        entry: VocabEntryEntity,
+        catalogTerms: Set<String> = emptySet()
+    ): String? {
+        val m = NUANCE_B2_REGEX.find(entry.nuanceNote) ?: return null
+        val prefixBefore = entry.nuanceNote.substring((m.range.first - 24).coerceAtLeast(0), m.range.first).lowercase()
+        val matchLead = m.value.substringBefore('\u2018').substringBefore('\'').lowercase()
+        val blockedPrefixes = listOf("less ", "severe ", "american ", "british ", "formal ", "informal ")
+        if (blockedPrefixes.any { prefixBefore.contains(it) || matchLead.contains(it) }) return null
+        val candidate = (m.groupValues.getOrNull(1).orEmpty().ifBlank { m.groupValues.getOrNull(2).orEmpty() }).trim()
+        val words = candidate.split(Regex("\\s+")).filter { it.isNotBlank() }
+        if (words.isEmpty() || words.size > 3) return null
+        val danglingPreps = setOf("of", "to", "for", "in", "with", "on", "at", "by")
+        if (words.last().lowercase() in danglingPreps) return null
+        val candLow = candidate.lowercase()
+        val termLow = entry.term.trim().lowercase()
+        if (candLow == termLow || candLow.contains(termLow) || termLow.contains(candLow)) return null
+        if (candLow in catalogTerms) return null
+        // Reject inflected/plural Greek/Latin variants sharing a >=5-char stem prefix (e.g. oxymoron -> oxymora)
+        if (!termLow.contains(' ') && !candLow.contains(' ') && termLow.length >= 6 && candLow.length >= 6) {
+            val prefixLen = minOf(termLow.length, candLow.length, 5)
+            if (termLow.substring(0, prefixLen) == candLow.substring(0, prefixLen)) return null
+        }
+        return candidate
+    }
+
+    private fun wholeTermRegex(term: String): Regex =
+        Regex("(?<![\\p{L}\\p{N}])${Regex.escape(term.trim())}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+
+    private fun hasMaskableExample(entry: VocabEntryEntity): Boolean {
+        val termRx = wholeTermRegex(entry.term)
+        return entry.examples().any { ex ->
+            ex.sentence.isNotBlank() &&
+                (findHighlightRanges(ex.sentence, entry.term).isNotEmpty() || termRx.containsMatchIn(ex.sentence))
+        }
+    }
+
+    fun extractSimpleB2Phrase(
+        entry: VocabEntryEntity,
+        catalogTerms: Set<String> = emptySet()
+    ): String? {
+        extractNuanceB2Phrase(entry, catalogTerms)?.let { return it }
+        val termLow = entry.term.trim().lowercase()
+        val validSyns = entry.synonyms()
+            .map { it.trim() }
+            .filter { it.isNotBlank() && !it.lowercase().contains(termLow) && !termLow.contains(it.lowercase()) }
+        return validSyns.filter { it.lowercase() !in catalogTerms }.minByOrNull { it.length }
+            ?: validSyns.minByOrNull { it.length }
+    }
+
+    private fun buildUpgradeB2C2Question(
+        entry: VocabEntryEntity,
+        source: List<VocabEntryEntity>,
+        seed: Int,
+        rng: Random,
+        lang: AppLang
+    ): ArenaMcqQuestion? {
+        val allCatalogTerms = source
+            .map { it.term.trim().lowercase() }
+            .toSet()
+        val simpleB2 = extractSimpleB2Phrase(entry, allCatalogTerms)
+        val placeholderToken = simpleB2?.let { "[ $it ]" } ?: "________"
+        val termRx = wholeTermRegex(entry.term)
+        val maskableExamples = entry.examples().filter { ex ->
+            ex.sentence.isNotBlank() &&
+                (findHighlightRanges(ex.sentence, entry.term).isNotEmpty() || termRx.containsMatchIn(ex.sentence))
+        }
+
+        val promptTitle = if (maskableExamples.isNotEmpty()) {
+            val ex = maskableExamples[Math.floorMod(seed, maskableExamples.size)]
+            val sentence = ex.sentence.trim()
+            val ranges = findHighlightRanges(sentence, entry.term)
+            if (ranges.isNotEmpty()) {
+                val sorted = ranges.sortedBy { it.first }
+                if (!entry.term.trim().contains(' ')) {
+                    // Single-word term: replace every matched occurrence individually from right to left
+                    var masked = sentence
+                    for (r in sorted.asReversed()) {
+                        val s = r.first.coerceIn(0, masked.length)
+                        val e = (r.last + 1).coerceIn(s, masked.length)
+                        if (e > s) {
+                            masked = masked.substring(0, s) + placeholderToken + masked.substring(e)
+                        }
+                    }
+                    masked
+                } else if (entry.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB &&
+                    sorted.size == 2 &&
+                    sorted[1].first - sorted[0].last > 2
+                ) {
+                    val r0 = sorted[0]
+                    val r1 = sorted[1]
+                    val middle = sentence.substring((r0.last + 1).coerceAtMost(sentence.length), r1.first.coerceAtLeast(r0.last + 1)).trim()
+                    val tail = sentence.substring((r1.last + 1).coerceAtMost(sentence.length))
+                    val prefix = sentence.substring(0, r0.first.coerceIn(0, sentence.length))
+                    val canReorder = simpleB2 != null && !simpleB2.contains(' ') && !middle.endsWith("ly", ignoreCase = true)
+                    when {
+                        middle.isNotEmpty() && middle.length <= 36 && canReorder ->
+                            "$prefix$placeholderToken $middle$tail"
+                        middle.isNotEmpty() && middle.length <= 36 ->
+                            "${prefix}________ $middle ________$tail"
+                        else -> {
+                            val start = r0.first.coerceIn(0, sentence.length)
+                            val end = (r1.last + 1).coerceIn(start, sentence.length)
+                            sentence.substring(0, start) + placeholderToken + sentence.substring(end)
+                        }
+                    }
+                } else {
+                    val first = sorted.first()
+                    val last = sorted.filter { it.first - first.last <= 48 }.maxByOrNull { it.last } ?: first
+                    val start = first.first.coerceIn(0, sentence.length)
+                    val end = (last.last + 1).coerceIn(start, sentence.length)
+                    sentence.substring(0, start) + placeholderToken + sentence.substring(end)
+                }
+            } else {
+                val match = termRx.find(sentence)
+                if (match != null) {
+                    sentence.substring(0, match.range.first) + placeholderToken + sentence.substring(match.range.last + 1)
+                } else {
+                    if (simpleB2 != null) {
+                        lang.pick(
+                            "Zamień potoczne „$simpleB2” na precyzyjne ${entry.cefrLevel} (${entry.registerTag}):",
+                            "Upgrade plain “$simpleB2” to crisp ${entry.cefrLevel} (${entry.registerTag}):"
+                        )
+                    } else {
+                        lang.pick(
+                            "Wybierz precyzyjne wyrażenie ${entry.cefrLevel} (${entry.registerTag}):",
+                            "Pick the crisp ${entry.cefrLevel} expression (${entry.registerTag}):"
+                        )
+                    }
+                }
+            }
+        } else {
+            if (simpleB2 != null) {
+                lang.pick(
+                    "Zamień potoczne „$simpleB2” na precyzyjne ${entry.cefrLevel} (${entry.registerTag}):",
+                    "Upgrade plain “$simpleB2” to crisp ${entry.cefrLevel} (${entry.registerTag}):"
+                )
+            } else {
+                lang.pick(
+                    "Wybierz precyzyjne wyrażenie ${entry.cefrLevel} (${entry.registerTag}):",
+                    "Pick the crisp ${entry.cefrLevel} expression (${entry.registerTag}):"
+                )
+            }
+        }
+
+        val forbiddenSyns = (entry.synonyms() + listOfNotNull(entry.term, simpleB2)).map { it.trim().lowercase() }.toSet()
+        val sameTypeAndPos = source.filter {
+            it.id != entry.id &&
+                it.term.trim().lowercase() !in forbiddenSyns &&
+                it.entryType == entry.entryType &&
+                it.partOfSpeech.equals(entry.partOfSpeech, ignoreCase = true)
+        }.shuffled(rng)
+        val sameType = source.filter {
+            it.id != entry.id &&
+                it.term.trim().lowercase() !in forbiddenSyns &&
+                it.entryType == entry.entryType &&
+                !it.partOfSpeech.equals(entry.partOfSpeech, ignoreCase = true)
+        }.shuffled(rng)
+        val fallback = source.filter {
+            it.id != entry.id &&
+                it.term.trim().lowercase() !in forbiddenSyns &&
+                it.entryType != entry.entryType
+        }.shuffled(rng)
+        val distractors = (sameTypeAndPos + sameType + fallback)
+            .map { it.term }
+            .distinctBy { it.lowercase() }
+            .take(3)
+        if (distractors.size < 3) return null
+
+        val subtitle = if (simpleB2 != null) {
+            lang.pick(
+                "Podnieś „$simpleB2” → ${entry.cefrLevel} • ${entry.translationPl}",
+                "Upgrade “$simpleB2” → ${entry.cefrLevel} • ${entry.partOfSpeech}"
+            )
+        } else {
+            lang.pick(
+                "${entry.cefrLevel} • ${entry.partOfSpeech} • ${entry.translationPl}",
+                "${entry.cefrLevel} • ${entry.partOfSpeech}"
+            )
+        }
+
+        return ArenaMcqQuestion(
+            entry = entry,
+            badge = "B2 → C2 • ${entry.registerTag}",
+            promptTitle = promptTitle,
+            promptSubtitle = subtitle,
+            showImage = false,
+            speakText = null,
+            options = (distractors + entry.term).shuffled(rng),
+            correctOption = entry.term,
+            explanationPl = if (entry.nuanceNote.isNotBlank()) {
+                "${entry.term} (${entry.phoneticUk}) — ${entry.nuanceNote}"
+            } else {
+                "${entry.term} (${entry.phoneticUk}) — ${entry.definitionEn}"
+            }
+        )
+    }
+
+    fun buildMatchPairsRounds(
+        pool: List<VocabEntryEntity>,
+        allEntries: List<VocabEntryEntity>,
+        rounds: Int = 3,
+        pairsPerRound: Int = 5,
+        seed: Int = 42
+    ): List<MatchPairsRound> {
+        if (rounds <= 0 || pairsPerRound < 2) return emptyList()
+        val rng = Random(seed)
+        val need = rounds * pairsPerRound
+        val candidates = (pool.shuffled(rng) + allEntries.shuffled(rng))
+            .distinctBy { it.id }
+            .filter { it.term.isNotBlank() && it.translationPl.isNotBlank() }
+
+        val picked = mutableListOf<MatchPairItem>()
+        val seenTerms = mutableSetOf<String>()
+        val seenPl = mutableSetOf<String>()
+        for (e in candidates) {
+            val tLow = e.term.trim().lowercase()
+            val plLow = e.translationPl.trim().lowercase()
+            if (tLow !in seenTerms && plLow !in seenPl) {
+                seenTerms.add(tLow)
+                seenPl.add(plLow)
+                picked.add(MatchPairItem(e.id, e.term, e.translationPl, e.phoneticUk))
+                if (picked.size >= need) break
+            }
+        }
+
+        return picked.chunked(pairsPerRound)
+            .filter { it.size >= 2 }
+            .mapIndexed { idx, chunk ->
+                MatchPairsRound(
+                    roundNumber = idx + 1,
+                    pairs = chunk,
+                    shuffledTerms = chunk.shuffled(Random(seed + idx * 13 + 1)),
+                    shuffledTranslations = chunk.shuffled(Random(seed + idx * 29 + 7))
+                )
+            }
+    }
+
+    fun calculatePoints(correctCount: Int, maxStreak: Int, mode: QuizMode): Int {
+        if (correctCount <= 0) return 0
+        val base = when (mode) {
+            QuizMode.DAILY_CHALLENGE -> 15
+            QuizMode.CPE_USE_OF_ENGLISH, QuizMode.UPGRADE_B2_C2 -> 12
+            else -> 10
+        }
+        return (correctCount * base + maxStreak * 5).coerceAtLeast(10)
+    }
+}

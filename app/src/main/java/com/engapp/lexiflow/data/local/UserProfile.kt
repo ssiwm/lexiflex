@@ -1,0 +1,196 @@
+package com.engapp.lexiflow.data.local
+
+import com.engapp.lexiflow.domain.PracticeMode
+import com.engapp.lexiflow.ui.i18n.AppLang
+
+data class UserProfile(
+    val displayName: String = "",
+    val avatarId: String = "monogram",
+    val avatarColorKey: String = "purple",
+    val levelTarget: String = "C1_TO_C2",
+    val learningGoal: String = "FLUENCY",
+    val focusTrackIds: List<String> = emptyList(),
+    val preferredPracticeMode: String = "ADAPTIVE",
+    val onboardingCompleted: Boolean = false
+)
+
+data class AvatarOption(
+    val id: String,
+    val label: String,
+    val labelEn: String = label
+) {
+    fun label(lang: AppLang): String = lang.pick(label, labelEn)
+}
+
+data class AvatarPalette(
+    val key: String,
+    val label: String,
+    val startHex: Long,
+    val endHex: Long,
+    val labelEn: String = label
+) {
+    fun label(lang: AppLang): String = lang.pick(label, labelEn)
+}
+
+data class LevelTargetOption(
+    val key: String,
+    val badge: String,
+    val title: String,
+    val subtitlePl: String,
+    val titleEn: String = title,
+    val subtitleEn: String = subtitlePl
+) {
+    fun title(lang: AppLang): String = lang.pick(title, titleEn)
+    fun subtitle(lang: AppLang): String = lang.pick(subtitlePl, subtitleEn)
+}
+
+data class LearningGoalOption(
+    val key: String,
+    val title: String,
+    val subtitlePl: String,
+    val suggestedTrackIds: List<String>,
+    val titleEn: String = title,
+    val subtitleEn: String = subtitlePl
+) {
+    fun title(lang: AppLang): String = lang.pick(title, titleEn)
+    fun subtitle(lang: AppLang): String = lang.pick(subtitlePl, subtitleEn)
+}
+
+object ProfileCatalog {
+    const val MAX_NAME_LENGTH = 32
+    const val MAX_FOCUS_TRACKS = 5
+
+    val avatarOptions = listOf(
+        AvatarOption("monogram", "Inicjały", "Initials"),
+        AvatarOption("school", "Student", "Scholar"),
+        AvatarOption("rocket", "Rakieta", "Rocket"),
+        AvatarOption("star", "Gwiazda", "Star"),
+        AvatarOption("explore", "Kompas", "Compass"),
+        AvatarOption("menu_book", "Księga", "Book"),
+        AvatarOption("bolt", "Energia", "Spark"),
+        AvatarOption("auto_awesome", "Mistrz", "Master")
+    )
+
+    val avatarPalettes = listOf(
+        AvatarPalette("purple", "Fiolet", 0xFF7E22CE, 0xFF4338CA, "Purple"),
+        AvatarPalette("cyan", "Turkus", 0xFF0E7490, 0xFF1D4ED8, "Cyan"),
+        AvatarPalette("gold", "Złoto", 0xFFB45309, 0xFFC2410C, "Gold"),
+        AvatarPalette("emerald", "Szmaragd", 0xFF047857, 0xFF0F766E, "Emerald"),
+        AvatarPalette("rose", "Koral", 0xFFBE185D, 0xFFBE123C, "Coral"),
+        AvatarPalette("indigo", "Indygo", 0xFF4338CA, 0xFF6D28D9, "Indigo")
+    )
+
+    val levelOptions = listOf(
+        LevelTargetOption("B2_TO_C1", "B2→C1", "Przeskok na C1", "Naturalna pewność i mocniejsze słownictwo", "Bridge to C1", "Natural confidence & stronger vocabulary"),
+        LevelTargetOption("C1_TO_C2", "C1→C2", "Poziom C1→C2", "Precyzja, idiomy i brytyjski styl", "C1→C2 Fluency", "Precision, idioms & British style"),
+        LevelTargetOption("C2_MASTERY", "C2 Pro", "Mistrzostwo C2", "Niuanse stylistyczne i poziom native", "C2 Mastery", "Stylistic nuance & native-like range")
+    )
+
+    val goalOptions = listOf(
+        LearningGoalOption(
+            key = "EXAMS_CPE",
+            title = "Egzaminy CPE / CAE",
+            subtitlePl = "Precyzja leksykalna, kolokacje i struktury akademickie",
+            suggestedTrackIds = listOf("cpe_core", "academic_rhetoric", "phrasal_mastery"),
+            titleEn = "CPE / CAE Exams",
+            subtitleEn = "Lexical precision, collocations & academic rhetoric"
+        ),
+        LearningGoalOption(
+            key = "CAREER_EXEC",
+            title = "Praca i biznes",
+            subtitlePl = "Spotkania zarządcze, negocjacje i komunikacja premium",
+            suggestedTrackIds = listOf("executive_business", "law_diplomacy", "cpe_core"),
+            titleEn = "Work & Executive",
+            subtitleEn = "Boardroom meetings, negotiation & sharp communication"
+        ),
+        LearningGoalOption(
+            key = "FLUENCY",
+            title = "Swobodna rozmowa UK",
+            subtitlePl = "Codzienne idiomy, phrasal verbs i naturalny ton",
+            suggestedTrackIds = listOf("everyday_uk_native", "native_idioms", "phrasal_mastery"),
+            titleEn = "Everyday UK Fluency",
+            subtitleEn = "Natural idioms, phrasal verbs & native tone"
+        ),
+        LearningGoalOption(
+            key = "MEDIA_CULTURE",
+            title = "BBC, artykuły i kultura",
+            subtitlePl = "Pewne rozumienie prasy, podcastów i debat",
+            suggestedTrackIds = listOf("british_culture_media", "psychology_society", "native_idioms"),
+            titleEn = "BBC, Press & Culture",
+            subtitleEn = "Effortless reading, podcasts & media debates"
+        ),
+        LearningGoalOption(
+            key = "ACADEMIC_WRITING",
+            title = "Pisanie i eseje",
+            subtitlePl = "Stylistyka, retoryka i bogatsza ekspresja pisemna",
+            suggestedTrackIds = listOf("academic_rhetoric", "literature_style", "cpe_core"),
+            titleEn = "Writing & Essays",
+            subtitleEn = "Stylistic flair, rhetoric & rich written expression"
+        )
+    )
+
+    private val validAvatarIds = avatarOptions.map { it.id }.toSet()
+    private val validPaletteKeys = avatarPalettes.map { it.key }.toSet()
+    private val validLevelKeys = levelOptions.map { it.key }.toSet()
+    private val validGoalKeys = goalOptions.map { it.key }.toSet()
+    private val validPracticeModes = PracticeMode.entries.map { it.name }.toSet()
+
+    fun monogramFor(displayName: String): String {
+        val parts = displayName.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        if (parts.isEmpty()) return "LF"
+        val first = parts[0].firstOrNull()?.uppercaseChar() ?: return "LF"
+        if (parts.size == 1) return first.toString()
+        val second = parts[1].firstOrNull()?.uppercaseChar()
+        return if (second != null) "$first$second" else first.toString()
+    }
+
+    @Suppress("USELESS_ELVIS", "UNCHECKED_CAST")
+    fun sanitizeProfile(profile: UserProfile): UserProfile {
+        val cleanName = (profile.displayName as String?).orEmpty().trim().replace(Regex("\\s+"), " ").take(MAX_NAME_LENGTH)
+        val rawAvatar = (profile.avatarId as String?).orEmpty()
+        val rawColor = (profile.avatarColorKey as String?).orEmpty()
+        val rawLevel = (profile.levelTarget as String?).orEmpty()
+        val rawGoal = (profile.learningGoal as String?).orEmpty()
+        val rawMode = (profile.preferredPracticeMode as String?).orEmpty()
+        val cleanAvatar = if (rawAvatar in validAvatarIds) rawAvatar else "monogram"
+        val cleanColor = if (rawColor in validPaletteKeys) rawColor else "purple"
+        val cleanLevel = if (rawLevel in validLevelKeys) rawLevel else "C1_TO_C2"
+        val cleanGoal = if (rawGoal in validGoalKeys) rawGoal else "FLUENCY"
+        val cleanMode = if (rawMode in validPracticeModes) rawMode else "ADAPTIVE"
+        val cleanTracks = ((profile.focusTrackIds as List<String?>?) ?: emptyList())
+            .filterNotNull()
+            .map { it.trim() }
+            .filter { it.isNotBlank() }
+            .distinct()
+            .take(MAX_FOCUS_TRACKS)
+        return profile.copy(
+            displayName = cleanName,
+            avatarId = cleanAvatar,
+            avatarColorKey = cleanColor,
+            levelTarget = cleanLevel,
+            learningGoal = cleanGoal,
+            focusTrackIds = cleanTracks,
+            preferredPracticeMode = cleanMode
+        )
+    }
+
+    fun prioritizeTracks(
+        tracks: List<TrackWithProgress>,
+        focusTrackIds: List<String>
+    ): List<TrackWithProgress> {
+        if (focusTrackIds.isEmpty()) return tracks
+        val rankMap = focusTrackIds.withIndex().associate { it.value to it.index }
+        return tracks.sortedWith(
+            compareBy<TrackWithProgress> { rankMap[it.track.id] ?: Int.MAX_VALUE }
+        )
+    }
+
+    fun paletteByKey(key: String): AvatarPalette =
+        avatarPalettes.firstOrNull { it.key == key } ?: avatarPalettes.first()
+
+    fun levelByKey(key: String): LevelTargetOption =
+        levelOptions.firstOrNull { it.key == key } ?: levelOptions[1]
+
+    fun goalByKey(key: String): LearningGoalOption =
+        goalOptions.firstOrNull { it.key == key } ?: goalOptions[2]
+}

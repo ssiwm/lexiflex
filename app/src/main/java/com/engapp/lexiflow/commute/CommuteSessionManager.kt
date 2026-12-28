@@ -1,0 +1,708 @@
+package com.engapp.lexiflow.commute
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import androidx.core.content.ContextCompat
+import com.engapp.lexiflow.data.local.EntryType
+import com.engapp.lexiflow.data.local.KnowledgeState
+import com.engapp.lexiflow.data.local.TrackWordCrossRef
+import com.engapp.lexiflow.data.local.VocabEntryEntity
+import com.engapp.lexiflow.data.local.examples
+import com.engapp.lexiflow.domain.BritishAudioPlayer
+import com.engapp.lexiflow.domain.LexiRepository
+import com.engapp.lexiflow.domain.ReviewQuality
+import com.engapp.lexiflow.domain.SrsScheduler
+import com.engapp.lexiflow.domain.TtsSpeaker
+import com.engapp.lexiflow.ui.i18n.AppLang
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import kotlin.random.Random
+
+enum class CommutePlaylistMode(val label: String) {
+    TO_LEARN("To Learn (SRS)"),
+    HARDEST_LEECHES("Hardest & Leeches"),
+    BY_TRACK("By Track"),
+    BAND_1("Band 1 Top 100"),
+    IDIOMS_PHRASALS("Idioms & Phrasals"),
+    ALL_SHUFFLE("All 1,000 Shuffle");
+
+    fun label(lang: AppLang): String = when (this) {
+        TO_LEARN -> lang.pick("Do nauki (SRS)", "To Learn (SRS)")
+        HARDEST_LEECHES -> lang.pick("Najtrudniejsze", "Hardest & Leeches")
+        BY_TRACK -> lang.pick("Ścieżka", "By Track")
+        BAND_1 -> lang.pick("Pasmo 1 Top 100", "Band 1 Top 100")
+        IDIOMS_PHRASALS -> lang.pick("Idiomy i Phrasale", "Idioms & Phrasals")
+        ALL_SHUFFLE -> lang.pick("Wszystkie 1 000", "All 1,000 Shuffle")
+    }
+}
+
+enum class CommuteStage(val label: String) {
+    IDLE("Ready"),
+    SPEAKING_TERM("Listening (UK)"),
+    RECALL_PAUSE("Recall in your head..."),
+    SPEAKING_MEANING("Meaning & Nuance"),
+    SPEAKING_EXAMPLE("Context Sentence"),
+    TRANSITION("Next word...");
+
+    fun label(lang: AppLang): String = when (this) {
+        IDLE -> lang.pick("Gotowy", "Ready")
+        SPEAKING_TERM -> lang.pick("Odsłuch (UK)", "Listening (UK)")
+        RECALL_PAUSE -> lang.pick("Przypomnij sobie...", "Recall in your head...")
+        SPEAKING_MEANING -> lang.pick("Znaczenie i niuans", "Meaning & Nuance")
+        SPEAKING_EXAMPLE -> lang.pick("Zdanie w kontekście", "Context Sentence")
+        TRANSITION -> lang.pick("Następne słowo...", "Next word...")
+    }
+}
+
+data class CommuteConfig(
+    val playlistMode: CommutePlaylistMode = CommutePlaylistMode.TO_LEARN,
+    val selectedTrackId: String? = null,
+    val recallPauseSec: Int = 3,
+    val speechRate: Float = 0.95f,
+    val speakPolish: Boolean = true,
+    val speakExample: Boolean = true,
+    val repeatTermTwice: Boolean = true,
+    val hideMeaningDuringRecall: Boolean = true,
+    val sleepTimerMinutes: Int = 0
+)
+
+data class CommuteUiState(
+    val isPlaying: Boolean = false,
+    val isPaused: Boolean = false,
+    val isTransientFocusPause: Boolean = false,
+    val config: CommuteConfig = CommuteConfig(),
+    val playlist: List<VocabEntryEntity> = emptyList(),
+    val currentIndex: Int = 0,
+    val stage: CommuteStage = CommuteStage.IDLE,
+    val pauseRemainingMs: Long = 0L,
+    val pauseTotalMs: Long = 3_000L,
+    val spokenTextPreview: String = "",
+    val completedCount: Int = 0,
+    val sleepTimerRemainingMs: Long = 0L,
+    val lastActionBadge: String = ""
+) {
+    val currentEntry: VocabEntryEntity?
+        get() = playlist.getOrNull(currentIndex)
+    val holdsAudioSession: Boolean
+        get() = isPlaying && (!isPaused || isTransientFocusPause)
+}
+
+class CommuteSessionManager(
+    private val context: Context,
+    private val repository: LexiRepository,
+    private val britishAudioPlayer: BritishAudioPlayer,
+    private val ttsSpeaker: TtsSpeaker
+) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + CoroutineExceptionHandler { _, _ -> })
+    private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    private var focusRequest: AudioFocusRequest? = null
+    private var pausedByTransientFocus: Boolean = false
+
+    private val _state = MutableStateFlow(CommuteUiState())
+    val state: StateFlow<CommuteUiState> = _state.asStateFlow()
+
+    private var playbackJob: Job? = null
+    private var startJob: Job? = null
+    private var sleepTimerJob: Job? = null
+    private var loadSeq: Long = 0L
+
+    var onNotificationUpdate: ((CommuteUiState) -> Unit)? = null
+    var onSessionStarting: (() -> Unit)? = null
+
+    suspend fun ensurePlaylistLoaded() {
+        if (_state.value.playlist.isEmpty()) {
+            loadPlaylistInternal(
+                mode = _state.value.config.playlistMode,
+                trackId = _state.value.config.selectedTrackId,
+                cancelStartJob = false
+            )
+        }
+    }
+
+    suspend fun loadPlaylist(mode: CommutePlaylistMode, trackId: String? = _state.value.config.selectedTrackId) {
+        loadPlaylistInternal(mode = mode, trackId = trackId, cancelStartJob = true)
+    }
+
+    private suspend fun loadPlaylistInternal(
+        mode: CommutePlaylistMode,
+        trackId: String?,
+        cancelStartJob: Boolean
+    ) {
+        val mySeq = ++loadSeq
+        val wasPlaying = _state.value.isPlaying && !_state.value.isPaused
+        if (cancelStartJob) {
+            startJob?.cancel()
+            startJob = null
+        }
+        playbackJob?.cancel()
+        playbackJob = null
+        britishAudioPlayer.stop()
+        val all = run {
+            runCatching { repository.ensureSeeded() }
+            repository.allEntriesFlow.first()
+        }
+        val crossRefs = if (mode == CommutePlaylistMode.BY_TRACK) {
+            repository.allCrossRefsFlow.first()
+        } else {
+            emptyList()
+        }
+        if (mySeq != loadSeq) return
+        val effectiveTrackId = trackId ?: if (mode == CommutePlaylistMode.BY_TRACK) {
+            crossRefs.firstOrNull()?.trackId
+        } else null
+        val list = buildPlaylist(
+            mode = mode,
+            allEntries = all,
+            seed = (System.currentTimeMillis() and 0x7FFFFFFFL).toInt(),
+            trackId = effectiveTrackId,
+            crossRefs = crossRefs
+        )
+        if (list.isEmpty()) {
+            abandonAudioFocus()
+            _state.value = _state.value.copy(
+                config = _state.value.config.copy(playlistMode = mode, selectedTrackId = effectiveTrackId),
+                playlist = emptyList(),
+                currentIndex = 0,
+                isPlaying = false,
+                isPaused = false,
+                stage = CommuteStage.IDLE,
+                lastActionBadge = ""
+            )
+            stopForegroundServiceSafely()
+            return
+        }
+        _state.value = _state.value.copy(
+            config = _state.value.config.copy(playlistMode = mode, selectedTrackId = effectiveTrackId),
+            playlist = list,
+            currentIndex = 0,
+            stage = CommuteStage.IDLE,
+            lastActionBadge = ""
+        )
+        notifyService()
+        if (wasPlaying && _state.value.isPlaying && !_state.value.isPaused) {
+            restartLoopAtCurrent()
+        }
+    }
+
+    fun setSleepTimer(minutes: Int) {
+        sleepTimerJob?.cancel()
+        sleepTimerJob = null
+        val safeMin = minutes.coerceIn(0, 120)
+        val totalMs = safeMin * 60_000L
+        _state.value = _state.value.copy(
+            config = _state.value.config.copy(sleepTimerMinutes = safeMin),
+            sleepTimerRemainingMs = totalMs
+        )
+        if (safeMin > 0) {
+            sleepTimerJob = scope.launch {
+                var remaining = totalMs
+                while (remaining > 0L) {
+                    if (!_state.value.isPlaying || _state.value.isPaused) {
+                        _state.first { it.isPlaying && !it.isPaused }
+                    }
+                    delay(1_000L)
+                    if (_state.value.isPlaying && !_state.value.isPaused) {
+                        remaining = (remaining - 1_000L).coerceAtLeast(0L)
+                        _state.value = _state.value.copy(sleepTimerRemainingMs = remaining)
+                    }
+                }
+                _state.value = _state.value.copy(
+                    config = _state.value.config.copy(sleepTimerMinutes = 0),
+                    sleepTimerRemainingMs = 0L
+                )
+                stopSession()
+            }
+        }
+    }
+
+    fun markCurrentWordKnown() {
+        val current = _state.value.currentEntry ?: return
+        val badgeKey = "KNOWN:${current.term}"
+        if (_state.value.lastActionBadge == badgeKey) return
+        _state.value = _state.value.copy(lastActionBadge = badgeKey)
+        scope.launch {
+            try {
+                repository.setKnowledgeState(current.id, KnowledgeState.KNOWN)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                return@launch
+            }
+            val s = _state.value
+            val removedIdx = s.playlist.indexOfFirst { it.id == current.id }
+            val updatedList = s.playlist.filterNot { it.id == current.id }
+            if (updatedList.isEmpty()) {
+                _state.value = s.copy(playlist = emptyList(), currentIndex = 0)
+                stopSession()
+                return@launch
+            }
+            val adjustedIdx = if (removedIdx in 0 until s.currentIndex) s.currentIndex - 1 else s.currentIndex
+            val safeIdx = adjustedIdx.coerceIn(0, updatedList.lastIndex)
+            val wasCurrent = s.currentEntry?.id == current.id
+            _state.value = s.copy(
+                playlist = updatedList,
+                currentIndex = safeIdx,
+                stage = if (wasCurrent) CommuteStage.IDLE else s.stage,
+                pauseRemainingMs = if (wasCurrent) 0L else s.pauseRemainingMs,
+                spokenTextPreview = if (wasCurrent) "" else s.spokenTextPreview
+            )
+            notifyService()
+            if (wasCurrent && _state.value.isPlaying && !_state.value.isPaused) {
+                britishAudioPlayer.stop()
+                restartLoopAtCurrent()
+            }
+        }
+    }
+
+    fun markCurrentWordHard() {
+        val current = _state.value.currentEntry ?: return
+        val badgeKey = "HARD:${current.term}"
+        if (_state.value.lastActionBadge == badgeKey) return
+        _state.value = _state.value.copy(lastActionBadge = badgeKey)
+        scope.launch {
+            try {
+                if (current.knowledgeState != KnowledgeState.TO_LEARN) {
+                    repository.queueWordsForSrsNoPoints(listOf(current.id))
+                }
+                repository.recordSrsReview(current.id, ReviewQuality.AGAIN)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                return@launch
+            }
+            if (_state.value.currentEntry?.id != current.id) return@launch
+            notifyService()
+        }
+    }
+
+    fun updateConfig(transform: (CommuteConfig) -> CommuteConfig) {
+        val updated = transform(_state.value.config)
+        _state.value = _state.value.copy(
+            config = updated,
+            pauseTotalMs = updated.recallPauseSec * 1_000L
+        )
+    }
+
+    fun isStarting(): Boolean = startJob?.isActive == true
+
+    fun startOrResume() {
+        pausedByTransientFocus = false
+        onSessionStarting?.invoke()
+        startJob?.cancel()
+        startJob = scope.launch {
+            ensurePlaylistLoaded()
+            if (_state.value.playlist.isEmpty()) return@launch
+            if (!requestAudioFocus()) {
+                abandonAudioFocus()
+                _state.value = _state.value.copy(
+                    isPlaying = false,
+                    isPaused = false,
+                    isTransientFocusPause = false,
+                    stage = CommuteStage.IDLE
+                )
+                stopForegroundServiceSafely()
+                notifyService()
+                return@launch
+            }
+            val startedFgs = startForegroundServiceSafely()
+            if (!startedFgs) {
+                abandonAudioFocus()
+                _state.value = _state.value.copy(
+                    isPlaying = false,
+                    isPaused = false,
+                    isTransientFocusPause = false,
+                    stage = CommuteStage.IDLE
+                )
+                stopForegroundServiceSafely()
+                notifyService()
+                return@launch
+            }
+            _state.value = _state.value.copy(
+                isPlaying = true,
+                isPaused = false,
+                isTransientFocusPause = false
+            )
+            restartLoopAtCurrent()
+        }
+    }
+
+    fun pause(fromTransientFocusLoss: Boolean = false) {
+        if (!fromTransientFocusLoss) pausedByTransientFocus = false
+        loadSeq++
+        startJob?.cancel()
+        startJob = null
+        playbackJob?.cancel()
+        playbackJob = null
+        britishAudioPlayer.stop()
+        if (!fromTransientFocusLoss) {
+            abandonAudioFocus()
+        }
+        _state.value = _state.value.copy(
+            isPlaying = true,
+            isPaused = true,
+            isTransientFocusPause = fromTransientFocusLoss,
+            stage = CommuteStage.IDLE,
+            pauseRemainingMs = 0L
+        )
+        notifyService()
+    }
+
+    fun togglePlayPause() {
+        val s = _state.value
+        if (s.isPlaying && !s.isPaused) pause() else startOrResume()
+    }
+
+    fun next() {
+        val list = _state.value.playlist
+        if (list.isEmpty()) return
+        val nextIdx = (_state.value.currentIndex + 1) % list.size
+        jumpTo(nextIdx)
+    }
+
+    fun previous() {
+        val list = _state.value.playlist
+        if (list.isEmpty()) return
+        val prevIdx = if (_state.value.currentIndex <= 0) list.lastIndex else _state.value.currentIndex - 1
+        jumpTo(prevIdx)
+    }
+
+    private fun jumpTo(index: Int) {
+        playbackJob?.cancel()
+        playbackJob = null
+        britishAudioPlayer.stop()
+        _state.value = _state.value.copy(
+            currentIndex = index,
+            stage = CommuteStage.IDLE,
+            pauseRemainingMs = 0L,
+            spokenTextPreview = "",
+            lastActionBadge = ""
+        )
+        notifyService()
+        if (_state.value.isPlaying && !_state.value.isPaused) {
+            restartLoopAtCurrent()
+        }
+    }
+
+    fun stopSession() {
+        pausedByTransientFocus = false
+        loadSeq++
+        startJob?.cancel()
+        startJob = null
+        playbackJob?.cancel()
+        playbackJob = null
+        sleepTimerJob?.cancel()
+        sleepTimerJob = null
+        britishAudioPlayer.stop()
+        abandonAudioFocus()
+        _state.value = _state.value.copy(
+            isPlaying = false,
+            isPaused = false,
+            isTransientFocusPause = false,
+            stage = CommuteStage.IDLE,
+            pauseRemainingMs = 0L,
+            spokenTextPreview = "",
+            sleepTimerRemainingMs = 0L,
+            config = _state.value.config.copy(sleepTimerMinutes = 0)
+        )
+        stopForegroundServiceSafely()
+    }
+
+    private fun restartLoopAtCurrent() {
+        playbackJob?.cancel()
+        playbackJob = scope.launch {
+            if (focusRequest == null && !requestAudioFocus()) {
+                abandonAudioFocus()
+                _state.value = _state.value.copy(
+                    isPlaying = false,
+                    isPaused = false,
+                    stage = CommuteStage.IDLE
+                )
+                stopForegroundServiceSafely()
+                notifyService()
+                return@launch
+            }
+            try {
+                var consecutiveErrors = 0
+                while (_state.value.isPlaying && !_state.value.isPaused) {
+                    try {
+                        val current = _state.value.currentEntry ?: break
+                        val cfg = _state.value.config
+                        val appSettings = repository.settingsFlow.first()
+
+                        // 1. Speak UK term (optionally repeated twice)
+                        updateStage(CommuteStage.SPEAKING_TERM, current.term)
+                        britishAudioPlayer.speakAndAwait(
+                            entry = current,
+                            text = current.term,
+                            accent = "UK",
+                            speechRate = cfg.speechRate,
+                            preferNativeUkMp3 = appSettings.preferNativeUkAudio,
+                            preferredUkVoiceName = appSettings.ukVoiceName,
+                            manageAudioFocus = false
+                        )
+                        if (cfg.repeatTermTwice) {
+                            delay(550L)
+                            britishAudioPlayer.speakAndAwait(
+                                entry = current,
+                                text = current.term,
+                                accent = "UK",
+                                speechRate = cfg.speechRate,
+                                preferNativeUkMp3 = appSettings.preferNativeUkAudio,
+                                preferredUkVoiceName = appSettings.ukVoiceName,
+                                manageAudioFocus = false
+                            )
+                        }
+
+                        // 2. Smooth countdown recall pause
+                        val totalMs = (cfg.recallPauseSec.coerceIn(1, 10)) * 1_000L
+                        var remaining = totalMs
+                        _state.value = _state.value.copy(
+                            stage = CommuteStage.RECALL_PAUSE,
+                            pauseTotalMs = totalMs,
+                            pauseRemainingMs = remaining,
+                            spokenTextPreview = ""
+                        )
+                        notifyService()
+                        while (remaining > 0L) {
+                            val step = minOf(100L, remaining)
+                            delay(step)
+                            remaining -= step
+                            _state.value = _state.value.copy(pauseRemainingMs = remaining)
+                        }
+
+                        // 3. Meaning & Polish equivalent
+                        updateStage(CommuteStage.SPEAKING_MEANING, current.definitionEn)
+                        britishAudioPlayer.speakAndAwait(
+                            entry = null,
+                            text = current.definitionEn,
+                            accent = "UK",
+                            speechRate = cfg.speechRate,
+                            preferNativeUkMp3 = false,
+                            preferredUkVoiceName = appSettings.ukVoiceName,
+                            manageAudioFocus = false
+                        )
+                        if (cfg.speakPolish && current.translationPl.isNotBlank()) {
+                            updateStage(CommuteStage.SPEAKING_MEANING, current.translationPl)
+                            ttsSpeaker.speakAndAwait(
+                                text = current.translationPl.replace(";", ","),
+                                accent = "PL",
+                                speechRate = cfg.speechRate,
+                                manageAudioFocus = false
+                            )
+                        }
+
+                        // 4. Contextual example sentence
+                        val example = current.examples().firstOrNull()?.sentence.orEmpty()
+                        if (cfg.speakExample && example.isNotBlank()) {
+                            updateStage(CommuteStage.SPEAKING_EXAMPLE, example)
+                            britishAudioPlayer.speakAndAwait(
+                                entry = null,
+                                text = example,
+                                accent = "UK",
+                                speechRate = cfg.speechRate,
+                                preferNativeUkMp3 = false,
+                                preferredUkVoiceName = appSettings.ukVoiceName,
+                                manageAudioFocus = false
+                            )
+                        }
+
+                        // 5. Reward + advance atomically before transition pause
+                        repository.awardQuizPoints(5)
+                        val list = _state.value.playlist
+                        val nextIdx = if (list.isEmpty()) 0 else (_state.value.currentIndex + 1) % list.size
+                        _state.value = _state.value.copy(
+                            stage = CommuteStage.TRANSITION,
+                            completedCount = _state.value.completedCount + 1,
+                            spokenTextPreview = "",
+                            currentIndex = nextIdx,
+                            lastActionBadge = ""
+                        )
+                        consecutiveErrors = 0
+                        notifyService()
+                        delay(850L)
+                    } catch (ce: CancellationException) {
+                        throw ce
+                    } catch (_: Throwable) {
+                        consecutiveErrors++
+                        if (consecutiveErrors >= 3) {
+                            stopSession()
+                            break
+                        }
+                        delay(1_000L)
+                    }
+                }
+            } catch (_: CancellationException) {
+                // Clean cancellation on pause / skip / stop
+            }
+        }
+    }
+
+    private fun updateStage(stage: CommuteStage, preview: String) {
+        _state.value = _state.value.copy(
+            stage = stage,
+            pauseRemainingMs = 0L,
+            spokenTextPreview = preview
+        )
+        notifyService()
+    }
+
+    private fun notifyService() {
+        onNotificationUpdate?.invoke(_state.value)
+    }
+
+    private fun startForegroundServiceSafely(): Boolean = runCatching {
+        val intent = android.content.Intent(context, AudioCommuteService::class.java).apply {
+            action = AudioCommuteService.ACTION_START
+        }
+        ContextCompat.startForegroundService(context, intent)
+        true
+    }.getOrDefault(false)
+
+    private fun stopForegroundServiceSafely() {
+        runCatching {
+            context.stopService(android.content.Intent(context, AudioCommuteService::class.java))
+        }
+    }
+
+    private fun requestAudioFocus(): Boolean {
+        val am = audioManager ?: return true
+        abandonAudioFocus()
+        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build()
+            )
+            .setOnAudioFocusChangeListener { change ->
+                scope.launch {
+                    when (change) {
+                        AudioManager.AUDIOFOCUS_LOSS -> {
+                            pausedByTransientFocus = false
+                            if (_state.value.holdsAudioSession) pause()
+                        }
+                        AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                            if (_state.value.isPlaying && !_state.value.isPaused) {
+                                pausedByTransientFocus = true
+                                pause(fromTransientFocusLoss = true)
+                            }
+                        }
+                        AudioManager.AUDIOFOCUS_GAIN -> {
+                            if (pausedByTransientFocus && _state.value.isPlaying && _state.value.isPaused) {
+                                pausedByTransientFocus = false
+                                onSessionStarting?.invoke()
+                                _state.value = _state.value.copy(
+                                    isPaused = false,
+                                    isTransientFocusPause = false
+                                )
+                                notifyService()
+                                restartLoopAtCurrent()
+                            }
+                        }
+                    }
+                }
+            }
+            .build()
+        val res = am.requestAudioFocus(req)
+        if (res == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            focusRequest = req
+            return true
+        }
+        return false
+    }
+
+    private fun abandonAudioFocus() {
+        focusRequest?.let { req -> runCatching { audioManager?.abandonAudioFocusRequest(req) } }
+        focusRequest = null
+    }
+
+    companion object {
+        fun buildPlaylist(
+            mode: CommutePlaylistMode,
+            allEntries: List<VocabEntryEntity>,
+            nowMillis: Long = System.currentTimeMillis(),
+            seed: Int = 42,
+            trackId: String? = null,
+            crossRefs: List<TrackWordCrossRef> = emptyList()
+        ): List<VocabEntryEntity> {
+            if (allEntries.isEmpty()) return emptyList()
+            return when (mode) {
+                CommutePlaylistMode.TO_LEARN -> {
+                    val toLearn = allEntries.filter { it.knowledgeState == KnowledgeState.TO_LEARN }
+                    if (toLearn.isEmpty()) {
+                        allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id }).take(30)
+                    } else {
+                        val due = toLearn.filter { it.srsNextReviewAt <= nowMillis }.sortedBy { it.srsNextReviewAt }
+                        val later = toLearn.filter { it.srsNextReviewAt > nowMillis }.sortedBy { it.srsNextReviewAt }
+                        due + later
+                    }
+                }
+                CommutePlaylistMode.HARDEST_LEECHES -> {
+                    val leeches = allEntries.filter {
+                it.knowledgeState == KnowledgeState.TO_LEARN &&
+                    (SrsScheduler.isLeech(it.srsLapses, it.srsEaseFactor) || it.srsLapses > 0)
+            }
+                        .sortedWith(compareByDescending<VocabEntryEntity> { it.srsLapses }.thenBy { it.srsEaseFactor })
+                    if (leeches.isNotEmpty()) leeches
+                    else allEntries.filter { it.knowledgeState == KnowledgeState.TO_LEARN }
+                        .sortedBy { it.srsEaseFactor }
+                        .ifEmpty { allEntries.sortedByDescending { it.cefrLevel }.take(30) }
+                }
+                CommutePlaylistMode.BY_TRACK -> {
+                    val ids = if (trackId.isNullOrBlank()) emptySet()
+                    else crossRefs.filter { it.trackId == trackId }.map { it.wordId }.toSet()
+                    val filtered = if (ids.isEmpty()) emptyList() else allEntries.filter { it.id in ids }
+                    if (filtered.isNotEmpty()) filtered.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+                    else allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id }).take(30)
+                }
+                CommutePlaylistMode.BAND_1 -> {
+                    allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id }).take(100)
+                }
+                CommutePlaylistMode.IDIOMS_PHRASALS -> {
+                    allEntries
+                        .filter { it.entryType == EntryType.IDIOM || it.entryType == EntryType.PHRASAL_VERB }
+                        .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+                }
+                CommutePlaylistMode.ALL_SHUFFLE -> {
+                    allEntries.shuffled(Random(seed))
+                }
+            }
+        }
+
+        fun pickWidgetWord(
+            allEntries: List<VocabEntryEntity>,
+            offset: Int = 0,
+            dayOfYear: Int = LocalDate.now().dayOfYear,
+            nowMillis: Long = System.currentTimeMillis()
+        ): VocabEntryEntity? {
+            if (allEntries.isEmpty()) return null
+            val due = allEntries.filter { it.knowledgeState == KnowledgeState.TO_LEARN && it.srsNextReviewAt <= nowMillis }
+                .sortedBy { it.srsNextReviewAt }
+            val toLearn = allEntries.filter { it.knowledgeState == KnowledgeState.TO_LEARN }
+                .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+            val bespoke = allEntries.filter { it.artAssetKey.isNotBlank() }
+                .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+            val pool = when {
+                due.isNotEmpty() -> due
+                toLearn.isNotEmpty() -> toLearn
+                bespoke.isNotEmpty() -> bespoke
+                else -> allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+            }
+            val idx = Math.floorMod(dayOfYear + offset, pool.size)
+            return pool[idx]
+        }
+    }
+}

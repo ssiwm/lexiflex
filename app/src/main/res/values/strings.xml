@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LexiFlow</string>
+    <string name="process_text_label">LexiFlow</string>
+    <string name="share_reader_label">LexiFlow Reader</string>
+    <string name="widget_label">LexiFlow Word of the Day</string>
+    <string name="widget_word_illustration">Word illustration</string>
+</resources>

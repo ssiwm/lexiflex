@@ -1,0 +1,1899 @@
+package com.engapp.lexiflow.ui.screens
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.FormatSize
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTimePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.engapp.lexiflow.data.local.AiProvider
+import com.engapp.lexiflow.data.local.ProfileCatalog
+import com.engapp.lexiflow.data.local.hasUniqueArt
+import com.engapp.lexiflow.domain.BackupCodec
+import com.engapp.lexiflow.domain.BackupPreview
+import com.engapp.lexiflow.domain.CsvVocabCodec
+import com.engapp.lexiflow.domain.ReminderPlanner
+import com.engapp.lexiflow.reminder.ReminderScheduler
+import com.engapp.lexiflow.ui.components.AppleSystemColors
+import com.engapp.lexiflow.ui.components.ExampleSentenceBox
+import com.engapp.lexiflow.ui.components.ProfileAvatar
+import com.engapp.lexiflow.ui.i18n.AppLang
+import com.engapp.lexiflow.ui.i18n.LocalAppLang
+import com.engapp.lexiflow.ui.i18n.tr
+import com.engapp.lexiflow.ui.theme.ApplePalette
+import com.engapp.lexiflow.ui.theme.LexiTheme
+import com.engapp.lexiflow.ui.theme.TextScalePreset
+import com.engapp.lexiflow.ui.theme.UiStyle
+import com.engapp.lexiflow.ui.viewmodel.BackupFeedbackState
+import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
+import com.engapp.lexiflow.widget.LexiFlowWidgetProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.nio.charset.StandardCharsets
+import java.time.ZonedDateTime
+import kotlin.math.roundToInt
+
+private enum class ReminderFeedbackKind {
+    TEST_SENT,
+    DISABLED,
+    PERMISSION_DENIED
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun SettingsScreen(
+    viewModel: LexiViewModel,
+    onBack: () -> Unit,
+    onOpenArtStudio: () -> Unit = {},
+    onOpenProfile: () -> Unit = {}
+) {
+    val context = LocalContext.current
+    val persisted by viewModel.settings.collectAsStateWithLifecycle()
+    val testState by viewModel.settingsTestState.collectAsStateWithLifecycle()
+    val backupFeedback by viewModel.backupFeedback.collectAsStateWithLifecycle()
+    val ukVoices by viewModel.availableUkVoices.collectAsStateWithLifecycle()
+    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val audioWarmup by viewModel.audioWarmupState.collectAsStateWithLifecycle()
+    val uniqueArtCount = remember(allEntries) { allEntries.count { it.hasUniqueArt() } }
+    val lang = LocalAppLang.current
+
+    var draft by remember { mutableStateOf(persisted) }
+    var aiDirty by remember { mutableStateOf(false) }
+    var dirtyKeyProviders by remember { mutableStateOf(emptySet<AiProvider>()) }
+    var aiEditVersion by remember { mutableIntStateOf(0) }
+    var pendingSavedAi by remember { mutableStateOf<com.engapp.lexiflow.data.local.AppSettings?>(null) }
+    LaunchedEffect(persisted) {
+        draft = if (aiDirty || pendingSavedAi != null) {
+            persisted.copy(
+                activeProvider = draft.activeProvider,
+                geminiApiKey = draft.geminiApiKey,
+                geminiModel = draft.geminiModel,
+                claudeApiKey = draft.claudeApiKey,
+                claudeModel = draft.claudeModel,
+                openAiApiKey = draft.openAiApiKey,
+                openAiModel = draft.openAiModel,
+                customBaseUrl = draft.customBaseUrl,
+                customApiKey = draft.customApiKey,
+                customModel = draft.customModel
+            )
+        } else {
+            persisted
+        }
+    }
+    var showKey by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showImportDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var pendingImportJson by remember { mutableStateOf<String?>(null) }
+    var pendingImportPreview by remember { mutableStateOf<BackupPreview?>(null) }
+    var isBackupBusy by remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+    var widgetPinMessage by remember { mutableStateOf<String?>(null) }
+    var csvFeedback by remember { mutableStateOf<String?>(null) }
+    var showTimePicker by remember { mutableStateOf(false) }
+    var reminderFeedback by remember { mutableStateOf<ReminderFeedbackKind?>(null) }
+    var pendingPermissionAction by remember { mutableStateOf<String?>(null) }
+
+    val createBackupFileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        coroutineScope.launch {
+            isBackupBusy = true
+            try {
+                val result = viewModel.buildBackupExport()
+                withContext(Dispatchers.IO) {
+                    val out = context.contentResolver.openOutputStream(uri)
+                        ?: error(lang.pick("Nie można otworzyć pliku docelowego.", "Could not open target file."))
+                    out.use { stream ->
+                        stream.write(result.json.toByteArray(StandardCharsets.UTF_8))
+                        stream.flush()
+                    }
+                }
+                viewModel.reportBackupExported(result, viaShare = false)
+            } catch (ce: kotlinx.coroutines.CancellationException) {
+                throw ce
+            } catch (err: Throwable) {
+                viewModel.reportBackupError(err.message ?: lang.pick("Eksport nie powiódł się.", "Export failed."))
+            } finally {
+                isBackupBusy = false
+            }
+        }
+    }
+
+    val openBackupFileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        coroutineScope.launch {
+            isBackupBusy = true
+            try {
+                val rawJson = withContext(Dispatchers.IO) {
+                    val input = context.contentResolver.openInputStream(uri)
+                        ?: error(lang.pick("Nie można otworzyć wybranego pliku.", "Could not open selected file."))
+                    input.use { stream ->
+                        val buffer = ByteArray(8192)
+                        val out = ByteArrayOutputStream()
+                        var total = 0
+                        while (true) {
+                            val read = stream.read(buffer)
+                            if (read <= 0) break
+                            total += read
+                            if (total > BackupCodec.MAX_BACKUP_BYTES) {
+                                error(
+                                    lang.pick(
+                                        "Plik kopii zapasowej przekracza limit 15 MB.",
+                                        "Backup file exceeds 15 MB limit."
+                                    )
+                                )
+                            }
+                            out.write(buffer, 0, read)
+                        }
+                        out.toString(StandardCharsets.UTF_8.name())
+                    }
+                }
+                val payload = BackupCodec.parseAndValidate(rawJson).getOrThrow()
+                pendingImportJson = rawJson
+                pendingImportPreview = BackupCodec.preview(payload)
+            } catch (ce: kotlinx.coroutines.CancellationException) {
+                throw ce
+            } catch (err: Throwable) {
+                viewModel.reportBackupError(
+                    err.message ?: lang.pick("Nie można odczytać pliku kopii zapasowej.", "Could not read backup file.")
+                )
+            } finally {
+                isBackupBusy = false
+            }
+        }
+    }
+
+    val createCsvLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        coroutineScope.launch {
+            try {
+                val (csv, count) = viewModel.exportCsvText(onlyToLearn = true)
+                withContext(Dispatchers.IO) {
+                    val out = context.contentResolver.openOutputStream(uri)
+                        ?: error(lang.pick("Nie można otworzyć pliku docelowego CSV.", "Could not open CSV destination."))
+                    out.use { stream ->
+                        stream.write(csv.toByteArray(StandardCharsets.UTF_8))
+                        stream.flush()
+                    }
+                }
+                viewModel.feedbackEngine.success()
+                csvFeedback = lang.pick(
+                    "Wyeksportowano $count haseł do CSV (Anki-friendly).",
+                    "Exported $count entries to CSV (Anki-friendly)."
+                )
+            } catch (ce: kotlinx.coroutines.CancellationException) {
+                throw ce
+            } catch (err: Throwable) {
+                viewModel.feedbackEngine.error()
+                csvFeedback = err.message ?: lang.pick("Błąd eksportu CSV.", "CSV export failed.")
+            }
+        }
+    }
+
+    val openCsvLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        coroutineScope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    val input = context.contentResolver.openInputStream(uri)
+                        ?: error(lang.pick("Nie można otworzyć pliku CSV.", "Could not open CSV file."))
+                    val maxBytes = CsvVocabCodec.MAX_CSV_CHARS * 2
+                    input.use { stream ->
+                        val buffer = ByteArray(8192)
+                        val out = ByteArrayOutputStream()
+                        var total = 0
+                        while (true) {
+                            val read = stream.read(buffer)
+                            if (read <= 0) break
+                            total += read
+                            if (total > maxBytes) {
+                                error(
+                                    lang.pick(
+                                        "Plik CSV przekracza limit 4 MB.",
+                                        "CSV file exceeds 4 MB limit."
+                                    )
+                                )
+                            }
+                            out.write(buffer, 0, read)
+                        }
+                        out.toString(StandardCharsets.UTF_8.name()).also { decoded ->
+                            if (decoded.length > CsvVocabCodec.MAX_CSV_CHARS) {
+                                error(
+                                    lang.pick(
+                                        "Plik CSV przekracza limit 2 mln znaków.",
+                                        "CSV file exceeds 2M character limit."
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
+            }.onSuccess { raw ->
+                viewModel.importCsvText(raw) { summary ->
+                    viewModel.feedbackEngine.success()
+                    csvFeedback = lang.pick(
+                        "Import CSV: dodano ${summary.inserted}, pominięto istniejące ${summary.skippedExisting}.",
+                        "CSV import: added ${summary.inserted}, skipped existing ${summary.skippedExisting}."
+                    )
+                }
+            }.onFailure { err ->
+                if (err is kotlinx.coroutines.CancellationException) throw err
+                viewModel.feedbackEngine.error()
+                csvFeedback = err.message ?: lang.pick("Błąd odczytu CSV.", "Failed to read CSV.")
+            }
+        }
+    }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val action = pendingPermissionAction
+        pendingPermissionAction = null
+        if (granted) {
+            when (action) {
+                "ENABLE" -> {
+                    draft = draft.copy(reminderEnabled = true)
+                    viewModel.updateSettingsField { it.copy(reminderEnabled = true) }
+                    reminderFeedback = null
+                }
+                "TEST" -> {
+                    ReminderScheduler.enqueueTestNotification(context)
+                    reminderFeedback = ReminderFeedbackKind.TEST_SENT
+                }
+            }
+        } else {
+            reminderFeedback = ReminderFeedbackKind.PERMISSION_DENIED
+        }
+    }
+
+    fun runWithNotificationPermission(action: String, onGranted: () -> Unit) {
+        val needsRuntimePermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        if (needsRuntimePermission) {
+            pendingPermissionAction = action
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            onGranted()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.clearSettingsTest()
+        viewModel.clearBackupFeedback()
+    }
+
+    val modelPresets = when (draft.activeProvider) {
+        AiProvider.GEMINI -> listOf("gemini-2.5-flash", "gemini-2.5-pro")
+        AiProvider.CLAUDE -> listOf("claude-sonnet-4-5", "claude-haiku-4-5")
+        AiProvider.OPENAI -> listOf("gpt-4.1-mini", "gpt-4.1")
+        AiProvider.CUSTOM -> listOf("gpt-4.1-mini", "llama-3.3-70b-versatile")
+    }
+
+    val currentKey = draft.activeApiKey()
+    val currentModel = draft.activeModel()
+
+    var showApiHelp by remember { mutableStateOf(false) }
+    val isApple = LexiTheme.isApple
+    val lc = LexiTheme.colors
+    Scaffold(
+        containerColor = lc.bg,
+        topBar = {
+            TopAppBar(
+                title = { Text(tr("Ustawienia", "Settings"), fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = tr("Wstecz", "Back"),
+                            tint = if (isApple) AppleSystemColors.blueTint() else lc.textPrimary
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = lc.bg)
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Learner Profile Card
+            val lvl = ProfileCatalog.levelByKey(persisted.profile.levelTarget)
+            val goal = ProfileCatalog.goalByKey(persisted.profile.learningGoal)
+            Card(
+                colors = CardDefaults.cardColors(containerColor = if (isApple) lc.card else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else null,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    ProfileAvatar(profile = persisted.profile, sizeDp = 48, onClick = onOpenProfile)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = persisted.profile.displayName.ifBlank { tr("Ustaw swój profil", "Set up your profile") },
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "${lvl.badge} • ${goal.title(lang)}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    OutlinedButton(onClick = onOpenProfile, shape = RoundedCornerShape(10.dp)) {
+                        Text(tr("Edytuj", "Edit"))
+                    }
+                }
+            }
+
+            // App Language Card (PL / EN)
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        tr("Język aplikacji / App Language", "App Language / Język aplikacji"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        AppLang.entries.forEachIndexed { idx, opt ->
+                            SegmentedButton(
+                                selected = lang == opt,
+                                onClick = {
+                                    draft = draft.copy(appLanguage = opt.code)
+                                    viewModel.setAppLanguage(opt)
+                                },
+                                shape = SegmentedButtonDefaults.itemShape(idx, AppLang.entries.size),
+                                icon = {}
+                            ) {
+                                Text(
+                                    if (opt == AppLang.PL) "🇵🇱 Polski" else "🇬🇧 English",
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Font Size Card (App-wide text scaling + live preview)
+            val activeTextPreset = TextScalePreset.nearest(draft.textScale)
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                Icons.Default.FormatSize,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                tr("Rozmiar czcionki", "Font Size"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = RoundedCornerShape(999.dp)
+                        ) {
+                            Text(
+                                text = "${activeTextPreset.label(lang)} · ${activeTextPreset.percentLabel}",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                    val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+                    val cappedDensity = androidx.compose.ui.unit.Density(
+                        density = baseDensity.density,
+                        fontScale = baseDensity.fontScale.coerceAtMost(1.15f)
+                    )
+                    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides cappedDensity) {
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            TextScalePreset.entries.forEachIndexed { idx, preset ->
+                                SegmentedButton(
+                                    selected = activeTextPreset == preset,
+                                    onClick = {
+                                        draft = draft.copy(textScale = preset.scale)
+                                        viewModel.setTextScale(preset.scale)
+                                    },
+                                    shape = SegmentedButtonDefaults.itemShape(idx, TextScalePreset.entries.size),
+                                    icon = {}
+                                ) {
+                                    Text(
+                                        text = preset.percentLabel,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = "ubiquitous  —  wszechobecny",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = LexiTheme.colors.accentViolet
+                        )
+                        ExampleSentenceBox(
+                            sentence = "Smartphones have become ubiquitous in modern classrooms.",
+                            targetTerm = "ubiquitous",
+                            contextLabel = tr("Podgląd na żywo", "Live preview"),
+                            onSpeak = { viewModel.speak("Smartphones have become ubiquitous in modern classrooms.", "UK") }
+                        )
+                    }
+                }
+            }
+
+            // Daily Review Reminder Card (WorkManager)
+            val formattedReminderTime = ReminderPlanner.formatTime(draft.reminderHour, draft.reminderMinute)
+            val reminderPresets = remember {
+                listOf(8 to 0, 12 to 30, 18 to 0, 20 to 0, 21 to 30)
+            }
+            val nextReminderCaption = remember(draft.reminderHour, draft.reminderMinute, lang) {
+                ReminderPlanner.nextScheduleCaption(
+                    ReminderPlanner.computeNextReminder(
+                        ZonedDateTime.now(),
+                        draft.reminderHour,
+                        draft.reminderMinute
+                    ),
+                    lang
+                )
+            }
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(
+                    1.dp,
+                    if (draft.reminderEnabled) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+                    else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
+                )
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (draft.reminderEnabled) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
+                            contentDescription = null,
+                            tint = if (draft.reminderEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                tr("Codzienne przypomnienie", "Daily Review Reminder"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            if (draft.reminderEnabled) {
+                                Text(
+                                    tr(
+                                        "Codziennie o $formattedReminderTime",
+                                        "Every day at $formattedReminderTime"
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        Switch(
+                            checked = draft.reminderEnabled,
+                            onCheckedChange = { enable ->
+                                if (enable) {
+                                    runWithNotificationPermission("ENABLE") {
+                                        draft = draft.copy(reminderEnabled = true)
+                                        viewModel.updateSettingsField { it.copy(reminderEnabled = true) }
+                                        reminderFeedback = null
+                                    }
+                                } else {
+                                    draft = draft.copy(reminderEnabled = false)
+                                    viewModel.updateSettingsField { it.copy(reminderEnabled = false) }
+                                    reminderFeedback = ReminderFeedbackKind.DISABLED
+                                }
+                            }
+                        )
+                    }
+
+                    if (draft.reminderEnabled) {
+                        Text(
+                            tr("Godzina przypomnienia", "Reminder time"),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            reminderPresets.forEach { (h, m) ->
+                                val label = ReminderPlanner.formatTime(h, m)
+                                FilterChip(
+                                    selected = draft.reminderHour == h && draft.reminderMinute == m,
+                                    onClick = {
+                                        draft = draft.copy(reminderHour = h, reminderMinute = m)
+                                        viewModel.updateSettingsField { it.copy(reminderHour = h, reminderMinute = m) }
+                                        reminderFeedback = null
+                                    },
+                                    label = { Text(label) }
+                                )
+                            }
+                            val isCustomTime = reminderPresets.none {
+                                it.first == draft.reminderHour && it.second == draft.reminderMinute
+                            }
+                            FilterChip(
+                                selected = isCustomTime,
+                                onClick = { showTimePicker = true },
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Default.Schedule,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                },
+                                label = {
+                                    Text(
+                                        if (isCustomTime) formattedReminderTime
+                                        else tr("Inna godzina", "Custom time")
+                                    )
+                                }
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    tr("Tryb inteligentny", "Smart skip"),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium
+                                )
+                                Text(
+                                    tr(
+                                        "Pomiń, gdy cel dnia jest ukończony",
+                                        "Skip when today's goal is met"
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Switch(
+                                checked = draft.reminderSmartMode,
+                                onCheckedChange = { smart ->
+                                    draft = draft.copy(reminderSmartMode = smart)
+                                    viewModel.updateSettingsField { it.copy(reminderSmartMode = smart) }
+                                }
+                            )
+                        }
+
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = nextReminderCaption,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            )
+                        }
+
+                        OutlinedButton(
+                            onClick = {
+                                runWithNotificationPermission("TEST") {
+                                    ReminderScheduler.enqueueTestNotification(context)
+                                    reminderFeedback = ReminderFeedbackKind.TEST_SENT
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.NotificationsActive,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(tr("Wyślij testowe powiadomienie", "Send test notification"))
+                        }
+                    }
+
+                    reminderFeedback?.let { kind ->
+                        val msg = when (kind) {
+                            ReminderFeedbackKind.TEST_SENT -> tr(
+                                "Wysłano testowe powiadomienie — rozwiń pasek powiadomień.",
+                                "Test notification sent — pull down the notification shade."
+                            )
+                            ReminderFeedbackKind.DISABLED -> tr(
+                                "Codzienne przypomnienia wyłączone.",
+                                "Daily reminders turned off."
+                            )
+                            ReminderFeedbackKind.PERMISSION_DENIED -> tr(
+                                "Brak zgody na powiadomienia. Włącz je w ustawieniach Androida, aby otrzymywać przypomnienia.",
+                                "Notification permission denied. Enable it in Android Settings to receive reminders."
+                            )
+                        }
+                        val color = when (kind) {
+                            ReminderFeedbackKind.TEST_SENT -> LexiTheme.colors.accentGreenText
+                            ReminderFeedbackKind.DISABLED -> MaterialTheme.colorScheme.onSurfaceVariant
+                            ReminderFeedbackKind.PERMISSION_DENIED -> MaterialTheme.colorScheme.error
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = msg,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = color
+                            )
+                            if (kind == ReminderFeedbackKind.PERMISSION_DENIED) {
+                                TextButton(
+                                    onClick = {
+                                        val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                            putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                                        }
+                                        runCatching { context.startActivity(intent) }
+                                    }
+                                ) {
+                                    Text(tr("Otwórz ustawienia powiadomień", "Open notification settings"))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // AI Provider section
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(tr("Dostawca AI Coach (BYOK)", "AI Coach Provider (BYOK)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+
+                    val aiSegDensity = androidx.compose.ui.platform.LocalDensity.current
+                    val aiSegCapped = androidx.compose.ui.unit.Density(
+                        density = aiSegDensity.density,
+                        fontScale = aiSegDensity.fontScale.coerceAtMost(1.15f)
+                    )
+                    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides aiSegCapped) {
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            AiProvider.entries.forEachIndexed { idx, provider ->
+                                SegmentedButton(
+                                    selected = draft.activeProvider == provider,
+                                    onClick = {
+                                        aiDirty = true; aiEditVersion++
+                                        draft = draft.copy(activeProvider = provider)
+                                        viewModel.clearSettingsTest()
+                                    },
+                                    shape = SegmentedButtonDefaults.itemShape(idx, AiProvider.entries.size),
+                                    icon = {}
+                                ) {
+                                    Text(provider.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                        }
+                    }
+
+                    if (draft.activeProvider == AiProvider.CUSTOM) {
+                        OutlinedTextField(
+                            value = draft.customBaseUrl,
+                            onValueChange = {
+                                aiDirty = true; aiEditVersion++
+                                draft = draft.copy(customBaseUrl = it)
+                            },
+                            label = { Text(tr("Bazowy URL zgodny z OpenAI", "OpenAI-compatible Base URL")) },
+                            placeholder = { Text("https://api.openai.com/v1") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    OutlinedTextField(
+                        value = currentKey,
+                        onValueChange = { newKey ->
+                            aiDirty = true; aiEditVersion++
+                            dirtyKeyProviders = dirtyKeyProviders + draft.activeProvider
+                            draft = when (draft.activeProvider) {
+                                AiProvider.GEMINI -> draft.copy(geminiApiKey = newKey)
+                                AiProvider.CLAUDE -> draft.copy(claudeApiKey = newKey)
+                                AiProvider.OPENAI -> draft.copy(openAiApiKey = newKey)
+                                AiProvider.CUSTOM -> draft.copy(customApiKey = newKey)
+                            }
+                        },
+                        label = {
+                            Text(
+                                tr(
+                                    "Klucz API ${draft.activeProvider.displayName} (szyfrowany w Keystore)",
+                                    "${draft.activeProvider.displayName} API Key (Keystore encrypted)"
+                                )
+                            )
+                        },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                        trailingIcon = {
+                            IconButton(onClick = { showKey = !showKey }) {
+                                Icon(
+                                    if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                    contentDescription = tr("Pokaż lub ukryj klucz", "Toggle key visibility")
+                                )
+                            }
+                        }
+                    )
+
+                    OutlinedTextField(
+                        value = currentModel,
+                        onValueChange = { newModel ->
+                            aiDirty = true; aiEditVersion++
+                            draft = when (draft.activeProvider) {
+                                AiProvider.GEMINI -> draft.copy(geminiModel = newModel)
+                                AiProvider.CLAUDE -> draft.copy(claudeModel = newModel)
+                                AiProvider.OPENAI -> draft.copy(openAiModel = newModel)
+                                AiProvider.CUSTOM -> draft.copy(customModel = newModel)
+                            }
+                        },
+                        label = { Text(tr("ID modelu", "Model ID")) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        modelPresets.forEach { preset ->
+                            FilterChip(
+                                selected = currentModel == preset,
+                                onClick = {
+                                    aiDirty = true; aiEditVersion++
+                                    draft = when (draft.activeProvider) {
+                                        AiProvider.GEMINI -> draft.copy(geminiModel = preset)
+                                        AiProvider.CLAUDE -> draft.copy(claudeModel = preset)
+                                        AiProvider.OPENAI -> draft.copy(openAiModel = preset)
+                                        AiProvider.CUSTOM -> draft.copy(customModel = preset)
+                                    }
+                                },
+                                label = { Text(preset, style = MaterialTheme.typography.labelSmall) }
+                            )
+                        }
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = {
+                                pendingSavedAi = draft
+                                val snap = draft
+                                val savedVer = aiEditVersion
+                                viewModel.saveAllAiConfigs(snap, dirtyKeyProviders) { ok ->
+                                    if (ok) {
+                                        if (aiEditVersion == savedVer) {
+                                            aiDirty = false
+                                            dirtyKeyProviders = emptySet()
+                                            pendingSavedAi = null
+                                        }
+                                        viewModel.testAiConnection(snap)
+                                    } else {
+                                        pendingSavedAi = null
+                                    }
+                                }
+                            },
+                            enabled = !testState.isTesting,
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            if (testState.isTesting) {
+                                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                                Spacer(modifier = Modifier.width(6.dp))
+                            }
+                            Text(tr("Testuj połączenie", "Test Connection"))
+                        }
+                        SettingsPrimaryButton(
+                            onClick = {
+                                pendingSavedAi = draft
+                                val snap = draft
+                                val savedVer = aiEditVersion
+                                viewModel.saveAllAiConfigs(snap, dirtyKeyProviders) { ok ->
+                                    if (ok && aiEditVersion == savedVer) {
+                                        aiDirty = false
+                                        dirtyKeyProviders = emptySet()
+                                        pendingSavedAi = null
+                                    } else if (!ok) {
+                                        pendingSavedAi = null
+                                    }
+                                }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(tr("Zapisz AI", "Save AI Config"), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+
+                    testState.message?.let { msg ->
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (testState.isError) MaterialTheme.colorScheme.error else LexiTheme.colors.accentGreenText
+                        )
+                    }
+
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Icon(Icons.Default.Info, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.primary)
+                                    Text(
+                                        text = tr("Jak zdobyć klucz API?", "How to get an API key?"),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = lc.textPrimary
+                                    )
+                                }
+                                TextButton(onClick = { showApiHelp = !showApiHelp }) {
+                                    Text(if (showApiHelp) tr("Ukryj", "Hide") else tr("Pokaż", "Show"))
+                                }
+                            }
+                            if (showApiHelp) {
+                                Text(
+                                    text = tr(
+                                        "Konsumenckie subskrypcje WWW nie udostępniają OAuth dla aplikacji mobilnych. Użyj klucza API z Google AI Studio (Gemini ma darmowy limit), Anthropic Console lub OpenAI Platform. Klucze są szyfrowane lokalnie w Android Keystore.",
+                                        "Consumer web subscriptions do not offer mobile OAuth. Use an API key from Google AI Studio (Gemini free tier), Anthropic Console or OpenAI Platform. Keys are encrypted locally in Android Keystore."
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // TTS Pronunciation section
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(tr("Wymowa (British RP / en-GB)", "Pronunciation (British RP / en-GB)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            "UK" to tr("🇬🇧 Brytyjski (UK)", "🇬🇧 British (UK)"),
+                            "US" to tr("🇺🇸 Amerykański (US)", "🇺🇸 American (US)")
+                        ).forEach { (code, label) ->
+                            FilterChip(
+                                selected = draft.accent == code,
+                                onClick = {
+                                    draft = draft.copy(accent = code)
+                                    viewModel.updateSettingsField { it.copy(accent = code) }
+                                },
+                                label = { Text(label) }
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(tr("Preferuj oryginalne MP3 UK", "Prefer Native UK MP3 Recording"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                        }
+                        Switch(
+                            checked = draft.preferNativeUkAudio,
+                            onCheckedChange = { enabled ->
+                                draft = draft.copy(preferNativeUkAudio = enabled)
+                                viewModel.updateSettingsField { it.copy(preferNativeUkAudio = enabled) }
+                            }
+                        )
+                    }
+                    if (ukVoices.isNotEmpty()) {
+                        Text(
+                            tr(
+                                "Brytyjskie głosy (${ukVoices.size} zainstalowanych na urządzeniu)",
+                                "British Voice (${ukVoices.size} installed on device)"
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            FilterChip(
+                                selected = draft.ukVoiceName.isBlank(),
+                                onClick = {
+                                    draft = draft.copy(ukVoiceName = "")
+                                    viewModel.updateSettingsField { it.copy(ukVoiceName = "") }
+                                },
+                                label = { Text(tr("Auto (najlepszy UK)", "Auto Best UK"), style = MaterialTheme.typography.labelSmall) }
+                            )
+                            ukVoices.take(6).forEach { voice ->
+                                FilterChip(
+                                    selected = draft.ukVoiceName == voice.name,
+                                    onClick = {
+                                        draft = draft.copy(ukVoiceName = voice.name)
+                                        viewModel.updateSettingsField { it.copy(ukVoiceName = voice.name) }
+                                    },
+                                    label = { Text(voice.label, style = MaterialTheme.typography.labelSmall) }
+                                )
+                            }
+                        }
+                    }
+                    val rateLocale = if (lang == AppLang.PL) java.util.Locale.forLanguageTag("pl-PL") else java.util.Locale.UK
+                    Text(
+                        tr(
+                            "Tempo mowy: ${String.format(rateLocale, "%.2f", draft.speechRate)}x",
+                            "Speech rate: ${String.format(rateLocale, "%.2f", draft.speechRate)}x"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Slider(
+                        value = draft.speechRate,
+                        onValueChange = { draft = draft.copy(speechRate = it) },
+                        onValueChangeFinished = {
+                            val rate = draft.speechRate
+                            viewModel.updateSettingsField { it.copy(speechRate = rate) }
+                        },
+                        valueRange = 0.70f..1.25f
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = {
+                                val rate = draft.speechRate
+                                val voice = draft.ukVoiceName
+                                viewModel.updateSettingsField { it.copy(speechRate = rate, ukVoiceName = voice) }
+                                viewModel.speak(
+                                    "Her cogent argument took the wind out of the proposal's sails.",
+                                    "UK",
+                                    speechRateOverride = rate,
+                                    ukVoiceOverride = voice
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Test UK")
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                val rate = draft.speechRate
+                                val voice = draft.ukVoiceName
+                                viewModel.updateSettingsField { it.copy(speechRate = rate, ukVoiceName = voice) }
+                                viewModel.speak(
+                                    "Her cogent argument took the wind out of the proposal's sails.",
+                                    "UK",
+                                    slow = true,
+                                    speechRateOverride = rate,
+                                    ukVoiceOverride = voice
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(tr("Test wolno 0.7×", "Test Slow 0.7×"))
+                        }
+                    }
+                    OutlinedButton(
+                        onClick = { viewModel.warmUpBritishAudio(limit = 40) },
+                        enabled = !audioWarmup.isRunning,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        if (audioWarmup.isRunning) {
+                            CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                            Spacer(modifier = Modifier.width(6.dp))
+                        }
+                        Text(
+                            if (audioWarmup.isRunning) tr("Buforowanie MP3 UK (${audioWarmup.cached}/${audioWarmup.total})...", "Caching UK MP3 (${audioWarmup.cached}/${audioWarmup.total})...")
+                            else tr("Pobierz offline MP3 UK (Top 40)", "Pre-cache Native UK MP3 Audio (Top 40)")
+                        )
+                    }
+                    audioWarmup.message?.let { msg ->
+                        Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                    }
+                }
+            }
+
+            // 3D Art Studio Section
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Default.Palette, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(tr("Studio grafik 3D ($uniqueArtCount / ${allEntries.size})", "3D Art Studio ($uniqueArtCount / ${allEntries.size})"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(tr("Auto-generuj grafikę 3D przy otwarciu", "Auto-generate unique 3D art on view"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                        }
+                        Switch(
+                            checked = draft.autoGenerateArt,
+                            onCheckedChange = { enabled ->
+                                draft = draft.copy(autoGenerateArt = enabled)
+                                viewModel.updateSettingsField { it.copy(autoGenerateArt = enabled) }
+                            }
+                        )
+                    }
+                    SettingsPrimaryButton(
+                        onClick = onOpenArtStudio,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(tr("Otwórz 3D Art Studio →", "Open 3D Art Studio →"), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+
+            // Home Screen Widget Section
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Default.Widgets, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
+                        Text(tr("Widget na ekranie głównym", "Home Screen Widget"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    }
+                    SettingsPrimaryButton(
+                        onClick = {
+                            val ok = LexiFlowWidgetProvider.requestPinWidget(context)
+                            LexiFlowWidgetProvider.refreshAllWidgets(context)
+                            widgetPinMessage = if (ok) lang.pick("Prośba wysłana! Potwierdź na ekranie głównym.", "Widget pin request sent! Confirm on your home screen.")
+                            else lang.pick("Przytrzymaj pulpit → Widżety → LexiFlow Word of the Day.", "Long-press your home screen → Widgets → LexiFlow Word of the Day.")
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(tr("Dodaj widget na pulpit", "Add Widget to Home Screen"), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    widgetPinMessage?.let { msg ->
+                        Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                    }
+                }
+            }
+
+            // Appearance & Daily Goal
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(tr("Wygląd i cele", "Appearance & Goals"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    val themes = listOf(
+                        "SYSTEM" to tr("System", "System"),
+                        "DARK" to tr("Ciemny", "Dark"),
+                        "LIGHT" to tr("Jasny", "Light")
+                    )
+                    val segDensity = androidx.compose.ui.platform.LocalDensity.current
+                    val cappedSegDensity = remember(segDensity.density, segDensity.fontScale) {
+                        androidx.compose.ui.unit.Density(segDensity.density, segDensity.fontScale.coerceAtMost(1.15f))
+                    }
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.ui.platform.LocalDensity provides cappedSegDensity
+                    ) {
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            themes.forEachIndexed { idx, (key, label) ->
+                                SegmentedButton(
+                                    selected = draft.themeMode == key,
+                                    onClick = {
+                                        draft = draft.copy(themeMode = key)
+                                        viewModel.updateSettingsField { it.copy(themeMode = key) }
+                                    },
+                                    shape = SegmentedButtonDefaults.itemShape(idx, themes.size),
+                                    icon = {}
+                                ) { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        tr("Styl interfejsu", "UI Style"),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    val uiStyles = listOf(
+                        UiStyle.APPLE_GLASS to tr("Apple Minimal", "Apple Minimal"),
+                        UiStyle.NEON to tr("WordUp Neon", "WordUp Neon")
+                    )
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.ui.platform.LocalDensity provides cappedSegDensity
+                    ) {
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            uiStyles.forEachIndexed { idx, (style, label) ->
+                                SegmentedButton(
+                                    selected = UiStyle.fromKey(draft.uiStyle) == style,
+                                    onClick = {
+                                        viewModel.feedbackEngine.toggle()
+                                        draft = draft.copy(uiStyle = style.key)
+                                        viewModel.updateSettingsField { it.copy(uiStyle = style.key) }
+                                    },
+                                    shape = SegmentedButtonDefaults.itemShape(idx, uiStyles.size),
+                                    icon = {}
+                                ) {
+                                    Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                    }
+                    if (UiStyle.fromKey(draft.uiStyle) == UiStyle.APPLE_GLASS) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            tr("Paleta kolorów Apple", "Apple Color Palette"),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        val applePalettes = listOf(
+                            ApplePalette.NEON_CRIMSON to tr("Neon", "Neon"),
+                            ApplePalette.CLASSIC_BLUE to tr("Blue", "Blue")
+                        )
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            applePalettes.forEachIndexed { idx, (palette, label) ->
+                                SegmentedButton(
+                                    selected = ApplePalette.fromKey(draft.applePalette) == palette,
+                                    onClick = {
+                                        viewModel.feedbackEngine.toggle()
+                                        draft = draft.copy(applePalette = palette.key)
+                                        viewModel.updateSettingsField { it.copy(applePalette = palette.key) }
+                                    },
+                                    shape = SegmentedButtonDefaults.itemShape(idx, applePalettes.size),
+                                    icon = {}
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    ) {
+                                        if (palette == ApplePalette.NEON_CRIMSON) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(8.dp)
+                                                    .clip(CircleShape)
+                                                    .background(Color(0xFFFF5CA8))
+                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(8.dp)
+                                                    .clip(CircleShape)
+                                                    .background(Color(0xFFC084FC))
+                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(8.dp)
+                                                    .clip(CircleShape)
+                                                    .background(Color(0xFFFF2D55))
+                                            )
+                                        } else {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(9.dp)
+                                                    .clip(CircleShape)
+                                                    .background(Color(0xFF409CFF))
+                                            )
+                                        }
+                                        Text(
+                                            text = label,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Text(
+                        tr("Dzienny cel powtórek: ${draft.dailyGoal} kart", "Daily review goal: ${draft.dailyGoal} cards"),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Slider(
+                        value = draft.dailyGoal.toFloat(),
+                        onValueChange = { draft = draft.copy(dailyGoal = it.roundToInt()) },
+                        onValueChangeFinished = {
+                            val goal = draft.dailyGoal
+                            viewModel.updateSettingsField { it.copy(dailyGoal = goal) }
+                        },
+                        valueRange = 5f..50f,
+                        steps = 8
+                    )
+                }
+            }
+
+            // AAA Haptics & Sound Effects Card
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        tr("Haptyka i dźwięki", "Haptics & Sound"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(tr("Wibracje haptyczne", "Haptic feedback"), style = MaterialTheme.typography.bodyMedium)
+                        Switch(
+                            checked = draft.hapticsEnabled,
+                            onCheckedChange = { enabled ->
+                                draft = draft.copy(hapticsEnabled = enabled)
+                                viewModel.feedbackEngine.hapticsEnabled = enabled
+                                viewModel.updateSettingsField { it.copy(hapticsEnabled = enabled) }
+                                if (enabled) viewModel.feedbackEngine.toggle()
+                            }
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(tr("Efekty dźwiękowe UI", "UI sound effects"), style = MaterialTheme.typography.bodyMedium)
+                        Switch(
+                            checked = draft.soundEffectsEnabled,
+                            onCheckedChange = { enabled ->
+                                draft = draft.copy(soundEffectsEnabled = enabled)
+                                viewModel.feedbackEngine.soundEffectsEnabled = enabled
+                                viewModel.updateSettingsField { it.copy(soundEffectsEnabled = enabled) }
+                                if (enabled) viewModel.feedbackEngine.success()
+                            }
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { viewModel.feedbackEngine.success() },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(tr("Test: Sukces", "Test: Success"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        OutlinedButton(
+                            onClick = { viewModel.feedbackEngine.levelUp() },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(tr("Test: Fanfary", "Test: Level Up"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
+            }
+
+            // Anki / CSV Export & Import Card
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        tr("Anki / CSV", "Anki / CSV"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SettingsPrimaryButton(
+                            onClick = { createCsvLauncher.launch(CsvVocabCodec.buildExportFilename()) },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(tr("Eksport CSV", "Export CSV"), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        OutlinedButton(
+                            onClick = { openCsvLauncher.launch(arrayOf("text/csv", "text/tab-separated-values", "text/plain", "*/*")) },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(tr("Import CSV", "Import CSV"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                    csvFeedback?.let { msg ->
+                        Text(msg, style = MaterialTheme.typography.labelSmall, color = LexiTheme.colors.accentCyan)
+                    }
+                }
+            }
+
+            // Backup & Restore (SAF + FileProvider, compact v4)
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(tr("Dane i kopia zapasowa", "Data & Backup"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        tr("Plik .json bez kluczy API.", ".json file without API keys."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SettingsPrimaryButton(
+                            onClick = {
+                                createBackupFileLauncher.launch(BackupCodec.buildExportFilename())
+                            },
+                            enabled = !isBackupBusy,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            if (isBackupBusy) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(16.dp),
+                                    strokeWidth = 2.dp,
+                                    color = androidx.compose.material3.LocalContentColor.current
+                                )
+                            } else {
+                                Icon(
+                                    Icons.Default.Download,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                    tint = androidx.compose.material3.LocalContentColor.current
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                tr("Zapisz .json", "Save .json"),
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                openBackupFileLauncher.launch(
+                                    arrayOf("application/json", "text/plain", "application/octet-stream", "*/*")
+                                )
+                            },
+                            enabled = !isBackupBusy,
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                        ) {
+                            Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                tr("Importuj .json", "Import .json"),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                coroutineScope.launch {
+                                    isBackupBusy = true
+                                    runCatching {
+                                        val result = viewModel.buildBackupExport()
+                                        val uri = withContext(Dispatchers.IO) {
+                                            val dir = File(context.cacheDir, "backups").apply { mkdirs() }
+                                            dir.listFiles()?.forEach { old -> runCatching { old.delete() } }
+                                            val file = File(dir, BackupCodec.buildExportFilename())
+                                            file.writeBytes(result.json.toByteArray(StandardCharsets.UTF_8))
+                                            FileProvider.getUriForFile(
+                                                context,
+                                                "${context.packageName}.fileprovider",
+                                                file
+                                            )
+                                        }
+                                        val share = Intent(Intent.ACTION_SEND).apply {
+                                            type = "application/json"
+                                            putExtra(Intent.EXTRA_SUBJECT, "LexiFlow C1-C2 Backup")
+                                            putExtra(Intent.EXTRA_STREAM, uri)
+                                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                        }
+                                        context.startActivity(
+                                            Intent.createChooser(
+                                                share,
+                                                lang.pick("Udostępnij plik kopii JSON", "Share backup JSON file")
+                                            )
+                                        )
+                                        result
+                                    }.onSuccess { result ->
+                                        viewModel.reportBackupExported(result, viaShare = true)
+                                    }.onFailure { err ->
+                                        if (err is kotlinx.coroutines.CancellationException) throw err
+                                        viewModel.reportBackupError(err.message ?: lang.pick("Udostępnianie nie powiodło się.", "Share failed."))
+                                    }
+                                    isBackupBusy = false
+                                }
+                            },
+                            enabled = !isBackupBusy,
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                        ) {
+                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                tr("Udostępnij", "Share"),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        TextButton(
+                            onClick = { showImportDialog = true },
+                            enabled = !isBackupBusy,
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                        ) {
+                            Icon(Icons.Default.CloudUpload, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                tr("Wklej JSON", "Paste JSON"),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    backupFeedback?.let { fb ->
+                        val (text, color) = when (fb) {
+                            is BackupFeedbackState.Exported -> {
+                                val prefix = if (fb.viaShare) {
+                                    tr("Przygotowano plik do udostępnienia", "Backup file ready to share")
+                                } else {
+                                    tr("Zapisano kopię zapasową", "Backup saved")
+                                }
+                                "$prefix (${fb.sizeKb} KB): ${
+                                    tr(
+                                        "${fb.trackedWords} słów SRS, ${fb.customWords} własnych, ${fb.studyDays} dni historii.",
+                                        "${fb.trackedWords} SRS words, ${fb.customWords} custom, ${fb.studyDays} study days."
+                                    )
+                                }" to LexiTheme.colors.accentGreenText
+                            }
+                            is BackupFeedbackState.Restored -> {
+                                val s = fb.summary
+                                val settingsNote = if (s.settingsRestored) {
+                                    tr(" + ustawienia", " + settings")
+                                } else ""
+                                tr(
+                                    "Przywrócono kopię v${s.version}: ${s.progressRestored} słów SRS, ${s.customWordsRestored} własnych, ${s.studyDaysRestored} dni historii, ${s.writingRestored} wpisów pisania$settingsNote.",
+                                    "Restored v${s.version} backup: ${s.progressRestored} SRS words, ${s.customWordsRestored} custom, ${s.studyDaysRestored} study days, ${s.writingRestored} writing entries$settingsNote."
+                                ) to LexiTheme.colors.accentGreenText
+                            }
+                            is BackupFeedbackState.Error -> {
+                                tr(
+                                    "Błąd kopii zapasowej: ${fb.detail}",
+                                    "Backup error: ${fb.detail}"
+                                ) to MaterialTheme.colorScheme.error
+                            }
+                        }
+                        Text(text, style = MaterialTheme.typography.bodySmall, color = color)
+                    }
+                }
+            }
+
+            // About / Version Card
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            Icons.Default.Info,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            tr("O aplikacji", "About LexiFlow"),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    val pkgInfo = remember(context) {
+                        runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
+                    }
+                    val verName = pkgInfo?.versionName ?: "1.39.0"
+                    val verCode = pkgInfo?.let {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
+                    } ?: 39L
+                    Text(
+                        text = "LexiFlow C1–C2  v$verName (build $verCode)",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = LexiTheme.colors.accentCyan
+                    )
+                    Text(
+                        text = tr(
+                            "Katalog: ${allEntries.size} haseł • Grafiki 3D 1:1: $uniqueArtCount / ${allEntries.size}",
+                            "Catalog: ${allEntries.size} entries • 1:1 3D Art: $uniqueArtCount / ${allEntries.size}"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    val resolvedStyle = UiStyle.fromKey(draft.uiStyle)
+                    val styleLabel = if (resolvedStyle == UiStyle.APPLE_GLASS) {
+                        "${resolvedStyle.label(lang)} (${ApplePalette.fromKey(draft.applePalette).label(lang)})"
+                    } else {
+                        resolvedStyle.label(lang)
+                    }
+                    Text(
+                        text = tr(
+                            "Styl: $styleLabel • Czcionka: ${activeTextPreset.label(lang)} (${activeTextPreset.percentLabel}) • Kopia: v${BackupCodec.CURRENT_BACKUP_VERSION}",
+                            "Style: $styleLabel • Font: ${activeTextPreset.label(lang)} (${activeTextPreset.percentLabel}) • Backup: v${BackupCodec.CURRENT_BACKUP_VERSION}"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+
+    if (showImportDialog) {
+        var jsonInput by remember { mutableStateOf("") }
+        var pasteError by remember { mutableStateOf<String?>(null) }
+        AlertDialog(
+            onDismissRequest = { showImportDialog = false },
+            title = { Text(tr("Wklej kopię JSON", "Paste Backup JSON")) },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = jsonInput,
+                        onValueChange = {
+                            jsonInput = it
+                            pasteError = null
+                        },
+                        placeholder = { Text(tr("Wklej tutaj wyeksportowany JSON...", "Paste exported LexiFlow JSON here...")) },
+                        minLines = 5,
+                        maxLines = 10,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    pasteError?.let { err ->
+                        Text(err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            },
+            confirmButton = {
+                SettingsPrimaryButton(
+                    onClick = {
+                        BackupCodec.parseAndValidate(jsonInput)
+                            .onSuccess { payload ->
+                                pendingImportJson = jsonInput
+                                pendingImportPreview = BackupCodec.preview(payload)
+                                showImportDialog = false
+                            }
+                            .onFailure { err ->
+                                pasteError = err.message ?: lang.pick("Nieprawidłowy JSON.", "Invalid JSON.")
+                            }
+                    },
+                    enabled = jsonInput.isNotBlank()
+                ) { Text(tr("Dalej", "Next")) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showImportDialog = false }) { Text(tr("Anuluj", "Cancel")) }
+            }
+        )
+    }
+
+    val previewToConfirm = pendingImportPreview
+    val rawToConfirm = pendingImportJson
+    if (previewToConfirm != null && rawToConfirm != null) {
+        AlertDialog(
+            onDismissRequest = {
+                pendingImportPreview = null
+                pendingImportJson = null
+            },
+            title = {
+                Text(tr("Przywrócić kopię v${previewToConfirm.version}?", "Restore v${previewToConfirm.version} backup?"))
+            },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        tr(
+                            "Postępy SRS: ${previewToConfirm.trackedWordsCount} haseł",
+                            "SRS progress: ${previewToConfirm.trackedWordsCount} entries"
+                        ),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        tr(
+                            "Własne słówka: ${previewToConfirm.customWordsCount}",
+                            "Custom words: ${previewToConfirm.customWordsCount}"
+                        ),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        tr(
+                            "Własne ścieżki: ${previewToConfirm.customTracksCount}",
+                            "Custom tracks: ${previewToConfirm.customTracksCount}"
+                        ),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        tr(
+                            "Historia nauki: ${previewToConfirm.studyDaysCount} dni • Pisanie: ${previewToConfirm.writingCount}",
+                            "Study history: ${previewToConfirm.studyDaysCount} days • Writing: ${previewToConfirm.writingCount}"
+                        ),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    if (previewToConfirm.hasSettings) {
+                        Text(
+                            tr(
+                                "Ustawienia: tak (profil, język, cele, przypomnienia, rekordy quizów).",
+                                "Settings: yes (profile, language, goals, reminders, quiz records)."
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(
+                        tr(
+                            "Twoje klucze API pozostaną bez zmian.",
+                            "Your API keys will remain unchanged."
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = LexiTheme.colors.accentGreenText
+                    )
+                }
+            },
+            confirmButton = {
+                SettingsPrimaryButton(
+                    onClick = {
+                        viewModel.importBackup(rawToConfirm)
+                        pendingImportPreview = null
+                        pendingImportJson = null
+                    }
+                ) {
+                    Text(tr("Przywróć", "Restore"))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        pendingImportPreview = null
+                        pendingImportJson = null
+                    }
+                ) {
+                    Text(tr("Anuluj", "Cancel"))
+                }
+            }
+        )
+    }
+
+    if (showTimePicker) {
+        val pickerState = rememberTimePickerState(
+            initialHour = draft.reminderHour,
+            initialMinute = draft.reminderMinute,
+            is24Hour = true
+        )
+        AlertDialog(
+            onDismissRequest = { showTimePicker = false },
+            title = { Text(tr("Wybierz godzinę przypomnienia", "Choose reminder time")) },
+            text = {
+                val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+                val pickerDensity = androidx.compose.ui.unit.Density(
+                    density = baseDensity.density,
+                    fontScale = baseDensity.fontScale.coerceAtMost(1.15f)
+                )
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides pickerDensity) {
+                        TimePicker(state = pickerState)
+                    }
+                }
+            },
+            confirmButton = {
+                SettingsPrimaryButton(
+                    onClick = {
+                        val h = pickerState.hour
+                        val m = pickerState.minute
+                        draft = draft.copy(reminderHour = h, reminderMinute = m)
+                        viewModel.updateSettingsField { it.copy(reminderHour = h, reminderMinute = m) }
+                        reminderFeedback = null
+                        showTimePicker = false
+                    }
+                ) {
+                    Text(tr("Zapisz", "Save"))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showTimePicker = false }) {
+                    Text(tr("Anuluj", "Cancel"))
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun SettingsPrimaryButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit
+) {
+    com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        content = content
+    )
+}

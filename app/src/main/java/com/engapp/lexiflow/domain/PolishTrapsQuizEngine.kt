@@ -1,0 +1,408 @@
+package com.engapp.lexiflow.domain
+
+import com.engapp.lexiflow.data.local.EntryType
+import com.engapp.lexiflow.data.local.VocabEntryEntity
+import com.engapp.lexiflow.ui.i18n.AppLang
+import kotlin.random.Random
+
+enum class TrapQuizCategory(val label: String) {
+    ALL("All Traps"),
+    FALSE_FRIENDS("False Friends"),
+    PREPOSITIONS_GRAMMAR("Prepositions & Grammar"),
+    IDIOMS_UK("UK Idioms & Phrasals");
+
+    fun label(lang: AppLang): String = when (this) {
+        ALL -> lang.pick("Wszystkie pułapki", "All Traps")
+        FALSE_FRIENDS -> lang.pick("Fałszywi przyjaciele", "False Friends")
+        PREPOSITIONS_GRAMMAR -> lang.pick("Przyimki i gramatyka", "Prepositions & Grammar")
+        IDIOMS_UK -> lang.pick("Idiomy i phrasale UK", "UK Idioms & Phrasals")
+    }
+}
+
+enum class TrapQuestionStyle(val badge: String) {
+    TRAP_TO_TERM("SPOT THE TRAP"),
+    CONTEXT_PITFALL("CONTEXT CHOICE"),
+    MEANING_NUANCE("NUANCE CHECK");
+
+    fun badge(lang: AppLang): String = when (this) {
+        TRAP_TO_TERM -> lang.pick("WYKRYJ PUŁAPKĘ", "SPOT THE TRAP")
+        CONTEXT_PITFALL -> lang.pick("WYBÓR W KONTEKŚCIE", "CONTEXT CHOICE")
+        MEANING_NUANCE -> lang.pick("TEST NIUANSU", "NUANCE CHECK")
+    }
+}
+
+data class PolishTrapQuestion(
+    val target: VocabEntryEntity,
+    val style: TrapQuestionStyle,
+    val promptTitle: String,
+    val promptBody: String,
+    val options: List<String>,
+    val correctOption: String,
+    val blurArtworkBeforeAnswer: Boolean
+)
+
+object PolishTrapsQuizEngine {
+
+    private val falseFriendRegex = Regex(
+        "false[- ]friend|confus|myl|nie znaczy|nie oznacza|skojarz|nie ma związku|to nie|zamiast",
+        RegexOption.IGNORE_CASE
+    )
+    private val prepositionGrammarRegex = Regex(
+        "preposition|separab|uncountable|countab|gerund|passiv|article|przyim|\\bwith\\b|\\bfrom\\b|\\binto\\b|\\bof\\b|rozdziel|rodzajnik|niepolicz|bezokolicznik|przechodni|dopełnien",
+        RegexOption.IGNORE_CASE
+    )
+
+    fun filterByCategory(
+        entries: List<VocabEntryEntity>,
+        category: TrapQuizCategory
+    ): List<VocabEntryEntity> {
+        val withTraps = entries.filter { it.polishTrap.isNotBlank() }
+        if (withTraps.isEmpty()) return emptyList()
+        val filtered = when (category) {
+            TrapQuizCategory.ALL -> withTraps
+            TrapQuizCategory.FALSE_FRIENDS -> withTraps.filter { falseFriendRegex.containsMatchIn(it.polishTrap) }
+            TrapQuizCategory.PREPOSITIONS_GRAMMAR -> withTraps.filter { prepositionGrammarRegex.containsMatchIn(it.polishTrap) }
+            TrapQuizCategory.IDIOMS_UK -> withTraps.filter {
+                it.entryType == EntryType.IDIOM || it.entryType == EntryType.PHRASAL_VERB
+            }
+        }
+        return if (filtered.size >= 4) filtered else withTraps
+    }
+
+    fun maskTargetInTrap(trapText: String, term: String): String {
+        if (trapText.isBlank() || term.isBlank()) return trapText
+        var result = trapText
+        val cleanTerm = term.trim()
+
+        // 1. Mask exact term (Unicode word-boundary safe)
+        result = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(cleanTerm)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+            .replace(result, "________")
+
+        // 2. Mask version without leading article/to
+        val core = cleanTerm.replace(Regex("^(a|an|the|to)\\s+", RegexOption.IGNORE_CASE), "").trim()
+        if (core.length >= 3) {
+            result = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(core)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+                .replace(result, "________")
+        }
+
+        // 3. Multi-word idioms/phrasal verbs: handle possessives, plurals, inflected/irregular verbs, hyphens & separable objects
+        if (core.contains(' ')) {
+            val tokens = core.split(Regex("\\s+")).filter { it.isNotBlank() }
+            if (tokens.size >= 2) {
+                val patternParts = tokens.mapIndexed { idx, tok ->
+                    val low = tok.lowercase().replace('’', '\'')
+                    when {
+                        low == "one's" || low == "someone's" ->
+                            "(?:my|your|his|her|its|our|their|one['’]s|[\\p{L}]+(?:'s|’s))"
+                        low == "someone" || low == "something" ->
+                            "(?:[\\p{L}'’\\-]+(?:\\s+[\\p{L}'’\\-]+){0,2})?"
+                        idx == 0 && low.length >= 2 -> {
+                            val irreg = ArticleAnalyzer.irregularVerbForms[low]
+                            val alts = mutableListOf<String>()
+                            if (irreg != null) {
+                                alts.addAll((listOf(low) + irreg).distinct().map { Regex.escape(it) })
+                            }
+                            if (low.endsWith("y") && low.length >= 3) {
+                                alts.add("${Regex.escape(low.dropLast(1))}(?:y|ies|ied|ying)")
+                            }
+                            val verbStem = if (low.endsWith("e") && low.length > 3) low.dropLast(1) else low
+                            if (low.endsWith("e") && low.length > 3) {
+                                alts.add("${Regex.escape(verbStem)}(?:e|es|ed|ing)")
+                            } else {
+                                alts.add("${Regex.escape(verbStem)}(?:s|es|ed|d|ing)?")
+                            }
+                            val isCvc = low.length in 3..6 &&
+                                low.last() in "bdfgklmnprstz" &&
+                                low[low.length - 2] in "aeiou" &&
+                                low[low.length - 3] !in "aeiou"
+                            val isUkEl = low.length >= 4 && low.endsWith("el")
+                            if (isCvc || isUkEl) {
+                                alts.add("${Regex.escape(low + low.last())}(?:ed|ing)")
+                            }
+                            "(?:${alts.distinct().joinToString("|")})"
+                        }
+                        idx == tokens.lastIndex && low.length >= 4 -> {
+                            if (low.endsWith("is")) {
+                                "(?:${Regex.escape(low)}|${Regex.escape(low.dropLast(2))}es)"
+                            } else {
+                                "${Regex.escape(low)}(?:s|es|ed|ing)?"
+                            }
+                        }
+                        else -> Regex.escape(low)
+                    }
+                }
+                // Build flex pattern with strict "[\\s-]+" except around optional "someone"/"something" placeholders
+                val flexBuilder = StringBuilder("(?<![\\p{L}\\p{N}])")
+                tokens.forEachIndexed { idx, tok ->
+                    val low = tok.lowercase().replace('’', '\'')
+                    if (idx > 0) {
+                        if (low == "someone" || low == "something") {
+                            flexBuilder.append("(?:[\\s-]+(?:[\\p{L}'’\\-]+(?:\\s+[\\p{L}'’\\-]+){0,2}))?")
+                        } else {
+                            flexBuilder.append("[\\s-]+")
+                        }
+                    }
+                    if (low != "someone" && low != "something") {
+                        flexBuilder.append(patternParts[idx])
+                    }
+                }
+                flexBuilder.append("(?![\\p{L}\\p{N}])")
+                runCatching { Regex(flexBuilder.toString(), RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
+                    result = rx.replace(result, "________")
+                }
+                // Mask verb-only slash forms like "'cast / cast / cast'"
+                if (tokens.size in 2..3) {
+                    val slashRx = runCatching {
+                        Regex("(?<![\\p{L}\\p{N}])${patternParts[0]}\\s*/\\s*${patternParts[0]}(?:\\s*/\\s*${patternParts[0]})?(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+                    }.getOrNull()
+                    if (slashRx != null) {
+                        result = slashRx.replace(result, "________")
+                    }
+                }
+                // Hyphenated compound dropping leading verb + optional possessive ("bury one's head in the sand" -> "head-in-the-sand")
+                val articleSet = setOf("a", "an", "the")
+                val tailTokens = when {
+                    tokens.size >= 4 && (tokens[1].lowercase().replace('’', '\'') == "one's" || tokens[1].lowercase().replace('’', '\'') == "someone's") ->
+                        patternParts.drop(2)
+                    tokens.size >= 4 -> patternParts.drop(1)
+                    tokens.size == 3 && (tokens[1].length + tokens[2].length >= 7) &&
+                        tokens[1].lowercase() !in articleSet && tokens[2].lowercase() !in articleSet ->
+                        patternParts.drop(1)
+                    else -> emptyList()
+                }
+                if (tailTokens.size >= 2) {
+                    val tailPattern = "(?<![\\p{L}\\p{N}])" + tailTokens.joinToString("[\\s-]+") + "(?![\\p{L}\\p{N}])"
+                    runCatching { Regex(tailPattern, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
+                        result = rx.replace(result, "________")
+                    }
+                }
+                val contrastLookbehindRx = Regex("(?:distinct from|confuse with|not to be confused with)", RegexOption.IGNORE_CASE)
+                val headContrastLookbehindRx = Regex("(?:distinct from|confuse with|not to be confused with|rather than|simply)", RegexOption.IGNORE_CASE)
+                // Separable phrasal verb / idiom: e.g. "force it through", "bail someone out", "nip it in the bud"
+                if (tokens.size in 2..3 && tokens[1].length <= 8) {
+                    if (tokens.size == 2) {
+                        val sepPattern = "(?<![\\p{L}\\p{N}])${patternParts[0]}\\s+(?:[\\p{L}'’\\-]+\\s+){1,3}${Regex.escape(tokens[1])}(?![\\p{L}\\p{N}])"
+                        runCatching { Regex(sepPattern, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
+                            result = rx.replace(result) { m ->
+                                val start = (m.range.first - 36).coerceAtLeast(0)
+                                val clausePrefix = result.substring(start, m.range.first).substringAfterLast('.').substringAfterLast(';')
+                                if (contrastLookbehindRx.containsMatchIn(clausePrefix)) m.value else "________"
+                            }
+                        }
+                    }
+                    // Mask wrong-preposition forms inside asterisk-marked error examples (*'abide to', *'run counter against')
+                    val headForStar = if (tokens.size >= 3) "${patternParts[0]}(?:\\s+${patternParts[1]})?" else patternParts[0]
+                    val starredWrongPrepRx = runCatching {
+                        Regex("(\\*\\s*[‘'\"]\\s*)$headForStar(?=[\\s'’]+(?:to|with|for|of|in|on|at|from|by|a|an|the|against|about)(?![\\p{L}\\p{N}]))", RegexOption.IGNORE_CASE)
+                    }.getOrNull()
+                    if (starredWrongPrepRx != null) {
+                        result = starredWrongPrepRx.replace(result, "$1________")
+                    }
+                    // Also mask standalone quoted head verb ('wriggle', 'rack'), preserving contrast words
+                    val quotedHeadRx = runCatching {
+                        Regex("([‘'\"])\\s*${patternParts[0]}\\s*([’'\"])", RegexOption.IGNORE_CASE)
+                    }.getOrNull()
+                    if (quotedHeadRx != null) {
+                        result = quotedHeadRx.replace(result) { m ->
+                            val start = (m.range.first - 42).coerceAtLeast(0)
+                            val clausePrefix = result.substring(start, m.range.first).substringAfterLast('.').substringAfterLast(';')
+                            if (headContrastLookbehindRx.containsMatchIn(clausePrefix)) m.value else "${m.groupValues[1]}________${m.groupValues[2]}"
+                        }
+                    }
+                } else if (tokens.size in 3..4) {
+                    val sepIdiom = "(?<![\\p{L}\\p{N}])${patternParts[0]}\\s+(?:[\\p{L}'’\\-]+\\s+){1,2}" +
+                        patternParts.drop(1).joinToString("[\\s-]+") + "(?![\\p{L}\\p{N}])"
+                    runCatching { Regex(sepIdiom, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
+                        result = rx.replace(result, "________")
+                    }
+                }
+            }
+        } else if (core.length >= 4) {
+            // 4. Single-word term (>= 4 chars): match genuine inflectional / Polish case suffixes
+            //    so contrasted false friends (seminar/seminal, rational/rationale, candidate/candid,
+            //    motive/motif, pros/prose, constituency/constituent) are NOT clobbered.
+            val low = core.lowercase()
+            val forms = linkedSetOf(Regex.escape(low))
+            val enSuffixes = "(?:s|es|ed|d|ing|er|est|ly|a|e|ę|i|y|u|o|ów|om|ach|ami|em)?"
+            forms.add("${Regex.escape(low)}$enSuffixes")
+            if (low.endsWith("e") && low.length >= 5) {
+                forms.add("${Regex.escape(low.dropLast(1))}(?:es|ed|ing|er|est|y)")
+            }
+            if (low.endsWith("y") && low.length >= 4) {
+                forms.add("${Regex.escape(low.dropLast(1))}(?:ies|ied|ier|iest)")
+            }
+            if (low.endsWith("a") && low.length >= 5) {
+                forms.add("${Regex.escape(low.dropLast(1))}(?:ę|ą|y|o)")
+            }
+            if (low.endsWith("is") && low.length >= 5) {
+                forms.add("${Regex.escape(low.dropLast(2))}es")
+            }
+            if (low.endsWith("um") && low.length >= 5) {
+                forms.add("${Regex.escape(low.dropLast(2))}a")
+            }
+            if (low.endsWith("our") && low.length >= 5) {
+                forms.add("${Regex.escape(low.dropLast(3))}or$enSuffixes")
+            }
+            if (low.endsWith("re") && low.length >= 5) {
+                forms.add("${Regex.escape(low.dropLast(2))}er$enSuffixes")
+            }
+            val singleRx = "(?<![\\p{L}\\p{N}])(?:${forms.joinToString("|")})(?![\\p{L}\\p{N}])"
+            runCatching { Regex(singleRx, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
+                result = rx.replace(result, "________")
+            }
+        }
+
+        // Collapse consecutive blanks while preserving trailing punctuation
+        return result
+            .replace(Regex("(?:________\\s+){2,}"), "________ ")
+            .replace(Regex("________\\s*[,.;:]+\\s*________"), "________")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+    }
+
+    fun generateSession(
+        entries: List<VocabEntryEntity>,
+        category: TrapQuizCategory = TrapQuizCategory.ALL,
+        count: Int = 10,
+        seed: Int = 0,
+        lang: AppLang = AppLang.PL
+    ): List<PolishTrapQuestion> {
+        if (count <= 0) return emptyList()
+        val pool = filterByCategory(entries, category)
+        if (pool.size < 4) return emptyList()
+
+        val rng = Random(seed * 97 + category.ordinal * 31 + pool.size)
+        val targets = pool.shuffled(rng).take(count)
+
+        return targets.mapIndexedNotNull { idx, target ->
+            val desiredStyle = when (idx % 3) {
+                0 -> TrapQuestionStyle.TRAP_TO_TERM
+                1 -> TrapQuestionStyle.CONTEXT_PITFALL
+                else -> TrapQuestionStyle.MEANING_NUANCE
+            }
+            when (desiredStyle) {
+                TrapQuestionStyle.CONTEXT_PITFALL -> buildContextPitfallQuestion(target, pool, idx + seed, lang)
+                    ?: buildTrapToTermQuestion(target, pool, rng, lang)
+                TrapQuestionStyle.MEANING_NUANCE -> buildMeaningNuanceQuestion(target, pool, rng, lang)
+                    ?: buildTrapToTermQuestion(target, pool, rng, lang)
+                TrapQuestionStyle.TRAP_TO_TERM -> buildTrapToTermQuestion(target, pool, rng, lang)
+                    ?: buildContextPitfallQuestion(target, pool, idx + seed, lang)
+                    ?: buildMeaningNuanceQuestion(target, pool, rng, lang)
+            }
+        }
+    }
+
+    private fun buildTrapToTermQuestion(
+        target: VocabEntryEntity,
+        pool: List<VocabEntryEntity>,
+        rng: Random,
+        lang: AppLang = AppLang.PL
+    ): PolishTrapQuestion? {
+        val eligible = pool.filter { it.id != target.id && !it.term.equals(target.term, ignoreCase = true) }
+        val sameType = eligible.filter { it.entryType == target.entryType }.shuffled(rng)
+        val otherType = eligible.filter { it.entryType != target.entryType }.shuffled(rng)
+        val distractors = (sameType + otherType)
+            .map { it.term }
+            .distinctBy { it.lowercase() }
+            .take(3)
+        if (distractors.size < 3) return null
+
+        val maskedTrap = maskTargetInTrap(target.polishTrap, target.term)
+        val stop = setOf(
+            "the", "and", "for", "with", "from", "into", "over", "under", "down", "back", "away", "out", "off",
+            "one's", "someone", "something", "get", "put", "set", "run", "take", "make", "give", "come", "keep",
+            "hold", "call", "turn", "look", "fall", "go", "do", "be", "have", "bounce", "double", "bring", "play"
+        )
+        val cleanTerm = target.term.trim().lowercase()
+        val distinctiveTokens = cleanTerm.split(Regex("[\\s-]+"))
+            .filter { it.length >= 4 && it !in stop }
+        val contrastMarkerRx = Regex("(?:not|nie|myl z|confuse with|distinct from|versus|vs\\.?)\\s+[‘'\"]?$", RegexOption.IGNORE_CASE)
+        val hasDirectLeak = distinctiveTokens.any { tok ->
+            val singular = if (tok.endsWith("s") && tok.length >= 5) tok.dropLast(1) else tok
+            val leakRx = Regex(
+                "(?<![\\p{L}\\p{N}])(?:${Regex.escape(tok)}|${Regex.escape(singular)}s?)(?![\\p{L}\\p{N}])",
+                RegexOption.IGNORE_CASE
+            )
+            leakRx.findAll(maskedTrap).any { m ->
+                val before = maskedTrap.substring((m.range.first - 24).coerceAtLeast(0), m.range.first)
+                !contrastMarkerRx.containsMatchIn(before)
+            }
+        }
+        val hasDerivativeLeak = if (!maskedTrap.contains("________") && !cleanTerm.contains(' ') && cleanTerm.length >= 6) {
+            val stemPrefix = cleanTerm.take(6)
+            val derivRx = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(stemPrefix)}[\\p{L}]{1,8}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+            derivRx.findAll(maskedTrap).any { m ->
+                val before = maskedTrap.substring((m.range.first - 24).coerceAtLeast(0), m.range.first)
+                !contrastMarkerRx.containsMatchIn(before)
+            }
+        } else {
+            false
+        }
+        if (hasDirectLeak || hasDerivativeLeak) return null
+        return PolishTrapQuestion(
+            target = target,
+            style = TrapQuestionStyle.TRAP_TO_TERM,
+            promptTitle = lang.pick(
+                "Które wyrażenie C1–C2 kryje się za tą pułapką?",
+                "Which C1–C2 item matches this Polish learner trap?"
+            ),
+            promptBody = maskedTrap,
+            options = (listOf(target.term) + distractors).shuffled(rng),
+            correctOption = target.term,
+            blurArtworkBeforeAnswer = true
+        )
+    }
+
+    private fun buildContextPitfallQuestion(
+        target: VocabEntryEntity,
+        pool: List<VocabEntryEntity>,
+        seed: Int,
+        lang: AppLang = AppLang.PL
+    ): PolishTrapQuestion? {
+        val cloze = PracticeExerciseGenerator.buildClozeQuestion(target, pool, seed = seed) ?: return null
+        return PolishTrapQuestion(
+            target = target,
+            style = TrapQuestionStyle.CONTEXT_PITFALL,
+            promptTitle = lang.pick(
+                "Uzupełnij zdanie (${cloze.contextLabel}) bez wpadki:",
+                "Complete the ${cloze.contextLabel} sentence without falling for a trap:"
+            ),
+            promptBody = cloze.maskedSentence,
+            options = cloze.options,
+            correctOption = cloze.correctAnswer,
+            blurArtworkBeforeAnswer = true
+        )
+    }
+
+    private fun buildMeaningNuanceQuestion(
+        target: VocabEntryEntity,
+        pool: List<VocabEntryEntity>,
+        rng: Random,
+        lang: AppLang = AppLang.PL
+    ): PolishTrapQuestion? {
+        val distractors = pool
+            .filter {
+                it.id != target.id &&
+                    it.translationPl.isNotBlank() &&
+                    !it.translationPl.equals(target.translationPl, ignoreCase = true)
+            }
+            .shuffled(rng)
+            .map { it.translationPl }
+            .distinctBy { it.lowercase() }
+            .take(3)
+        if (distractors.size < 3) return null
+
+        return PolishTrapQuestion(
+            target = target,
+            style = TrapQuestionStyle.MEANING_NUANCE,
+            promptTitle = lang.pick(
+                "Wybierz dokładny polski niuans (uwaga na fałszywych przyjaciół!):",
+                "Choose the exact Polish nuance (avoid false friends!):"
+            ),
+            promptBody = "${target.term}  ${target.phoneticUk}",
+            options = (listOf(target.translationPl) + distractors).shuffled(rng),
+            correctOption = target.translationPl,
+            blurArtworkBeforeAnswer = false
+        )
+    }
+}

@@ -1,0 +1,530 @@
+package com.engapp.lexiflow.ui.navigation
+
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.engapp.lexiflow.ui.components.GlassNavItem
+import com.engapp.lexiflow.ui.components.LiquidGlassBottomBar
+import com.engapp.lexiflow.ui.feedback.LocalFeedbackEngine
+import com.engapp.lexiflow.ui.i18n.AppLang
+import com.engapp.lexiflow.ui.i18n.LocalAppLang
+import com.engapp.lexiflow.ui.i18n.tr
+import com.engapp.lexiflow.ui.theme.LexiTheme
+import com.engapp.lexiflow.ui.screens.ArtStudioScreen
+import com.engapp.lexiflow.ui.screens.ArticleReaderScreen
+import com.engapp.lexiflow.ui.screens.AudioCommuteScreen
+import com.engapp.lexiflow.ui.screens.DictionaryScreen
+import com.engapp.lexiflow.ui.screens.IdiomQuizScreen
+import com.engapp.lexiflow.ui.screens.IdiomsScreen
+import com.engapp.lexiflow.ui.screens.LearnScreen
+import com.engapp.lexiflow.ui.screens.PolishTrapsQuizScreen
+import com.engapp.lexiflow.ui.screens.ProfileScreen
+import com.engapp.lexiflow.ui.screens.QuizArenaScreen
+import com.engapp.lexiflow.ui.screens.ReviewsHubScreen
+import com.engapp.lexiflow.ui.screens.RoleplayScreen
+import com.engapp.lexiflow.ui.screens.SettingsScreen
+import com.engapp.lexiflow.ui.screens.SrsReviewScreen
+import com.engapp.lexiflow.ui.screens.TrackDetailScreen
+import com.engapp.lexiflow.ui.screens.TracksScreen
+import com.engapp.lexiflow.ui.screens.TriageScreen
+import com.engapp.lexiflow.ui.screens.WordDetailScreen
+import com.engapp.lexiflow.ui.screens.WritingLabScreen
+import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
+
+private data class BottomNavTab(
+    val route: String,
+    val labelPl: String,
+    val labelEn: String,
+    val icon: ImageVector
+) {
+    fun label(lang: AppLang): String = lang.pick(labelPl, labelEn)
+}
+
+private val bottomTabs = listOf(
+    BottomNavTab("learn", "Nauka", "Learn", Icons.Default.School),
+    BottomNavTab("reviews", "Powtórki", "Reviews", Icons.Default.Replay),
+    BottomNavTab("dictionary", "Słownik", "Dictionary", Icons.Default.Book),
+    BottomNavTab("tracks", "Ścieżki", "Tracks", Icons.Default.Layers),
+    BottomNavTab("writing", "Pisanie", "Writing", Icons.Default.EditNote)
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LexiNavHost(viewModel: LexiViewModel) {
+    val navController = rememberNavController()
+    val stats by viewModel.stats.collectAsStateWithLifecycle()
+    val persistedSettings by viewModel.persistedSettings.collectAsStateWithLifecycle()
+    val appLang = persistedSettings?.resolvedLang() ?: AppLang.PL
+    val backStack by navController.currentBackStackEntryAsState()
+    val currentRoute = backStack?.destination?.route ?: "learn"
+    val baseRoute = currentRoute.substringBefore("?")
+    val isTopLevel = bottomTabs.any { it.route == baseRoute }
+    val isApple = LexiTheme.isApple
+    val showStandardTopBar = !isApple && isTopLevel && baseRoute != "learn"
+    val fullBleedRoute = (isApple && isTopLevel) || baseRoute == "learn" || baseRoute == "triage_session" || baseRoute == "srs_session" || baseRoute == "art_studio" || baseRoute == "article_reader" || baseRoute == "audio_commute" || baseRoute == "polish_traps_quiz" || baseRoute == "roleplay" || baseRoute == "onboarding" || baseRoute == "profile" || baseRoute == "quiz_arena" || baseRoute == "idioms"
+
+    val incomingEvent by viewModel.incomingEvent.collectAsStateWithLifecycle()
+    var pendingReaderText by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingReaderUrl by rememberSaveable { mutableStateOf<String?>(null) }
+    var handledFirstRunOnboarding by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(persistedSettings) {
+        val loaded = persistedSettings ?: return@LaunchedEffect
+        if (!handledFirstRunOnboarding) {
+            handledFirstRunOnboarding = true
+            if (!loaded.profile.onboardingCompleted && incomingEvent == null && baseRoute == "learn") {
+                navController.navigate("onboarding") {
+                    launchSingleTop = true
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(incomingEvent?.nonce) {
+        val evt = incomingEvent ?: return@LaunchedEffect
+        when {
+            evt.openWordId != null -> {
+                if (evt.openWordId > 0L) {
+                    navController.navigate("word/${evt.openWordId}") { launchSingleTop = true }
+                }
+                viewModel.consumeIncomingEvent()
+            }
+            !evt.startRoute.isNullOrBlank() -> {
+                val target = evt.startRoute
+                if (com.engapp.lexiflow.domain.NavRouteValidator.isAllowedStartRoute(target)) {
+                    runCatching { navController.navigate(target) { launchSingleTop = true } }
+                }
+                viewModel.consumeIncomingEvent()
+            }
+            evt.readerText != null || evt.readerUrl != null -> {
+                pendingReaderText = evt.readerText
+                pendingReaderUrl = evt.readerUrl
+                navController.navigate("article_reader") {
+                    launchSingleTop = true
+                }
+                viewModel.consumeIncomingEvent()
+            }
+        }
+    }
+
+    CompositionLocalProvider(
+        LocalAppLang provides appLang,
+        LocalFeedbackEngine provides viewModel.feedbackEngine
+    ) {
+    Scaffold(
+        contentWindowInsets = if (fullBleedRoute) WindowInsets(0, 0, 0, 0) else androidx.compose.material3.ScaffoldDefaults.contentWindowInsets,
+        topBar = {
+            if (showStandardTopBar) {
+                TopAppBar(
+                    title = {
+                        val title = when (baseRoute) {
+                            "reviews" -> tr("Powtórki • SRS", "Reviews • SRS")
+                            "dictionary" -> tr("Słownik", "Dictionary")
+                            "tracks" -> tr("Ścieżki i listy", "Tracks & Lists")
+                            "idioms" -> tr("Idiomy i phrasale", "Idioms & Phrasals")
+                            "writing" -> tr("Laboratorium pisania", "Writing Lab")
+                            else -> "LexiFlow C1–C2"
+                        }
+                        Text(text = title, fontWeight = FontWeight.Bold)
+                    },
+                    actions = {
+                        if (baseRoute == "dictionary") {
+                            IconButton(onClick = {
+                                pendingReaderText = null
+                                pendingReaderUrl = null
+                                navController.navigate("article_reader")
+                            }) {
+                                Icon(Icons.AutoMirrored.Filled.Article, contentDescription = tr("Czytnik artykułów", "Article Reader"))
+                            }
+                        }
+                        IconButton(onClick = { navController.navigate("settings") }) {
+                            Icon(Icons.Default.Settings, contentDescription = tr("Ustawienia", "Settings"))
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background
+                    )
+                )
+            }
+        },
+        bottomBar = {
+            if (isTopLevel) {
+                if (LexiTheme.isApple) {
+                    LiquidGlassBottomBar(
+                        items = bottomTabs.map { tab ->
+                            GlassNavItem(
+                                route = tab.route,
+                                label = tab.label(appLang),
+                                icon = tab.icon,
+                                badgeCount = if (tab.route == "reviews") stats.dueNow else 0
+                            )
+                        },
+                        selectedRoute = baseRoute,
+                        onSelect = { targetRoute ->
+                            viewModel.feedbackEngine.tick()
+                            navController.navigate(targetRoute) {
+                                popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        }
+                    )
+                } else {
+                    val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+                    val cappedDensity = remember(baseDensity) {
+                        androidx.compose.ui.unit.Density(
+                            density = baseDensity.density,
+                            fontScale = baseDensity.fontScale.coerceAtMost(1.15f)
+                        )
+                    }
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.ui.platform.LocalDensity provides cappedDensity
+                    ) {
+                    NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                        bottomTabs.forEach { tab ->
+                            val selected = baseRoute == tab.route
+                            val tabLabel = tab.label(appLang)
+                            val dueDesc = if (tab.route == "reviews" && stats.dueNow > 0) {
+                                com.engapp.lexiflow.ui.i18n.tr(
+                                    "${stats.dueNow} do powtórki",
+                                    "${stats.dueNow} due"
+                                )
+                            } else null
+                            NavigationBarItem(
+                                modifier = if (dueDesc != null) {
+                                    Modifier.semantics { contentDescription = "$tabLabel, $dueDesc" }
+                                } else Modifier,
+                                selected = selected,
+                                onClick = {
+                                    viewModel.feedbackEngine.tick()
+                                    navController.navigate(tab.route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                icon = {
+                                    if (tab.route == "reviews" && stats.dueNow > 0) {
+                                        BadgedBox(
+                                            badge = {
+                                                Badge(modifier = Modifier.clearAndSetSemantics {}) {
+                                                    Text(
+                                                        text = if (stats.dueNow > 99) "99+" else "${stats.dueNow}",
+                                                        maxLines = 1
+                                                    )
+                                                }
+                                            }
+                                        ) {
+                                            Icon(tab.icon, contentDescription = null)
+                                        }
+                                    } else {
+                                        Icon(tab.icon, contentDescription = null)
+                                    }
+                                },
+                                label = { Text(tabLabel, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                            )
+                        }
+                    }
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = "learn",
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
+        ) {
+            composable("learn") {
+                LearnScreen(
+                    viewModel = viewModel,
+                    onStartSrs = { mode -> navController.navigate("srs_session?mode=$mode") },
+                    onStartTriage = { startId ->
+                        if (startId != null && startId > 0) navController.navigate("triage_session?wordId=$startId")
+                        else navController.navigate("triage_session?wordId=-1")
+                    },
+                    onOpenWord = { id -> navController.navigate("word/$id") },
+                    onOpenWriting = { id -> navController.navigate("writing?wordId=$id") },
+                    onOpenSearch = { navController.navigate("dictionary") },
+                    onOpenTracks = { navController.navigate("tracks") },
+                    onOpenTrack = { tid -> navController.navigate("track/$tid") },
+                    onOpenSettings = { navController.navigate("settings") },
+                    onOpenArtStudio = { navController.navigate("art_studio") },
+                    onOpenReader = {
+                        pendingReaderText = null
+                        pendingReaderUrl = null
+                        navController.navigate("article_reader")
+                    },
+                    onOpenCommute = { navController.navigate("audio_commute") },
+                    onOpenPolishTraps = { navController.navigate("polish_traps_quiz") },
+                    onOpenRoleplay = { navController.navigate("roleplay") },
+                    onOpenReviews = {
+                        navController.navigate("reviews") {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onOpenIdioms = { navController.navigate("idioms") },
+                    onOpenProfile = { navController.navigate("profile") },
+                    onOpenQuizArena = { navController.navigate("quiz_arena") },
+                    onOpenDailyChallenge = { navController.navigate("quiz_arena?daily=true") }
+                )
+            }
+            composable(
+                route = "quiz_arena?daily={daily}",
+                arguments = listOf(navArgument("daily") { type = NavType.BoolType; defaultValue = false })
+            ) { entry ->
+                val autoDaily = entry.arguments?.getBoolean("daily") ?: false
+                QuizArenaScreen(
+                    viewModel = viewModel,
+                    autoStartDaily = autoDaily,
+                    onBack = { navController.popBackStack() },
+                    onOpenPolishTraps = { navController.navigate("polish_traps_quiz") },
+                    onOpenIdiomQuiz = { navController.navigate("idiom_quiz") },
+                    onOpenWord = { id -> navController.navigate("word/$id") }
+                )
+            }
+            composable("onboarding") {
+                ProfileScreen(
+                    viewModel = viewModel,
+                    isOnboarding = true,
+                    onFinished = {
+                        navController.navigate("learn") {
+                            popUpTo("onboarding") { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+            composable("profile") {
+                ProfileScreen(
+                    viewModel = viewModel,
+                    isOnboarding = false,
+                    onFinished = { navController.popBackStack() },
+                    onReplayOnboarding = { navController.navigate("onboarding") },
+                    onOpenWord = { id -> navController.navigate("word/$id") }
+                )
+            }
+            composable("reviews") {
+                ReviewsHubScreen(
+                    viewModel = viewModel,
+                    onStartSrs = { mode, deck, limit, tid ->
+                        navController.navigate("srs_session?mode=$mode&deck=$deck&limit=$limit&trackId=$tid")
+                    },
+                    onOpenWord = { id -> navController.navigate("word/$id") },
+                    onOpenCommute = { navController.navigate("audio_commute") },
+                    onOpenIdioms = { navController.navigate("idioms") },
+                    onOpenQuizArena = { navController.navigate("quiz_arena") },
+                    onOpenSettings = { navController.navigate("settings") }
+                )
+            }
+            composable("dictionary") {
+                DictionaryScreen(
+                    viewModel = viewModel,
+                    onOpenWord = { id -> navController.navigate("word/$id") },
+                    onOpenReader = {
+                        pendingReaderText = null
+                        pendingReaderUrl = null
+                        navController.navigate("article_reader")
+                    },
+                    onOpenSettings = { navController.navigate("settings") }
+                )
+            }
+            composable("tracks") {
+                TracksScreen(
+                    viewModel = viewModel,
+                    onOpenTrack = { trackId -> navController.navigate("track/$trackId") },
+                    onOpenSettings = { navController.navigate("settings") }
+                )
+            }
+            composable("idioms") {
+                IdiomsScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { id -> navController.navigate("word/$id") },
+                    onStartQuiz = { navController.navigate("idiom_quiz") }
+                )
+            }
+            composable(
+                route = "writing?wordId={wordId}",
+                arguments = listOf(navArgument("wordId") { type = NavType.LongType; defaultValue = -1L })
+            ) { entry ->
+                val wordId = entry.arguments?.getLong("wordId") ?: -1L
+                WritingLabScreen(
+                    viewModel = viewModel,
+                    preselectedWordId = if (wordId > 0) wordId else null,
+                    onOpenSettings = { navController.navigate("settings") },
+                    onOpenRoleplay = { navController.navigate("roleplay") }
+                )
+            }
+            composable(
+                route = "srs_session?mode={mode}&deck={deck}&limit={limit}&trackId={trackId}",
+                arguments = listOf(
+                    navArgument("mode") { type = NavType.StringType; defaultValue = "ADAPTIVE" },
+                    navArgument("deck") { type = NavType.StringType; defaultValue = "DUE_NOW" },
+                    navArgument("limit") { type = NavType.IntType; defaultValue = 20 },
+                    navArgument("trackId") { type = NavType.StringType; defaultValue = "" }
+                )
+            ) { entry ->
+                val modeKey = entry.arguments?.getString("mode") ?: "ADAPTIVE"
+                val deckKey = entry.arguments?.getString("deck") ?: "DUE_NOW"
+                val limit = entry.arguments?.getInt("limit") ?: 20
+                val trackId = entry.arguments?.getString("trackId") ?: ""
+                SrsReviewScreen(
+                    viewModel = viewModel,
+                    initialModeKey = modeKey,
+                    deckKey = deckKey,
+                    sessionLimit = limit,
+                    trackId = trackId,
+                    onBack = { navController.popBackStack() },
+                    onPracticeWriting = { id -> navController.navigate("writing?wordId=$id") }
+                )
+            }
+            composable(
+                route = "triage_session?wordId={wordId}",
+                arguments = listOf(navArgument("wordId") { type = NavType.LongType; defaultValue = -1L })
+            ) { entry ->
+                val startId = entry.arguments?.getLong("wordId") ?: -1L
+                TriageScreen(
+                    viewModel = viewModel,
+                    initialWordId = if (startId > 0) startId else null,
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { id -> navController.navigate("word/$id") },
+                    onPracticeWriting = { id -> navController.navigate("writing?wordId=$id") },
+                    onOpenArtStudio = { navController.navigate("art_studio") }
+                )
+            }
+            composable(
+                route = "word/{wordId}",
+                arguments = listOf(navArgument("wordId") { type = NavType.LongType })
+            ) { entry ->
+                val wordId = entry.arguments?.getLong("wordId") ?: return@composable
+                WordDetailScreen(
+                    wordId = wordId,
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onPracticeWriting = { id -> navController.navigate("writing?wordId=$id") },
+                    onOpenWord = { id -> navController.navigate("word/$id") }
+                )
+            }
+            composable(
+                route = "track/{trackId}",
+                arguments = listOf(navArgument("trackId") { type = NavType.StringType })
+            ) { entry ->
+                val trackId = entry.arguments?.getString("trackId") ?: return@composable
+                TrackDetailScreen(
+                    trackId = trackId,
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { id -> navController.navigate("word/$id") }
+                )
+            }
+            composable("idiom_quiz") {
+                IdiomQuizScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable("settings") {
+                SettingsScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenArtStudio = { navController.navigate("art_studio") },
+                    onOpenProfile = { navController.navigate("profile") }
+                )
+            }
+            composable("art_studio") {
+                ArtStudioScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenSettings = { navController.navigate("settings") }
+                )
+            }
+            composable("article_reader") {
+                ArticleReaderScreen(
+                    viewModel = viewModel,
+                    initialText = pendingReaderText,
+                    initialUrl = pendingReaderUrl,
+                    onBack = {
+                        pendingReaderText = null
+                        pendingReaderUrl = null
+                        navController.popBackStack()
+                    },
+                    onOpenWord = { id -> navController.navigate("word/$id") }
+                )
+            }
+            composable("audio_commute") {
+                AudioCommuteScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { id -> navController.navigate("word/$id") }
+                )
+            }
+            composable("polish_traps_quiz") {
+                PolishTrapsQuizScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { id -> navController.navigate("word/$id") }
+                )
+            }
+            composable("roleplay") {
+                RoleplayScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenSettings = { navController.navigate("settings") }
+                )
+            }
+        }
+    }
+    }
+}
