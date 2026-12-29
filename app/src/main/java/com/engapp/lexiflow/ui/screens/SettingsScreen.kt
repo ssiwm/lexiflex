@@ -105,7 +105,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -1139,15 +1138,15 @@ fun SettingsScreen(
                     ttsSettingsError = null
                 }
             }
-            val silkBrush = remember(isApple, draft.applePalette) {
-                if (isApple && ApplePalette.fromKey(draft.applePalette) == ApplePalette.NEON_CRIMSON) {
-                    Brush.linearGradient(listOf(Color(0xFFE11D62), Color(0xFF9333EA)))
-                } else if (isApple) {
-                    Brush.linearGradient(listOf(Color(0xFF0A84FF), Color(0xFF5E5CE6)))
-                } else {
-                    Brush.linearGradient(listOf(Color(0xFFE11D62), Color(0xFF7C3AED)))
-                }
+            val voiceAccent = if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.primary
+            val primaryActionBrush = if (isApple) {
+                AppleSystemColors.primaryGradientBrush()
+            } else {
+                androidx.compose.ui.graphics.SolidColor(MaterialTheme.colorScheme.primary)
             }
+            val primaryActionBorder = if (isApple) AppleSystemColors.primaryGlassBorder() else null
+            val primaryActionIconTint = if (isApple) Color.White else MaterialTheme.colorScheme.onPrimary
+            val controlBorder = BorderStroke(1.dp, lc.border.copy(alpha = if (lc.isDark) 0.55f else 0.75f))
             val rateLocale = if (lang == AppLang.PL) java.util.Locale.forLanguageTag("pl-PL") else java.util.Locale.UK
             val voiceTitle = when {
                 !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank() ->
@@ -1195,15 +1194,15 @@ fun SettingsScreen(
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
-                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                            color = voiceAccent.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
                             shape = RoundedCornerShape(999.dp),
-                            border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.30f))
+                            border = BorderStroke(0.5.dp, voiceAccent.copy(alpha = 0.34f))
                         ) {
                             Text(
                                 text = if (isUsAccent) "US · en-US" else "UK · en-GB",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = voiceAccent,
                                 maxLines = 1,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
@@ -1232,9 +1231,9 @@ fun SettingsScreen(
                     // Apple-style 2-segment Accent Switch
                     val segBaseDensity = LocalDensity.current
                     Surface(
-                        color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                        color = if (isApple) lc.elevated else lc.card,
                         shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(0.5.dp, lc.border.copy(alpha = 0.45f)),
+                        border = if (isApple) BorderStroke(0.5.dp, lc.border.copy(alpha = 0.5f)) else BorderStroke(1.dp, lc.border),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -1250,9 +1249,13 @@ fun SettingsScreen(
                             ).forEach { (code, label) ->
                                 val sel = draft.accent.equals(code, ignoreCase = true)
                                 Surface(
-                                    color = if (sel) lc.card else Color.Transparent,
+                                    color = if (sel) {
+                                        if (isApple) lc.card else MaterialTheme.colorScheme.primary
+                                    } else Color.Transparent,
                                     shape = RoundedCornerShape(9.dp),
-                                    border = if (sel) BorderStroke(0.5.dp, lc.borderStrong.copy(alpha = 0.45f)) else null,
+                                    border = if (sel && isApple) {
+                                        BorderStroke(0.8.dp, voiceAccent.copy(alpha = if (lc.isDark) 0.45f else 0.35f))
+                                    } else null,
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(9.dp))
@@ -1275,7 +1278,11 @@ fun SettingsScreen(
                                             text = label,
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = if (sel) FontWeight.Bold else FontWeight.Medium,
-                                            color = if (sel) lc.textPrimary else lc.textMuted,
+                                            color = when {
+                                                sel && isApple -> lc.textPrimary
+                                                sel -> MaterialTheme.colorScheme.onPrimary
+                                                else -> lc.textMuted
+                                            },
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier
@@ -1306,7 +1313,7 @@ fun SettingsScreen(
                                 Text(
                                     text = lastPlaybackSource.orEmpty(),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = voiceAccent,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.padding(start = 8.dp)
@@ -1323,7 +1330,7 @@ fun SettingsScreen(
                             Surface(
                                 color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                                 shape = RoundedCornerShape(16.dp),
-                                border = BorderStroke(1.dp, lc.border.copy(alpha = 0.55f)),
+                                border = controlBorder,
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 56.dp)
@@ -1369,7 +1376,12 @@ fun SettingsScreen(
                                 modifier = Modifier
                                     .size(width = 48.dp, height = 56.dp)
                                     .clip(RoundedCornerShape(16.dp))
-                                    .background(silkBrush)
+                                    .background(primaryActionBrush)
+                                    .then(
+                                        if (primaryActionBorder != null) {
+                                            Modifier.border(primaryActionBorder, RoundedCornerShape(16.dp))
+                                        } else Modifier
+                                    )
                                     .clickable {
                                         val accentCode = if (isUsAccent) "US" else "UK"
                                         val voice = if (isUsAccent) draft.usVoiceName else draft.ukVoiceName
@@ -1385,7 +1397,7 @@ fun SettingsScreen(
                                 Icon(
                                     imageVector = Icons.Default.PlayArrow,
                                     contentDescription = if (isUsAccent) tr("Odsłuchaj próbkę US", "Preview US voice") else tr("Odsłuchaj próbkę UK", "Preview UK voice"),
-                                    tint = Color.White,
+                                    tint = primaryActionIconTint,
                                     modifier = Modifier.size(26.dp)
                                 )
                             }
@@ -1394,7 +1406,7 @@ fun SettingsScreen(
                             Surface(
                                 color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                                 shape = RoundedCornerShape(16.dp),
-                                border = BorderStroke(1.dp, lc.border.copy(alpha = 0.55f)),
+                                border = controlBorder,
                                 modifier = Modifier
                                     .heightIn(min = 56.dp)
                                     .clip(RoundedCornerShape(16.dp))
@@ -1583,7 +1595,7 @@ fun SettingsScreen(
                                 Surface(
                                     color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                                     shape = RoundedCornerShape(13.dp),
-                                    border = BorderStroke(1.dp, lc.border.copy(alpha = 0.50f)),
+                                    border = controlBorder,
                                     modifier = Modifier
                                         .weight(1f)
                                         .heightIn(min = 44.dp)
@@ -1617,7 +1629,7 @@ fun SettingsScreen(
                                 Surface(
                                     color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                                     shape = RoundedCornerShape(13.dp),
-                                    border = BorderStroke(1.dp, lc.border.copy(alpha = 0.50f)),
+                                    border = controlBorder,
                                     modifier = Modifier
                                         .size(44.dp)
                                         .clip(RoundedCornerShape(13.dp))
@@ -1635,7 +1647,7 @@ fun SettingsScreen(
                                         Icon(
                                             imageVector = Icons.Default.PlayArrow,
                                             contentDescription = tr("Odsłuchaj polski głos", "Preview Polish voice"),
-                                            tint = lc.textPrimary,
+                                            tint = voiceAccent,
                                             modifier = Modifier.size(22.dp)
                                         )
                                     }
@@ -2284,10 +2296,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.46.0"
+                    val verName = pkgInfo?.versionName ?: "1.46.1"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 46L
+                    } ?: 47L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,
@@ -2623,6 +2635,12 @@ fun SettingsScreen(
             onDismissRequest = { voiceSheetAccent = null },
             sheetState = sheetState,
             containerColor = lc.card,
+            contentColor = lc.textPrimary,
+            dragHandle = {
+                androidx.compose.material3.BottomSheetDefaults.DragHandle(
+                    color = lc.textMuted.copy(alpha = 0.45f)
+                )
+            },
             shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
         ) {
             Column(
@@ -2798,17 +2816,18 @@ private fun VoicePickerRow(
     onPreview: () -> Unit
 ) {
     val lc = LexiTheme.colors
+    val accent = if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.primary
     val rowBg = if (selected) {
-        MaterialTheme.colorScheme.primary.copy(alpha = if (lc.isDark) 0.18f else 0.10f)
+        accent.copy(alpha = if (lc.isDark) 0.16f else 0.09f)
     } else if (isApple) {
-        lc.elevated.copy(alpha = 0.55f)
+        lc.elevated.copy(alpha = if (lc.isDark) 0.55f else 0.65f)
     } else {
         MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
     }
     val rowBorder = if (selected) {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f))
+        BorderStroke(1.dp, accent.copy(alpha = 0.55f))
     } else {
-        BorderStroke(0.5.dp, lc.border.copy(alpha = 0.25f))
+        BorderStroke(0.5.dp, lc.border.copy(alpha = if (lc.isDark) 0.30f else 0.60f))
     }
 
     Surface(
@@ -2841,7 +2860,7 @@ private fun VoicePickerRow(
                     selected = selected,
                     onClick = null,
                     colors = RadioButtonDefaults.colors(
-                        selectedColor = MaterialTheme.colorScheme.primary,
+                        selectedColor = accent,
                         unselectedColor = lc.textMuted
                     )
                 )
@@ -2863,22 +2882,58 @@ private fun VoicePickerRow(
                     )
                 }
             }
-            Surface(
-                color = if (selected) MaterialTheme.colorScheme.primary else lc.elevated,
-                shape = CircleShape,
-                border = if (selected) null else BorderStroke(0.5.dp, lc.border.copy(alpha = 0.55f)),
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .clickable(onClick = onPreview)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
+            if (selected && isApple) {
+                val playBorder = AppleSystemColors.primaryGlassBorder()
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(AppleSystemColors.primaryGradientBrush())
+                        .then(if (playBorder != null) Modifier.border(playBorder, CircleShape) else Modifier)
+                        .clickable(onClick = onPreview)
+                ) {
                     Icon(
                         imageVector = Icons.Default.PlayArrow,
                         contentDescription = tr("Odsłuchaj $title", "Preview $title"),
-                        tint = if (selected) Color.White else lc.textPrimary,
+                        tint = Color.White,
                         modifier = Modifier.size(20.dp)
                     )
+                }
+            } else if (selected) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
+                        .clickable(onClick = onPreview)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = tr("Odsłuchaj $title", "Preview $title"),
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            } else {
+                Surface(
+                    color = lc.elevated,
+                    shape = CircleShape,
+                    border = BorderStroke(0.5.dp, lc.border.copy(alpha = if (lc.isDark) 0.55f else 0.75f)),
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onPreview)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = tr("Odsłuchaj $title", "Preview $title"),
+                            tint = lc.textPrimary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             }
         }
