@@ -211,7 +211,8 @@ fun WordIllustrationImage(
         key2 = artAssetKey,
         key3 = visualScene
     ) {
-        if (value == null || customImagePath.isNotBlank()) {
+        value = initialCached
+        if (initialCached == null || customImagePath.isNotBlank()) {
             value = loadEntryBitmap(context, customImagePath, artAssetKey, visualScene)
         }
     }
