@@ -338,4 +338,17 @@ class QuizArenaEngineTest {
             visQ.promptSubtitle.startsWith("Metaphor clue ")
         )
     }
+
+    @Test
+    fun quizScopeForBandMatchesActiveLevelBand() {
+        val b12 = QuizScope.forBand(com.engapp.lexiflow.data.local.LevelBand.B1_B2)
+        val c12 = QuizScope.forBand(com.engapp.lexiflow.data.local.LevelBand.C1_C2)
+        val all = QuizScope.forBand(com.engapp.lexiflow.data.local.LevelBand.ALL)
+
+        assertTrue(QuizScope.B1_ONLY in b12 && QuizScope.B2_ONLY in b12)
+        assertFalse(QuizScope.C1_ONLY in b12 || QuizScope.C2_ONLY in b12)
+        assertTrue(QuizScope.C1_ONLY in c12 && QuizScope.C2_ONLY in c12)
+        assertFalse(QuizScope.B1_ONLY in c12 || QuizScope.B2_ONLY in c12)
+        assertEquals(QuizScope.entries, all)
+    }
 }

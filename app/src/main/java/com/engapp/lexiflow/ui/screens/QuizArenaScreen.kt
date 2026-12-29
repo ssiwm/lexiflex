@@ -127,10 +127,11 @@ fun QuizArenaScreen(
     val idiomsCount = remember(activeEntries) {
         activeEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM || it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
     }
-    val scopeSource = when (selectedScope) {
-        QuizScope.B1_ONLY, QuizScope.B2_ONLY, QuizScope.C1_ONLY, QuizScope.C2_ONLY -> allEntries
-        else -> activeEntries.ifEmpty { allEntries }
+    val visibleScopes = remember(activeBand) { QuizScope.forBand(activeBand) }
+    LaunchedEffect(activeBand) {
+        if (selectedScope !in visibleScopes) selectedScope = QuizScope.ALL
     }
+    val scopeSource = activeEntries.ifEmpty { allEntries }
     val filteredPool = remember(scopeSource, selectedScope, settings.profile.focusTrackIds, crossRefs) {
         QuizArenaEngine.filterPool(scopeSource, selectedScope, settings.profile.focusTrackIds, crossRefs)
     }
@@ -363,7 +364,7 @@ fun QuizArenaScreen(
                                 .horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            QuizScope.entries
+                            visibleScopes
                                 .filter { it != QuizScope.UNIQUE_ART || uniqueArtTotal >= 4 }
                                 .forEach { scope ->
                                     FilterChip(

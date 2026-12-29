@@ -748,11 +748,13 @@ class LexiRepository(
     }
 
     suspend fun exportCsvText(onlyToLearn: Boolean = true): Pair<String, Int> = withContext(Dispatchers.IO) {
+        val activeBand = settingsFlow.first().profile.resolvedLevelBand()
         val all = dao.getAllEntriesOnce()
+        val scoped = all.filter { activeBand.matchesEntry(it) }.ifEmpty { all }
         val chosen = if (onlyToLearn) {
-            all.filter { it.knowledgeState == KnowledgeState.TO_LEARN }.ifEmpty { all.take(100) }
+            scoped.filter { it.knowledgeState == KnowledgeState.TO_LEARN }.ifEmpty { scoped.take(100) }
         } else {
-            all
+            scoped
         }
         CsvVocabCodec.exportToCsv(chosen) to chosen.size
     }

@@ -111,7 +111,13 @@ fun WordDetailScreen(
     val entry by viewModel.observeEntryById(wordId).collectAsStateWithLifecycle(initialValue = null)
     val trackIds by viewModel.observeTrackIdsForWord(wordId).collectAsStateWithLifecycle(initialValue = emptyList())
     val allTracks by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
+    val activeTracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val visibleTracks = remember(activeTracks, allTracks, trackIds) {
+        val activeIds = activeTracks.map { it.track.id }.toSet()
+        val extraAssigned = allTracks.filter { it.track.id in trackIds && it.track.id !in activeIds }
+        activeTracks + extraAssigned
+    }
     val lookupState by viewModel.lookupState.collectAsStateWithLifecycle()
     val bannerMessage by viewModel.aiEnrichDetailState.collectAsStateWithLifecycle()
     val customArtStatus by viewModel.customArtState.collectAsStateWithLifecycle()
@@ -1186,7 +1192,7 @@ fun WordDetailScreen(
             }
 
             // Tracks membership
-            if (allTracks.isNotEmpty()) {
+            if (visibleTracks.isNotEmpty()) {
                 Column {
                     Text(tr("ŚCIEŻKI I LISTY", "TRACKS & LISTS"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
@@ -1194,7 +1200,7 @@ fun WordDetailScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        allTracks.forEach { twp ->
+                        visibleTracks.forEach { twp ->
                             val included = twp.track.id in trackIds
                             FilterChip(
                                 selected = included,

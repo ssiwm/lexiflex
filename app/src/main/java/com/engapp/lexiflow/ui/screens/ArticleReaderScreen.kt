@@ -440,19 +440,13 @@ fun ArticleReaderScreen(
                         }
                     }
 
-                    val orderedSamples = remember(activeBand) {
-                        ArticleAnalyzer.sampleArticles.sortedByDescending {
-                            when (activeBand) {
-                                com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> it.levelBand == "B1–B2"
-                                com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> it.levelBand == "C1–C2"
-                                com.engapp.lexiflow.data.local.LevelBand.ALL -> true
-                            }
-                        }
+                    val visibleSamples = remember(activeBand) {
+                        ArticleAnalyzer.sampleArticlesForBand(activeBand)
                     }
                     Text(
                         text = tr(
-                            "Biblioteka mikro-artykułów (${ArticleAnalyzer.sampleArticles.size} offline)",
-                            "Offline Reading Library (${ArticleAnalyzer.sampleArticles.size} articles)"
+                            "Biblioteka mikro-artykułów (${visibleSamples.size} offline)",
+                            "Offline Reading Library (${visibleSamples.size} articles)"
                         ),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
@@ -464,7 +458,7 @@ fun ArticleReaderScreen(
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        orderedSamples.forEach { sample ->
+                        visibleSamples.forEach { sample ->
                             Surface(
                                 modifier = Modifier.clickable {
                                     viewModel.stopArticleNarration()

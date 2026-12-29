@@ -970,12 +970,10 @@ class LexiViewModel(
         viewModelScope.launch {
             clearActiveSrsCache()
             repository.setActiveLevelBand(band)
-            if (!commuteState.value.isPlaying || commuteState.value.isPaused) {
-                commuteManager.loadPlaylist(
-                    commuteState.value.config.playlistMode,
-                    commuteState.value.config.selectedTrackId
-                )
-            }
+            commuteManager.loadPlaylist(
+                commuteState.value.config.playlistMode,
+                commuteState.value.config.selectedTrackId
+            )
         }
     }
 
@@ -1163,12 +1161,10 @@ class LexiViewModel(
             }
             if (newBand != prevBand) {
                 clearActiveSrsCache()
-                if (!commuteState.value.isPlaying || commuteState.value.isPaused) {
-                    commuteManager.loadPlaylist(
-                        commuteState.value.config.playlistMode,
-                        commuteState.value.config.selectedTrackId
-                    )
-                }
+                commuteManager.loadPlaylist(
+                    commuteState.value.config.playlistMode,
+                    commuteState.value.config.selectedTrackId
+                )
             }
         }
     }

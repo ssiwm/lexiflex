@@ -358,6 +358,12 @@ object ArticleAnalyzer {
         )
     )
 
+    fun sampleArticlesForBand(band: com.engapp.lexiflow.data.local.LevelBand): List<SampleArticle> = when (band) {
+        com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> sampleArticles.filter { it.levelBand == "B1–B2" }.ifEmpty { sampleArticles }
+        com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> sampleArticles.filter { it.levelBand == "C1–C2" }.ifEmpty { sampleArticles }
+        com.engapp.lexiflow.data.local.LevelBand.ALL -> sampleArticles
+    }
+
     fun splitParagraphs(text: String): List<String> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return emptyList()

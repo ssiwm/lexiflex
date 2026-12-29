@@ -253,14 +253,8 @@ fun RoleplayScreen(
         }
     ) { padding ->
         if (scenario == null) {
-            val orderedScenarios = remember(activeBand) {
-                RoleplayEngine.scenarios.sortedByDescending {
-                    when (activeBand) {
-                        com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> it.levelBand == "B1–B2"
-                        com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> it.levelBand == "C1–C2"
-                        com.engapp.lexiflow.data.local.LevelBand.ALL -> true
-                    }
-                }
+            val visibleScenarios = remember(activeBand) {
+                RoleplayEngine.scenariosForBand(activeBand)
             }
             // Lobby: choose 1 of 5 authentic British C1–C2 or 4 B1–B2 scenarios
             LazyColumn(
@@ -314,7 +308,7 @@ fun RoleplayScreen(
                     }
                 }
 
-                items(orderedScenarios, key = { it.id }) { sc ->
+                items(visibleScenarios, key = { it.id }) { sc ->
                     Card(
                         colors = CardDefaults.cardColors(containerColor = lc.card),
                         shape = RoundedCornerShape(20.dp),

@@ -177,6 +177,12 @@ object RoleplayEngine {
         )
     )
 
+    fun scenariosForBand(band: com.engapp.lexiflow.data.local.LevelBand): List<RoleplayScenario> = when (band) {
+        com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> scenarios.filter { it.levelBand == "B1–B2" }.ifEmpty { scenarios }
+        com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> scenarios.filter { it.levelBand == "C1–C2" }.ifEmpty { scenarios }
+        com.engapp.lexiflow.data.local.LevelBand.ALL -> scenarios
+    }
+
     fun pickMissionWords(
         toLearn: List<VocabEntryEntity>,
         allEntries: List<VocabEntryEntity>,

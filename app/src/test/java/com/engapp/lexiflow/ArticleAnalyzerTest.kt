@@ -291,4 +291,16 @@ class ArticleAnalyzerTest {
         val res = ArticleAnalyzer.analyzeArticle("They treat the object carefully.", sentinelEntries)
         assertTrue("Sentinel wordFamily items must not match: ${res.uniqueMatchedEntries.map { it.term }}", res.uniqueMatchedEntries.isEmpty())
     }
+
+    @Test
+    fun sampleArticlesForBandFiltersStrictlyByBand() {
+        val b12 = ArticleAnalyzer.sampleArticlesForBand(com.engapp.lexiflow.data.local.LevelBand.B1_B2)
+        val c12 = ArticleAnalyzer.sampleArticlesForBand(com.engapp.lexiflow.data.local.LevelBand.C1_C2)
+        val all = ArticleAnalyzer.sampleArticlesForBand(com.engapp.lexiflow.data.local.LevelBand.ALL)
+
+        assertTrue(b12.isNotEmpty() && b12.all { it.levelBand == "B1–B2" })
+        assertTrue(c12.isNotEmpty() && c12.all { it.levelBand == "C1–C2" })
+        assertEquals(ArticleAnalyzer.sampleArticles.size, all.size)
+        assertEquals(b12.size + c12.size, all.size)
+    }
 }

@@ -75,6 +75,16 @@ enum class QuizScope(val key: String, val label: String, val labelEn: String = l
     UNIQUE_ART("UNIQUE_ART", "Unikalne 3D", "Unique 3D");
 
     fun label(lang: AppLang): String = lang.pick(label, labelEn)
+
+    fun visibleFor(band: LevelBand): Boolean = when (this) {
+        B1_ONLY, B2_ONLY -> band != LevelBand.C1_C2
+        C1_ONLY, C2_ONLY -> band != LevelBand.B1_B2
+        else -> true
+    }
+
+    companion object {
+        fun forBand(band: LevelBand): List<QuizScope> = entries.filter { it.visibleFor(band) }
+    }
 }
 
 data class ArenaMcqQuestion(

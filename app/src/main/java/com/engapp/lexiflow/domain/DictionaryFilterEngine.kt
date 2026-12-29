@@ -2,6 +2,7 @@ package com.engapp.lexiflow.domain
 
 import com.engapp.lexiflow.data.local.EntryType
 import com.engapp.lexiflow.data.local.KnowledgeState
+import com.engapp.lexiflow.data.local.LevelBand
 import com.engapp.lexiflow.data.local.VocabEntryEntity
 import com.engapp.lexiflow.data.local.hasUniqueArt
 import com.engapp.lexiflow.ui.i18n.AppLang
@@ -23,6 +24,16 @@ enum class DictFilter(val labelPl: String, val labelEn: String) {
     CUSTOM("Własne", "Custom");
 
     fun label(lang: AppLang): String = lang.pick(labelPl, labelEn)
+
+    fun visibleFor(band: LevelBand): Boolean = when (this) {
+        B1, B2 -> band != LevelBand.C1_C2
+        C1, C2 -> band != LevelBand.B1_B2
+        else -> true
+    }
+
+    companion object {
+        fun forBand(band: LevelBand): List<DictFilter> = entries.filter { it.visibleFor(band) }
+    }
 }
 
 enum class DictSort(val labelPl: String, val labelEn: String) {

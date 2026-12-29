@@ -54,6 +54,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -97,7 +98,8 @@ fun DictionaryScreen(
     onOpenReader: () -> Unit = {},
     onOpenSettings: () -> Unit = {}
 ) {
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val entries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val lookupState by viewModel.lookupState.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
@@ -109,9 +111,14 @@ fun DictionaryScreen(
     var sortMenuOpen by remember { mutableStateOf(false) }
     var showAddDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
-    val filtered = remember(allEntries, query, activeFilter, activeSort) {
+    val visibleFilters = remember(activeBand) { DictFilter.forBand(activeBand) }
+    LaunchedEffect(activeBand) {
+        if (activeFilter !in visibleFilters) activeFilter = DictFilter.ALL
+    }
+
+    val filtered = remember(entries, query, activeFilter, activeSort) {
         DictionaryFilterEngine.filterAndSort(
-            entries = allEntries,
+            entries = entries,
             query = query,
             filter = activeFilter,
             sort = activeSort
@@ -159,7 +166,7 @@ fun DictionaryScreen(
                     placeholder = {
                         Text(
                             if (isApple) tr("Szukaj...", "Search...")
-                            else tr("Szukaj w ${allEntries.size} hasłach B1–C2 (EN/PL)...", "Search ${allEntries.size} B1–C2 entries (EN/PL)...")
+                            else tr("Szukaj w ${entries.size} hasłach ${activeBand.badge} (EN/PL)...", "Search ${entries.size} ${activeBand.badge} entries (EN/PL)...")
                         )
                     },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
@@ -182,7 +189,7 @@ fun DictionaryScreen(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    DictFilter.entries.forEach { filter ->
+                    visibleFilters.forEach { filter ->
                         FilterChip(
                             selected = activeFilter == filter,
                             onClick = { activeFilter = filter },

@@ -117,4 +117,17 @@ class DictionaryFilterEngineTest {
             DictionaryFilterEngine.filterAndSort(mixed, "", DictFilter.B2, DictSort.ALPHA_AZ, now).map { it.term }
         )
     }
+
+    @Test
+    fun dictFilterForBandHidesIrrelevantCefrChips() {
+        val b12 = DictFilter.forBand(com.engapp.lexiflow.data.local.LevelBand.B1_B2)
+        val c12 = DictFilter.forBand(com.engapp.lexiflow.data.local.LevelBand.C1_C2)
+        val all = DictFilter.forBand(com.engapp.lexiflow.data.local.LevelBand.ALL)
+
+        org.junit.Assert.assertTrue(DictFilter.B1 in b12 && DictFilter.B2 in b12)
+        org.junit.Assert.assertFalse(DictFilter.C1 in b12 || DictFilter.C2 in b12)
+        org.junit.Assert.assertTrue(DictFilter.C1 in c12 && DictFilter.C2 in c12)
+        org.junit.Assert.assertFalse(DictFilter.B1 in c12 || DictFilter.B2 in c12)
+        assertEquals(DictFilter.entries, all)
+    }
 }

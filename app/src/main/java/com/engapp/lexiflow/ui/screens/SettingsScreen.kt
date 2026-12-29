@@ -640,8 +640,13 @@ fun SettingsScreen(
                         }
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val previewHeading = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) {
+                            tr("reliable  —  niezawodny", "reliable  —  dependable")
+                        } else {
+                            tr("ubiquitous  —  wszechobecny", "ubiquitous  —  everywhere")
+                        }
                         Text(
-                            text = "ubiquitous  —  wszechobecny",
+                            text = previewHeading,
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = LexiTheme.colors.accentViolet
@@ -2296,10 +2301,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.46.1"
+                    val verName = pkgInfo?.versionName ?: "1.46.2"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 47L
+                    } ?: 48L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

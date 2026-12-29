@@ -96,7 +96,7 @@ fun AudioCommuteScreen(
 ) {
     val state by viewModel.commuteState.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val tracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     var showModeMenu by remember { mutableStateOf(false) }
     var showTrackMenu by remember { mutableStateOf(false) }
@@ -109,8 +109,8 @@ fun AudioCommuteScreen(
         viewModel.commuteTogglePlayPause()
     }
 
-    LaunchedEffect(allEntries.size) {
-        if (allEntries.isNotEmpty() && state.playlist.isEmpty()) {
+    LaunchedEffect(activeEntries.size) {
+        if (activeEntries.isNotEmpty() && state.playlist.isEmpty()) {
             viewModel.commuteSetPlaylist(state.config.playlistMode)
         }
     }
