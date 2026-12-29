@@ -308,4 +308,34 @@ class QuizArenaEngineTest {
         assertEquals(5, daily.size)
         assertTrue("Daily challenge must stay inside B1-B2 pool", daily.all { it.entry.cefrLevel == "B1" })
     }
+
+    @Test
+    fun r9_nuancePrefixFixWholeWordSynonymsAndVisualMetaphorFallback() {
+        val advice = makeEntry(id = 701, term = "advice", pl = "rada", level = "B1", syns = listOf("guidance")).copy(
+            nuanceNote = "More formal than 'tip' when writing emails."
+        )
+        assertEquals("tip", QuizArenaEngine.extractSimpleB2Phrase(advice))
+
+        val platform = makeEntry(id = 702, term = "platform", pl = "peron", level = "B1", syns = listOf("dock")).copy(
+            nuanceNote = "Use 'on platform 3' rather than 'at track 3' in the UK."
+        )
+        assertEquals("dock", QuizArenaEngine.extractSimpleB2Phrase(platform))
+
+        val generation = makeEntry(id = 703, term = "generation", pl = "pokolenie", level = "B1", syns = listOf("era")).copy(
+            nuanceNote = ""
+        )
+        assertEquals("era", QuizArenaEngine.extractSimpleB2Phrase(generation))
+
+        val metaphorPool = (1..5).map { idx ->
+            makeEntry(id = 800L + idx, term = "scene$idx", pl = "scena$idx", level = "B1").copy(
+                visualScene = "scene_$idx",
+                visualMetaphor = "Metaphor clue $idx"
+            )
+        }
+        val visQ = QuizArenaEngine.buildMcqQuestions(QuizMode.VISUAL_3D, metaphorPool, metaphorPool, count = 1, seed = 9).first()
+        assertTrue(
+            "Entries without bespoke art must display visualMetaphor in promptSubtitle: ${visQ.promptSubtitle}",
+            visQ.promptSubtitle.startsWith("Metaphor clue ")
+        )
+    }
 }

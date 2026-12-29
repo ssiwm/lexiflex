@@ -256,20 +256,23 @@ fun SrsReviewScreen(
 
     val index = sessionState.answeredCount
     val current = sessionState.currentCard
-    val activeStage = remember(selectedMode, index, current?.id, allEntries.size) {
+    val distractorPool = remember(trackId, activeEntries, allEntries) {
+        if (trackId.isBlank()) activeEntries.ifEmpty { allEntries } else allEntries
+    }
+    val activeStage = remember(selectedMode, index, current?.id, distractorPool.size) {
         if (current == null) PracticeMode.FLASHCARD
-        else PracticeExerciseGenerator.pickStageForCard(selectedMode, index, current, allEntries.size)
+        else PracticeExerciseGenerator.pickStageForCard(selectedMode, index, current, distractorPool.size)
     }
 
-    val clozeQ = remember(current?.id, index, allEntries.size, activeStage) {
+    val clozeQ = remember(current?.id, index, distractorPool.size, activeBand, activeStage) {
         if (current != null && activeStage == PracticeMode.CLOZE) {
-            PracticeExerciseGenerator.buildClozeQuestion(current, allEntries, seed = index + current.id.toInt())
+            PracticeExerciseGenerator.buildClozeQuestion(current, distractorPool, seed = index + current.id.toInt())
         } else null
     }
 
-    val collocQ = remember(current?.id, index, allEntries.size, activeStage) {
+    val collocQ = remember(current?.id, index, distractorPool.size, activeBand, activeStage) {
         if (current != null && activeStage == PracticeMode.COLLOCATION) {
-            PracticeExerciseGenerator.buildCollocationQuestion(current, allEntries, seed = index + current.id.toInt())
+            PracticeExerciseGenerator.buildCollocationQuestion(current, distractorPool, seed = index + current.id.toInt())
         } else null
     }
 

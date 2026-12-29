@@ -168,14 +168,14 @@ fun QuizArenaScreen(
     val matchedInRound = rememberSaveable(saver = longListSaver) { mutableStateListOf<Long>() }
 
     val effectivePool = frozenPool.ifEmpty { filteredPool }
-    val effectiveAll = frozenAll.ifEmpty { allEntries }
+    val effectiveAll = frozenAll.ifEmpty { scopeSource.ifEmpty { allEntries } }
 
-    LaunchedEffect(activeMode, filteredPool, allEntries, crossRefs) {
+    LaunchedEffect(activeMode, filteredPool, scopeSource, allEntries, crossRefs) {
         if (activeMode != null && frozenPool.isEmpty() && allEntries.isNotEmpty() &&
             (selectedScope != QuizScope.PRIORITY_TRACKS || crossRefs.isNotEmpty())
         ) {
             frozenPool = filteredPool
-            frozenAll = allEntries
+            frozenAll = scopeSource.ifEmpty { allEntries }
         }
     }
 
@@ -201,7 +201,7 @@ fun QuizArenaScreen(
     fun startMode(mode: QuizMode) {
         if (filteredPool.size < 4 && allEntries.size < 4) return
         frozenPool = filteredPool
-        frozenAll = allEntries
+        frozenAll = scopeSource.ifEmpty { allEntries }
         sessionSeed = (System.currentTimeMillis() % 100_000L).toInt()
         qIndex = 0
         selectedOption = null
@@ -557,9 +557,9 @@ fun QuizArenaScreen(
                         Text(tr("Tryby Quiz Arena", "Quiz Arena Modes"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = lc.textPrimary)
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             ArenaModeCard(
-                                title = QuizMode.VISUAL_3D.title(lang),
-                                subtitle = if (uniqueArtTotal >= 4) tr("Rozpoznaj po obrazku", "Identify by art") else tr("Sceny 3D", "3D scenes"),
-                                badge = if (uniqueArtTotal >= 4) "$uniqueArtTotal 1:1" else "3D",
+                                title = if (uniqueArtTotal >= 4) QuizMode.VISUAL_3D.title(lang) else tr("Zagadka z metafory", "Visual Metaphor"),
+                                subtitle = if (uniqueArtTotal >= 4) tr("Rozpoznaj po obrazku", "Identify by art") else tr("Zgadnij po metaforze", "Guess by metaphor"),
+                                badge = if (uniqueArtTotal >= 4) "$uniqueArtTotal 1:1" else "META",
                                 record = tr("Rekord: ", "Best: ") + "${settings.bestScoreFor(QuizMode.VISUAL_3D.key)}/10",
                                 icon = Icons.Default.Palette,
                                 accent = BrandPurple,

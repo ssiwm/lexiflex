@@ -56,6 +56,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
@@ -87,9 +88,8 @@ private object ArtworkBitmapCache {
 
     private val cache = object : LruCache<String, ImageBitmap>(maxKb) {
         override fun sizeOf(key: String, value: ImageBitmap): Int {
-            // RGB_565 uses 2 bytes per pixel; conservative upper bound
-            val bytes = value.width.toLong() * value.height.toLong() * 2L
-            return (bytes / 1024L).toInt().coerceAtLeast(1)
+            val kb = value.asAndroidBitmap().allocationByteCount / 1024
+            return kb.coerceAtLeast(1)
         }
     }
 

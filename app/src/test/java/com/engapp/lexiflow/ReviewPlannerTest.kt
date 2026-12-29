@@ -230,4 +230,21 @@ class ReviewPlannerTest {
         assertEquals(1, requeuedAlpha.srsLapses)
         assertEquals(0, requeuedAlpha.srsIntervalDays)
     }
+
+    @Test
+    fun r9_band1CoreInterleavesBAndCLevelsInAllMode() {
+        val mixed = listOf(
+            entry(1, "b1word", state = KnowledgeState.UNSEEN, rank = 1).copy(cefrLevel = "B1"),
+            entry(2, "c1word", state = KnowledgeState.UNSEEN, rank = 1).copy(cefrLevel = "C1"),
+            entry(3, "b2word", state = KnowledgeState.UNSEEN, rank = 2).copy(cefrLevel = "B2"),
+            entry(4, "c2word", state = KnowledgeState.UNSEEN, rank = 2).copy(cefrLevel = "C2")
+        )
+        val queue = ReviewPlanner.buildReviewQueue(
+            deckType = ReviewDeckType.BAND_1_CORE,
+            allEntries = mixed,
+            sessionLimit = 4,
+            nowMillis = now
+        )
+        assertEquals(listOf("b1word", "c1word", "b2word", "c2word"), queue.map { it.term })
+    }
 }

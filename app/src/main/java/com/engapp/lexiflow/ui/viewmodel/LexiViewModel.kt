@@ -48,6 +48,8 @@ import com.engapp.lexiflow.data.local.encodeStrings
 import com.engapp.lexiflow.ui.feedback.FeedbackEngine
 import com.engapp.lexiflow.ui.i18n.AppLang
 import java.time.LocalDate
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -56,10 +58,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlin.coroutines.coroutineContext
+
+private val sharedVmGson = com.google.gson.Gson()
 
 data class LookupUiState(
     val isLoading: Boolean = false,
@@ -221,14 +226,16 @@ class LexiViewModel(
         activeLevelBand
     ) { entries, band ->
         entries.filter { band.matchesEntry(it) }.ifEmpty { entries }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    }.flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val activeTracksWithProgress: StateFlow<List<TrackWithProgress>> = combine(
         tracksWithProgress,
         activeLevelBand
     ) { tracks, band ->
         tracks.filter { band.matchesTrack(it.track) }.ifEmpty { tracks }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    }.flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val writingHistory: StateFlow<List<WritingSubmissionEntity>> = repository.writingHistoryFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -711,7 +718,7 @@ class LexiViewModel(
                     existing[modeKey] = score
                 }
                 current.copy(
-                    quizBestScoresJson = com.google.gson.Gson().toJson(existing),
+                    quizBestScoresJson = sharedVmGson.toJson(existing),
                     totalQuizzesCompleted = current.totalQuizzesCompleted + 1
                 )
             }
@@ -859,23 +866,33 @@ class LexiViewModel(
         if (_audioWarmupState.value.isRunning) return
         _audioWarmupState.value = AudioWarmupState(isRunning = true, total = limit)
         viewModelScope.launch {
-            val cached = repository.preCacheUkAudioBatch(britishAudioPlayer, limit) { c, t, term ->
+            try {
+                val cached = repository.preCacheUkAudioBatch(britishAudioPlayer, limit) { c, t, term ->
+                    _audioWarmupState.value = AudioWarmupState(
+                        isRunning = true,
+                        cached = c,
+                        total = t,
+                        message = lang().pick("Buforowanie: $term", "Caching: $term")
+                    )
+                }
                 _audioWarmupState.value = AudioWarmupState(
-                    isRunning = true,
-                    cached = c,
-                    total = t,
-                    message = lang().pick("Buforowanie: $term", "Caching: $term")
+                    isRunning = false,
+                    cached = cached,
+                    total = limit,
+                    message = lang().pick(
+                        "Zapisano offline $cached brytyjskich nagrań MP3.",
+                        "Cached $cached native British MP3 recordings offline."
+                    )
+                )
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                _audioWarmupState.value = AudioWarmupState(
+                    isRunning = false,
+                    total = limit,
+                    message = t.message ?: lang().pick("Błąd buforowania audio.", "Audio caching failed.")
                 )
             }
-            _audioWarmupState.value = AudioWarmupState(
-                isRunning = false,
-                cached = cached,
-                total = limit,
-                message = lang().pick(
-                    "Zapisano offline $cached brytyjskich nagrań MP3.",
-                    "Cached $cached native British MP3 recordings offline."
-                )
-            )
         }
     }
 
@@ -889,9 +906,10 @@ class LexiViewModel(
             clearActiveSrsCache()
             repository.setActiveLevelBand(band)
             if (!commuteState.value.isPlaying || commuteState.value.isPaused) {
-                val trackId = commuteState.value.config.selectedTrackId
-                    ?.takeIf { tid -> tracksWithProgress.value.any { it.track.id == tid && band.matchesTrack(it.track) } }
-                commuteManager.loadPlaylist(commuteState.value.config.playlistMode, trackId)
+                commuteManager.loadPlaylist(
+                    commuteState.value.config.playlistMode,
+                    commuteState.value.config.selectedTrackId
+                )
             }
         }
     }
@@ -911,7 +929,13 @@ class LexiViewModel(
 
     fun bulkImportToTrack(trackId: String, rawText: String, autoFetch: Boolean, onDone: (Int) -> Unit) {
         viewModelScope.launch {
-            val count = repository.bulkImportToTrack(trackId, rawText, autoFetch)
+            val count = try {
+                repository.bulkImportToTrack(trackId, rawText, autoFetch)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                0
+            }
             onDone(count)
         }
     }
@@ -924,8 +948,16 @@ class LexiViewModel(
         }
         _writingState.value = WritingUiState(isAnalyzing = true)
         viewModelScope.launch {
-            val evaluation = repository.evaluateAndSaveWriting(targetWord, userSentence)
-            _writingState.value = WritingUiState(latestEvaluation = evaluation)
+            try {
+                val evaluation = repository.evaluateAndSaveWriting(targetWord, userSentence)
+                _writingState.value = WritingUiState(latestEvaluation = evaluation)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                _writingState.value = WritingUiState(
+                    error = t.message ?: lang().pick("Nie udało się przeanalizować zdania.", "Could not evaluate sentence.")
+                )
+            }
         }
     }
 
@@ -1067,9 +1099,10 @@ class LexiViewModel(
             if (newBand != prevBand) {
                 clearActiveSrsCache()
                 if (!commuteState.value.isPlaying || commuteState.value.isPaused) {
-                    val trackId = commuteState.value.config.selectedTrackId
-                        ?.takeIf { tid -> tracksWithProgress.value.any { it.track.id == tid && newBand.matchesTrack(it.track) } }
-                    commuteManager.loadPlaylist(commuteState.value.config.playlistMode, trackId)
+                    commuteManager.loadPlaylist(
+                        commuteState.value.config.playlistMode,
+                        commuteState.value.config.selectedTrackId
+                    )
                 }
             }
         }
@@ -1118,9 +1151,15 @@ class LexiViewModel(
 
     fun exportBackup(onReady: (String) -> Unit) {
         viewModelScope.launch {
-            val result = repository.exportBackupV4()
-            reportBackupExported(result, viaShare = false)
-            onReady(result.json)
+            try {
+                val result = repository.exportBackupV4()
+                reportBackupExported(result, viaShare = false)
+                onReady(result.json)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                reportBackupError(t.message ?: lang().pick("Błąd eksportu kopii zapasowej.", "Backup export failed."))
+            }
         }
     }
 
@@ -1264,62 +1303,73 @@ class LexiViewModel(
 
         roleplayJob?.cancel()
         roleplayJob = viewModelScope.launch {
-            val result = repository.runRoleplayTurn(
-                scenario = scenario,
-                missionWords = s.missionWords,
-                alreadyUsedTerms = s.usedTerms,
-                history = s.messages,
-                userMessage = text,
-                turnNumber = nextTurn,
-                maxTurns = s.maxTurns
-            )
-            if (token != roleplaySessionToken || _roleplayState.value.isCompleted) return@launch
-            val updatedUsed = s.usedTerms + result.newlyUsedTargets
-            val updatedMessages = historyWithUser.map { m ->
-                if (m.id == userMsgId) m.copy(
-                    microFeedbackPl = result.microFeedbackPl,
-                    c2Upgrade = result.c2RewriteSuggestion,
-                    usedTargets = result.newlyUsedTargets,
-                    turnScore = result.turnScore
-                ) else m
-            } + RoleplayMessage(
-                id = "p_$nextTurn",
-                fromUser = false,
-                text = result.partnerReplyEn
-            )
+            try {
+                val result = repository.runRoleplayTurn(
+                    scenario = scenario,
+                    missionWords = s.missionWords,
+                    alreadyUsedTerms = s.usedTerms,
+                    history = s.messages,
+                    userMessage = text,
+                    turnNumber = nextTurn,
+                    maxTurns = s.maxTurns
+                )
+                if (token != roleplaySessionToken || _roleplayState.value.isCompleted) return@launch
+                val updatedUsed = s.usedTerms + result.newlyUsedTargets
+                val updatedMessages = historyWithUser.map { m ->
+                    if (m.id == userMsgId) m.copy(
+                        microFeedbackPl = result.microFeedbackPl,
+                        c2Upgrade = result.c2RewriteSuggestion,
+                        usedTargets = result.newlyUsedTargets,
+                        turnScore = result.turnScore
+                    ) else m
+                } + RoleplayMessage(
+                    id = "p_$nextTurn",
+                    fromUser = false,
+                    text = result.partnerReplyEn
+                )
 
-            val userScores = updatedMessages.filter { it.fromUser && it.turnScore > 0 }.map { it.turnScore }
-            val avg = if (userScores.isNotEmpty()) userScores.average() else 0.0
-            val finished = nextTurn >= s.maxTurns
+                val userScores = updatedMessages.filter { it.fromUser && it.turnScore > 0 }.map { it.turnScore }
+                val avg = if (userScores.isNotEmpty()) userScores.average() else 0.0
+                val finished = nextTurn >= s.maxTurns
 
-            _roleplayState.value = _roleplayState.value.copy(
-                usedTerms = updatedUsed,
-                messages = updatedMessages,
-                turnNumber = nextTurn,
-                isSending = false,
-                isCompleted = finished,
-                averageScore = avg,
-                providerUsed = result.providerUsed,
-                sessionSummaryPl = if (finished) {
-                    result.sessionSummaryPl.ifBlank {
-                        settings.value.resolvedLang().pick(
-                            "Ukończono scenę „${scenario.title}”! Wykorzystano ${updatedUsed.size}/${s.missionWords.size} słów z misji.",
-                            "Completed “${scenario.title}”! Used ${updatedUsed.size}/${s.missionWords.size} mission words."
-                        )
-                    }
-                } else ""
-            )
+                _roleplayState.value = _roleplayState.value.copy(
+                    usedTerms = updatedUsed,
+                    messages = updatedMessages,
+                    turnNumber = nextTurn,
+                    isSending = false,
+                    isCompleted = finished,
+                    averageScore = avg,
+                    providerUsed = result.providerUsed,
+                    sessionSummaryPl = if (finished) {
+                        result.sessionSummaryPl.ifBlank {
+                            settings.value.resolvedLang().pick(
+                                "Ukończono scenę „${scenario.title}”! Wykorzystano ${updatedUsed.size}/${s.missionWords.size} słów z misji.",
+                                "Completed “${scenario.title}”! Used ${updatedUsed.size}/${s.missionWords.size} mission words."
+                            )
+                        }
+                    } else ""
+                )
 
-            if (finished) {
-                val finalSummary = _roleplayState.value.sessionSummaryPl
-                repository.awardQuizPoints(35 + updatedUsed.size * 10)
-                persistRoleplayHistory(_roleplayState.value, scenario, finalSummary, avg, nextTurn)
-                feedbackEngine.levelUp()
-            } else {
-                feedbackEngine.click()
-            }
-            if (_roleplayState.value.autoSpeakPartner) {
-                speak(result.partnerReplyEn, "UK")
+                if (finished) {
+                    val finalSummary = _roleplayState.value.sessionSummaryPl
+                    repository.awardQuizPoints(35 + updatedUsed.size * 10)
+                    persistRoleplayHistory(_roleplayState.value, scenario, finalSummary, avg, nextTurn)
+                    feedbackEngine.levelUp()
+                } else {
+                    feedbackEngine.click()
+                }
+                if (_roleplayState.value.autoSpeakPartner) {
+                    speak(result.partnerReplyEn, "UK")
+                }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                if (token == roleplaySessionToken) {
+                    _roleplayState.value = _roleplayState.value.copy(
+                        isSending = false,
+                        error = t.message ?: lang().pick("Nie udało się przetworzyć odpowiedzi.", "Failed to process reply.")
+                    )
+                }
             }
         }
     }
@@ -1505,7 +1555,13 @@ class LexiViewModel(
 
     fun importCsvText(rawText: String, onDone: (CsvImportSummary) -> Unit) {
         viewModelScope.launch {
-            val summary = repository.importCsvText(rawText)
+            val summary = try {
+                repository.importCsvText(rawText)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                CsvImportSummary(inserted = 0, skippedExisting = 0, skippedInvalid = 0)
+            }
             onDone(summary)
         }
     }

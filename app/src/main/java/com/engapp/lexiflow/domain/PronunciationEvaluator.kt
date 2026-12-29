@@ -505,6 +505,7 @@ object PronunciationEvaluator {
         raw.replace('’', '\'')
             .replace('‘', '\'')
             .replace('-', ' ')
+            .replace('/', ' ')
             .replace('—', ' ')
             .replace('–', ' ')
             .split(Regex("\\s+"))

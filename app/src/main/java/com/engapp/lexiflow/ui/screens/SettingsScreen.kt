@@ -147,8 +147,10 @@ fun SettingsScreen(
     val backupFeedback by viewModel.backupFeedback.collectAsStateWithLifecycle()
     val ukVoices by viewModel.availableUkVoices.collectAsStateWithLifecycle()
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val audioWarmup by viewModel.audioWarmupState.collectAsStateWithLifecycle()
     val uniqueArtCount = remember(allEntries) { allEntries.count { it.hasUniqueArt() } }
+    val activeUniqueArtCount = remember(activeEntries) { activeEntries.count { it.hasUniqueArt() } }
     val lang = LocalAppLang.current
 
     var draft by remember { mutableStateOf(persisted) }
@@ -595,11 +597,17 @@ fun SettingsScreen(
                             fontWeight = FontWeight.Bold,
                             color = LexiTheme.colors.accentViolet
                         )
+                        val previewSentence = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) {
+                            "She is a reliable colleague who always meets her deadlines."
+                        } else {
+                            "Smartphones have become ubiquitous in modern classrooms."
+                        }
+                        val previewTerm = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "reliable" else "ubiquitous"
                         ExampleSentenceBox(
-                            sentence = "Smartphones have become ubiquitous in modern classrooms.",
-                            targetTerm = "ubiquitous",
+                            sentence = previewSentence,
+                            targetTerm = previewTerm,
                             contextLabel = tr("Podgląd na żywo", "Live preview"),
-                            onSpeak = { viewModel.speak("Smartphones have become ubiquitous in modern classrooms.", "UK") }
+                            onSpeak = { viewModel.speak(previewSentence, "UK") }
                         )
                     }
                 }
@@ -1195,7 +1203,14 @@ fun SettingsScreen(
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(Icons.Default.Palette, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        Text(tr("Studio grafik 3D ($uniqueArtCount / ${allEntries.size})", "3D Art Studio ($uniqueArtCount / ${allEntries.size})"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(
+                            tr(
+                                "Studio grafik 3D ($activeUniqueArtCount / ${activeEntries.size})",
+                                "3D Art Studio ($activeUniqueArtCount / ${activeEntries.size})"
+                            ),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -1690,10 +1705,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.41.0"
+                    val verName = pkgInfo?.versionName ?: "1.44.0"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 43L
+                    } ?: 44L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

@@ -65,7 +65,7 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
     }
 
     // 3. Stem & irregular-verb matching for single words & conjugated verbs / separable phrasals
-    val words = core.split(" ").filter { it.length >= 2 }
+    val words = core.split(" ").filter { it.length >= 2 || it.equals("a", ignoreCase = true) }
     if (words.isEmpty()) return emptyList()
 
     val ranges = mutableListOf<IntRange>()
@@ -96,11 +96,16 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
         val first = words.first()
         val firstLow = first.lowercase()
         val contentTokens = words.drop(1).filter { it.length >= 2 && it.lowercase() !in highlightStopwords }
-        val stopTokens = words.drop(1).filter { it.length >= 2 && it.lowercase() in highlightStopwords }
+        val stopTokens = words.drop(1).filter { (it.length >= 2 || it.equals("a", ignoreCase = true)) && it.lowercase() in highlightStopwords }
 
         // Build proper English verb inflections (never blind dropLast(1)+wildcard like "call"->"calmly" or "in"->"into")
         val verbRegex = if (firstLow in nonInflectingHeads) {
             Regex("(?<![\\p{L}\\p{N}])${Regex.escape(firstLow)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+        } else if (firstLow == "be") {
+            Regex(
+                "(?<![\\p{L}\\p{N}])(?:be|am|is|are|was|were|been|being|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|i['’]m|you['’]re|we['’]re|they['’]re|he['’]s|she['’]s|it['’]s)(?![\\p{L}\\p{N}])",
+                RegexOption.IGNORE_CASE
+            )
         } else {
             val alts = linkedSetOf<String>()
             val irregForms = com.engapp.lexiflow.domain.ArticleAnalyzer.irregularVerbForms[firstLow]
@@ -130,7 +135,12 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
         } else {
             val contentHits = contentTokens.flatMap { token ->
                 val tokLow = token.lowercase()
+                val irreg = com.engapp.lexiflow.domain.ArticleAnalyzer.irregularVerbForms[tokLow]
                 val pat = when {
+                    irreg != null -> {
+                        val all = (listOf(tokLow) + irreg).distinct().joinToString("|") { Regex.escape(it) }
+                        "(?<![\\p{L}\\p{N}])(?:$all)(?![\\p{L}\\p{N}])"
+                    }
                     tokLow.endsWith("y") && tokLow.length >= 4 -> "(?<![\\p{L}\\p{N}])${Regex.escape(tokLow.dropLast(1))}(?:y|ies|ied)(?![\\p{L}\\p{N}])"
                     tokLow.endsWith("s") && tokLow.length >= 4 -> "(?<![\\p{L}\\p{N}])${Regex.escape(tokLow.dropLast(1))}(?:s|es)?(?![\\p{L}\\p{N}])"
                     else -> "(?<![\\p{L}\\p{N}])${Regex.escape(token)}(?:s|es|ed|ing)?(?![\\p{L}\\p{N}])"
@@ -156,7 +166,12 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
             val matchedContent = mutableListOf<IntRange>()
             contentTokens.forEach { token ->
                 val tokLow = token.lowercase()
+                val irreg = com.engapp.lexiflow.domain.ArticleAnalyzer.irregularVerbForms[tokLow]
                 val pat = when {
+                    irreg != null -> {
+                        val all = (listOf(tokLow) + irreg).distinct().joinToString("|") { Regex.escape(it) }
+                        "(?<![\\p{L}\\p{N}])(?:$all)(?![\\p{L}\\p{N}])"
+                    }
                     tokLow.endsWith("y") && tokLow.length >= 4 -> "(?<![\\p{L}\\p{N}])${Regex.escape(tokLow.dropLast(1))}(?:y|ies|ied)(?![\\p{L}\\p{N}])"
                     tokLow.endsWith("s") && tokLow.length >= 4 -> "(?<![\\p{L}\\p{N}])${Regex.escape(tokLow.dropLast(1))}(?:s|es)?(?![\\p{L}\\p{N}])"
                     else -> "(?<![\\p{L}\\p{N}])${Regex.escape(token)}(?:s|es|ed|ing)?(?![\\p{L}\\p{N}])"

@@ -109,20 +109,79 @@ class SeedImporter(
             dao.upsertTracks(trackEntities)
 
             // Batch-load all existing entries ONCE to eliminate N+1 term lookups
-            val existingMap = dao.getAllEntriesOnce()
+            val builtInTrackIds = allTracks.map { it.id }.toSet()
+            val existingList = dao.getAllEntriesOnce()
+            val existingMap = existingList
                 .associateBy { it.term.trim().lowercase() }
+                .toMutableMap()
 
             val toInsert = mutableListOf<VocabEntryEntity>()
             val toUpdate = mutableListOf<VocabEntryEntity>()
+            val migratedProgressByTarget = mutableMapOf<String, VocabEntryEntity>()
             val now = System.currentTimeMillis()
+
+            // Prune obsolete built-in entries removed/renamed in newer seed versions
+            val obsoleteBuiltIns = existingList.filter {
+                !it.isCustom && it.term.trim().lowercase() !in seenSeedTerms
+            }
+            for (old in obsoleteBuiltIns) {
+                val oldKey = old.term.trim().lowercase()
+                val hasUserState = old.knowledgeState != KnowledgeState.UNSEEN ||
+                    old.isFavorite ||
+                    old.userNote.isNotBlank() ||
+                    old.customImagePath.isNotBlank() ||
+                    old.srsRepetitions > 0 ||
+                    old.srsLapses > 0
+                if (!hasUserState) {
+                    dao.deleteCrossRefsForWord(old.id)
+                    dao.deleteEntry(old.id)
+                    existingMap.remove(oldKey)
+                } else {
+                    val replacementKey = RETIRED_TERM_MIGRATIONS[oldKey]
+                    if (replacementKey != null && replacementKey in seenSeedTerms) {
+                        migratedProgressByTarget[replacementKey] = old
+                        dao.deleteCrossRefsForWord(old.id)
+                        dao.deleteEntry(old.id)
+                        existingMap.remove(oldKey)
+                    } else {
+                        val promoted = old.copy(isCustom = true)
+                        toUpdate.add(promoted)
+                        existingMap[oldKey] = promoted
+                    }
+                }
+            }
+
+            fun mergeUserExamples(
+                seedExamples: List<ExampleSentence>,
+                oldEntity: VocabEntryEntity
+            ): List<ExampleSentence> {
+                val userExamples = oldEntity.examples().filter { ex ->
+                    ex.contextLabel in USER_EXAMPLE_LABELS ||
+                        ex.contextLabel.startsWith("AI", ignoreCase = true)
+                }
+                return if (userExamples.isEmpty()) {
+                    seedExamples
+                } else {
+                    (seedExamples + userExamples).distinctBy { it.sentence.trim().lowercase() }
+                }
+            }
 
             for ((index, entry) in allSeedEntries.withIndex()) {
                 val cleanTerm = entry.term.trim()
                 val key = cleanTerm.lowercase()
                 val existing = existingMap[key]
+                val migrated = migratedProgressByTarget[key]
                 val effectiveRank = if (entry.frequencyRank in 1..9000) entry.frequencyRank else index + 1
+                val seedCollocsJson = encodeStrings(entry.collocations)
+                val seedExamplesJson = encodeExamples(entry.examples)
+                val seedSynonymsJson = encodeStrings(entry.synonyms)
 
                 if (existing == null) {
+                    val newExamplesJson = if (migrated != null) {
+                        encodeExamples(mergeUserExamples(entry.examples, migrated))
+                    } else {
+                        seedExamplesJson
+                    }
                     toInsert.add(
                         VocabEntryEntity(
                             term = cleanTerm,
@@ -135,11 +194,20 @@ class SeedImporter(
                             definitionEn = entry.definitionEn,
                             translationPl = entry.translationPl,
                             nuanceNote = entry.nuanceNote,
-                            collocationsJson = encodeStrings(entry.collocations),
-                            examplesJson = encodeExamples(entry.examples),
-                            synonymsJson = encodeStrings(entry.synonyms),
+                            collocationsJson = seedCollocsJson,
+                            examplesJson = newExamplesJson,
+                            synonymsJson = seedSynonymsJson,
                             etymology = entry.etymology,
-                            knowledgeState = KnowledgeState.UNSEEN,
+                            knowledgeState = migrated?.knowledgeState ?: KnowledgeState.UNSEEN,
+                            srsEaseFactor = migrated?.srsEaseFactor ?: 2.5,
+                            srsIntervalDays = migrated?.srsIntervalDays ?: 0,
+                            srsRepetitions = migrated?.srsRepetitions ?: 0,
+                            srsNextReviewAt = migrated?.srsNextReviewAt ?: 0L,
+                            srsLapses = migrated?.srsLapses ?: 0,
+                            isFavorite = migrated?.isFavorite ?: false,
+                            userNote = migrated?.userNote.orEmpty(),
+                            customImagePath = migrated?.customImagePath.orEmpty(),
+                            audioUkUrl = migrated?.audioUkUrl.orEmpty(),
                             visualScene = entry.visualScene.ifBlank { "prism" },
                             visualMetaphor = entry.visualMetaphor,
                             artAssetKey = entry.artAssetKey,
@@ -152,59 +220,103 @@ class SeedImporter(
                         )
                     )
                 } else if (!existing.isCustom) {
-                    // Preserve user progress/SRS/customImagePath/audioUkUrl while upgrading catalog content
-                    val mergedExamples = (entry.examples + existing.examples())
-                        .distinctBy { it.sentence.trim().lowercase() }
-                    val mergedCollocs = (entry.collocations + existing.collocations())
-                        .distinctBy { it.trim().lowercase() }
-                    toUpdate.add(
-                        existing.copy(
-                            phoneticUk = entry.phoneticUk.ifBlank { existing.phoneticUk },
-                            phoneticUs = entry.phoneticUs.ifBlank { existing.phoneticUs },
-                            partOfSpeech = entry.partOfSpeech.ifBlank { existing.partOfSpeech },
-                            entryType = entry.entryType.ifBlank { existing.entryType },
-                            cefrLevel = entry.cefrLevel.ifBlank { existing.cefrLevel },
-                            registerTag = entry.registerTag.ifBlank { existing.registerTag },
-                            definitionEn = entry.definitionEn.ifBlank { existing.definitionEn },
-                            translationPl = entry.translationPl.ifBlank { existing.translationPl },
-                            nuanceNote = entry.nuanceNote.ifBlank { existing.nuanceNote },
-                            collocationsJson = encodeStrings(mergedCollocs),
-                            examplesJson = encodeExamples(mergedExamples),
-                            synonymsJson = encodeStrings(
-                                (entry.synonyms + existing.synonyms()).distinctBy { it.trim().lowercase() }
-                            ),
-                            etymology = entry.etymology.ifBlank { existing.etymology },
-                            visualScene = entry.visualScene.ifBlank { existing.visualScene },
-                            visualMetaphor = entry.visualMetaphor.ifBlank { existing.visualMetaphor },
-                            artAssetKey = entry.artAssetKey.ifBlank { existing.artAssetKey },
-                            frequencyRank = effectiveRank,
-                            wordFamily = entry.wordFamily.ifBlank { existing.wordFamily },
-                            polishTrap = entry.polishTrap.ifBlank { existing.polishTrap },
-                            imagePrompt = entry.imagePrompt.ifBlank { existing.imagePrompt }
-                        )
+                    // Preserve user progress/SRS/customImagePath/audioUkUrl/user examples while cleanly updating seed content
+                    val updatedExamplesJson = if (existing.examplesJson == seedExamplesJson && migrated == null) {
+                        seedExamplesJson
+                    } else {
+                        val mergedWithExisting = if (existing.examplesJson != seedExamplesJson) {
+                            mergeUserExamples(entry.examples, existing)
+                        } else {
+                            entry.examples
+                        }
+                        val mergedAll = if (migrated != null) {
+                            val migratedUser = migrated.examples().filter { ex ->
+                                ex.contextLabel in USER_EXAMPLE_LABELS ||
+                                    ex.contextLabel.startsWith("AI", ignoreCase = true)
+                            }
+                            if (migratedUser.isEmpty()) mergedWithExisting
+                            else (mergedWithExisting + migratedUser).distinctBy { it.sentence.trim().lowercase() }
+                        } else {
+                            mergedWithExisting
+                        }
+                        val encoded = encodeExamples(mergedAll)
+                        if (encoded == existing.examplesJson) existing.examplesJson else encoded
+                    }
+                    val useMigratedProgress = migrated != null && existing.knowledgeState == KnowledgeState.UNSEEN
+                    val updated = existing.copy(
+                        phoneticUk = entry.phoneticUk.ifBlank { existing.phoneticUk },
+                        phoneticUs = entry.phoneticUs.ifBlank { existing.phoneticUs },
+                        partOfSpeech = entry.partOfSpeech.ifBlank { existing.partOfSpeech },
+                        entryType = entry.entryType.ifBlank { existing.entryType },
+                        cefrLevel = entry.cefrLevel.ifBlank { existing.cefrLevel },
+                        registerTag = entry.registerTag.ifBlank { existing.registerTag },
+                        definitionEn = entry.definitionEn.ifBlank { existing.definitionEn },
+                        translationPl = entry.translationPl.ifBlank { existing.translationPl },
+                        nuanceNote = entry.nuanceNote.ifBlank { existing.nuanceNote },
+                        collocationsJson = seedCollocsJson,
+                        examplesJson = updatedExamplesJson,
+                        synonymsJson = seedSynonymsJson,
+                        etymology = entry.etymology.ifBlank { existing.etymology },
+                        visualScene = entry.visualScene.ifBlank { existing.visualScene },
+                        visualMetaphor = entry.visualMetaphor.ifBlank { existing.visualMetaphor },
+                        artAssetKey = entry.artAssetKey.ifBlank { existing.artAssetKey },
+                        frequencyRank = effectiveRank,
+                        wordFamily = entry.wordFamily.ifBlank { existing.wordFamily },
+                        polishTrap = entry.polishTrap.ifBlank { existing.polishTrap },
+                        imagePrompt = entry.imagePrompt.ifBlank { existing.imagePrompt },
+                        knowledgeState = if (useMigratedProgress) migrated!!.knowledgeState else existing.knowledgeState,
+                        srsEaseFactor = if (useMigratedProgress) migrated!!.srsEaseFactor else existing.srsEaseFactor,
+                        srsIntervalDays = if (useMigratedProgress) migrated!!.srsIntervalDays else existing.srsIntervalDays,
+                        srsRepetitions = if (useMigratedProgress) migrated!!.srsRepetitions else existing.srsRepetitions,
+                        srsNextReviewAt = if (useMigratedProgress) migrated!!.srsNextReviewAt else existing.srsNextReviewAt,
+                        srsLapses = if (useMigratedProgress) migrated!!.srsLapses else existing.srsLapses,
+                        isFavorite = existing.isFavorite || (migrated?.isFavorite == true),
+                        userNote = existing.userNote.ifBlank { migrated?.userNote.orEmpty() },
+                        customImagePath = existing.customImagePath.ifBlank { migrated?.customImagePath.orEmpty() },
+                        audioUkUrl = existing.audioUkUrl.ifBlank { migrated?.audioUkUrl.orEmpty() }
                     )
+                    if (updated != existing) {
+                        toUpdate.add(updated)
+                        existingMap[key] = updated
+                    }
                 }
             }
 
+            val idByLowerTerm = existingMap.mapValues { it.value.id }.toMutableMap()
             if (toInsert.isNotEmpty()) {
-                dao.insertEntriesIgnore(toInsert)
+                val insertedIds = dao.insertEntriesIgnore(toInsert)
+                toInsert.zip(insertedIds).forEach { (ent, id) ->
+                    val k = ent.term.trim().lowercase()
+                    if (id > 0L) {
+                        idByLowerTerm[k] = id
+                    } else if (k !in idByLowerTerm) {
+                        dao.getEntryByTerm(ent.term)?.id?.let { idByLowerTerm[k] = it }
+                    }
+                }
             }
             if (toUpdate.isNotEmpty()) {
                 dao.updateEntries(toUpdate)
             }
 
-            val idByLowerTerm = dao.getAllEntriesOnce()
-                .associate { it.term.trim().lowercase() to it.id }
-
-            val crossRefs = mutableListOf<TrackWordCrossRef>()
+            val existingRefs = dao.getAllCrossRefsOnce().toSet()
+            val desiredBuiltInRefs = linkedSetOf<TrackWordCrossRef>()
+            val builtInWordIds = mutableSetOf<Long>()
             for (entry in allSeedEntries) {
                 val wordId = idByLowerTerm[entry.term.trim().lowercase()] ?: continue
+                builtInWordIds.add(wordId)
                 entry.trackIds.forEach { tid ->
-                    crossRefs.add(TrackWordCrossRef(trackId = tid, wordId = wordId))
+                    desiredBuiltInRefs.add(TrackWordCrossRef(trackId = tid, wordId = wordId))
                 }
             }
-            if (crossRefs.isNotEmpty()) {
-                dao.insertCrossRefs(crossRefs)
+            val refsToInsert = desiredBuiltInRefs.filter { it !in existingRefs }
+            if (refsToInsert.isNotEmpty()) {
+                dao.insertCrossRefs(refsToInsert)
+            }
+            val staleBuiltInRefs = existingRefs.filter {
+                it.trackId in builtInTrackIds && it.wordId in builtInWordIds && it !in desiredBuiltInRefs
+            }
+            for (ref in staleBuiltInRefs) {
+                dao.deleteCrossRef(ref.trackId, ref.wordId)
             }
         }
 
@@ -212,7 +324,12 @@ class SeedImporter(
     }
 
     companion object {
-        const val SEED_VERSION = 16
+        const val SEED_VERSION = 17
+        private val USER_EXAMPLE_LABELS = setOf("Article", "AI Context", "Custom")
+        private val RETIRED_TERM_MIGRATIONS = mapOf(
+            "take it for granted" to "take something for granted",
+            "put oneself in someone's shoes" to "put yourself in someone's shoes"
+        )
         const val MIN_EXPECTED_ENTRIES = 1980
         val SEED_FILES = listOf("seed_c1_c2.json", "seed_b1_b2.json")
         private const val KEY_SEED_VERSION = "seed_catalog_version"

@@ -86,6 +86,7 @@ fun WritingLabScreen(
     onOpenSettings: () -> Unit,
     onOpenRoleplay: () -> Unit = {}
 ) {
+    val catalogEntries by viewModel.allEntries.collectAsStateWithLifecycle()
     val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val toLearnEntriesRaw by viewModel.toLearnEntries.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
@@ -102,23 +103,38 @@ fun WritingLabScreen(
     var showHints by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var userInput by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var submissionToDelete by remember { mutableStateOf<WritingSubmissionEntity?>(null) }
-    var targetWord by remember(selectedWordId, allEntries) {
-        mutableStateOf(selectedWordId?.let { id -> allEntries.firstOrNull { it.id == id } })
+    var targetWord by remember(selectedWordId, allEntries, catalogEntries, preselectedWordId, appliedPreselectId) {
+        val id = selectedWordId
+        val resolved = if (id == null) null
+        else if (id == preselectedWordId && appliedPreselectId == preselectedWordId) {
+            catalogEntries.firstOrNull { it.id == id }
+        } else {
+            allEntries.firstOrNull { it.id == id }
+        }
+        mutableStateOf(resolved)
     }
 
-    LaunchedEffect(preselectedWordId, allEntries.isNotEmpty(), toLearnEntries.isNotEmpty()) {
-        if (allEntries.isEmpty()) return@LaunchedEffect
+    LaunchedEffect(preselectedWordId, activeBand, allEntries, catalogEntries, toLearnEntries, freeMode) {
+        if (allEntries.isEmpty() && catalogEntries.isEmpty()) return@LaunchedEffect
         if (preselectedWordId != null && appliedPreselectId != preselectedWordId) {
-            val found = allEntries.firstOrNull { it.id == preselectedWordId }
+            val found = catalogEntries.firstOrNull { it.id == preselectedWordId }
+                ?: allEntries.firstOrNull { it.id == preselectedWordId }
             if (found != null) {
                 selectedWordId = found.id
                 targetWord = found
                 freeMode = false
                 appliedPreselectId = preselectedWordId
                 viewModel.clearWritingResult()
+                return@LaunchedEffect
             }
-        } else if (selectedWordId == null) {
-            val fallback = toLearnEntries.firstOrNull() ?: allEntries.random()
+        }
+        val currentMatches = if (selectedWordId != null && selectedWordId == preselectedWordId && appliedPreselectId == preselectedWordId) {
+            catalogEntries.firstOrNull { it.id == selectedWordId }
+        } else {
+            selectedWordId?.let { id -> allEntries.firstOrNull { it.id == id } }
+        }
+        if (!freeMode && currentMatches == null && allEntries.isNotEmpty()) {
+            val fallback = toLearnEntries.firstOrNull() ?: allEntries.first()
             selectedWordId = fallback.id
             targetWord = fallback
         }

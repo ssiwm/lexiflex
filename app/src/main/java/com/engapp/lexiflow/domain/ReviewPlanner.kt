@@ -279,9 +279,9 @@ object ReviewPlanner {
             }
             ReviewDeckType.BAND_1_CORE -> {
                 val band1 = pool.filter { it.frequencyRank in 1..100 }
-                val tierOrder = compareBy<VocabEntryEntity> {
-                    if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
-                }.thenBy { it.frequencyRank }.thenBy { it.id }
+                val tierOrder = compareBy<VocabEntryEntity> { it.frequencyRank }
+                    .thenBy { if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1 }
+                    .thenBy { it.id }
                 val bDue = band1
                     .filter { it.knowledgeState == KnowledgeState.TO_LEARN && it.srsNextReviewAt <= nowMillis }
                     .sortedBy { it.srsNextReviewAt }

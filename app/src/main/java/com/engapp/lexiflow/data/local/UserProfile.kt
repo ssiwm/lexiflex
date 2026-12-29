@@ -103,8 +103,33 @@ data class LearningGoalOption(
     val titleEn: String = title,
     val subtitleEn: String = subtitlePl
 ) {
-    fun title(lang: AppLang): String = lang.pick(title, titleEn)
-    fun subtitle(lang: AppLang): String = lang.pick(subtitlePl, subtitleEn)
+    fun title(lang: AppLang, band: LevelBand = LevelBand.C1_C2): String =
+        if (key == "EXAMS_CPE") {
+            when (band) {
+                LevelBand.B1_B2 -> lang.pick("Egzamin B2 First (FCE)", "B2 First (FCE) Exam")
+                LevelBand.ALL -> lang.pick("Egzaminy FCE / CAE / CPE", "FCE / CAE / CPE Exams")
+                LevelBand.C1_C2 -> lang.pick(title, titleEn)
+            }
+        } else {
+            lang.pick(title, titleEn)
+        }
+
+    fun subtitle(lang: AppLang, band: LevelBand = LevelBand.C1_C2): String =
+        if (key == "EXAMS_CPE") {
+            when (band) {
+                LevelBand.B1_B2 -> lang.pick(
+                    "Pewne słownictwo B1–B2, kolokacje i pułapki PL",
+                    "Solid B1–B2 vocabulary, collocations & common traps"
+                )
+                LevelBand.ALL -> lang.pick(
+                    "Pełny zakres B1–C2: kolokacje, styl i precyzja",
+                    "Full B1–C2 range: collocations, style & precision"
+                )
+                LevelBand.C1_C2 -> lang.pick(subtitlePl, subtitleEn)
+            }
+        } else {
+            lang.pick(subtitlePl, subtitleEn)
+        }
 }
 
 object ProfileCatalog {

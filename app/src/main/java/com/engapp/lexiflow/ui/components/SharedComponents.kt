@@ -37,12 +37,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.engapp.lexiflow.data.local.EntryType
 import com.engapp.lexiflow.data.local.KnowledgeState
@@ -151,20 +154,28 @@ fun LevelBandSelector(
                     shape = RoundedCornerShape(9.dp),
                     border = if (selected && isApple) BorderStroke(0.5.dp, lc.borderStrong.copy(alpha = 0.45f)) else null
                 ) {
-                    Text(
-                        text = when (band) {
-                            com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B1–B2"
-                            com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C1–C2"
-                            com.engapp.lexiflow.data.local.LevelBand.ALL -> tr("B1–C2", "All B1–C2")
-                        },
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                        color = fgColor,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
-                    )
+                    val baseDensity = LocalDensity.current
+                    CompositionLocalProvider(
+                        LocalDensity provides Density(
+                            density = baseDensity.density,
+                            fontScale = baseDensity.fontScale.coerceAtMost(1.20f)
+                        )
+                    ) {
+                        Text(
+                            text = when (band) {
+                                com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B1–B2"
+                                com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C1–C2"
+                                com.engapp.lexiflow.data.local.LevelBand.ALL -> tr("B1–C2", "All B1–C2")
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = fgColor,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
+                        )
+                    }
                 }
             }
         }

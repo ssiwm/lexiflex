@@ -579,8 +579,8 @@ fun ReviewsHubScreen(
                         ) {
                             Text(
                                 tr(
-                                    "Centrum Quizów — Blitz 60s, Grafiki 3D, Pary, CPE",
-                                    "Quiz Arena — 60s Blitz, 3D Art, Pairs, CPE"
+                                    "Centrum Quizów — Blitz 60s, Grafiki 3D, Pary, ${if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "FCE" else "CPE"}",
+                                    "Quiz Arena — 60s Blitz, 3D Art, Pairs, ${if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "FCE" else "CPE"}"
                                 ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = lc.textPrimary,

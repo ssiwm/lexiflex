@@ -10,6 +10,7 @@ import com.engapp.lexiflow.domain.PracticeMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -188,5 +189,51 @@ class PracticeExerciseGeneratorTest {
         assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("black swans", "a black swan", "black swans"))
         assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("storm in a teacup", "a storm in a teacup", "storm in a teacup"))
         assertFalse(PracticeExerciseGenerator.checkActiveRecallAnswer("force", "force through", "force"))
+    }
+
+    @Test
+    fun r9_collocationSwapsThreeWordPhrasalsAndRejectsIdiomsWithoutPartnerSwaps() {
+        val threeWordPhrasals = listOf(
+            VocabEntryEntity(
+                id = 301, term = "come up with", entryType = EntryType.PHRASAL_VERB,
+                definitionEn = "Invent.", translationPl = "wymyślić",
+                collocationsJson = encodeStrings(listOf("come up with an idea"))
+            ),
+            VocabEntryEntity(
+                id = 302, term = "run out of", entryType = EntryType.PHRASAL_VERB,
+                definitionEn = "Deplete.", translationPl = "wyczerpać",
+                collocationsJson = encodeStrings(listOf("run out of patience"))
+            ),
+            VocabEntryEntity(
+                id = 303, term = "get on with", entryType = EntryType.PHRASAL_VERB,
+                definitionEn = "Have good rapport.", translationPl = "dogadywać się z",
+                collocationsJson = encodeStrings(listOf("get on with colleagues"))
+            ),
+            VocabEntryEntity(
+                id = 304, term = "look forward to", entryType = EntryType.PHRASAL_VERB,
+                definitionEn = "Anticipate.", translationPl = "nie móc się doczekać",
+                collocationsJson = encodeStrings(listOf("look forward to the weekend"))
+            )
+        )
+        val q = PracticeExerciseGenerator.buildCollocationQuestion(threeWordPhrasals[0], threeWordPhrasals, seed = 1)
+        assertNotNull("3-word phrasals should swap cleanly", q)
+        assertTrue(
+            "Every option must contain 'come up with' (no unswapped leak): ${q!!.options}",
+            q.options.all { it.contains("come up with", ignoreCase = true) }
+        )
+
+        val idioms = listOf(
+            VocabEntryEntity(id = 401, term = "bite the bullet", entryType = EntryType.IDIOM, definitionEn = "Endure.", translationPl = "zacisnąć zęby", collocationsJson = encodeStrings(listOf("finally bite the bullet"))),
+            VocabEntryEntity(id = 402, term = "break the ice", entryType = EntryType.IDIOM, definitionEn = "Ease tension.", translationPl = "przełamać lody", collocationsJson = encodeStrings(listOf("quickly break the ice"))),
+            VocabEntryEntity(id = 403, term = "ring a bell", entryType = EntryType.IDIOM, definitionEn = "Sound familiar.", translationPl = "świtać", collocationsJson = encodeStrings(listOf("hardly rings a bell"))),
+            VocabEntryEntity(id = 404, term = "miss the boat", entryType = EntryType.IDIOM, definitionEn = "Lose chance.", translationPl = "przegapić okazję", collocationsJson = encodeStrings(listOf("sadly miss the boat")))
+        )
+        assertNull(
+            "Idioms must return null rather than leaking the answer via unswapped distractors",
+            PracticeExerciseGenerator.buildCollocationQuestion(idioms[0], idioms, seed = 1)
+        )
+
+        assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("to be honest", "to be honest", "be honest"))
+        assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("kept my chin up", "keep your chin up", "kept my chin up"))
     }
 }

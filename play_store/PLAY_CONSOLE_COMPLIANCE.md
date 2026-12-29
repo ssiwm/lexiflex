@@ -1,7 +1,7 @@
 # Google Play Console Compliance & Launch Checklist — LexiFlow B1–C2
 
 **App:** LexiFlow B1–C2 (`com.engapp.lexiflow`)  
-**Release:** `v1.43.0` (`versionCode = 43`, `minSdk = 26`, `targetSdk = 36`)  
+**Release:** `v1.44.0` (`versionCode = 44`, `minSdk = 26`, `targetSdk = 36`)  
 **Privacy Policy URL:** `https://ssiwm.github.io/lexiflex/privacy-policy.html`  
 **Support / Issues URL:** `https://github.com/ssiwm/lexiflex/issues`  
 **Support Email (replace before submission):** `[YOUR_SUPPORT_EMAIL]`
@@ -91,8 +91,8 @@ Navigate to **Play Console → App content → AI-generated content** (if prompt
 - **Expected Result:** **Everyone / PEGI 3–12 / IARC 13+** (note: mark **Target Audience** conservatively below).
 
 ### Target Audience & Content
-- **Target Age Groups:** **13–15, 16–17, and 18+** (do NOT select under 13, to avoid Families Policy restrictions and match advanced C1–C2 adult/teen exam prep positioning).
-- **Could your store listing unintentionally appeal to children?** **No** (advanced C1–C2 vocabulary trainer with clean editorial dark/light aesthetics).
+- **Target Age Groups:** **13–15, 16–17, and 18+** (do NOT select under 13, to avoid Families Policy restrictions and match B1–C2 adult/teen exam prep positioning).
+- **Could your store listing unintentionally appeal to children?** **No** (B1–C2 vocabulary trainer with clean editorial dark/light aesthetics).
 
 ---
 
@@ -161,7 +161,7 @@ For personal Google Play developer accounts created after **November 13, 2023**:
 
 ## 10. Internal Testing → Pre-Launch Report Checklist
 
-Before promoting `v1.43.0 (build 43)` beyond Internal Testing:
+Before promoting `v1.44.0 (build 44)` beyond Internal Testing:
 - [ ] Privacy Policy live at `https://ssiwm.github.io/lexiflex/privacy-policy.html` (EN & PL).
 - [ ] `[YOUR_SUPPORT_EMAIL]` replaced with a real monitored email in Play Console.
 - [ ] Store listing PL & EN pasted and double-checked (`<= 30 / <= 80 / <= 4000 / <= 500` chars).

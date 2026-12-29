@@ -337,7 +337,7 @@
     "entryType": "WORD",
     "definitionEn": "A letter or number (such as A, B, or 7) showing the quality level of a student's work or exam result.",
     "translationPl": "ocena (szkolna lub egzaminacyjna)",
-    "nuanceNote": "More natural than 'note' when translating Polish 'ocena'. In British English, 'grade' typically describes a letter or level (e.g. a Grade B or Grade 8), while 'mark' refers more often to numerical points (e.g. 18 out of 20).",
+    "nuanceNote": "More natural than 'school mark' in international exams when translating Polish 'ocena'. In British English, 'grade' typically describes a letter or level (e.g. a Grade B or Grade 8), while 'mark' refers more often to numerical points (e.g. 18 out of 20).",
     "collocations": [
       "top grade",
       "pass grade",
@@ -1821,7 +1821,7 @@
     "synonyms": [
       "answer",
       "remedy",
-      "resolution"
+      "fix"
     ],
     "etymology": "From Latin 'solutio' (an untying or loosening), from 'solvere' (to loosen).",
     "trackIds": [
@@ -2398,8 +2398,7 @@
     "visualMetaphor": "Nested translucent glass frames lining up along a warm sunlit corridor, subtly changing the colour and depth of a single garden tree.",
     "wordFamily": "perspective (n)",
     "polishTrap": "Preposition trap: Polish 'z mojej perspektywy' uses 'FROM my perspective' (NEVER 'in my perspective' or 'on my perspective'!). Also note 'keep something IN perspective' uses 'in'."
-  }
-,
+  },
   {
     "term": "assumption",
     "phoneticUk": "/əˈsʌmp.ʃən/",
@@ -3293,7 +3292,7 @@
     "visualScene": "compass",
     "visualMetaphor": "A cheerful glass weather barometer with its golden needle pointing steadily towards bright sunlit clouds ahead.",
     "wordFamily": "likely (adj, adv), likelihood (n), unlikely (adj)",
-    "polishTrap": "Classic Polish grammar trap: 'likely' has NOTHING to do with the verb 'like' (lubić), and is NOT used like 'probably' inside verb phrases (*he will likely come sounds American/awkward in UK exams). Stick to 'be likely to + infinitive' or 'it is likely that...'."
+    "polishTrap": "Classic Polish grammar trap: 'likely' has NOTHING to do with the verb 'like' (lubić), and is NOT used like 'probably' inside verb phrases (*'he will likely come' sounds American/awkward in UK exams). Stick to 'be likely to + infinitive' or 'it is likely that...'."
   },
   {
     "term": "unlikely",
@@ -3998,7 +3997,7 @@
     "visualScene": "mountain",
     "visualMetaphor": "Smooth translucent blocks floating calmly into place to crown a glowing sunlit column of ideas.",
     "wordFamily": "moreover (adv)",
-    "polishTrap": "Punctuation & register trap: Polish learners often stick 'moreover' in the middle of a sentence like 'and' without a semicolon or full stop (*cars pollute, moreover they are expensive). Always start a new sentence or use '; moreover,' followed by a comma — and keep it for formal essays!"
+    "polishTrap": "Punctuation & register trap: Polish learners often stick 'moreover' in the middle of a sentence like 'and' without a semicolon or full stop (*'cars pollute, moreover they are expensive'). Always start a new sentence or use '; moreover,' followed by a comma — and keep it for formal essays!"
   },
   {
     "term": "nevertheless",
@@ -4078,8 +4077,8 @@
       }
     ],
     "synonyms": [
-      "though",
-      "even though",
+      "despite the fact that",
+      "in spite of",
       "while"
     ],
     "etymology": "A blend of 'all' (used for emphasis: completely) and 'though' (Old Norse 'tho').",
@@ -4091,7 +4090,7 @@
     "visualScene": "bridge",
     "visualMetaphor": "Two sunlit gardens separated by a low stone wall yet warmly joined by a flowering arched trellis overhead.",
     "wordFamily": "although (conj)",
-    "polishTrap": "Classic Polish transfer mistake: in Polish you can say 'mimo że padało, ALE wyszliśmy'. In English, NEVER combine 'although' and 'but' in the same sentence (*Although it rained, but we went out is wrong!). Pick ONE connector: 'Although it rained, we went out.'"
+    "polishTrap": "Classic Polish transfer mistake: in Polish you can say 'mimo że padało, ALE wyszliśmy'. In English, NEVER combine 'although' and 'but' in the same sentence (*'Although it rained, but we went out' is wrong!). Pick ONE connector: 'Although it rained, we went out.'"
   },
   {
     "term": "whereas",
@@ -4186,7 +4185,7 @@
     "visualScene": "shield",
     "visualMetaphor": "A cheerful yellow umbrella gently bouncing away swirling silver raindrops over a calm cobblestone street.",
     "wordFamily": "despite (prep)",
-    "polishTrap": "The #1 B2 exam grammar trap! NEVER write 'despite OF' (*despite of the rain is wrong — 'in spite of' has 'of', 'despite' does NOT!). Also never put a subject+verb straight after 'despite' (*despite it rained) — use 'although' or 'despite the fact that'."
+    "polishTrap": "The #1 B2 exam grammar trap! NEVER write 'despite OF' (*'despite of the rain' is wrong — 'in spite of' has 'of', 'despite' does NOT!). Also never put a subject+verb straight after 'despite' (*'despite it rained') — use 'although' or 'despite the fact that'."
   },
   {
     "term": "unless",
@@ -4233,7 +4232,7 @@
     "visualScene": "key",
     "visualMetaphor": "A wooden garden gate glowing with a tiny bright brass latch that only lifts when a single golden key glides forward.",
     "wordFamily": "unless (conj)",
-    "polishTrap": "Double-negative trap! 'Unless' ALREADY carries the meaning 'if NOT' — NEVER add 'don't/won't' inside its clause (*unless you don't study is WRONG; say 'unless you study'!). Also avoid future 'will' right after 'unless'."
+    "polishTrap": "Double-negative trap! 'Unless' ALREADY carries the meaning 'if NOT' — NEVER add 'don't/won't' inside its clause (*'unless you don't study' is WRONG; say 'unless you study'!). Also avoid future 'will' right after 'unless'."
   },
   {
     "term": "therefore",
@@ -4372,7 +4371,7 @@
     "visualScene": "compass",
     "visualMetaphor": "A warm wooden garden path neatly dividing at a lantern post: one bright sunny side and one gently misty fork.",
     "wordFamily": "otherwise (adv, adj)",
-    "polishTrap": "Polish punctuation & structure trap: 'otherwise' ('w przeciwnym razie') cannot be glued into a comma splice (*Hurry up, otherwise we'll be late looks sloppy in formal writing!). Use a full stop or semicolon: 'Hurry up; otherwise, we'll be late.'"
+    "polishTrap": "Polish punctuation & structure trap: 'otherwise' ('w przeciwnym razie') cannot be glued into a comma splice (*'Hurry up, otherwise we'll be late' looks sloppy in formal writing!). Use a full stop or semicolon: 'Hurry up; otherwise, we'll be late.'"
   },
   {
     "term": "meanwhile",
@@ -4654,7 +4653,7 @@
     "visualScene": "tightrope",
     "visualMetaphor": "A cheerful vintage brass alarm clock showing one bright millimetre of glowing sand remaining right above an empty glass base.",
     "wordFamily": "bare (adj, v), barely (adv)",
-    "polishTrap": "Negative polarity trap! 'Barely' already means 'ledwo / prawie nie', so pairing it with 'not' creates a classic double negative (*I couldn't barely hear him is wrong!). Always say 'I could barely hear him' — and note 'barely' leans towards 'only just managed', while 'hardly' leans towards 'almost none'."
+    "polishTrap": "Negative polarity trap! 'Barely' already means 'ledwo / prawie nie', so pairing it with 'not' creates a classic double negative (*'I couldn't barely hear him' is wrong!). Always say 'I could barely hear him' — and note 'barely' leans towards 'only just managed', while 'hardly' leans towards 'almost none'."
   },
   {
     "term": "hardly",

@@ -168,7 +168,6 @@ object PracticeExerciseGenerator {
         val rng = Random(seed * 37 + entry.term.hashCode())
         val correct = ownCollocs[Math.floorMod(seed, ownCollocs.size)]
         val termLower = entry.term.trim().lowercase()
-        val termStem = termLower.take(minOf(termLower.length, 5))
 
         fun primaryPos(rawPos: String): String {
             val p = rawPos.trim().lowercase()
@@ -210,17 +209,17 @@ object PracticeExerciseGenerator {
 
         val targetPos = primaryPos(entry.partOfSpeech)
         val isSingleWord = entry.entryType == com.engapp.lexiflow.data.local.EntryType.WORD
-        val isTwoWordPhrasal = entry.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB &&
-            entry.term.trim().split(Regex("\\s+")).size == 2
+        val isPhrasal = entry.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB
+        val entryWordCount = entry.term.trim().split(Regex("\\s+")).size
 
-        // Prefer swapped-partner distractors for WORD (matching POS) and 2-word PHRASAL_VERB, max 1 per source entry
-        val partnerCandidates = if (isSingleWord || isTwoWordPhrasal) {
+        // Prefer swapped-partner distractors for WORD (matching POS) and PHRASAL_VERB (matching word count), max 1 per source entry
+        val partnerCandidates = if (isSingleWord || isPhrasal) {
             pool
                 .filter {
                     it.id != entry.id &&
                         it.entryType == entry.entryType &&
                         (!isSingleWord || primaryPos(it.partOfSpeech) == targetPos) &&
-                        (!isTwoWordPhrasal || it.term.trim().split(Regex("\\s+")).size == 2)
+                        (!isPhrasal || it.term.trim().split(Regex("\\s+")).size == entryWordCount)
                 }
                 .shuffled(rng)
                 .mapNotNull { other ->
@@ -245,46 +244,8 @@ object PracticeExerciseGenerator {
             emptyList()
         }
 
-        val sameTypeFallback = if (partnerCandidates.size < 3) {
-            pool
-                .filter { it.id != entry.id && it.entryType == entry.entryType }
-                .shuffled(rng)
-                .mapNotNull { other ->
-                    other.collocations().map { it.trim() }.firstOrNull { candidate ->
-                        val low = candidate.lowercase()
-                        candidate.isNotBlank() &&
-                            !low.equals(correct, ignoreCase = true) &&
-                            !low.contains(termLower) &&
-                            (termStem.length < 4 || !low.contains(termStem))
-                    }
-                }
-                .distinctBy { it.lowercase() }
-        } else {
-            emptyList()
-        }
-
-        val fallbackCollocs = if (partnerCandidates.size + sameTypeFallback.size < 3) {
-            pool
-                .filter { it.id != entry.id }
-                .shuffled(rng)
-                .mapNotNull { other ->
-                    other.collocations().map { it.trim() }.firstOrNull { candidate ->
-                        val low = candidate.lowercase()
-                        candidate.isNotBlank() &&
-                            !low.equals(correct, ignoreCase = true) &&
-                            !low.contains(termLower) &&
-                            (termStem.length < 4 || !low.contains(termStem))
-                    }
-                }
-                .distinctBy { it.lowercase() }
-        } else {
-            emptyList()
-        }
-
-        val distractors = (partnerCandidates + sameTypeFallback + fallbackCollocs)
-            .distinctBy { it.lowercase() }
-            .take(3)
-
+        // Do not fall back to unswapped collocations from other terms (would leak the answer visually)
+        val distractors = partnerCandidates.take(3)
         if (distractors.size < 3) return null
 
         return CollocationQuestion(
@@ -363,8 +324,8 @@ object PracticeExerciseGenerator {
         if (surfaceForm.isNullOrBlank()) return false
         val strippedExpected = expected.trim()
             .replace('’', '\'')
-            .replace(Regex("^(a|an|the)\\s+", RegexOption.IGNORE_CASE), "")
-        val placeholders = setOf("one's", "someone's", "someone", "something")
+            .replace(Regex("^(a|an|the|to)\\s+", RegexOption.IGNORE_CASE), "")
+        val placeholders = setOf("one's", "someone's", "someone", "something", "your", "my", "its", "yourself", "oneself")
         val minCoreWords = strippedExpected.split(Regex("[\\s-]+"))
             .count { it.isNotBlank() && it.lowercase() !in placeholders }
         val surfaceWords = surfaceForm.trim().split(Regex("[\\s-]+")).count { it.isNotBlank() }

@@ -168,4 +168,37 @@ class PolishTrapsQuizEngineTest {
         val detMasked = PolishTrapsQuizEngine.maskTargetInTrap("Write it carefully, NOT 'determinated'.", "determined")
         assertFalse("Unstarred NOT misspelling must be masked: $detMasked", detMasked.contains("determinated", ignoreCase = true))
     }
+
+    @Test
+    fun r9_masksUnquotedNeverMisspellingDashTripleAsciiIpaAndAvoidsStarBlank() {
+        val gratefulMasked = PolishTrapsQuizEngine.maskTargetInTrap("Write grateful (NEVER *greatful).", "grateful")
+        assertFalse("Unquoted NEVER *greatful must be masked: $gratefulMasked", gratefulMasked.contains("greatful", ignoreCase = true))
+        assertFalse("Must not leave ugly *________ blank: $gratefulMasked", gratefulMasked.contains("*________"))
+
+        val lieDownMasked = PolishTrapsQuizEngine.maskTargetInTrap(
+            "Do not confuse 'lie down' (lie–lay–lain) with 'lay down' (lay–laid–laid).",
+            "lie down"
+        )
+        assertFalse("Must mask lie–lay–lain: $lieDownMasked", lieDownMasked.contains("lie–lay–lain", ignoreCase = true))
+        assertTrue("Must preserve contrasted 'lay down': $lieDownMasked", lieDownMasked.contains("'lay down'", ignoreCase = true))
+
+        val bruiseMasked = PolishTrapsQuizEngine.maskTargetInTrap("Sounds like /bruːz/, never /brujs/.", "bruise")
+        assertFalse("ASCII phonetic respelling near 'never' must be masked: $bruiseMasked", bruiseMasked.contains("/brujs/"))
+
+        val fingersPool = listOf(
+            VocabEntryEntity(
+                id = 201, term = "keep your fingers crossed", entryType = EntryType.IDIOM,
+                definitionEn = "Hope for good luck.", translationPl = "trzymać kciuki",
+                polishTrap = "Nie mów 'keep your thumbs' — użyj tego angielskiego idiomu!"
+            ),
+            VocabEntryEntity(id = 202, term = "break a leg", entryType = EntryType.IDIOM, definitionEn = "Good luck.", translationPl = "połamania nóg", polishTrap = "Trap 2"),
+            VocabEntryEntity(id = 203, term = "call it a day", entryType = EntryType.IDIOM, definitionEn = "Stop working.", translationPl = "kończyć na dziś", polishTrap = "Trap 3"),
+            VocabEntryEntity(id = 204, term = "miss the boat", entryType = EntryType.IDIOM, definitionEn = "Lose a chance.", translationPl = "przegapić okazję", polishTrap = "Trap 4")
+        )
+        val qs = PolishTrapsQuizEngine.generateSession(fingersPool, TrapQuizCategory.ALL, count = 12, seed = 5)
+        assertTrue(
+            "Valid trap 'keep your fingers crossed' must not be falsely rejected by stopword 'your'",
+            qs.any { it.style == TrapQuestionStyle.TRAP_TO_TERM && it.target.term == "keep your fingers crossed" }
+        )
+    }
 }

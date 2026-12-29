@@ -74,10 +74,23 @@ object PolishTrapsQuizEngine {
         var result = trapText
         val cleanTerm = term.trim()
 
-        // 1. Mask IPA phonetic transcriptions like /dɪˈvaɪz/ or /kjuː/
+        // 1. Mask IPA phonetic transcriptions like /dɪˈvaɪz/ or /kjuː/ and ASCII respellings near phonetic cues
         result = Regex("/[^/\\s]{2,}/").replace(result) { m ->
-            if (m.value.any { ch -> ch in "ˈˌɪʊəɛæɒɔʌɑɜːŋʃʒθðʤʧɡ" }) "/________/" else m.value
+            val inner = m.value.trim('/')
+            val hasIpaGlyph = inner.any { ch -> ch in "ˈˌɪʊəɛæɒɔʌɑɜːŋʃʒθðʤʧɡ" }
+            val start = (m.range.first - 28).coerceAtLeast(0)
+            val before = result.substring(start, m.range.first)
+            val after = result.substring(m.range.last + 1, (m.range.last + 24).coerceAtMost(result.length))
+            val isAsciiPhoneticCue = inner.matches(Regex("[a-zA-Z]{2,10}")) &&
+                (Regex("(?:never|sounds\\s+like|pronounced|wymow|nie)\\b", RegexOption.IGNORE_CASE).containsMatchIn(before) ||
+                    before.contains("/________/") ||
+                    after.contains("/________/") ||
+                    Regex("^[\\s,;.!?)]*\\b(?:not|never|nie)\\b", RegexOption.IGNORE_CASE).containsMatchIn(after))
+            if (hasIpaGlyph || isAsciiPhoneticCue) "/________/" else m.value
         }
+        // Second pass for /ascii/ appearing right before a newly masked /________/
+        result = Regex("/[a-zA-Z]{2,10}/(?=[\\s,;()—–-]{0,12}(?:not|never|nie|vs\\.?)?[\\s,;()—–-]{0,6}/________/)", RegexOption.IGNORE_CASE)
+            .replace(result, "/________/")
 
         // 2. Mask exact term (Unicode word-boundary safe)
         result = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(cleanTerm)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
@@ -153,14 +166,19 @@ object PolishTrapsQuizEngine {
                         flexBuilder.append(patternParts[idx])
                     }
                 }
+                val flexContrastLookbehindRx = Regex("(?:distinct from|confuse with|not to be confused with|\\bwith|\\bvs\\.?)\\s+[‘'\"]?$", RegexOption.IGNORE_CASE)
                 flexBuilder.append("(?![\\p{L}\\p{N}])")
                 runCatching { Regex(flexBuilder.toString(), RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
-                    result = rx.replace(result, "________")
+                    result = rx.replace(result) { m ->
+                        val start = (m.range.first - 42).coerceAtLeast(0)
+                        val clausePrefix = result.substring(start, m.range.first).substringAfterLast('.').substringAfterLast(';')
+                        if (flexContrastLookbehindRx.containsMatchIn(clausePrefix)) m.value else "________"
+                    }
                 }
-                // Mask verb-only slash forms like "'cast / cast / cast'"
+                // Mask verb-only slash/dash forms like "'cast / cast / cast'" or "lie–lay–lain"
                 if (tokens.size in 2..3) {
                     val slashRx = runCatching {
-                        Regex("(?<![\\p{L}\\p{N}])${patternParts[0]}\\s*/\\s*${patternParts[0]}(?:\\s*/\\s*${patternParts[0]})?(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+                        Regex("(?<![\\p{L}\\p{N}])${patternParts[0]}\\s*[/–—]\\s*${patternParts[0]}(?:\\s*[/–—]\\s*${patternParts[0]})?(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
                     }.getOrNull()
                     if (slashRx != null) {
                         result = slashRx.replace(result, "________")
@@ -290,13 +308,16 @@ object PolishTrapsQuizEngine {
                 val collapsed = m.value.lowercase().replace(Regex("[\\s-]"), "")
                 if (collapsed == lowCoreNoHyph) "________" else m.value
             }
-            // Mask asterisk-marked misspellings (e.g. *‘disilusioned’, *‘irrascible’) and NOT 'determinated' within Levenshtein <= 2
+            // Mask asterisk-marked misspellings (*‘disilusioned’, NEVER *greatful, NOT 'determinated') within Levenshtein <= 2
             if (low.length >= 5) {
-                val starredQuotedRx = Regex("((?:\\*|\\bNOT)\\s*[‘'\"])([\\p{L}]{4,})([’'\"])", RegexOption.IGNORE_CASE)
+                val starredQuotedRx = Regex("((?:\\*|\\b(?:NOT|NEVER)\\s+\\*?)\\s*[‘'\"]?)([\\p{L}]{4,})([’'\"]?)", RegexOption.IGNORE_CASE)
                 result = starredQuotedRx.replace(result) { m ->
                     val candidate = m.groupValues[2].lowercase()
                     if (levenshtein(candidate, low) <= 2) {
-                        "${m.groupValues[1]}________${m.groupValues[3]}"
+                        val open = m.groupValues[1].trimEnd()
+                        val close = m.groupValues[3]
+                        if (open == "*" && close.isEmpty()) "‘________’"
+                        else "${m.groupValues[1]}________$close"
                     } else {
                         m.value
                     }
@@ -323,8 +344,9 @@ object PolishTrapsQuizEngine {
                 .replace(result, "________")
         }
 
-        // Collapse consecutive blanks while preserving trailing punctuation
+        // Collapse consecutive blanks and normalize stray unquoted *________ while preserving trailing punctuation
         return result
+            .replace(Regex("\\*\\s*________(?![’'\"])"), "‘________’")
             .replace(Regex("(?:________\\s+){2,}"), "________ ")
             .replace(Regex("________\\s*[,.;:]+\\s*________"), "________")
             .replace(Regex("\\s+"), " ")
@@ -381,7 +403,8 @@ object PolishTrapsQuizEngine {
         val maskedTrap = maskTargetInTrap(target.polishTrap, target.term)
         val stop = setOf(
             "the", "and", "for", "with", "from", "into", "over", "under", "down", "back", "away", "out", "off",
-            "one's", "someone", "something", "get", "put", "set", "run", "take", "make", "give", "come", "keep",
+            "one's", "someone", "something", "your", "my", "its", "yourself", "oneself",
+            "get", "put", "set", "run", "take", "make", "give", "come", "keep",
             "hold", "call", "turn", "look", "fall", "go", "do", "be", "have", "bounce", "double", "bring", "play"
         )
         val cleanTerm = target.term.trim().lowercase()
@@ -436,13 +459,21 @@ object PolishTrapsQuizEngine {
         } else {
             false
         }
-        val hasDerivativeLeak = if (!cleanTerm.contains(' ') && cleanTerm.length >= 6) {
-            val stemPrefix = cleanTerm.take(6)
-            val derivRx = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(stemPrefix)}[\\p{L}]{1,8}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
-            derivRx.findAll(maskedTrap).any { m ->
+        val hasDerivativeLeak = if (!cleanTerm.contains(' ') && cleanTerm.length >= 5) {
+            val stemPrefix = cleanTerm.take(5)
+            val derivRx = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(stemPrefix)}[\\p{L}]{0,8}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+            val hitPrefix = derivRx.findAll(maskedTrap).any { m ->
+                val found = m.value.lowercase()
                 val before = maskedTrap.substring((m.range.first - 24).coerceAtLeast(0), m.range.first)
-                !contrastMarkerRx.containsMatchIn(before)
+                found != cleanTerm && !contrastMarkerRx.containsMatchIn(before)
             }
+            val wordRx = Regex("(?<![\\p{L}\\p{N}])[\\p{L}]{${(cleanTerm.length - 1).coerceAtLeast(4)},${cleanTerm.length + 1}}(?![\\p{L}\\p{N}])")
+            val hitFuzzy = wordRx.findAll(maskedTrap).any { m ->
+                val found = m.value.lowercase()
+                val before = maskedTrap.substring((m.range.first - 24).coerceAtLeast(0), m.range.first)
+                found != cleanTerm && !contrastMarkerRx.containsMatchIn(before) && levenshtein(found, cleanTerm) <= 1
+            }
+            hitPrefix || hitFuzzy
         } else {
             false
         }

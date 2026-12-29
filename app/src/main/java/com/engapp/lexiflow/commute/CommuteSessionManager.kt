@@ -715,9 +715,27 @@ class CommuteSessionManager(
                 .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
             val bespoke = allEntries.filter { it.artAssetKey.isNotBlank() }
                 .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+            val hasB = allEntries.any { it.cefrLevel.contains("B", ignoreCase = true) }
+            val hasC = allEntries.any { it.cefrLevel.contains("C", ignoreCase = true) }
             val pool = when {
                 due.isNotEmpty() -> due
                 toLearn.isNotEmpty() -> toLearn
+                hasB && hasC -> {
+                    val bPool = allEntries.filter { it.cefrLevel.contains("B", ignoreCase = true) }
+                        .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+                    val cPool = bespoke.filter { it.cefrLevel.contains("C", ignoreCase = true) }
+                        .ifEmpty {
+                            allEntries.filter { it.cefrLevel.contains("C", ignoreCase = true) }
+                                .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+                        }
+                    val interleaved = mutableListOf<VocabEntryEntity>()
+                    val maxLen = maxOf(bPool.size, cPool.size)
+                    for (i in 0 until maxLen) {
+                        if (i < bPool.size) interleaved.add(bPool[i])
+                        if (i < cPool.size) interleaved.add(cPool[i])
+                    }
+                    interleaved.distinctBy { it.id }
+                }
                 bespoke.isNotEmpty() -> bespoke
                 else -> allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
             }

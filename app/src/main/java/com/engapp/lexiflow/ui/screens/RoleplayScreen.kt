@@ -435,8 +435,8 @@ fun RoleplayScreen(
                                     )
                                     Text(
                                         tr(
-                                            "Np. rozmowa o pracę na Seniora w Londynie, negocjacje lub code review C2.",
-                                            "E.g., Senior job interview in London, client negotiation, or C2 architecture review."
+                                            "Np. rozmowa o pracę na Seniora w Londynie, negocjacje lub code review.",
+                                            "E.g., Senior job interview in London, client negotiation, or architecture review."
                                         ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = lc.textSecondary

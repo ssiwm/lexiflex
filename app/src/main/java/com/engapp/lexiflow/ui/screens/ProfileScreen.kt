@@ -539,8 +539,9 @@ fun ProfileScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text(goal.title(lang), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
-                                        Text(goal.subtitle(lang), style = MaterialTheme.typography.bodySmall, color = lc.textMuted)
+                                        val draftBand = draftProfile.resolvedLevelBand()
+                                        Text(goal.title(lang, draftBand), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
+                                        Text(goal.subtitle(lang, draftBand), style = MaterialTheme.typography.bodySmall, color = lc.textMuted)
                                     }
                                     if (selected) {
                                         Icon(Icons.Default.Check, contentDescription = null, tint = lc.accentCyan)
@@ -551,15 +552,19 @@ fun ProfileScreen(
                     }
 
                     if (tracks.isNotEmpty()) {
-                        val sortedTracks = remember(tracks, draftProfile.activeLevelBand, draftProfile.levelTarget) {
+                        val bandFilteredTracks = remember(tracks, draftProfile.activeLevelBand, draftProfile.levelTarget) {
                             val b = draftProfile.resolvedLevelBand()
-                            tracks.sortedByDescending { b.matchesTrack(it.track) }
+                            tracks.filter { b.matchesTrack(it.track) }
+                        }
+                        val validFocusCount = remember(draftProfile.focusTrackIds, bandFilteredTracks) {
+                            val allowed = bandFilteredTracks.map { it.track.id }.toSet()
+                            draftProfile.focusTrackIds.count { it in allowed }
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 text = tr(
-                                    "Ścieżki priorytetowe (${draftProfile.focusTrackIds.size}/${ProfileCatalog.MAX_FOCUS_TRACKS})",
-                                    "Priority tracks (${draftProfile.focusTrackIds.size}/${ProfileCatalog.MAX_FOCUS_TRACKS})"
+                                    "Ścieżki priorytetowe ($validFocusCount/${ProfileCatalog.MAX_FOCUS_TRACKS})",
+                                    "Priority tracks ($validFocusCount/${ProfileCatalog.MAX_FOCUS_TRACKS})"
                                 ),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
@@ -569,7 +574,7 @@ fun ProfileScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                sortedTracks.forEach { twp ->
+                                bandFilteredTracks.forEach { twp ->
                                     val selected = twp.track.id in draftProfile.focusTrackIds
                                     FilterChip(
                                         selected = selected,
@@ -800,8 +805,15 @@ fun ProfileScreen(
                                     if (step < 3) {
                                         step++
                                     } else {
+                                        val finalBand = draftProfile.resolvedLevelBand()
+                                        val sanitizedFocus = draftProfile.focusTrackIds
+                                            .filter { tid -> tracks.isEmpty() || tracks.any { it.track.id == tid && finalBand.matchesTrack(it.track) } }
+                                            .ifEmpty { ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, finalBand) }
                                         viewModel.saveProfile(
-                                            profile = draftProfile.copy(onboardingCompleted = true),
+                                            profile = draftProfile.copy(
+                                                focusTrackIds = sanitizedFocus,
+                                                onboardingCompleted = true
+                                            ),
                                             accent = draftAccent,
                                             dailyPointGoal = draftPointGoal
                                         )

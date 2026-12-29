@@ -211,4 +211,21 @@ class PronunciationEvaluatorTest {
         )
         assertEquals(100, pairs.scorePercent)
     }
+
+    @Test
+    fun r9_slashPlaceholdersTokenizeCleanly() {
+        val adviceRes = PronunciationEvaluator.evaluate(
+            expectedText = "take advice",
+            hypotheses = listOf("take advice"),
+            targetTerm = "take his/her advice"
+        )
+        assertTrue("Expected 'take advice' to match 'take his/her advice'", adviceRes.matchedTargetTerm)
+
+        val handRes = PronunciationEvaluator.evaluate(
+            expectedText = "give a hand",
+            hypotheses = listOf("give a hand"),
+            targetTerm = "give sb/sth a hand"
+        )
+        assertTrue("Expected 'give a hand' to match 'give sb/sth a hand'", handRes.matchedTargetTerm)
+    }
 }

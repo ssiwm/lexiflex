@@ -561,7 +561,7 @@
     "entryType": "WORD",
     "definitionEn": "The raised flat area beside railway tracks at a station where passengers wait to get on and off trains.",
     "translationPl": "peron (również platforma)",
-    "nuanceNote": "Essential British rail vocabulary: use 'on platform 3' rather than 'at track 3' when catching trains in the UK.",
+    "nuanceNote": "Essential British rail vocabulary: use 'on platform 3' rather than 'station lane' when catching trains in the UK.",
     "collocations": [
       "wait on the platform",
       "platform ticket",
@@ -2425,7 +2425,7 @@
     "synonyms": [
       "pot",
       "cooking pot",
-      "pan"
+      "stewpot"
     ],
     "etymology": "From sauce and pan, first used in seventeenth-century English kitchens for vessels holding warm sauces.",
     "trackIds": [
@@ -3574,7 +3574,7 @@
     ],
     "synonyms": [
       "doctor's order",
-      "script",
+      "medicine slip",
       "medication note"
     ],
     "etymology": "From Latin praescriptio (writing beforehand), combining prae- (before) and scribere (to write).",
@@ -4367,7 +4367,7 @@
     "visualScene": "shield",
     "visualMetaphor": "A neat metal park bin welcoming crumpled wrappers off an otherwise spotless sunlit emerald lawn.",
     "wordFamily": "litter (n, v), litterbug (n)",
-    "polishTrap": "Nie myl 'litter' (śmieci na ulicy lub żwirek dla kota) z 'litre' (litr, jednostka objętości)! W wymowie brzmią inaczej: LIT-er (/ˈlɪt.ər/) kontra LEE-ter (/ˈliː.tər/)."
+    "polishTrap": "Nie myl 'litter' (śmieci na ulicy lub żwirek dla kota) z 'litre' (litr, jednostka objętości)! W wymowie brzmią inaczej: /ˈlɪt.ər/ kontra /ˈliː.tər/."
   },
   {
     "term": "recycle",

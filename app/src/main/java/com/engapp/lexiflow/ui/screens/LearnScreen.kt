@@ -146,11 +146,23 @@ fun LearnScreen(
     val uniqueArtCount = remember(entries) { entries.count { it.hasUniqueArt() } }
 
     // Order preview cards by frequencyRank ASC, prioritizing unseen entries with unique 1:1 3D art
-    val previewWords = remember(entries) {
+    val previewWords = remember(entries, activeBand) {
         val ranked = entries.sortedWith(compareBy<com.engapp.lexiflow.data.local.VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
-        val unseenUnique = ranked.filter { it.knowledgeState == KnowledgeState.UNSEEN && it.hasUniqueArt() }
-        val anyUnique = ranked.filter { it.hasUniqueArt() }
-        (unseenUnique + anyUnique + ranked).distinctBy { it.id }.take(3)
+        if (activeBand == com.engapp.lexiflow.data.local.LevelBand.ALL) {
+            val bUnseen = ranked.filter { it.cefrLevel.contains("B", ignoreCase = true) && it.knowledgeState == KnowledgeState.UNSEEN }
+            val bAny = ranked.filter { it.cefrLevel.contains("B", ignoreCase = true) }
+            val cUnseenArt = ranked.filter { it.cefrLevel.contains("C", ignoreCase = true) && it.knowledgeState == KnowledgeState.UNSEEN && it.hasUniqueArt() }
+            val cArt = ranked.filter { it.cefrLevel.contains("C", ignoreCase = true) && it.hasUniqueArt() }
+            val bPick = (bUnseen + bAny).distinctBy { it.id }
+            val cPick = (cUnseenArt + cArt + ranked).distinctBy { it.id }
+            (listOfNotNull(bPick.getOrNull(0), cPick.firstOrNull { it.id != bPick.getOrNull(0)?.id }, bPick.getOrNull(1)) + ranked)
+                .distinctBy { it.id }
+                .take(3)
+        } else {
+            val unseenUnique = ranked.filter { it.knowledgeState == KnowledgeState.UNSEEN && it.hasUniqueArt() }
+            val anyUnique = ranked.filter { it.hasUniqueArt() }
+            (unseenUnique + anyUnique + ranked).distinctBy { it.id }.take(3)
+        }
     }
 
     var spotlightOffset by rememberSaveable { mutableIntStateOf(0) }

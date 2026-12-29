@@ -99,4 +99,34 @@ class ContextHighlightTest {
             shoulderRanges.any { it.first <= theBeforeCold && it.last >= theBeforeCold + 2 }
         )
     }
+
+    @Test
+    fun r9_irregularVerbsContractedBeAndSingleLetterArticle() {
+        val allEars = "I'm all ears, tell me everything."
+        val allEarsTexts = findHighlightRanges(allEars, "be all ears").map { allEars.substring(it).lowercase() }
+        assertTrue("Expected contracted 'i'm' in highlight: $allEarsTexts", allEarsTexts.any { it.contains("i'm") })
+        assertTrue("Expected 'ears' in highlight: $allEarsTexts", allEarsTexts.any { it.contains("ears") })
+
+        val beEntry = com.engapp.lexiflow.data.local.VocabEntryEntity(
+            id = 901, term = "be all ears",
+            entryType = com.engapp.lexiflow.data.local.EntryType.IDIOM,
+            definitionEn = "Listen eagerly.", translationPl = "zamienić się w słuch"
+        )
+        val analyzed = com.engapp.lexiflow.domain.ArticleAnalyzer.analyzeArticle("I'm all ears.", listOf(beEntry))
+        assertTrue("ArticleAnalyzer should match 'be all ears' in 'I'm all ears.'", analyzed.uniqueMatchedEntries.any { it.id == 901L })
+
+        val lend = "She lent him a hand with the boxes."
+        val lendTexts = findHighlightRanges(lend, "lend someone a hand").map { lend.substring(it).lowercase() }
+        assertTrue("Expected 'lent': $lendTexts", lendTexts.contains("lent"))
+        assertTrue("Expected 'a': $lendTexts", lendTexts.contains("a"))
+        assertTrue("Expected 'hand': $lendTexts", lendTexts.contains("hand"))
+
+        val ring = "The name rang a bell immediately."
+        val ringTexts = findHighlightRanges(ring, "ring a bell").map { ring.substring(it).lowercase() }
+        assertTrue("Expected 'rang': $ringTexts", ringTexts.contains("rang"))
+
+        val trees = "He acts as if money grew on trees."
+        val treeTexts = findHighlightRanges(trees, "money doesn't grow on trees").map { trees.substring(it).lowercase() }
+        assertTrue("Expected 'grew' for non-initial idiom verb 'grow': $treeTexts", treeTexts.contains("grew"))
+    }
 }

@@ -178,8 +178,13 @@ fun TriageScreen(
         if (idx >= 0) {
             selectedRangeIdx = idx / 100
             pagerState.scrollToPage(idx)
+            pendingScrollWordId = null
+        } else {
+            kotlinx.coroutines.delay(2_000L)
+            if (pendingScrollWordId == targetId) {
+                pendingScrollWordId = null
+            }
         }
-        pendingScrollWordId = null
     }
 
     val currentEntry = displayedEntries.getOrNull(pagerState.currentPage)

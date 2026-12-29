@@ -21,6 +21,8 @@ import com.engapp.lexiflow.ui.theme.ApplePalette
 import com.engapp.lexiflow.ui.theme.DEFAULT_TEXT_SCALE
 import com.engapp.lexiflow.ui.theme.TextScalePreset
 import com.engapp.lexiflow.ui.theme.UiStyle
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -42,6 +44,9 @@ import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+
+private val sharedGson = Gson()
+private val quizScoresMapType = object : TypeToken<Map<String, Int>>() {}.type
 
 class KeystoreEncryptionException(message: String) : IllegalStateException(message)
 
@@ -96,8 +101,7 @@ data class AppSettings(
     fun resolvedLang(): AppLang = AppLang.fromCode(appLanguage)
 
     fun quizBestScoresMap(): Map<String, Int> = runCatching {
-        val type = object : com.google.gson.reflect.TypeToken<Map<String, Int>>() {}.type
-        com.google.gson.Gson().fromJson<Map<String, Int>>(quizBestScoresJson, type) ?: emptyMap()
+        sharedGson.fromJson<Map<String, Int>>(quizBestScoresJson, quizScoresMapType) ?: emptyMap()
     }.getOrDefault(emptyMap())
 
     fun bestScoreFor(modeKey: String): Int = quizBestScoresMap()[modeKey] ?: 0

@@ -239,9 +239,17 @@ object QuizArenaEngine {
                 )
             }
         }
-        // 2. 3D Visual
-        pickNext(artPool)?.let { entry ->
-            buildVisual3dQuestion(entry, distractorSource, rng, lang)?.let(questions::add)
+        // 2. 3D Visual (only when unique bespoke artwork exists; otherwise substitute CPE or Blitz)
+        if (artPool.isNotEmpty()) {
+            pickNext(artPool)?.let { entry ->
+                buildVisual3dQuestion(entry, distractorSource, rng, lang)?.let(questions::add)
+            }
+        } else {
+            pickNext(basePool)?.let { entry ->
+                (buildCpeQuestion(entry, distractorSource, 1, daySeed + 19, rng, lang)
+                    ?: buildBlitzQuestion(entry, distractorSource, 1, rng))
+                    ?.let(questions::add)
+            }
         }
         // 3. CPE Cloze
         pickNext(basePool)?.let { entry ->
@@ -323,22 +331,41 @@ object QuizArenaEngine {
         rng: Random,
         lang: AppLang
     ): ArenaMcqQuestion? {
+        val diffSceneSameType = source.filter {
+            it.id != entry.id &&
+                it.entryType == entry.entryType &&
+                !it.term.equals(entry.term, ignoreCase = true) &&
+                it.visualScene != entry.visualScene
+        }.shuffled(rng)
         val sameType = source.filter {
-            it.id != entry.id && it.entryType == entry.entryType && !it.term.equals(entry.term, ignoreCase = true)
+            it.id != entry.id &&
+                it.entryType == entry.entryType &&
+                !it.term.equals(entry.term, ignoreCase = true) &&
+                it.visualScene == entry.visualScene
         }.shuffled(rng)
         val fallback = source.filter {
             it.id != entry.id && it.entryType != entry.entryType && !it.term.equals(entry.term, ignoreCase = true)
         }.shuffled(rng)
-        val distractors = (sameType + fallback)
+        val distractors = (diffSceneSameType + sameType + fallback)
             .map { it.term }
             .distinctBy { it.lowercase() }
             .take(3)
         if (distractors.size < 3) return null
+        val isUnique = entry.hasUniqueArt()
+        val subtitle = if (!isUnique && entry.visualMetaphor.isNotBlank()) {
+            entry.visualMetaphor
+        } else {
+            "${entry.cefrLevel} • ${entry.partOfSpeech}"
+        }
         return ArenaMcqQuestion(
             entry = entry,
-            badge = if (entry.hasUniqueArt()) "1:1 3D ART • ${entry.cefrLevel}" else lang.pick("SCENA 3D • ${entry.cefrLevel}", "3D SCENE • ${entry.cefrLevel}"),
-            promptTitle = lang.pick("Co przedstawia ta ilustracja?", "What does this illustration show?"),
-            promptSubtitle = "${entry.cefrLevel} • ${entry.partOfSpeech}",
+            badge = if (isUnique) "1:1 3D ART • ${entry.cefrLevel}" else lang.pick("METAFORA • ${entry.cefrLevel}", "METAPHOR • ${entry.cefrLevel}"),
+            promptTitle = if (isUnique) {
+                lang.pick("Co przedstawia ta ilustracja?", "What does this illustration show?")
+            } else {
+                lang.pick("Które hasło opisuje ta metafora?", "Which item fits this visual metaphor?")
+            },
+            promptSubtitle = subtitle,
             showImage = true,
             speakText = null,
             options = (distractors + entry.term).shuffled(rng),
@@ -361,8 +388,8 @@ object QuizArenaEngine {
                 val low = it.lowercase()
                 it.isNotBlank() &&
                     low != termLow &&
-                    !low.contains(termLow) &&
-                    !termLow.contains(low) &&
+                    !wholeTermRegex(termLow).containsMatchIn(low) &&
+                    !wholeTermRegex(low).containsMatchIn(termLow) &&
                     !sharesFiveCharStem(termLow, low)
             }
         if (ownSyns.isEmpty()) return buildBlitzQuestion(entry, source, 1, rng)
@@ -493,17 +520,24 @@ object QuizArenaEngine {
         val m = NUANCE_B2_REGEX.find(entry.nuanceNote) ?: return null
         val prefixBefore = entry.nuanceNote.substring((m.range.first - 24).coerceAtLeast(0), m.range.first).lowercase()
         val matchLead = m.value.substringBefore('\u2018').substringBefore('\'').lowercase()
-        val blockedPrefixes = listOf("less ", "severe ", "american ", "british ", "formal ", "informal ", "polish ")
-        if (blockedPrefixes.any { prefixBefore.contains(it) || matchLead.contains(it) }) return null
+        val blockedBefore = listOf("less ", "severe ", "polish ")
+        val blockedLead = listOf("less ", "severe ", "american ", "british ", "formal ", "informal ", "polish ")
+        if (blockedBefore.any { prefixBefore.contains(it) } || blockedLead.any { matchLead.contains(it) }) return null
         val candidate = (m.groupValues.getOrNull(1).orEmpty().ifBlank { m.groupValues.getOrNull(2).orEmpty() }).trim()
         if (candidate.contains("...") || candidate.contains("…") || candidate.contains('/')) return null
+        if (candidate.any { it.isDigit() }) return null
         val words = candidate.split(Regex("\\s+")).filter { it.isNotBlank() }
         if (words.isEmpty() || words.size > 3) return null
         val danglingPreps = setOf("of", "to", "for", "in", "with", "on", "at", "by")
         if (words.last().lowercase() in danglingPreps) return null
+        val leadingPreps = setOf("at", "in", "on", "to", "for")
+        if (entry.partOfSpeech.trim().lowercase().startsWith("noun") &&
+            !entry.term.trim().contains(' ') &&
+            words.first().lowercase() in leadingPreps
+        ) return null
         val candLow = candidate.lowercase()
         val termLow = entry.term.trim().lowercase()
-        if (candLow == termLow || candLow.contains(termLow) || termLow.contains(candLow)) return null
+        if (candLow == termLow || wholeTermRegex(termLow).containsMatchIn(candLow) || wholeTermRegex(candLow).containsMatchIn(termLow)) return null
         if (candLow in catalogTerms) return null
         // Reject inflected/plural Greek/Latin variants sharing a >=5-char stem prefix (e.g. oxymoron -> oxymora)
         if (sharesFiveCharStem(termLow, candLow)) return null
@@ -539,7 +573,11 @@ object QuizArenaEngine {
             .map { it.trim() }
             .filter {
                 val low = it.lowercase()
-                it.isNotBlank() && !low.contains(termLow) && !termLow.contains(low) && !sharesFiveCharStem(termLow, low)
+                it.isNotBlank() &&
+                    low != termLow &&
+                    !wholeTermRegex(termLow).containsMatchIn(low) &&
+                    !wholeTermRegex(low).containsMatchIn(termLow) &&
+                    !sharesFiveCharStem(termLow, low)
             }
         return validSyns.filter { it.lowercase() !in catalogTerms }.minByOrNull { it.length }
             ?: validSyns.minByOrNull { it.length }

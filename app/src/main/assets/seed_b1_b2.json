@@ -1390,7 +1390,7 @@
       "translationPl": "coś mi świta, brzmieć znajomo",
       "nuanceNote": "More natural than 'sound familiar' in spoken English when trying to place a name, film title, or address.",
       "collocations": [
-        "ring a bell",
+        "hardly rings a bell",
         "doesn't ring a bell",
         "that name rings a bell",
         "ring a vague bell"
@@ -1572,7 +1572,7 @@
       "visualMetaphor": "A calm ripple flattening smoothly across a pond beneath cool willow shade.",
       "artAssetKey": "",
       "wordFamily": "lie down (pv), lie-down (n, BrE)",
-      "polishTrap": "Do not confuse irregular 'lie down' (lie–lay–lain, intransitive: położyć się) with 'lay down' (lay–laid–laid, transitive: położyć coś). Say 'I lay down on the bed', never 'I laid down on the bed'.",
+      "polishTrap": "Intransitive posture verb: past forms mean 'położyć się' (never takes a direct object). Do not confuse with transitive 'lay' (położyć coś, past: laid). Say 'I lay down on the bed', never 'I laid down on the bed'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'lie down' (A calm ripple flattening smoothly across a pond beneath cool willow shade). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 30
     },
@@ -2254,7 +2254,7 @@
         }
       ],
       "synonyms": [
-        "furnishings",
+        "home decor",
         "household items",
         "fixtures"
       ],
@@ -2881,7 +2881,7 @@
       "nuanceNote": "More natural than 'hope for good luck' when wishing a friend well before an interview, exam, or weather-dependent trip.",
       "collocations": [
         "keep my fingers crossed for you",
-        "keep your fingers crossed",
+        "we are keeping our fingers crossed",
         "fingers crossed it stays dry",
         "have one's fingers crossed"
       ],
@@ -5684,7 +5684,7 @@
       "synonyms": [
         "cost",
         "outlay",
-        "expenditure"
+        "spending"
       ],
       "etymology": "Latin expensa ('money paid out'), from expendere ('to weigh out, pay').",
       "trackIds": [
@@ -8691,7 +8691,7 @@
       "entryType": "WORD",
       "definitionEn": "The raised flat area beside railway tracks at a station where passengers wait to get on and off trains.",
       "translationPl": "peron (również platforma)",
-      "nuanceNote": "Essential British rail vocabulary: use 'on platform 3' rather than 'at track 3' when catching trains in the UK.",
+      "nuanceNote": "Essential British rail vocabulary: use 'on platform 3' rather than 'station lane' when catching trains in the UK.",
       "collocations": [
         "wait on the platform",
         "platform ticket",
@@ -10191,7 +10191,7 @@
       ],
       "synonyms": [
         "doctor's order",
-        "script",
+        "medicine slip",
         "medication note"
       ],
       "etymology": "From Latin praescriptio (writing beforehand), combining prae- (before) and scribere (to write).",
@@ -10365,7 +10365,7 @@
       "entryType": "IDIOM",
       "definitionEn": "Physically present yourself, rather than sending someone else, calling, or appearing online.",
       "translationPl": "osobiście",
-      "nuanceNote": "More natural than 'personally' when talking about collecting tickets, attending a class, or apologising directly.",
+      "nuanceNote": "More natural than 'face to face' when talking about collecting tickets, attending a class, or apologising directly.",
       "collocations": [
         "meet in person",
         "apply in person",
@@ -10599,7 +10599,7 @@
       "visualMetaphor": "A neat metal park bin welcoming crumpled wrappers off an otherwise spotless sunlit emerald lawn.",
       "artAssetKey": "",
       "wordFamily": "litter (n, v), litterbug (n)",
-      "polishTrap": "Nie myl 'litter' (śmieci na ulicy lub żwirek dla kota) z 'litre' (litr, jednostka objętości)! W wymowie brzmią inaczej: LIT-er (/ˈlɪt.ər/) kontra LEE-ter (/ˈliː.tər/).",
+      "polishTrap": "Nie myl 'litter' (śmieci na ulicy lub żwirek dla kota) z 'litre' (litr, jednostka objętości)! W wymowie brzmią inaczej: /ˈlɪt.ər/ kontra /ˈliː.tər/.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'litter' (A neat metal park bin welcoming crumpled wrappers off an otherwise spotless sunlit emerald lawn). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 212
     },
@@ -13712,7 +13712,7 @@
       "entryType": "WORD",
       "definitionEn": "A letter or number (such as A, B, or 7) showing the quality level of a student's work or exam result.",
       "translationPl": "ocena (szkolna lub egzaminacyjna)",
-      "nuanceNote": "More natural than 'note' when translating Polish 'ocena'. In British English, 'grade' typically describes a letter or level (e.g. a Grade B or Grade 8), while 'mark' refers more often to numerical points (e.g. 18 out of 20).",
+      "nuanceNote": "More natural than 'school mark' in international exams when translating Polish 'ocena'. In British English, 'grade' typically describes a letter or level (e.g. a Grade B or Grade 8), while 'mark' refers more often to numerical points (e.g. 18 out of 20).",
       "collocations": [
         "top grade",
         "pass grade",
@@ -15252,7 +15252,7 @@
       "visualMetaphor": "A cheerful glass weather barometer with its golden needle pointing steadily towards bright sunlit clouds ahead.",
       "artAssetKey": "",
       "wordFamily": "likely (adj, adv), likelihood (n), unlikely (adj)",
-      "polishTrap": "Classic Polish grammar trap: 'likely' has NOTHING to do with the verb 'like' (lubić), and is NOT used like 'probably' inside verb phrases (*he will likely come sounds American/awkward in UK exams). Stick to 'be likely to + infinitive' or 'it is likely that...'.",
+      "polishTrap": "Classic Polish grammar trap: 'likely' has NOTHING to do with the verb 'like' (lubić), and is NOT used like 'probably' inside verb phrases (*'he will likely come' sounds American/awkward in UK exams). Stick to 'be likely to + infinitive' or 'it is likely that...'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'likely' (A cheerful glass weather barometer with its golden needle pointing steadily towards bright sunlit clouds ahead). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 305
     },
@@ -15549,7 +15549,7 @@
       "visualMetaphor": "Smooth translucent blocks floating calmly into place to crown a glowing sunlit column of ideas.",
       "artAssetKey": "",
       "wordFamily": "moreover (adv)",
-      "polishTrap": "Punctuation & register trap: Polish learners often stick 'moreover' in the middle of a sentence like 'and' without a semicolon or full stop (*cars pollute, moreover they are expensive). Always start a new sentence or use '; moreover,' followed by a comma — and keep it for formal essays!",
+      "polishTrap": "Punctuation & register trap: Polish learners often stick 'moreover' in the middle of a sentence like 'and' without a semicolon or full stop (*'cars pollute, moreover they are expensive'). Always start a new sentence or use '; moreover,' followed by a comma — and keep it for formal essays!",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'moreover' (Smooth translucent blocks floating calmly into place to crown a glowing sunlit column of ideas). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 311
     },
@@ -15585,8 +15585,8 @@
         }
       ],
       "synonyms": [
-        "though",
-        "even though",
+        "despite the fact that",
+        "in spite of",
         "while"
       ],
       "etymology": "A blend of 'all' (used for emphasis: completely) and 'though' (Old Norse 'tho').",
@@ -15599,7 +15599,7 @@
       "visualMetaphor": "Two sunlit gardens separated by a low stone wall yet warmly joined by a flowering arched trellis overhead.",
       "artAssetKey": "",
       "wordFamily": "although (conj)",
-      "polishTrap": "Classic Polish transfer mistake: in Polish you can say 'mimo że padało, ALE wyszliśmy'. In English, NEVER combine 'although' and 'but' in the same sentence (*Although it rained, but we went out is wrong!). Pick ONE connector: 'Although it rained, we went out.'",
+      "polishTrap": "Classic Polish transfer mistake: in Polish you can say 'mimo że padało, ALE wyszliśmy'. In English, NEVER combine 'although' and 'but' in the same sentence (*'Although it rained, but we went out' is wrong!). Pick ONE connector: 'Although it rained, we went out.'",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'although' (Two sunlit gardens separated by a low stone wall yet warmly joined by a flowering arched trellis overhead). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 312
     },
@@ -15700,7 +15700,7 @@
       "visualMetaphor": "A cheerful yellow umbrella gently bouncing away swirling silver raindrops over a calm cobblestone street.",
       "artAssetKey": "",
       "wordFamily": "despite (prep)",
-      "polishTrap": "The #1 B2 exam grammar trap! NEVER write 'despite OF' (*despite of the rain is wrong — 'in spite of' has 'of', 'despite' does NOT!). Also never put a subject+verb straight after 'despite' (*despite it rained) — use 'although' or 'despite the fact that'.",
+      "polishTrap": "The #1 B2 exam grammar trap! NEVER write 'despite OF' (*'despite of the rain' is wrong — 'in spite of' has 'of', 'despite' does NOT!). Also never put a subject+verb straight after 'despite' (*'despite it rained') — use 'although' or 'despite the fact that'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'despite' (A cheerful yellow umbrella gently bouncing away swirling silver raindrops over a calm cobblestone street). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 314
     },
@@ -15750,7 +15750,7 @@
       "visualMetaphor": "A wooden garden gate glowing with a tiny bright brass latch that only lifts when a single golden key glides forward.",
       "artAssetKey": "",
       "wordFamily": "unless (conj)",
-      "polishTrap": "Double-negative trap! 'Unless' ALREADY carries the meaning 'if NOT' — NEVER add 'don't/won't' inside its clause (*unless you don't study is WRONG; say 'unless you study'!). Also avoid future 'will' right after 'unless'.",
+      "polishTrap": "Double-negative trap! 'Unless' ALREADY carries the meaning 'if NOT' — NEVER add 'don't/won't' inside its clause (*'unless you don't study' is WRONG; say 'unless you study'!). Also avoid future 'will' right after 'unless'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'unless' (A wooden garden gate glowing with a tiny bright brass latch that only lifts when a single golden key glides forward). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 315
     },
@@ -15800,7 +15800,7 @@
       "visualMetaphor": "A warm wooden garden path neatly dividing at a lantern post: one bright sunny side and one gently misty fork.",
       "artAssetKey": "",
       "wordFamily": "otherwise (adv, adj)",
-      "polishTrap": "Polish punctuation & structure trap: 'otherwise' ('w przeciwnym razie') cannot be glued into a comma splice (*Hurry up, otherwise we'll be late looks sloppy in formal writing!). Use a full stop or semicolon: 'Hurry up; otherwise, we'll be late.'",
+      "polishTrap": "Polish punctuation & structure trap: 'otherwise' ('w przeciwnym razie') cannot be glued into a comma splice (*'Hurry up, otherwise we'll be late' looks sloppy in formal writing!). Use a full stop or semicolon: 'Hurry up; otherwise, we'll be late.'",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'otherwise' (A warm wooden garden path neatly dividing at a lantern post: one bright sunny side and one gently misty fork). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 316
     },
@@ -16098,7 +16098,7 @@
       "visualMetaphor": "A cheerful vintage brass alarm clock showing one bright millimetre of glowing sand remaining right above an empty glass base.",
       "artAssetKey": "",
       "wordFamily": "bare (adj, v), barely (adv)",
-      "polishTrap": "Negative polarity trap! 'Barely' already means 'ledwo / prawie nie', so pairing it with 'not' creates a classic double negative (*I couldn't barely hear him is wrong!). Always say 'I could barely hear him' — and note 'barely' leans towards 'only just managed', while 'hardly' leans towards 'almost none'.",
+      "polishTrap": "Negative polarity trap! 'Barely' already means 'ledwo / prawie nie', so pairing it with 'not' creates a classic double negative (*'I couldn't barely hear him' is wrong!). Always say 'I could barely hear him' — and note 'barely' leans towards 'only just managed', while 'hardly' leans towards 'almost none'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'barely' (A cheerful vintage brass alarm clock showing one bright millimetre of glowing sand remaining right above an empty glass base). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 322
     },
@@ -19265,7 +19265,7 @@
       "visualMetaphor": "A lowered face turning away from a clear mirror after realising a mistake was avoidable.",
       "artAssetKey": "",
       "wordFamily": "shame (n, v), ashamed (adj), shameful (adj), shameless (adj)",
-      "polishTrap": "Do not swap ashamed (zawstydzony — moral guilt, usually after a verb like feel/be) with shy (nieśmiały — quiet personality trait). Note also: never place ashamed before a noun (*an ashamed boy).",
+      "polishTrap": "Do not swap ashamed (zawstydzony — moral guilt, usually after a verb like feel/be) with shy (nieśmiały — quiet personality trait). Note also: never place ashamed before a noun (*'an ashamed boy').",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'ashamed' (A lowered face turning away from a clear mirror after realising a mistake was avoidable). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 385
     },
@@ -19314,7 +19314,7 @@
       "visualMetaphor": "A hiker standing tall beside a small summit marker after a long, steep climb.",
       "artAssetKey": "",
       "wordFamily": "proud (adj), proudly (adv), pride (n)",
-      "polishTrap": "Preposition trap: Polish says 'dumny z kogoś', so learners sometimes write *proud from. In English it is always proud of someone/something, or proud to + infinitive.",
+      "polishTrap": "Preposition trap: Polish says 'dumny z kogoś', so learners sometimes write *'proud from'. In English it is always proud of someone/something, or proud to + infinitive.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'proud' (A hiker standing tall beside a small summit marker after a long, steep climb). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 386
     },
@@ -19560,7 +19560,7 @@
       "visualMetaphor": "Two cupped hands holding a warm ceramic mug passed across a garden fence.",
       "artAssetKey": "",
       "wordFamily": "grateful (adj), gratefully (adv), gratitude (n), ungrateful (adj)",
-      "polishTrap": "Watch both spelling and prepositions: write grateful (NEVER *greatful — it is not from 'great'), and use grateful to someone for something (wdzięczny komuś za coś).",
+      "polishTrap": "Watch both spelling and prepositions: write grateful (NEVER *'greatful' — it is not from 'great'), and use grateful to someone for something (wdzięczny komuś za coś).",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'grateful' (Two cupped hands holding a warm ceramic mug passed across a garden fence). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 391
     },
@@ -19658,7 +19658,7 @@
       "visualMetaphor": "A burst of golden sparklers lighting up grinning faces on a crisp November evening.",
       "artAssetKey": "",
       "wordFamily": "thrill (n, v), thrilled (adj), thrilling (adj), thriller (n)",
-      "polishTrap": "Extreme adjective rule: avoid saying *very thrilled. Pair thrilled with absolutely, completely, or the classic British idiom thrilled to bits (przeszczęśliwy).",
+      "polishTrap": "Extreme adjective rule: avoid saying *'very thrilled'. Pair thrilled with absolutely, completely, or the classic British idiom thrilled to bits (przeszczęśliwy).",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'thrilled' (A burst of golden sparklers lighting up grinning faces on a crisp November evening). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 393
     },
@@ -19707,7 +19707,7 @@
       "visualMetaphor": "A frozen silhouette staring straight down from a narrow wooden plank suspended high in swirling fog.",
       "artAssetKey": "",
       "wordFamily": "terrify (v), terrified (adj), terrifying (adj), terror (n)",
-      "polishTrap": "Extreme adjective & preposition trap: never say *very terrified (say absolutely terrified or very scared), and always pair with of ('terrified of flying', NOT *terrified from flying).",
+      "polishTrap": "Extreme adjective & preposition trap: never say *'very terrified' (say absolutely terrified or very scared), and always pair with of ('terrified of flying', NOT *'terrified from flying').",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'terrified' (A frozen silhouette staring straight down from a narrow wooden plank suspended high in swirling fog). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 394
     },
@@ -19756,7 +19756,7 @@
       "visualMetaphor": "White-capped storm waves smashing violently against a dark stone sea wall.",
       "artAssetKey": "",
       "wordFamily": "fury (n), furious (adj), furiously (adv)",
-      "polishTrap": "Extreme adjective & preposition trap: avoid *very furious (say absolutely furious). Use furious with a person, and furious about/at a situation.",
+      "polishTrap": "Extreme adjective & preposition trap: avoid *'very furious' (say absolutely furious). Use furious with a person, and furious about/at a situation.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'furious' (White-capped storm waves smashing violently against a dark stone sea wall). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 395
     },
@@ -20087,7 +20087,7 @@
         }
       ],
       "synonyms": [
-        "relation",
+        "next of kin",
         "family member",
         "kin"
       ],
@@ -20294,7 +20294,7 @@
       "visualMetaphor": "A carefully folded cream envelope slid across a wooden table between two quiet cups of tea.",
       "artAssetKey": "",
       "wordFamily": "apology (n), apologise (v, BrE), apologetic (adj)",
-      "polishTrap": "Watch singular vs plural: Polish 'przeprosiny' is always plural, whereas English apology is singular countable (an apology, NOT *apologies are needed when you owe an apology — though 'my apologies' works as a polite phrase).",
+      "polishTrap": "Watch singular vs plural: Polish 'przeprosiny' is always plural, whereas English apology is singular countable (an apology, NOT *'apologies are needed' when you owe an apology — though 'my apologies' works as a polite phrase).",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'apology' (A carefully folded cream envelope slid across a wooden table between two quiet cups of tea). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 406
     },
@@ -20442,7 +20442,7 @@
       "visualMetaphor": "Two gentle cupped hands sheltering a tiny terracotta seedling beside a sunlit windowsill.",
       "artAssetKey": "",
       "wordFamily": "look after (pv)",
-      "polishTrap": "Never mix up the 'look' family: 'look AFTER' = take care of (opiekować się), 'look FOR' = search (szukać), 'look AT' = watch (patrzeć). And never split 'look after' with a pronoun—say 'look after her', not 'look her after'.",
+      "polishTrap": "Inseparable phrasal verb meaning 'opiekować się' (take care of): keep the pronoun after the particle—say 'look after her', never 'look her after'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'look after' (Two gentle cupped hands sheltering a tiny terracotta seedling beside a sunlit windowsill). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 409
     },
@@ -20492,7 +20492,7 @@
       "visualMetaphor": "A warm sweeping torch beam tracing quietly across wooden bookshelves in search of a brass key.",
       "artAssetKey": "",
       "wordFamily": "look for (pv)",
-      "polishTrap": "Polish 'szukać czegoś' takes no preposition, so learners sometimes drop 'for' and say 'I look my keys'. Always include 'for' immediately before the object: 'look for my keys'—and keep it inseparable ('look for them').",
+      "polishTrap": "Polish 'szukać czegoś' takes no preposition, so learners sometimes drop the particle and say 'I look my keys'. Always include the preposition immediately before the object and keep it inseparable.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'look for' (A warm sweeping torch beam tracing quietly across wooden bookshelves in search of a brass key). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 410
     },
@@ -20590,7 +20590,7 @@
       "visualMetaphor": "A glass thermometer column climbing brightly past the safe line in warm amber light.",
       "artAssetKey": "",
       "wordFamily": "fever (n), feverish (adj), feverishly (adv)",
-      "polishTrap": "Article trap: fever is countable when referring to an episode — say 'I have a fever' or 'a high fever' (never *I have fever). Remember hay fever means katar sienny (pollen allergy).",
+      "polishTrap": "Article trap: fever is countable when referring to an episode — say 'I have a fever' or 'a high fever' (never *'I have fever'). Remember hay fever means katar sienny (pollen allergy).",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'fever' (A glass thermometer column climbing brightly past the safe line in warm amber light). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 412
     },
@@ -20687,7 +20687,7 @@
       "visualMetaphor": "A tight iron band gently squeezing around the temples under harsh fluorescent light.",
       "artAssetKey": "",
       "wordFamily": "headache (n), ache (n, v)",
-      "polishTrap": "Countability trap: always say 'I have a headache' (with a), never *I have headache.",
+      "polishTrap": "Countability trap: always say 'I have a headache' (with a), never *'I have headache'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'headache' (A tight iron band gently squeezing around the temples under harsh fluorescent light). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 414
     },
@@ -20783,7 +20783,7 @@
       "visualMetaphor": "A protective wrap resting snugly across a footballer's strained knee beside the touchline.",
       "artAssetKey": "",
       "wordFamily": "injure (v), injured (adj), injury (n), uninjured (adj)",
-      "polishTrap": "People suffer an injury (kontuzja), NOT *an illness, when hurt playing football; note the verb pair: 'people are injured', whereas 'cars or roofs are damaged'.",
+      "polishTrap": "People suffer an injury (kontuzja), NOT *'an illness', when hurt playing football; note the verb pair: 'people are injured', whereas 'cars or roofs are damaged'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'injury' (A protective wrap resting snugly across a footballer's strained knee beside the touchline). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 416
     },
@@ -21029,7 +21029,7 @@
       "visualMetaphor": "A swirling violet-and-amber watercolour stain slowly fading across pale paper over a week.",
       "artAssetKey": "",
       "wordFamily": "bruise (n, v), bruised (adj), bruising (n)",
-      "polishTrap": "Do not confuse bruise (siniak — unbroken skin) with wound (rana — open cut). Watch pronunciation too: bruise sounds like /bruːz/ (like 'cruise'), never /brujs/.",
+      "polishTrap": "Do not confuse bruise (siniak — unbroken skin) with wound (rana — open cut). Watch pronunciation too: bruise sounds like /bruːz/ (like 'cruise'), never /brooys/.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'bruise' (A swirling violet-and-amber watercolour stain slowly fading across pale paper over a week). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 421
     },
@@ -21078,7 +21078,7 @@
       "visualMetaphor": "Crisp white woven linen neatly spiralling around a resting forearm to keep it safe.",
       "artAssetKey": "",
       "wordFamily": "bandage (n, v), bandaged (adj)",
-      "polishTrap": "In British English, remember plaster (plaster z opatrunkiem, NOT *bandage) for tiny cuts on fingers; reserve bandage for wrapped cloth strips.",
+      "polishTrap": "In British English, remember plaster (plaster z opatrunkiem, NOT *'bandage') for tiny cuts on fingers; reserve bandage for wrapped cloth strips.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'bandage' (Crisp white woven linen neatly spiralling around a resting forearm to keep it safe). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 422
     },
@@ -21617,7 +21617,7 @@
       "visualMetaphor": "Laced trainers lifting lightly over damp fallen leaves along a winding riverside path.",
       "artAssetKey": "",
       "wordFamily": "jog (v, n), jogger (n), jogging (n)",
-      "polishTrap": "Verb collocation trap: say 'go jogging' (iść pobiegać), never *do jogging or *make jogging.",
+      "polishTrap": "Verb collocation trap: say 'go jogging' (iść pobiegać), never *'do jogging' or *'make jogging'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'jogging' (Laced trainers lifting lightly over damp fallen leaves along a winding riverside path). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 433
     },
@@ -21666,7 +21666,7 @@
       "visualMetaphor": "Silver hair catching warm afternoon window light beside a polished wooden walking stick.",
       "artAssetKey": "",
       "wordFamily": "elder (n, adj), elderly (adj)",
-      "polishTrap": "Grammar note: 'the elderly' takes a plural verb ('The elderly need accessible buses', never *needs). It is much more polite than calling a stranger 'an old man'.",
+      "polishTrap": "Grammar note: 'the elderly' takes a plural verb ('The elderly need accessible buses', never *'needs'). It is much more polite than calling a stranger 'an old man'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'elderly' (Silver hair catching warm afternoon window light beside a polished wooden walking stick). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 434
     },
@@ -24283,7 +24283,7 @@
       "translationPl": "głowa do góry! nie poddawaj się",
       "nuanceNote": "Warm, encouraging British phrasing — far more human than 'stay optimistic despite problems'.",
       "collocations": [
-        "keep your chin up",
+        "managed to keep your chin up",
         "tell someone to keep their chin up",
         "try to keep your chin up",
         "managed to keep his chin up"
@@ -24452,7 +24452,7 @@
       "synonyms": [
         "pot",
         "cooking pot",
-        "pan"
+        "stewpot"
       ],
       "etymology": "From sauce and pan, first used in seventeenth-century English kitchens for vessels holding warm sauces.",
       "trackIds": [
@@ -27833,7 +27833,7 @@
       "visualMetaphor": "A soft circular beam sweeping beneath a filing folder to reveal hidden gears underneath",
       "artAssetKey": "",
       "wordFamily": "look into (phr v)",
-      "polishTrap": "Inseparable phrasal verb: always put the object AFTER 'into' ('look into the issue', never 'look the issue into'). Do not confuse with 'look for' (szukać czegoś zgubionego) or 'look after' (opiekować się).",
+      "polishTrap": "Inseparable phrasal verb meaning 'zbadać / przyjrzeć się sprawie': always place the object AFTER the particle (never split it around the noun).",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'look into' (A soft circular beam sweeping beneath a filing folder to reveal hidden gears underneath). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 559
     },
@@ -34999,7 +34999,7 @@
       "synonyms": [
         "answer",
         "remedy",
-        "resolution"
+        "fix"
       ],
       "etymology": "From Latin 'solutio' (an untying or loosening), from 'solvere' (to loosen).",
       "trackIds": [
@@ -40623,7 +40623,7 @@
       "synonyms": [
         "live broadcast",
         "webcast",
-        "stream",
+        "online broadcast",
         "live feed"
       ],
       "etymology": "Modern compound of live ('happening now') + stream ('continuous flow of data'), popularised around 2010.",
@@ -41231,7 +41231,7 @@
       ],
       "synonyms": [
         "screen capture",
-        "screengrab",
+        "display copy",
         "snapshot",
         "capture"
       ],
@@ -43742,7 +43742,7 @@
       "collocations": [
         "carbon footprint",
         "carbon emissions",
-        "low-carbon",
+        "low-carbon economy",
         "carbon neutral",
         "cut carbon"
       ],
@@ -44652,7 +44652,7 @@
         "chemical pesticide",
         "pesticide residue",
         "ban a pesticide",
-        "pesticide-free",
+        "pesticide-free produce",
         "spray pesticides"
       ],
       "examples": [
@@ -45699,7 +45699,7 @@
         "tolerant society",
         "tolerant of criticism",
         "mutually tolerant",
-        "heat-tolerant"
+        "heat-tolerant crops"
       ],
       "examples": [
         {
@@ -48707,7 +48707,7 @@
         "burn calories",
         "count calories",
         "empty calories",
-        "low-calorie"
+        "low-calorie meal"
       ],
       "examples": [
         {
@@ -48725,7 +48725,7 @@
       ],
       "synonyms": [
         "energy unit",
-        "kilocalorie"
+        "food energy"
       ],
       "etymology": "From French calorie, derived from Latin calor (heat).",
       "trackIds": [
@@ -49150,7 +49150,7 @@
       "collocations": [
         "cultural diversity",
         "rich diversity",
-        "biodiversity",
+        "support local diversity",
         "diversity of views"
       ],
       "examples": [
@@ -49545,7 +49545,7 @@
       "translationPl": "świadek",
       "nuanceNote": "More precise than 'viewer' or 'observer' for real-world incidents like collisions, signatures, or courtroom testimony.",
       "collocations": [
-        "eyewitness",
+        "eyewitness account",
         "key witness",
         "witness statement",
         "call a witness"
@@ -49565,7 +49565,7 @@
         }
       ],
       "synonyms": [
-        "eyewitness",
+        "onlooker",
         "observer",
         "bystander"
       ],
@@ -49665,7 +49665,7 @@
       "synonyms": [
         "adolescent",
         "youth",
-        "teen"
+        "youngster"
       ],
       "etymology": "From the suffix -teen (thirteen to nineteen) plus -ager, popularised widely in the 1940s.",
       "trackIds": [

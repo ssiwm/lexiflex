@@ -103,8 +103,13 @@ class AppLanguageTest {
 
         val qPl = QuizArenaEngine.buildMcqQuestions(QuizMode.VISUAL_3D, entries, entries, 2, 1, AppLang.PL)
         val qEn = QuizArenaEngine.buildMcqQuestions(QuizMode.VISUAL_3D, entries, entries, 2, 1, AppLang.EN)
-        assertEquals("Co przedstawia ta ilustracja?", qPl.first().promptTitle)
-        assertEquals("What does this illustration show?", qEn.first().promptTitle)
+        assertEquals("Które hasło opisuje ta metafora?", qPl.first().promptTitle)
+        assertEquals("Which item fits this visual metaphor?", qEn.first().promptTitle)
+        val artEntries = entries.mapIndexed { i, e -> e.copy(artAssetKey = "art_test_$i") }
+        val artPl = QuizArenaEngine.buildMcqQuestions(QuizMode.VISUAL_3D, artEntries, artEntries, 2, 1, AppLang.PL)
+        val artEn = QuizArenaEngine.buildMcqQuestions(QuizMode.VISUAL_3D, artEntries, artEntries, 2, 1, AppLang.EN)
+        assertEquals("Co przedstawia ta ilustracja?", artPl.first().promptTitle)
+        assertEquals("What does this illustration show?", artEn.first().promptTitle)
     }
 
     @Test

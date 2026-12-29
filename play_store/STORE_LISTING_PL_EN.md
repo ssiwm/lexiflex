@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.43.0 / build 43**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.44.0 / build 44**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,703** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.43.0`) | **479** | 500 | OK |
+| `en-GB` | Release Notes (`v1.44.0`) | **479** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.43.0`) | **477** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.44.0`) | **477** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.43.0` (`versionCode = 43`) |
+| **Version** | `1.44.0` (`versionCode = 44`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -92,7 +92,7 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.43.0 (build 43)` (limit: 500 chars)
+### Release Notes — `v1.44.0 (build 44)` (limit: 500 chars)
 ```text
 • Added full B1–B2 pack: 1,000 new curated entries (600 words, 200 idioms, 200 phrasal verbs) across 10 new tracks — 2,000 unique B1–C2 entries total!
 • Level switcher (B1–B2 | C1–C2 | All B1–C2) in Settings & Onboarding scoping Home, Tracks, Triage, Quizzes, Audio Commute & Widget.
@@ -157,7 +157,7 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.43.0 (build 43)` (limit: 500 znaków)
+### Informacje o wersji — `v1.44.0 (build 44)` (limit: 500 znaków)
 ```text
 • Dodano pełny pakiet B1–B2: 1000 nowych haseł (600 słów, 200 idiomów, 200 czasowników frazowych) w 10 nowych ścieżkach — łącznie 2000 unikalnych haseł B1–C2!
 • Przełącznik poziomu (B1–B2 | C1–C2 | B1–C2) w Ustawieniach i onboardingu filtrujący Naukę, Ścieżki, Mapę wiedzy, Quizy, Audio i widżet.

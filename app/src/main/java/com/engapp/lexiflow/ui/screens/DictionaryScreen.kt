@@ -692,9 +692,12 @@ private fun AddCustomWordDialog(
                         FilterChip(selected = entryType == k, onClick = { entryType = k }, label = { Text(label, maxLines = 1) })
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     listOf("B1", "B2", "C1", "C2").forEach { lvl ->
-                        FilterChip(selected = cefr == lvl, onClick = { cefr = lvl }, label = { Text(lvl) })
+                        FilterChip(selected = cefr == lvl, onClick = { cefr = lvl }, label = { Text(lvl, maxLines = 1) })
                     }
                 }
                 OutlinedTextField(value = pos, onValueChange = { pos = it }, label = { Text(tr("Część mowy", "Part of speech")) }, singleLine = true)

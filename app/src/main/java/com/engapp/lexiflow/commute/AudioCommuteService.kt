@@ -26,6 +26,7 @@ import com.engapp.lexiflow.MainActivity
 import com.engapp.lexiflow.R
 import com.engapp.lexiflow.data.local.VocabEntryEntity
 import com.engapp.lexiflow.ui.i18n.AppLang
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -41,7 +42,7 @@ class AudioCommuteService : Service() {
         (application as LexiFlowApp).container.commuteManager
     }
 
-    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + CoroutineExceptionHandler { _, _ -> })
     private var currentLang: AppLang = AppLang.PL
     private var mediaSession: MediaSession? = null
     private var cachedArtKey: String? = null
@@ -248,7 +249,7 @@ class AudioCommuteService : Service() {
             stopSelf()
             return
         }
-        if (state.isPaused) {
+        if (state.isPaused && !manager.isStarting()) {
             if (!state.isTransientFocusPause && !isDetachedForPause) {
                 isDetachedForPause = true
                 runCatching { stopForeground(STOP_FOREGROUND_DETACH) }

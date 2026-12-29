@@ -133,6 +133,12 @@ object ArticleAnalyzer {
         "speed" to listOf("sped", "speeds", "speeding"),
         "spill" to listOf("spilt", "spilled", "spills", "spilling"),
         "dig" to listOf("dug", "digs", "digging"),
+        "lend" to listOf("lent", "lends", "lending"),
+        "ring" to listOf("rang", "rung", "rings", "ringing"),
+        "build" to listOf("built", "builds", "building"),
+        "deal" to listOf("dealt", "deals", "dealing"),
+        "learn" to listOf("learnt", "learned", "learns", "learning"),
+        "can" to listOf("could"),
         "be" to listOf("am", "is", "are", "was", "were", "been", "being", "isn't", "aren't", "wasn't", "weren't")
     )
 
@@ -836,6 +842,9 @@ object ArticleAnalyzer {
     }
 
     private fun firstWordPattern(word: String): String {
+        if (word == "be") {
+            return "(?:be|am|is|are|was|were|been|being|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|(?:i['’]m|you['’]re|we['’]re|they['’]re|he['’]s|she['’]s|it['’]s))"
+        }
         val irregulars = irregularVerbForms[word]
         if (irregulars != null) {
             val all = (listOf(word) + irregulars).distinct().joinToString("|") { Regex.escape(it) }

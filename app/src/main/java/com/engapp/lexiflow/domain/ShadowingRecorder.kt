@@ -11,6 +11,7 @@ import com.engapp.lexiflow.data.local.VocabEntryEntity
 import com.engapp.lexiflow.ui.i18n.AppLang
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -50,7 +51,7 @@ class ShadowingRecorder(
     private val appContext = context.applicationContext
     private val audioManager by lazy { appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager }
     private val recordingFile by lazy { File(appContext.cacheDir, "shadowing_take.m4a") }
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, _ -> })
 
     private val lock = Any()
     private val focusLock = Any()
@@ -444,8 +445,15 @@ class ShadowingRecorder(
                     done.complete(Unit)
                     return@withContext false
                 }
+                var failedToStart = false
                 val startedSafely = synchronized(lock) {
                     if (userPlayer !== player || userPlayerToken != token || playbackToken.get() != token) {
+                        if (userPlayer === player && userPlayerToken == token) {
+                            userPlayer = null
+                            userPlayerToken = 0L
+                            activePlayDeferred = null
+                            failedToStart = true
+                        }
                         false
                     } else {
                         player.start()
@@ -453,6 +461,10 @@ class ShadowingRecorder(
                     }
                 }
                 if (!startedSafely) {
+                    if (failedToStart) {
+                        createdPlayer = null
+                        runCatching { player.release() }
+                    }
                     if (manageAudioFocus) abandonTransientAudioFocus(token)
                     done.complete(Unit)
                     return@withContext false
