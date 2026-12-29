@@ -112,11 +112,26 @@ fun WordDetailScreen(
     val trackIds by viewModel.observeTrackIdsForWord(wordId).collectAsStateWithLifecycle(initialValue = emptyList())
     val allTracks by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
     val activeTracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
-    val visibleTracks = remember(activeTracks, allTracks, trackIds) {
-        val activeIds = activeTracks.map { it.track.id }.toSet()
+    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val wordBand = remember(entry?.cefrLevel) {
+        val cefr = entry?.cefrLevel.orEmpty()
+        when {
+            com.engapp.lexiflow.data.local.LevelBand.B1_B2.matchesCefr(cefr) &&
+                !com.engapp.lexiflow.data.local.LevelBand.C1_C2.matchesCefr(cefr) ->
+                com.engapp.lexiflow.data.local.LevelBand.B1_B2
+            com.engapp.lexiflow.data.local.LevelBand.C1_C2.matchesCefr(cefr) &&
+                !com.engapp.lexiflow.data.local.LevelBand.B1_B2.matchesCefr(cefr) ->
+                com.engapp.lexiflow.data.local.LevelBand.C1_C2
+            else -> com.engapp.lexiflow.data.local.LevelBand.ALL
+        }
+    }
+    val visibleTracks = remember(activeTracks, allTracks, trackIds, entry?.isCustom, wordBand) {
+        val activeFiltered = activeTracks.filter { twp ->
+            !twp.track.isBuiltIn || entry?.isCustom == true || wordBand.matchesTrack(twp.track)
+        }
+        val activeIds = activeFiltered.map { it.track.id }.toSet()
         val extraAssigned = allTracks.filter { it.track.id in trackIds && it.track.id !in activeIds }
-        activeTracks + extraAssigned
+        activeFiltered + extraAssigned
     }
     val lookupState by viewModel.lookupState.collectAsStateWithLifecycle()
     val bannerMessage by viewModel.aiEnrichDetailState.collectAsStateWithLifecycle()
@@ -130,8 +145,8 @@ fun WordDetailScreen(
     var inspectedExternalSyn by remember(wordId) { mutableStateOf<String?>(null) }
     var savedSynFeedback by remember(wordId) { mutableStateOf<String?>(null) }
 
-    val catalogTermToId = remember(allEntries) {
-        allEntries.associate { it.term.trim().lowercase() to it.id }
+    val catalogTermToId = remember(activeEntries) {
+        activeEntries.associate { it.term.trim().lowercase() to it.id }
     }
 
     LaunchedEffect(wordId) {
@@ -340,13 +355,18 @@ fun WordDetailScreen(
                             text = tr("BRYTYJSKA WYMOWA", "BRITISH PRONUNCIATION"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(end = 8.dp)
                         )
                         playbackSource?.let { src ->
                             Text(
                                 text = src,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.secondary
+                                color = MaterialTheme.colorScheme.secondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -823,12 +843,17 @@ fun WordDetailScreen(
                                 text = tr("KOLOKACJE (${collocs.size})", "COLLOCATIONS (${collocs.size})"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f).padding(end = 8.dp)
                             )
                             Text(
                                 text = tr("Dotknij, aby odsłuchać (UK)", "Tap to hear UK audio"),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                         FlowRow(
@@ -932,7 +957,7 @@ fun WordDetailScreen(
                             }
                             IconButton(
                                 onClick = { viewModel.speak(ex.sentence, "UK") },
-                                modifier = Modifier.size(34.dp)
+                                modifier = Modifier.size(44.dp)
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.VolumeUp,
@@ -944,7 +969,7 @@ fun WordDetailScreen(
                             if (CustomEntryEditor.canRemoveExample(word, ex)) {
                                 IconButton(
                                     onClick = { viewModel.removeExampleFromWord(word.id, ex.sentence) },
-                                    modifier = Modifier.size(34.dp)
+                                    modifier = Modifier.size(44.dp)
                                 ) {
                                     Icon(
                                         Icons.Default.Close,
@@ -980,12 +1005,17 @@ fun WordDetailScreen(
                                     tr("BLISKIE SYNONIMY (${syns.size})", "NEAR SYNONYMS (${syns.size})"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f).padding(end = 8.dp)
                                 )
                                 Text(
                                     tr("Dotknij, aby otworzyć / odsłuchać", "Tap to open / listen"),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = lc.textMuted
+                                    color = lc.textMuted,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                             FlowRow(
@@ -1013,7 +1043,7 @@ fun WordDetailScreen(
                                                 ) {
                                                     Box(
                                                         modifier = Modifier
-                                                            .size(36.dp)
+                                                            .size(44.dp)
                                                             .clip(CircleShape)
                                                             .clickable { viewModel.speak(syn, "UK") },
                                                         contentAlignment = Alignment.Center

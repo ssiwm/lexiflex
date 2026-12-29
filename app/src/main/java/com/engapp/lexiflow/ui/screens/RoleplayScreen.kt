@@ -93,6 +93,7 @@ import com.engapp.lexiflow.ui.components.AppleCard
 import com.engapp.lexiflow.ui.components.AppleChevronRow
 import com.engapp.lexiflow.ui.components.AppleSystemColors
 import com.engapp.lexiflow.ui.components.GradientPillButton
+import com.engapp.lexiflow.ui.i18n.AppLang
 import com.engapp.lexiflow.ui.i18n.LocalAppLang
 import com.engapp.lexiflow.ui.i18n.tr
 import com.engapp.lexiflow.ui.theme.BrandCyan
@@ -245,7 +246,11 @@ fun RoleplayScreen(
                         }
                     } else {
                         IconButton(onClick = onOpenSettings) {
-                            Icon(Icons.Default.Settings, contentDescription = tr("Ustawienia AI", "AI Settings"))
+                            Icon(
+                                Icons.Default.Settings,
+                                contentDescription = tr("Ustawienia AI", "AI Settings"),
+                                tint = if (isApple) AppleSystemColors.blueTint() else lc.textPrimary
+                            )
                         }
                     }
                 }
@@ -484,8 +489,9 @@ fun RoleplayScreen(
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
+                                    val scoreLoc = if (lang == AppLang.PL) java.util.Locale.forLanguageTag("pl-PL") else java.util.Locale.UK
                                     Text(
-                                        "${item.registerBadge} • ${item.turnsCompleted} ${tr("tur", "turns")} • ${String.format(java.util.Locale.US, "%.1f", item.averageScore)}/10",
+                                        "${item.registerBadge} • ${item.turnsCompleted} ${tr("tur", "turns")} • ${String.format(scoreLoc, "%.1f", item.averageScore)}/10",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = lc.accentCyan
                                     )
@@ -1078,8 +1084,9 @@ fun RoleplayScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     item {
+                        val scoreLoc = if (lang == AppLang.PL) java.util.Locale.forLanguageTag("pl-PL") else java.util.Locale.UK
                         Text(
-                            "${historyItem.registerBadge} • ${historyItem.roleTitle} • ${String.format(java.util.Locale.US, "%.1f", historyItem.averageScore)}/10",
+                            "${historyItem.registerBadge} • ${historyItem.roleTitle} • ${String.format(scoreLoc, "%.1f", historyItem.averageScore)}/10",
                             style = MaterialTheme.typography.labelSmall,
                             color = lc.accentCyan,
                             fontWeight = FontWeight.Bold

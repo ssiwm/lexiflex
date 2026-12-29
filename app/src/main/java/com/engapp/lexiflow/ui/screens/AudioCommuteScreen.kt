@@ -115,6 +115,8 @@ fun AudioCommuteScreen(
         }
     }
 
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
+    val accentCode = if (isUsAccent) "US" else "UK"
     val entry = state.currentEntry
     val isActive = state.isPlaying && !state.isPaused
     val hideMeaning = state.config.hideMeaningDuringRecall &&
@@ -180,7 +182,7 @@ fun AudioCommuteScreen(
                                 if (state.playlist.isNotEmpty()) {
                                     append("${state.currentIndex + 1} / ${state.playlist.size} • +${state.completedCount * 5} ${tr("pkt", "pts")}")
                                 } else {
-                                    append(tr("Słuchanie bez rąk (UK)", "Hands-free UK listening"))
+                                    append(tr("Słuchanie bez rąk ($accentCode)", "Hands-free $accentCode listening"))
                                 }
                                 if (state.sleepTimerRemainingMs > 0L) {
                                     val sec = (state.sleepTimerRemainingMs / 1000L).toInt()
@@ -388,7 +390,7 @@ fun AudioCommuteScreen(
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = entry.phoneticUk,
+                            text = if (isUsAccent) entry.phoneticUs.ifBlank { entry.phoneticUk } else entry.phoneticUk,
                             style = MaterialTheme.typography.titleMedium,
                             color = lc.accentCyan
                         )
@@ -417,7 +419,7 @@ fun AudioCommuteScreen(
                                     sentence = commuteEx.sentence,
                                     targetTerm = entry.term,
                                     contextLabel = commuteEx.contextLabel,
-                                    onSpeak = { viewModel.speak(commuteEx.sentence, "UK") }
+                                    onSpeak = { viewModel.speak(commuteEx.sentence, accentCode) }
                                 )
                             }
                         } else {
@@ -572,7 +574,7 @@ fun AudioCommuteScreen(
                         }
                     }
 
-                    Text(tr("Prędkość głosu UK", "UK voice speed"), style = MaterialTheme.typography.labelSmall, color = lc.textMuted)
+                    Text(tr("Prędkość głosu $accentCode", "$accentCode voice speed"), style = MaterialTheme.typography.labelSmall, color = lc.textMuted)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(0.80f to "0.8×", 0.95f to "0.95×", 1.10f to "1.1×").forEach { (rate, lbl) ->
                             FilterChip(
@@ -597,7 +599,7 @@ fun AudioCommuteScreen(
                         }
                     }
 
-                    CommuteSwitchRow(tr("Powtórz hasło UK 2×", "Repeat UK term 2×"), state.config.repeatTermTwice) { v ->
+                    CommuteSwitchRow(tr("Powtórz hasło $accentCode 2×", "Repeat $accentCode term 2×"), state.config.repeatTermTwice) { v ->
                         viewModel.commuteUpdateConfig { it.copy(repeatTermTwice = v) }
                     }
                     CommuteSwitchRow(tr("Czytaj polskie znaczenie (jeśli jest głos)", "Speak Polish meaning (if voice installed)"), state.config.speakPolish) { v ->

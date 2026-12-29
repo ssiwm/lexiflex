@@ -526,7 +526,11 @@ fun LearnScreen(
                                 text = if (dailyDone) {
                                     tr("Świetna robota! Możesz zagrać ponownie dla treningu.", "Great work! Replay anytime for extra practice.")
                                 } else {
-                                    val upgradeTag = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "A2→B2" else "B2→C2"
+                                    val upgradeTag = when (activeBand) {
+                                        com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "A2→B2"
+                                        com.engapp.lexiflow.data.local.LevelBand.ALL -> "A2→C2"
+                                        com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "B2→C2"
+                                    }
                                     tr("5 mieszanych pytań w 90 s: pułapka, 3D, Cloze, synonim, $upgradeTag", "5 mixed questions in 90s: trap, 3D, Cloze, synonym, $upgradeTag")
                                 },
                                 style = MaterialTheme.typography.bodySmall,

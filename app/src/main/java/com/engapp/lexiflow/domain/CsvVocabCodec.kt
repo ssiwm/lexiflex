@@ -249,7 +249,7 @@ object CsvVocabCodec {
         return out.toString()
     }
 
-    fun parseCsvOrTsvDetailed(rawText: String): CsvParseResult {
+    fun parseCsvOrTsvDetailed(rawText: String, defaultCefr: String = "C1"): CsvParseResult {
         val rawClean = rawText.removePrefix(UTF8_BOM)
         val cleaned = if (rawClean.length > MAX_CSV_CHARS) {
             val cut = rawClean.lastIndexOf('\n', MAX_CSV_CHARS)
@@ -344,7 +344,7 @@ object CsvVocabCodec {
                 .map { it.trim() }
                 .filter { it.isNotBlank() }
                 .take(8)
-            val cefr = cleanCol(cols.getOrNull(6)).uppercase().take(12).ifBlank { "C1" }
+            val cefr = cleanCol(cols.getOrNull(6)).uppercase().take(12).ifBlank { defaultCefr }
             val note = cleanCol(cols.getOrNull(7)).take(500)
 
             rows.add(

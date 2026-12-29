@@ -120,7 +120,7 @@ class CommuteSessionManager(
     private var playbackJob: Job? = null
     private var startJob: Job? = null
     private var sleepTimerJob: Job? = null
-    private var loadSeq: Long = 0L
+    private val loadSeq = java.util.concurrent.atomic.AtomicLong(0L)
     private var lastCommuteUkVoice: String = ""
 
     var onNotificationUpdate: ((CommuteUiState) -> Unit)? = null
@@ -145,7 +145,7 @@ class CommuteSessionManager(
         trackId: String?,
         cancelStartJob: Boolean
     ) {
-        val mySeq = ++loadSeq
+        val mySeq = loadSeq.incrementAndGet()
         val wasPlaying = _state.value.isPlaying && !_state.value.isPaused
         val hadPendingStart = startJob?.isActive == true
         if (cancelStartJob) {
@@ -154,7 +154,9 @@ class CommuteSessionManager(
         }
         playbackJob?.cancel()
         playbackJob = null
-        britishAudioPlayer.stop()
+        if (wasPlaying || hadPendingStart || _state.value.holdsAudioSession) {
+            britishAudioPlayer.stop()
+        }
         val allRaw = run {
             runCatching { repository.ensureSeeded() }
             repository.allEntriesFlow.first()
@@ -170,38 +172,47 @@ class CommuteSessionManager(
         } else {
             emptyList()
         }
-        if (mySeq != loadSeq) return
+        if (mySeq != loadSeq.get()) return
         val effectiveTrackId = if (mode == CommutePlaylistMode.BY_TRACK) {
             val requestedValid = trackId?.takeIf { tid -> tracks.any { it.track.id == tid && activeBand.matchesTrack(it.track) } }
             requestedValid
                 ?: tracks.firstOrNull { activeBand.matchesTrack(it.track) }?.track?.id
                 ?: crossRefs.firstOrNull()?.trackId
         } else null
-        val all = if (mode == CommutePlaylistMode.BY_TRACK) {
-            allRaw
-        } else {
-            allRaw.filter { activeBand.matchesEntry(it) }.ifEmpty { allRaw }
-        }
+        val scopedFallback = allRaw.filter { activeBand.matchesEntry(it) }.ifEmpty { allRaw }
+        val all = if (mode == CommutePlaylistMode.BY_TRACK) allRaw else scopedFallback
         val list = kotlinx.coroutines.withContext(Dispatchers.Default) {
             buildPlaylist(
                 mode = mode,
                 allEntries = all,
                 seed = (System.currentTimeMillis() and 0x7FFFFFFFL).toInt(),
                 trackId = effectiveTrackId,
-                crossRefs = crossRefs
+                crossRefs = crossRefs,
+                fallbackEntries = scopedFallback
             )
         }
+        if (mySeq != loadSeq.get()) return
         if (list.isEmpty()) {
+            pausedByTransientFocus = false
+            sleepTimerJob?.cancel()
+            sleepTimerJob = null
             abandonAudioFocus()
             _state.value = _state.value.copy(
-                config = _state.value.config.copy(playlistMode = mode, selectedTrackId = effectiveTrackId),
+                config = _state.value.config.copy(
+                    playlistMode = mode,
+                    selectedTrackId = effectiveTrackId,
+                    sleepTimerMinutes = 0
+                ),
                 playlist = emptyList(),
                 currentIndex = 0,
                 isPlaying = false,
                 isPaused = false,
+                isTransientFocusPause = false,
+                sleepTimerRemainingMs = 0L,
                 stage = CommuteStage.IDLE,
                 lastActionBadge = ""
             )
+            notifyService()
             stopForegroundServiceSafely()
             return
         }
@@ -213,8 +224,9 @@ class CommuteSessionManager(
             lastActionBadge = ""
         )
         notifyService()
-        if ((wasPlaying || hadPendingStart) && _state.value.isPlaying && !_state.value.isPaused) {
-            restartLoopAtCurrent()
+        when {
+            wasPlaying && _state.value.isPlaying && !_state.value.isPaused -> restartLoopAtCurrent()
+            hadPendingStart && !_state.value.isPlaying -> startOrResume()
         }
     }
 
@@ -362,7 +374,7 @@ class CommuteSessionManager(
 
     fun pause(fromTransientFocusLoss: Boolean = false) {
         if (!fromTransientFocusLoss) pausedByTransientFocus = false
-        loadSeq++
+        loadSeq.incrementAndGet()
         startJob?.cancel()
         startJob = null
         playbackJob?.cancel()
@@ -419,7 +431,7 @@ class CommuteSessionManager(
 
     fun stopSession() {
         pausedByTransientFocus = false
-        loadSeq++
+        loadSeq.incrementAndGet()
         startJob?.cancel()
         startJob = null
         playbackJob?.cancel()
@@ -675,7 +687,8 @@ class CommuteSessionManager(
             nowMillis: Long = System.currentTimeMillis(),
             seed: Int = 42,
             trackId: String? = null,
-            crossRefs: List<TrackWordCrossRef> = emptyList()
+            crossRefs: List<TrackWordCrossRef> = emptyList(),
+            fallbackEntries: List<VocabEntryEntity> = allEntries
         ): List<VocabEntryEntity> {
             if (allEntries.isEmpty()) return emptyList()
             val tierOrder = compareBy<VocabEntryEntity> {
@@ -708,7 +721,7 @@ class CommuteSessionManager(
                     else crossRefs.filter { it.trackId == trackId }.map { it.wordId }.toSet()
                     val filtered = if (ids.isEmpty()) emptyList() else allEntries.filter { it.id in ids }
                     if (filtered.isNotEmpty()) filtered.sortedWith(tierOrder)
-                    else allEntries.sortedWith(tierOrder).take(30)
+                    else fallbackEntries.sortedWith(tierOrder).take(30)
                 }
                 CommutePlaylistMode.BAND_1 -> {
                     allEntries.sortedWith(tierOrder).take(100)

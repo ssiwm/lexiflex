@@ -152,7 +152,11 @@ fun ProfileScreen(
     }
 
     fun toggleTrack(trackId: String) {
-        val current = draftProfile.focusTrackIds.toMutableList()
+        val allowedIds = tracks
+            .filter { draftProfile.resolvedLevelBand().matchesTrack(it.track) }
+            .map { it.track.id }
+            .toSet()
+        val current = draftProfile.focusTrackIds.filter { it in allowedIds }.toMutableList()
         if (trackId in current) {
             current.remove(trackId)
         } else if (current.size < ProfileCatalog.MAX_FOCUS_TRACKS) {
@@ -271,7 +275,7 @@ fun ProfileScreen(
                                     color = lc.textPrimary
                                 )
                                 Text(
-                                    text = "${draftProfile.resolvedLevelBand().badge} • ${goal.title(lang)}",
+                                    text = "${draftProfile.resolvedLevelBand().badge} • ${goal.title(lang, draftProfile.resolvedLevelBand())}",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = lc.accentCyan,
                                     fontWeight = FontWeight.SemiBold
@@ -293,6 +297,7 @@ fun ProfileScreen(
                     }
                     LearningAnalyticsCard(
                         summary = analytics,
+                        activeBand = draftProfile.resolvedLevelBand(),
                         onOpenWord = onOpenWord,
                         showWeakestWords = true
                     )

@@ -120,8 +120,11 @@ fun SrsReviewScreen(
     onPracticeWriting: (Long) -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
-    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val settingsLoaded by viewModel.settingsLoaded.collectAsStateWithLifecycle()
+    val activeEntries = remember(allEntries, activeBand) {
+        allEntries.filter { activeBand.matchesEntry(it) }.ifEmpty { allEntries }
+    }
     val allCrossRefsOrNull by viewModel.allCrossRefsOrNull.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -149,8 +152,9 @@ fun SrsReviewScreen(
             if (sessionSeed == 0) restoredCache?.initialQueue else null
         )
     }
-    LaunchedEffect(allEntries, activeEntries, crossRefsReady, deckType, sessionLimit, trackId, activeBand, sessionSeed) {
-        val queueSource = if (trackId.isBlank()) activeEntries.ifEmpty { allEntries } else allEntries
+    LaunchedEffect(settingsLoaded, allEntries, activeEntries, crossRefsReady, deckType, sessionLimit, trackId, activeBand, sessionSeed) {
+        if (!settingsLoaded) return@LaunchedEffect
+        val queueSource = if (trackId.isBlank()) activeEntries else allEntries
         if (sessionSeed == 0 && restoredCache != null && !reconciledCache && allEntries.isNotEmpty()) {
             val liveById = allEntries.associateBy { it.id }
             val liveInit = restoredCache.initialQueue.mapNotNull { liveById[it.id] }

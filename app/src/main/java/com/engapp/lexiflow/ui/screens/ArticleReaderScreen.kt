@@ -130,6 +130,7 @@ fun ArticleReaderScreen(
     onOpenWord: (Long) -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val savedArticles by viewModel.savedArticles.collectAsStateWithLifecycle()
     val audioState by viewModel.articleAudioState.collectAsStateWithLifecycle()
@@ -198,14 +199,14 @@ fun ArticleReaderScreen(
         }
     }
 
-    val catalogIdSignature = remember(allEntries) {
-        allEntries.size to allEntries.fold(0) { acc, e -> acc * 31 + e.id.hashCode() }
+    val catalogIdSignature = remember(activeEntries, activeBand) {
+        Triple(activeBand.key, activeEntries.size, activeEntries.fold(0) { acc, e -> acc * 31 + e.id.hashCode() })
     }
-    val entryStateSignature = remember(allEntries) {
-        allEntries.size to allEntries.fold(0) { acc, e ->
+    val entryStateSignature = remember(activeEntries, activeBand) {
+        Triple(activeBand.key, activeEntries.size, activeEntries.fold(0) { acc, e ->
             val h = (e.id.hashCode() * 31 + e.knowledgeState.hashCode()) * 31 + e.isFavorite.hashCode()
             acc * 31 + (h * 31 + e.examplesJson.hashCode())
-        }
+        })
     }
 
     val analysis by androidx.compose.runtime.produceState<com.engapp.lexiflow.domain.ArticleAnalysisResult?>(
@@ -213,9 +214,9 @@ fun ArticleReaderScreen(
         key1 = activeText,
         key2 = entryStateSignature
     ) {
-        value = if (activeText.isBlank() || allEntries.isEmpty()) null
+        value = if (activeText.isBlank() || activeEntries.isEmpty()) null
         else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            ArticleAnalyzer.analyzeArticle(activeText, allEntries)
+            ArticleAnalyzer.analyzeArticle(activeText, activeEntries)
         }
     }
 
@@ -224,10 +225,10 @@ fun ArticleReaderScreen(
         key1 = savedArticles,
         key2 = catalogIdSignature
     ) {
-        value = if (savedArticles.isEmpty() || allEntries.isEmpty()) emptyMap()
+        value = if (savedArticles.isEmpty() || activeEntries.isEmpty()) emptyMap()
         else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             savedArticles.associate { art ->
-                art.id to ArticleAnalyzer.analyzeArticle(art.body, allEntries).uniqueMatchedEntries.size
+                art.id to ArticleAnalyzer.analyzeArticle(art.body, activeEntries).uniqueMatchedEntries.size
             }
         }
     }
@@ -610,7 +611,7 @@ fun ArticleReaderScreen(
                                 shape = RoundedCornerShape(12.dp)
                             )
                             GradientPillButton(
-                                text = tr("Analizuj słownictwo B1–C2", "Analyze B1–C2 Vocabulary"),
+                                text = tr("Analizuj słownictwo ${activeBand.badge}", "Analyze ${activeBand.badge} Vocabulary"),
                                 enabled = draftText.trim().length >= 20,
                                 onClick = {
                                     activeText = draftText.trim()
@@ -839,8 +840,8 @@ fun ArticleReaderScreen(
                             ) {
                                 Text(
                                     text = tr(
-                                        "Dotknij podświetlonego słowa B1–C2 (lub dowolnego nieznanego słowa), aby sprawdzić i zapisać z kontekstem.",
-                                        "Tap any highlighted B1–C2 word (or any unknown word) to inspect & save with context."
+                                        "Dotknij podświetlonego słowa ${activeBand.badge} (lub dowolnego nieznanego słowa), aby sprawdzić i zapisać z kontekstem.",
+                                        "Tap any highlighted ${activeBand.badge} word (or any unknown word) to inspect & save with context."
                                     ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = lc.textMuted
@@ -850,10 +851,10 @@ fun ArticleReaderScreen(
                                     key1 = paragraphs,
                                     key2 = entryStateSignature
                                 ) {
-                                    value = if (paragraphs.isEmpty() || allEntries.isEmpty()) emptyList()
+                                    value = if (paragraphs.isEmpty() || activeEntries.isEmpty()) emptyList()
                                     else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
                                         paragraphs.map { paraText ->
-                                            val pAnalysis = ArticleAnalyzer.analyzeArticle(paraText, allEntries)
+                                            val pAnalysis = ArticleAnalyzer.analyzeArticle(paraText, activeEntries)
                                             ArticleAnalyzer.tokenizeForDisplay(paraText, pAnalysis.matches)
                                         }
                                     }
@@ -942,13 +943,13 @@ fun ArticleReaderScreen(
                                             )
                                             IconButton(
                                                 onClick = { viewModel.startArticleNarration(paragraphs, paraIdx) },
-                                                modifier = Modifier.size(28.dp)
+                                                modifier = Modifier.size(44.dp)
                                             ) {
                                                 Icon(
                                                     Icons.AutoMirrored.Filled.VolumeUp,
                                                     contentDescription = tr("Czytaj od tego akapitu", "Read from this paragraph"),
                                                     tint = if (isReadingThis) lc.accentCyan else lc.textMuted,
-                                                    modifier = Modifier.size(16.dp)
+                                                    modifier = Modifier.size(18.dp)
                                                 )
                                             }
                                         }
@@ -1074,7 +1075,15 @@ fun ArticleReaderScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(matched.term, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
+                        Text(
+                            matched.term,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = lc.textPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(end = 8.dp)
+                        )
                         KnowledgeChip(
                             state = matched.knowledgeState,
                             onClick = {

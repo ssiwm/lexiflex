@@ -401,9 +401,18 @@ class LexiRepository(
     ): Long {
         val cleanTerm = term.trim()
         val now = System.currentTimeMillis()
+        val defaultCefr = if (settingsFlow.first().profile.resolvedLevelBand() == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1"
         val wordId = database.withTransaction {
             val existing = dao.getEntryByTerm(cleanTerm)
             val id = if (existing != null) {
+                if (addToSrs && existing.knowledgeState == KnowledgeState.UNSEEN) {
+                    dao.updateEntry(
+                        existing.copy(
+                            knowledgeState = KnowledgeState.TO_LEARN,
+                            srsNextReviewAt = if (existing.srsNextReviewAt <= 0L) now else existing.srsNextReviewAt
+                        )
+                    )
+                }
                 existing.id
             } else {
                 dao.upsertEntry(
@@ -413,7 +422,7 @@ class LexiRepository(
                         phoneticUs = phoneticUs,
                         audioUkUrl = audioUkUrl,
                         partOfSpeech = partOfSpeech.ifBlank { "noun" },
-                        cefrLevel = cefrLevel.ifBlank { "C1" },
+                        cefrLevel = cefrLevel.ifBlank { defaultCefr },
                         registerTag = registerTag.ifBlank { "Neutral" },
                         entryType = entryType,
                         definitionEn = definitionEn.ifBlank { "Custom vocabulary item." },
@@ -433,7 +442,12 @@ class LexiRepository(
                 )
             }
             if (!trackId.isNullOrBlank()) {
-                dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = id))
+                val canAssign = existing == null ||
+                    existing.isCustom ||
+                    dao.getAllTracksOnce().firstOrNull { it.id == trackId }?.isBuiltIn == false
+                if (canAssign) {
+                    dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = id))
+                }
             }
             id
         }
@@ -760,7 +774,9 @@ class LexiRepository(
     }
 
     suspend fun importCsvText(rawText: String): CsvImportSummary = withContext(Dispatchers.IO) {
-        val parsed = CsvVocabCodec.parseCsvOrTsvDetailed(rawText)
+        val activeBand = settingsFlow.first().profile.resolvedLevelBand()
+        val defaultCefr = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1"
+        val parsed = CsvVocabCodec.parseCsvOrTsvDetailed(rawText, defaultCefr = defaultCefr)
         val rows = parsed.rows
         if (rows.isEmpty()) return@withContext CsvImportSummary(0, 0, parsed.skippedInvalid)
         var inserted = 0
@@ -815,9 +831,20 @@ class LexiRepository(
     }
 
     suspend fun setActiveLevelBand(band: com.engapp.lexiflow.data.local.LevelBand) {
+        val allowedIds = dao.getAllTracksOnce()
+            .filter { band.matchesTrack(it) }
+            .map { it.id }
+            .toSet()
         transformSettings { current ->
+            val prunedFocus = current.profile.focusTrackIds.filter { it in allowedIds }
+            val nextFocus = prunedFocus.ifEmpty {
+                ProfileCatalog.suggestedTrackIdsFor(current.profile.learningGoal, band)
+            }
             val clean = ProfileCatalog.sanitizeProfile(
-                current.profile.copy(activeLevelBand = band.key)
+                current.profile.copy(
+                    activeLevelBand = band.key,
+                    focusTrackIds = nextFocus
+                )
             )
             current.copy(profile = clean)
         }

@@ -26,13 +26,11 @@ enum class LevelBand(
 
     fun matchesTrack(track: TrackEntity): Boolean {
         if (!track.isBuiltIn || this == ALL) return true
+        val hasB = track.levelRange.contains("B1", ignoreCase = true) || track.levelRange.contains("B2", ignoreCase = true)
+        val hasC = track.levelRange.contains("C1", ignoreCase = true) || track.levelRange.contains("C2", ignoreCase = true)
         return when (this) {
-            B1_B2 -> track.levelRange.contains("B1", ignoreCase = true) ||
-                track.levelRange.contains("B2", ignoreCase = true) ||
-                track.id.startsWith("b1_b2_")
-            C1_C2 -> track.levelRange.contains("C1", ignoreCase = true) ||
-                track.levelRange.contains("C2", ignoreCase = true) ||
-                !track.id.startsWith("b1_b2_")
+            B1_B2 -> if (hasB || hasC) hasB else track.id.startsWith("b1_b2_")
+            C1_C2 -> if (hasB || hasC) hasC else !track.id.startsWith("b1_b2_")
             ALL -> true
         }
     }

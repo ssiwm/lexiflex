@@ -100,6 +100,7 @@ fun TriageScreen(
 ) {
     val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val settingsLoaded by viewModel.settingsLoaded.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val artStatus by viewModel.customArtState.collectAsStateWithLifecycle()
@@ -148,8 +149,8 @@ fun TriageScreen(
         }
     }
 
-    LaunchedEffect(initialWordId, displayedEntries.size, activeBand) {
-        if (!initialWordHandled && initialWordId != null && initialWordId > 0L && displayedEntries.isNotEmpty()) {
+    LaunchedEffect(initialWordId, displayedEntries.size, activeBand, settingsLoaded) {
+        if (settingsLoaded && !initialWordHandled && initialWordId != null && initialWordId > 0L && displayedEntries.isNotEmpty()) {
             val idx = displayedEntries.indexOfFirst { it.id == initialWordId }
             if (idx >= 0) {
                 selectedRangeIdx = idx / 100

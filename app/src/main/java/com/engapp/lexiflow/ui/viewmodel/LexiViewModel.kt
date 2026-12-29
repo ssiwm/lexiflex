@@ -1228,6 +1228,11 @@ class LexiViewModel(
         viewModelScope.launch {
             repository.importBackupDetailed(rawJson)
                 .onSuccess { summary ->
+                    clearActiveSrsCache()
+                    commuteManager.loadPlaylist(
+                        commuteState.value.config.playlistMode,
+                        commuteState.value.config.selectedTrackId
+                    )
                     _backupFeedback.value = BackupFeedbackState.Restored(summary)
                 }
                 .onFailure { err ->

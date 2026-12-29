@@ -107,8 +107,11 @@ fun QuizArenaScreen(
     onOpenWord: (Long) -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
-    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val settingsLoaded by viewModel.settingsLoaded.collectAsStateWithLifecycle()
+    val activeEntries = remember(allEntries, activeBand) {
+        allEntries.filter { activeBand.matchesEntry(it) }.ifEmpty { allEntries }
+    }
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val crossRefs by viewModel.allCrossRefs.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
@@ -128,10 +131,21 @@ fun QuizArenaScreen(
         activeEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM || it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
     }
     val visibleScopes = remember(activeBand) { QuizScope.forBand(activeBand) }
-    LaunchedEffect(activeBand) {
-        if (selectedScope !in visibleScopes) selectedScope = QuizScope.ALL
+    var lastObservedBandKey by rememberSaveable { mutableStateOf("") }
+    val scopeSource = activeEntries
+    val priorityMatchesCount = remember(scopeSource, settings.profile.focusTrackIds, crossRefs) {
+        val trackSet = settings.profile.focusTrackIds.toSet()
+        if (trackSet.isEmpty()) 0
+        else {
+            val wordIds = crossRefs.filter { it.trackId in trackSet }.map { it.wordId }.toSet()
+            scopeSource.count { it.id in wordIds }
+        }
     }
-    val scopeSource = activeEntries.ifEmpty { allEntries }
+    LaunchedEffect(priorityMatchesCount, crossRefs.size, settingsLoaded) {
+        if (settingsLoaded && selectedScope == QuizScope.PRIORITY_TRACKS && crossRefs.isNotEmpty() && priorityMatchesCount < 4) {
+            selectedScope = QuizScope.ALL
+        }
+    }
     val filteredPool = remember(scopeSource, selectedScope, settings.profile.focusTrackIds, crossRefs) {
         QuizArenaEngine.filterPool(scopeSource, selectedScope, settings.profile.focusTrackIds, crossRefs)
     }
@@ -154,6 +168,16 @@ fun QuizArenaScreen(
     var syncedSrsCount by rememberSaveable { mutableIntStateOf(0) }
     var frozenPool by remember { mutableStateOf<List<com.engapp.lexiflow.data.local.VocabEntryEntity>>(emptyList()) }
     var frozenAll by remember { mutableStateOf<List<com.engapp.lexiflow.data.local.VocabEntryEntity>>(emptyList()) }
+    LaunchedEffect(activeBand, settingsLoaded) {
+        if (!settingsLoaded) return@LaunchedEffect
+        if (lastObservedBandKey.isNotEmpty() && lastObservedBandKey != activeBand.key) {
+            activeMode = null
+            frozenPool = emptyList()
+            frozenAll = emptyList()
+        }
+        lastObservedBandKey = activeBand.key
+        if (selectedScope !in visibleScopes) selectedScope = QuizScope.ALL
+    }
     val longListSaver = androidx.compose.runtime.saveable.listSaver<androidx.compose.runtime.snapshots.SnapshotStateList<Long>, Long>(
         save = { it.toList() },
         restore = { list -> mutableStateListOf<Long>().apply { addAll(list) } }
@@ -171,8 +195,8 @@ fun QuizArenaScreen(
     val effectivePool = frozenPool.ifEmpty { filteredPool }
     val effectiveAll = frozenAll.ifEmpty { scopeSource.ifEmpty { allEntries } }
 
-    LaunchedEffect(activeMode, filteredPool, scopeSource, allEntries, crossRefs) {
-        if (activeMode != null && frozenPool.isEmpty() && allEntries.isNotEmpty() &&
+    LaunchedEffect(activeMode, filteredPool, scopeSource, allEntries, crossRefs, settingsLoaded) {
+        if (settingsLoaded && activeMode != null && frozenPool.isEmpty() && allEntries.isNotEmpty() &&
             (selectedScope != QuizScope.PRIORITY_TRACKS || crossRefs.isNotEmpty())
         ) {
             frozenPool = filteredPool
@@ -228,14 +252,14 @@ fun QuizArenaScreen(
         activeMode = mode
     }
 
-    LaunchedEffect(uniqueArtTotal) {
-        if (selectedScope == QuizScope.UNIQUE_ART && uniqueArtTotal < 4) {
+    LaunchedEffect(uniqueArtTotal, activeEntries.size, settingsLoaded) {
+        if (settingsLoaded && activeEntries.isNotEmpty() && selectedScope == QuizScope.UNIQUE_ART && uniqueArtTotal < 4) {
             selectedScope = QuizScope.ALL
         }
     }
 
-    LaunchedEffect(autoStartDaily, activeEntries.size, autoDailyConsumed) {
-        if (autoStartDaily && !autoDailyConsumed && activeMode == null && activeEntries.size >= 4) {
+    LaunchedEffect(autoStartDaily, activeEntries.size, autoDailyConsumed, settingsLoaded) {
+        if (settingsLoaded && autoStartDaily && !autoDailyConsumed && activeMode == null && activeEntries.size >= 4) {
             autoDailyConsumed = true
             startMode(QuizMode.DAILY_CHALLENGE)
         }
@@ -365,7 +389,13 @@ fun QuizArenaScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             visibleScopes
-                                .filter { it != QuizScope.UNIQUE_ART || uniqueArtTotal >= 4 }
+                                .filter { scope ->
+                                    when (scope) {
+                                        QuizScope.UNIQUE_ART -> uniqueArtTotal >= 4
+                                        QuizScope.PRIORITY_TRACKS -> priorityMatchesCount >= 4
+                                        else -> true
+                                    }
+                                }
                                 .forEach { scope ->
                                     FilterChip(
                                         selected = selectedScope == scope,
@@ -584,7 +614,11 @@ fun QuizArenaScreen(
                                 subtitle = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) tr("Niuanse B1–B2", "B1–B2 nuance")
                                 else if (activeBand == com.engapp.lexiflow.data.local.LevelBand.ALL) tr("Niuanse B1–C2", "B1–C2 nuance")
                                 else tr("Niuanse C2", "C2 nuance"),
-                                badge = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C2",
+                                badge = when (activeBand) {
+                                    com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B2"
+                                    com.engapp.lexiflow.data.local.LevelBand.ALL -> "B1–C2"
+                                    com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C2"
+                                },
                                 record = tr("Rekord: ", "Best: ") + "${settings.bestScoreFor(QuizMode.SYNONYMS_REGISTER.key)}/10",
                                 icon = Icons.Default.Psychology,
                                 accent = Color(0xFF10B981),
@@ -594,7 +628,11 @@ fun QuizArenaScreen(
                             ArenaModeCard(
                                 title = QuizMode.CPE_USE_OF_ENGLISH.title(lang, activeBand),
                                 subtitle = tr("Cloze i kolokacje", "Cloze & collocations"),
-                                badge = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "FCE" else "CPE",
+                                badge = when (activeBand) {
+                                    com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "FCE"
+                                    com.engapp.lexiflow.data.local.LevelBand.ALL -> "FCE–CPE"
+                                    com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "CPE"
+                                },
                                 record = tr("Rekord: ", "Best: ") + "${settings.bestScoreFor(QuizMode.CPE_USE_OF_ENGLISH.key)}/10",
                                 icon = Icons.Default.School,
                                 accent = BrandGold,
@@ -656,7 +694,11 @@ fun QuizArenaScreen(
                                             shape = RoundedCornerShape(999.dp)
                                         ) {
                                             Text(
-                                                text = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C2",
+                                                text = when (activeBand) {
+                                                    com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B2"
+                                                    com.engapp.lexiflow.data.local.LevelBand.ALL -> "B1–C2"
+                                                    com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C2"
+                                                },
                                                 style = MaterialTheme.typography.labelSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = lc.accentPurple,

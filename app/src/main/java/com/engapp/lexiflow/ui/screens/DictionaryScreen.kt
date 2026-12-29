@@ -100,8 +100,11 @@ fun DictionaryScreen(
 ) {
     val entries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val settingsLoaded by viewModel.settingsLoaded.collectAsStateWithLifecycle()
     val lookupState by viewModel.lookupState.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
+    val accentCode = if (isUsAccent) "US" else "UK"
     val lang = LocalAppLang.current
     val isApple = LexiTheme.isApple
 
@@ -112,8 +115,8 @@ fun DictionaryScreen(
     var showAddDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
     val visibleFilters = remember(activeBand) { DictFilter.forBand(activeBand) }
-    LaunchedEffect(activeBand) {
-        if (activeFilter !in visibleFilters) activeFilter = DictFilter.ALL
+    LaunchedEffect(activeBand, settingsLoaded) {
+        if (settingsLoaded && activeFilter !in visibleFilters) activeFilter = DictFilter.ALL
     }
 
     val filtered = remember(entries, query, activeFilter, activeSort) {
@@ -211,7 +214,9 @@ fun DictionaryScreen(
                     )
                     Box {
                         Surface(
-                            modifier = Modifier.clickable { sortMenuOpen = true },
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { sortMenuOpen = true },
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             shape = RoundedCornerShape(10.dp)
                         ) {
@@ -347,7 +352,7 @@ fun DictionaryScreen(
                                         sentence = aiEx.sentence,
                                         targetTerm = ai.term,
                                         contextLabel = aiEx.contextLabel,
-                                        onSpeak = { viewModel.speak(aiEx.sentence, "UK") }
+                                        onSpeak = { viewModel.speak(aiEx.sentence, accentCode) }
                                     )
                                 }
                                 Spacer(modifier = Modifier.height(10.dp))
@@ -381,7 +386,7 @@ fun DictionaryScreen(
                                         sentence = dictEx.sentence,
                                         targetTerm = res.term,
                                         contextLabel = dictEx.contextLabel,
-                                        onSpeak = { viewModel.speak(dictEx.sentence, "UK") }
+                                        onSpeak = { viewModel.speak(dictEx.sentence, accentCode) }
                                     )
                                 }
                                 Spacer(modifier = Modifier.height(10.dp))
@@ -418,8 +423,9 @@ fun DictionaryScreen(
                     items(filtered, key = { it.id }) { entry ->
                         VocabListRow(
                             entry = entry,
-                            onSpeak = { viewModel.speak(entry.term, "UK", entry = entry) },
-                            onSpeakSentence = { sentence -> viewModel.speak(sentence, "UK") },
+                            onSpeak = { viewModel.speak(entry.term, accentCode, entry = entry) },
+                            onSpeakSentence = { sentence -> viewModel.speak(sentence, accentCode) },
+                            accentCode = accentCode,
                             onToggleFavorite = { viewModel.toggleFavorite(entry.id) },
                             onToggleKnowledge = {
                                 val next = when (entry.knowledgeState) {
@@ -460,7 +466,8 @@ fun VocabListRow(
     onSpeakSentence: (String) -> Unit,
     onToggleKnowledge: () -> Unit,
     onClick: () -> Unit,
-    onToggleFavorite: (() -> Unit)? = null
+    onToggleFavorite: (() -> Unit)? = null,
+    accentCode: String = "UK"
 ) {
     val lc = LexiTheme.colors
     val isApple = LexiTheme.isApple
@@ -503,21 +510,21 @@ fun VocabListRow(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)
                         )
-                        IconButton(onClick = onSpeak, modifier = Modifier.size(30.dp)) {
+                        IconButton(onClick = onSpeak, modifier = Modifier.size(44.dp)) {
                             Icon(
                                 Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = tr("Wymowa brytyjska UK", "Speak British UK"),
+                                contentDescription = if (accentCode == "US") tr("Wymowa amerykańska US", "Speak American US") else tr("Wymowa brytyjska UK", "Speak British UK"),
                                 tint = if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(17.dp)
+                                modifier = Modifier.size(18.dp)
                             )
                         }
                         if (onToggleFavorite != null) {
-                            IconButton(onClick = onToggleFavorite, modifier = Modifier.size(30.dp)) {
+                            IconButton(onClick = onToggleFavorite, modifier = Modifier.size(44.dp)) {
                                 Icon(
                                     imageVector = if (entry.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                                     contentDescription = if (entry.isFavorite) tr("Usuń z ulubionych", "Unfavorite") else tr("Dodaj do ulubionych", "Favorite"),
                                     tint = if (entry.isFavorite) lc.accentGold else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(17.dp)
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
@@ -526,15 +533,17 @@ fun VocabListRow(
                         KnowledgeChip(state = entry.knowledgeState, onClick = onToggleKnowledge)
                     }
                 }
+                val displayPhonetic = if (accentCode == "US") entry.phoneticUs.ifBlank { entry.phoneticUk } else entry.phoneticUk
+                val flagLabel = if (accentCode == "US") "🇺🇸" else "🇬🇧"
                 if (isLargeFont) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (entry.phoneticUk.isNotBlank()) {
+                        if (displayPhonetic.isNotBlank()) {
                             Text(
-                                text = "🇬🇧 ${entry.phoneticUk}",
+                                text = "$flagLabel $displayPhonetic",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -546,9 +555,9 @@ fun VocabListRow(
                         }
                         KnowledgeChip(state = entry.knowledgeState, onClick = onToggleKnowledge)
                     }
-                } else if (entry.phoneticUk.isNotBlank()) {
+                } else if (displayPhonetic.isNotBlank()) {
                     Text(
-                        text = "🇬🇧 ${entry.phoneticUk}",
+                        text = "$flagLabel $displayPhonetic",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

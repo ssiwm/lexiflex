@@ -76,14 +76,23 @@ object ProgressAnalytics {
         val totalReviews30 = heatmap.sumOf { it.reviewsDone }
         val totalPoints30 = heatmap.sumOf { it.pointsEarned }
 
-        val b2Entries = entries.filter { it.cefrLevel.contains("B2", ignoreCase = true) }
-        val b1Entries = entries.filter {
-            it.cefrLevel.contains("B1", ignoreCase = true) && !it.cefrLevel.contains("B2", ignoreCase = true)
+        val b1List = mutableListOf<VocabEntryEntity>()
+        val b2List = mutableListOf<VocabEntryEntity>()
+        val c1List = mutableListOf<VocabEntryEntity>()
+        val c2List = mutableListOf<VocabEntryEntity>()
+        entries.forEach { e ->
+            val lvl = e.cefrLevel
+            when {
+                lvl.contains("C2", ignoreCase = true) -> c2List.add(e)
+                lvl.contains("C1", ignoreCase = true) -> c1List.add(e)
+                lvl.contains("B2", ignoreCase = true) -> b2List.add(e)
+                lvl.contains("B1", ignoreCase = true) -> b1List.add(e)
+            }
         }
-        val c2Entries = entries.filter { it.cefrLevel.contains("C2", ignoreCase = true) }
-        val c1Entries = entries.filter {
-            it.cefrLevel.contains("C1", ignoreCase = true) && !it.cefrLevel.contains("C2", ignoreCase = true)
-        }
+        val b1Entries = b1List
+        val b2Entries = b2List
+        val c1Entries = c1List
+        val c2Entries = c2List
 
         val knownCount = entries.count { it.knowledgeState == KnowledgeState.KNOWN }
         val masteryPct = if (entries.isEmpty()) 0

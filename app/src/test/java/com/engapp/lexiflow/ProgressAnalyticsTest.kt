@@ -109,5 +109,12 @@ class ProgressAnalyticsTest {
         assertEquals(1, summary.b2.known)
         assertEquals(0, summary.c1.total)
         assertEquals(0, summary.c2.total)
+
+        val mixed = listOf(
+            VocabEntryEntity(id = 10, term = "bridge", cefrLevel = "B2/C1", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.KNOWN)
+        )
+        val mixedSummary = ProgressAnalytics.compute(mixed, emptyList(), todayEpochDay = today)
+        assertEquals(1, mixedSummary.b1.total + mixedSummary.b2.total + mixedSummary.c1.total + mixedSummary.c2.total)
+        assertEquals(1, mixedSummary.c1.total)
     }
 }

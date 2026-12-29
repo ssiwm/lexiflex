@@ -107,5 +107,12 @@ class UserProfileTest {
         val sanitized = ProfileCatalog.sanitizeProfile(UserProfile(levelTarget = "B1_TO_B2", activeLevelBand = "INVALID"))
         assertEquals("B1_TO_B2", sanitized.levelTarget)
         assertEquals("B1_B2", sanitized.activeLevelBand)
+
+        val fceTrack = TrackEntity(id = "fce_core", title = "FCE Core", description = "", levelRange = "B1–B2", isBuiltIn = true)
+        val bridgeTrack = TrackEntity(id = "b1_b2_bridge", title = "Bridge", description = "", levelRange = "C1–C2", isBuiltIn = true)
+        assertEquals(true, b1b2.matchesTrack(fceTrack))
+        assertEquals(false, c1c2.matchesTrack(fceTrack))
+        assertEquals(false, b1b2.matchesTrack(bridgeTrack))
+        assertEquals(true, c1c2.matchesTrack(bridgeTrack))
     }
 }

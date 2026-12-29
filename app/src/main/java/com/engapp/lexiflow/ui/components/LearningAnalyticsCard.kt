@@ -32,6 +32,7 @@ import com.engapp.lexiflow.domain.CefrProgress
 import com.engapp.lexiflow.domain.LearningAnalyticsSummary
 import com.engapp.lexiflow.ui.i18n.tr
 import com.engapp.lexiflow.ui.theme.BrandCyan
+import com.engapp.lexiflow.data.local.LevelBand
 import com.engapp.lexiflow.ui.theme.BrandPurple
 import com.engapp.lexiflow.ui.theme.LexiTheme
 import com.engapp.lexiflow.ui.theme.RoseError
@@ -41,6 +42,7 @@ import com.engapp.lexiflow.ui.theme.RoseError
 fun LearningAnalyticsCard(
     summary: LearningAnalyticsSummary,
     modifier: Modifier = Modifier,
+    activeBand: LevelBand = LevelBand.ALL,
     onOpenWord: ((Long) -> Unit)? = null,
     showWeakestWords: Boolean = true
 ) {
@@ -164,7 +166,9 @@ fun LearningAnalyticsCard(
                     summary.b2 to (if (isApple) AppleSystemColors.blueTint() else BrandCyan),
                     summary.c1 to (if (isApple) AppleSystemColors.indigoTint() else Color(0xFF6366F1)),
                     summary.c2 to (if (isApple) AppleSystemColors.orangeTint() else BrandPurple)
-                ).filter { it.first.total > 0 }
+                ).filter { (prog, _) ->
+                    prog.total > 0 && activeBand.matchesCefr(prog.level)
+                }
                 bands.forEach { (progress, color) ->
                     CefrMasteryRow(progress, color)
                 }

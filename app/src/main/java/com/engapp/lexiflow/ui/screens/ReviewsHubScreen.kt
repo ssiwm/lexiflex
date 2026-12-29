@@ -456,6 +456,7 @@ fun ReviewsHubScreen(
             }
             LearningAnalyticsCard(
                 summary = analytics,
+                activeBand = activeBand,
                 onOpenWord = onOpenWord,
                 showWeakestWords = true
             )
@@ -579,8 +580,8 @@ fun ReviewsHubScreen(
                         ) {
                             Text(
                                 tr(
-                                    "Centrum Quizów — Blitz 60s, Grafiki 3D, Pary, ${if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "FCE" else "CPE"}",
-                                    "Quiz Arena — 60s Blitz, 3D Art, Pairs, ${if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "FCE" else "CPE"}"
+                                    "Centrum Quizów — Blitz 60s, Grafiki 3D, Pary, ${when (activeBand) { com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "FCE"; com.engapp.lexiflow.data.local.LevelBand.ALL -> "FCE–CPE"; com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "CPE" }}",
+                                    "Quiz Arena — 60s Blitz, 3D Art, Pairs, ${when (activeBand) { com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "FCE"; com.engapp.lexiflow.data.local.LevelBand.ALL -> "FCE–CPE"; com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "CPE" }}"
                                 ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = lc.textPrimary,

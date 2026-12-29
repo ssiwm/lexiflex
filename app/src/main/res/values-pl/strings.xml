@@ -5,4 +5,9 @@
     <string name="share_reader_label">Czytnik LexiFlow</string>
     <string name="widget_label">LexiFlow Słowo dnia</string>
     <string name="widget_word_illustration">Ilustracja słowa</string>
+    <string name="widget_preview_due">5 do powt.</string>
+    <string name="widget_preview_pts">50 pkt</string>
+    <string name="widget_preview_translation">wszechobecny</string>
+    <string name="widget_btn_next">↻ Dalej</string>
+    <string name="widget_btn_practice">Ćwicz</string>
 </resources>

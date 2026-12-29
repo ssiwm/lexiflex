@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.46.3 / build 49**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.47.0 / build 50**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,703** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.46.3`) | **479** | 500 | OK |
+| `en-GB` | Release Notes (`v1.47.0`) | **479** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.46.3`) | **477** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.47.0`) | **477** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.46.3` (`versionCode = 49`) |
+| **Version** | `1.47.0` (`versionCode = 50`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -53,8 +53,8 @@ Offline B1–C2 British English: 2,000 terms, SRS, Audio Commute & Shadowing.
 ```text
 Master British English from B1 to C2 without ads, accounts, or subscriptions. LexiFlow B1–C2 is an offline-first vocabulary and fluency studio with separate B1–B2 (1,000 entries) and C1–C2 (1,000 entries) packs you can switch anytime.
 
-Curated B1–C2 Library (2,000 Entries + 785 Artworks)
-Explore 2,000 carefully crafted entries across 20 themed tracks—1,000 B1–B2 essentials and 1,000 C1–C2 precision terms. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across everyday life, travel, workplace, academic style, and British dialogue. Ships with 761 bespoke entry illustrations plus 24 thematic scene backgrounds (785 bundled WebP artworks) stored directly inside the app for instant offline visual recall.
+Curated B1–C2 Library (2,000 Entries + 883 Artworks)
+Explore 2,000 carefully crafted entries across 20 themed tracks—1,000 B1–B2 essentials and 1,000 C1–C2 precision terms. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across everyday life, travel, workplace, academic style, and British dialogue. Ships with 859 bespoke entry illustrations plus 24 thematic scene backgrounds (883 bundled WebP artworks) stored directly inside the app for instant offline visual recall.
 
 Smart Spaced Repetition & Active Recall
 - Adaptive SRS review queue tailored to your knowledge state (Unseen, To Learn, Known).
@@ -92,7 +92,7 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.46.3 (build 49)` (limit: 500 chars)
+### Release Notes — `v1.47.0 (build 50)` (limit: 500 chars)
 ```text
 • Added full B1–B2 pack: 1,000 new curated entries (600 words, 200 idioms, 200 phrasal verbs) across 10 new tracks — 2,000 unique B1–C2 entries total!
 • Level switcher (B1–B2 | C1–C2 | All B1–C2) in Settings & Onboarding scoping Home, Tracks, Triage, Quizzes, Audio Commute & Widget.
@@ -118,8 +118,8 @@ Angielski B1–C2 offline: 2000 haseł, SRS, Audio Commute i Shadowing.
 ```text
 Opanuj brytyjski angielski od B1 do C2 bez reklam, kont i subskrypcji. LexiFlow B1–C2 to działające offline studio słownictwa i płynności z dwoma osobnymi pakietami: B1–B2 (1000 haseł) i C1–C2 (1000 haseł), które możesz przełączać jednym kliknięciem.
 
-Wyselekcjonowana baza B1–C2 (2000 haseł + 785 grafik)
-Poznaj 2000 starannie opracowanych wyrażeń w 20 ścieżkach tematycznych — 1000 esencjonalnych haseł B1–B2 i 1000 precyzyjnych wyrażeń C1–C2. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od codziennych rozmów, podróży i pracy po formalne eseje i dialogi. Aplikacja zawiera 761 autorskich ilustracji haseł oraz 24 tła tematyczne (łącznie 785 wbudowanych grafik WebP) do nauki offline.
+Wyselekcjonowana baza B1–C2 (2000 haseł + 883 grafik)
+Poznaj 2000 starannie opracowanych wyrażeń w 20 ścieżkach tematycznych — 1000 esencjonalnych haseł B1–B2 i 1000 precyzyjnych wyrażeń C1–C2. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od codziennych rozmów, podróży i pracy po formalne eseje i dialogi. Aplikacja zawiera 859 autorskich ilustracji haseł oraz 24 tła tematyczne (łącznie 883 wbudowanych grafik WebP) do nauki offline.
 
 Inteligentne powtórki SRS i aktywne utrwalanie
 - Adaptacyjna kolejka powtórek dopasowana do Twojego etapu (Nieznane, Do nauki, Znam).
@@ -157,7 +157,7 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.46.3 (build 49)` (limit: 500 znaków)
+### Informacje o wersji — `v1.47.0 (build 50)` (limit: 500 znaków)
 ```text
 • Dodano pełny pakiet B1–B2: 1000 nowych haseł (600 słów, 200 idiomów, 200 czasowników frazowych) w 10 nowych ścieżkach — łącznie 2000 unikalnych haseł B1–C2!
 • Przełącznik poziomu (B1–B2 | C1–C2 | B1–C2) w Ustawieniach i onboardingu filtrujący Naukę, Ścieżki, Mapę wiedzy, Quizy, Audio i widżet.

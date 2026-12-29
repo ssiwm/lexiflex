@@ -44,6 +44,7 @@ class AudioCommuteService : Service() {
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + CoroutineExceptionHandler { _, _ -> })
     private var currentLang: AppLang = AppLang.PL
+    private var currentAccent: String = "UK"
     private var mediaSession: MediaSession? = null
     private var cachedArtKey: String? = null
     private var cachedArtBitmap: Bitmap? = null
@@ -73,9 +74,12 @@ class AudioCommuteService : Service() {
         serviceScope.launch {
             (application as LexiFlowApp).container.settingsStore.settingsFlow.collect { appSettings ->
                 val resolved = appSettings.resolvedLang()
-                if (resolved != currentLang) {
+                val accent = if (appSettings.accent.equals("US", ignoreCase = true)) "US" else "UK"
+                if (resolved != currentLang || accent != currentAccent) {
+                    val langChanged = resolved != currentLang
                     currentLang = resolved
-                    ensureChannel()
+                    currentAccent = accent
+                    if (langChanged) ensureChannel()
                     syncMediaSession(manager.state.value)
                     updateNotification(manager.state.value)
                 }
@@ -352,11 +356,12 @@ class AudioCommuteService : Service() {
 
         val entry = state.currentEntry
         if (entry != null) {
+            val phonetic = if (currentAccent == "US") entry.phoneticUs.ifBlank { entry.phoneticUk } else entry.phoneticUk
             val metaBuilder = MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, entry.term)
                 .putString(
                     MediaMetadata.METADATA_KEY_ARTIST,
-                    "${entry.phoneticUk} • ${entry.cefrLevel} • ${state.stage.label(currentLang)}"
+                    "$phonetic • ${entry.cefrLevel} • ${state.stage.label(currentLang, currentAccent)}"
                 )
                 .putString(
                     MediaMetadata.METADATA_KEY_ALBUM,
@@ -415,12 +420,13 @@ class AudioCommuteService : Service() {
     private fun buildNotification(state: CommuteUiState, artBitmap: Bitmap? = null): Notification {
         val entry = state.currentEntry
         val title = if (entry != null) {
-            "${entry.term}  ${entry.phoneticUk}"
+            val phonetic = if (currentAccent == "US") entry.phoneticUs.ifBlank { entry.phoneticUk } else entry.phoneticUk
+            "${entry.term}  $phonetic"
         } else {
             currentLang.pick("LexiFlow • Tryb Audio", "LexiFlow Audio Commute")
         }
         val subtitle = if (state.playlist.isNotEmpty()) {
-            val statusLabel = if (state.isPaused) currentLang.pick("Pauza", "Paused") else state.stage.label(currentLang)
+            val statusLabel = if (state.isPaused) currentLang.pick("Pauza", "Paused") else state.stage.label(currentLang, currentAccent)
             "$statusLabel • ${state.currentIndex + 1}/${state.playlist.size}"
         } else {
             currentLang.pick("Nauka brytyjskiego angielskiego bez rąk", "Hands-free British English practice")

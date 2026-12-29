@@ -55,6 +55,16 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
         }
     }
 
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: android.os.Bundle
+    ) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+        refreshAllWidgets(context)
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         // Custom actions are now routed via non-exported WidgetActionReceiver so
@@ -140,7 +150,7 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     }
                 }.also { speakJob = it }
             }
-            job.join()
+            withTimeoutOrNull(7_000L) { job.join() }
         }
 
         fun refreshAllWidgets(context: Context) {
@@ -304,11 +314,14 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
                 }
                 val isUs = settings.accent.equals("US", ignoreCase = true)
+                val firstEx = word?.examples()?.firstOrNull { it.sentence.isNotBlank() }?.sentence
+                val bmp = if (word != null) loadRoundedWidgetArt(appCtx, word, 128) else null
+
                 views.setTextViewText(R.id.widget_brand, "LexiFlow ${activeBand.badge}")
                 views.setTextViewText(R.id.widget_due_badge, lang.pick("$dueCount do powt.", "$dueCount due"))
                 views.setTextViewText(R.id.widget_points_badge, lang.pick("$totalPoints pkt", "$totalPoints pts"))
                 views.setTextViewText(R.id.widget_btn_speak, if (isUs) "🔊 US" else "🔊 UK")
-                views.setTextViewText(R.id.widget_btn_next, lang.pick("↻ Następne", "↻ Next"))
+                views.setTextViewText(R.id.widget_btn_next, lang.pick("↻ Dalej", "↻ Next"))
                 views.setTextViewText(R.id.widget_btn_practice, lang.pick("Ćwicz", "Practice"))
                 views.setTextViewTextSize(R.id.widget_term, TypedValue.COMPLEX_UNIT_SP, 18f * wScale)
                 views.setTextViewTextSize(R.id.widget_phonetic, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
@@ -317,6 +330,7 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 views.setTextViewTextSize(R.id.widget_example, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
 
                 if (word != null) {
+                    views.setViewVisibility(R.id.widget_btn_speak, View.VISIBLE)
                     views.setTextViewText(R.id.widget_term, word.term)
                     views.setTextViewText(
                         R.id.widget_phonetic,
@@ -325,15 +339,6 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     )
                     views.setTextViewText(R.id.widget_translation, word.translationPl)
                     views.setTextViewText(R.id.widget_definition, word.definitionEn)
-                    val firstEx = word.examples().firstOrNull { it.sentence.isNotBlank() }?.sentence
-                    if (!firstEx.isNullOrBlank()) {
-                        views.setViewVisibility(R.id.widget_example, View.VISIBLE)
-                        views.setTextViewText(R.id.widget_example, "“$firstEx”")
-                    } else {
-                        views.setViewVisibility(R.id.widget_example, View.GONE)
-                    }
-
-                    val bmp = loadRoundedWidgetArt(appCtx, word, 128)
                     if (bmp != null) {
                         views.setImageViewBitmap(R.id.widget_art, bmp)
                     } else {
@@ -362,7 +367,8 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     )
                     views.setOnClickPendingIntent(R.id.widget_content_row, openCardPending)
                 } else {
-                    views.setTextViewText(R.id.widget_term, "LexiFlow B1–C2")
+                    views.setViewVisibility(R.id.widget_btn_speak, View.GONE)
+                    views.setTextViewText(R.id.widget_term, "LexiFlow ${activeBand.badge}")
                     views.setTextViewText(R.id.widget_phonetic, "")
                     views.setTextViewText(R.id.widget_translation, lang.pick("Otwórz aplikację, aby rozpocząć", "Open app to start learning"))
                     views.setTextViewText(R.id.widget_definition, "")
@@ -397,19 +403,35 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 )
                 views.setOnClickPendingIntent(R.id.widget_btn_practice, practicePending)
 
-                ids.forEach { id -> runCatching { manager.updateAppWidget(id, views) } }
+                ids.forEach { id ->
+                    runCatching {
+                        val opts = manager.getAppWidgetOptions(id)
+                        val minHeightDp = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 220)
+                        val showExample = !firstEx.isNullOrBlank() &&
+                            minHeightDp >= 225 &&
+                            !(wScale > 1.15f && minHeightDp < 245)
+                        if (showExample) {
+                            views.setViewVisibility(R.id.widget_example, View.VISIBLE)
+                            views.setTextViewText(R.id.widget_example, "“$firstEx”")
+                        } else {
+                            views.setViewVisibility(R.id.widget_example, View.GONE)
+                        }
+                        views.setInt(R.id.widget_definition, "setMaxLines", if (minHeightDp < 195) 1 else 2)
+                        manager.updateAppWidget(id, views)
+                    }
+                }
             }
         }
 
-        fun requestPinWidget(context: Context): Boolean {
+        fun requestPinWidget(context: Context): Boolean = runCatching {
             val manager = AppWidgetManager.getInstance(context)
             val provider = ComponentName(context, LexiFlowWidgetProvider::class.java)
-            return if (manager.isRequestPinAppWidgetSupported) {
+            if (manager.isRequestPinAppWidgetSupported) {
                 manager.requestPinAppWidget(provider, null, null)
             } else {
                 false
             }
-        }
+        }.getOrDefault(false)
 
         private fun loadRoundedWidgetArt(context: Context, entry: VocabEntryEntity, sizePx: Int): Bitmap? {
             fun decodeStream(opener: () -> java.io.InputStream): Bitmap? {
@@ -444,12 +466,14 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 }
                 decodeStream { context.assets.open("art/${entry.visualScene.ifBlank { "prism" }}.webp") }
             } ?: return null
-            return runCatching {
+            var cropped: Bitmap? = null
+            var scaled: Bitmap? = null
+            return try {
                 val side = minOf(src.width, src.height)
                 val x = (src.width - side) / 2
                 val y = (src.height - side) / 2
-                val cropped = Bitmap.createBitmap(src, x, y, side, side)
-                val scaled = Bitmap.createScaledBitmap(cropped, sizePx, sizePx, true)
+                cropped = Bitmap.createBitmap(src, x, y, side, side)
+                scaled = Bitmap.createScaledBitmap(cropped, sizePx, sizePx, true)
                 val out = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
                 val canvas = Canvas(out)
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -458,11 +482,14 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 canvas.drawRoundRect(rect, radius, radius, paint)
                 paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
                 canvas.drawBitmap(scaled, 0f, 0f, paint)
-                if (scaled !== cropped) scaled.recycle()
-                if (cropped !== src) cropped.recycle()
-                src.recycle()
                 out
-            }.getOrNull()
+            } catch (_: Throwable) {
+                null
+            } finally {
+                if (scaled != null && scaled !== cropped && !scaled.isRecycled) scaled.recycle()
+                if (cropped != null && cropped !== src && !cropped.isRecycled) cropped.recycle()
+                if (!src.isRecycled) src.recycle()
+            }
         }
     }
 }

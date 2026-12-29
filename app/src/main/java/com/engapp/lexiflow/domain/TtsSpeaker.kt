@@ -37,12 +37,25 @@ data class VoiceOption(
 ) {
     fun subtitle(lang: AppLang): String {
         val mode = if (isOffline) "Offline" else "Online"
+        val qLocalized = when (qualityLabel) {
+            "High" -> lang.pick("Wysoka", "High")
+            "Std" -> lang.pick("Standard", "Std")
+            else -> qualityLabel
+        }
         val genderSuffix = when (gender) {
             VoiceGender.FEMALE -> lang.pick(" · żeński", " · female")
             VoiceGender.MALE -> lang.pick(" · męski", " · male")
             VoiceGender.UNKNOWN -> ""
         }
-        return "$qualityLabel · $mode$genderSuffix"
+        return "$qLocalized · $mode$genderSuffix"
+    }
+
+    fun localizedDisplayName(lang: AppLang): String {
+        if (lang != AppLang.PL) return displayName
+        return displayName
+            .replace("UK Voice ", "Głos UK ")
+            .replace("US Voice ", "Głos US ")
+            .replace("PL Voice ", "Głos PL ")
     }
 }
 
@@ -131,9 +144,12 @@ object VoiceMetadataFormatter {
         }
     }
 
-    fun formatEngineLabel(enginePackage: String?): String {
+    fun formatEngineLabel(enginePackage: String?): String = formatEngineLabel(enginePackage, AppLang.EN)
+
+    fun formatEngineLabel(enginePackage: String?, lang: AppLang): String {
         val pkg = enginePackage?.trim().orEmpty()
-        if (pkg.isEmpty()) return "System TTS"
+        val fallback = lang.pick("Systemowy TTS", "System TTS")
+        if (pkg.isEmpty()) return fallback
         val low = pkg.lowercase(Locale.ROOT)
         return when {
             low == "com.google.android.tts" || low.contains("google") -> "Google Speech"
@@ -143,7 +159,7 @@ object VoiceMetadataFormatter {
             low.contains("espeak") -> "eSpeak"
             low.contains("rhvoice") -> "RHVoice"
             low.contains("sherpa") -> "Sherpa ONNX"
-            else -> pkg.substringAfterLast('.').replaceFirstChar { it.uppercaseChar() }.ifBlank { "System TTS" }
+            else -> pkg.substringAfterLast('.').replaceFirstChar { it.uppercaseChar() }.ifBlank { fallback }
         }
     }
 
@@ -282,7 +298,6 @@ class TtsSpeaker(context: Context) {
                         initFailed = false
                         if (tts != null) {
                             attachProgressListenerLocked()
-                            _isReady.value = true
                             completeOk = true
                             shouldLoadVoices = true
                             toFlush = pendingSpeak
@@ -292,11 +307,27 @@ class TtsSpeaker(context: Context) {
                 }
                 toShutdown?.let { engine -> runCatching { engine.shutdown() } }
                 if (shouldLoadVoices) {
-                    runCatching { ttsExecutor.execute { loadVoicesAsync() } }
-                }
-                if (completeOk) {
-                    if (!signal.isCompleted) signal.complete(true)
-                    toFlush?.let { dispatchPendingSpeak(it) }
+                    runCatching {
+                        ttsExecutor.execute {
+                            try {
+                                loadVoicesAsync()
+                            } finally {
+                                val markReady = synchronized(ttsLock) {
+                                    !isShutdown && tts != null && initSucceeded
+                                }
+                                if (markReady) _isReady.value = true
+                                if (!signal.isCompleted) signal.complete(markReady)
+                                if (markReady) toFlush?.let { dispatchPendingSpeak(it) }
+                            }
+                        }
+                    }.onFailure {
+                        val markReady = synchronized(ttsLock) {
+                            !isShutdown && tts != null && initSucceeded
+                        }
+                        if (markReady) _isReady.value = true
+                        if (!signal.isCompleted) signal.complete(markReady)
+                        if (markReady) toFlush?.let { dispatchPendingSpeak(it) }
+                    }
                 } else if (failedSignal != null && !failedSignal!!.isCompleted) {
                     failedSignal!!.complete(false)
                 }
@@ -341,8 +372,6 @@ class TtsSpeaker(context: Context) {
             tts = created
             if (initSucceeded) {
                 attachProgressListenerLocked()
-                _isReady.value = true
-                signalToComplete = signal to true
                 loadVoicesAfterAssign = true
                 toFlushAfterAssign = pendingSpeak
                 pendingSpeak = null
@@ -352,12 +381,33 @@ class TtsSpeaker(context: Context) {
 
         toShutdownAfterAssign?.let { engine -> runCatching { engine.shutdown() } }
         if (loadVoicesAfterAssign) {
-            runCatching { ttsExecutor.execute { loadVoicesAsync() } }
+            runCatching {
+                ttsExecutor.execute {
+                    try {
+                        loadVoicesAsync()
+                    } finally {
+                        val markReady = synchronized(ttsLock) {
+                            !isShutdown && tts === created && initSucceeded
+                        }
+                        if (markReady) _isReady.value = true
+                        if (!signal.isCompleted) signal.complete(markReady)
+                        if (markReady) toFlushAfterAssign?.let { dispatchPendingSpeak(it) }
+                    }
+                }
+            }.onFailure {
+                val markReady = synchronized(ttsLock) {
+                    !isShutdown && tts === created && initSucceeded
+                }
+                if (markReady) _isReady.value = true
+                if (!signal.isCompleted) signal.complete(markReady)
+                if (markReady) toFlushAfterAssign?.let { dispatchPendingSpeak(it) }
+            }
+        } else {
+            signalToComplete?.let { (sig, ok) ->
+                if (!sig.isCompleted) sig.complete(ok)
+            }
+            toFlushAfterAssign?.let { dispatchPendingSpeak(it) }
         }
-        signalToComplete?.let { (sig, ok) ->
-            if (!sig.isCompleted) sig.complete(ok)
-        }
-        toFlushAfterAssign?.let { dispatchPendingSpeak(it) }
         return result
     }
 
@@ -572,41 +622,46 @@ class TtsSpeaker(context: Context) {
             .thenByDescending { it.quality }
             .thenBy { it.name }
         val all = runCatching { engine.voices?.toList().orEmpty() }.getOrDefault(emptyList())
-        ukVoiceObjects = all.filter { v ->
+        val sortedUk = all.filter { v ->
             val loc = v.locale
             loc.language.equals("en", ignoreCase = true) &&
                 (loc.country.equals("GB", ignoreCase = true) || loc.country.equals("UK", ignoreCase = true))
         }.sortedWith(voiceSort)
-        usVoiceObjects = all.filter { v ->
+        val sortedUs = all.filter { v ->
             v.locale.language.equals("en", ignoreCase = true) && v.locale.country.equals("US", ignoreCase = true)
         }.sortedWith(voiceSort)
-        plVoiceObjects = all.filter { v ->
+        val sortedPl = all.filter { v ->
             v.locale.language.equals("pl", ignoreCase = true)
         }.sortedWith(voiceSort)
 
-        if (ukVoiceObjects.isEmpty()) {
+        // Publish metadata StateFlows BEFORE voice object arrays so concurrent readers
+        // never see a Voice object whose label is missing from _available*Voices.
+        _availableUkVoices.value = sortedUk.mapIndexed { idx, v ->
+            VoiceMetadataFormatter.describeVoice(v.name, v.quality, v.isNetworkConnectionRequired, "UK", idx)
+        }
+        _availableUsVoices.value = sortedUs.mapIndexed { idx, v ->
+            VoiceMetadataFormatter.describeVoice(v.name, v.quality, v.isNetworkConnectionRequired, "US", idx)
+        }
+        _availablePlVoices.value = sortedPl.mapIndexed { idx, v ->
+            VoiceMetadataFormatter.describeVoice(v.name, v.quality, v.isNetworkConnectionRequired, "PL", idx)
+        }
+
+        if (sortedUk.isEmpty()) {
             lastResolvedUkVoiceLabel = ""
             lastRandomizedUkVoice = ""
         }
 
-        _availableUkVoices.value = ukVoiceObjects.mapIndexed { idx, v ->
-            VoiceMetadataFormatter.describeVoice(v.name, v.quality, v.isNetworkConnectionRequired, "UK", idx)
-        }
-        _availableUsVoices.value = usVoiceObjects.mapIndexed { idx, v ->
-            VoiceMetadataFormatter.describeVoice(v.name, v.quality, v.isNetworkConnectionRequired, "US", idx)
-        }
-        _availablePlVoices.value = plVoiceObjects.mapIndexed { idx, v ->
-            VoiceMetadataFormatter.describeVoice(v.name, v.quality, v.isNetworkConnectionRequired, "PL", idx)
-        }
+        ukVoiceObjects = sortedUk
+        usVoiceObjects = sortedUs
+        plVoiceObjects = sortedPl
     }
 
     private fun applyVoice(
         engine: TextToSpeech,
         accent: String,
         preferredVoiceName: String,
-        randomizeUkVoice: Boolean = false,
-        onVoiceResolved: ((String) -> Unit)? = null
-    ): Boolean {
+        randomizeUkVoice: Boolean = false
+    ): String? {
         val enginePrefix = _activeEngineLabel.value.ifBlank { "TTS" }
         return when {
             accent.equals("PL", ignoreCase = true) -> {
@@ -615,17 +670,15 @@ class TtsSpeaker(context: Context) {
                 val setOk = chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)
                 if (setOk) {
                     val label = _availablePlVoices.value.firstOrNull { it.name == chosen!!.name }?.label ?: enginePrefix
-                    onVoiceResolved?.invoke("PL TTS · $label")
-                    true
+                    "PL TTS · $label"
                 } else {
                     val polish = Locale.forLanguageTag("pl-PL")
                     val avail = runCatching { engine.isLanguageAvailable(polish) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
                     if (avail >= TextToSpeech.LANG_AVAILABLE) {
                         runCatching { engine.setLanguage(polish) }
-                        onVoiceResolved?.invoke("PL TTS · $enginePrefix")
-                        true
+                        "PL TTS · $enginePrefix"
                     } else {
-                        false
+                        null
                     }
                 }
             }
@@ -635,15 +688,14 @@ class TtsSpeaker(context: Context) {
                 val setOk = chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)
                 if (setOk) {
                     val label = _availableUsVoices.value.firstOrNull { it.name == chosen!!.name }?.label ?: enginePrefix
-                    onVoiceResolved?.invoke("US TTS · $label")
+                    "US TTS · $label"
                 } else {
                     val r = runCatching { engine.setLanguage(Locale.US) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
                     if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
                         runCatching { engine.language = Locale.ENGLISH }
                     }
-                    onVoiceResolved?.invoke("US TTS · $enginePrefix")
+                    "US TTS · $enginePrefix"
                 }
-                true
             }
             else -> {
                 val chosen = if (randomizeUkVoice && preferredVoiceName.isBlank() && ukVoiceObjects.isNotEmpty()) {
@@ -658,16 +710,15 @@ class TtsSpeaker(context: Context) {
                     val resolvedLabel = _availableUkVoices.value
                         .firstOrNull { it.name == chosen!!.name }?.label.orEmpty()
                     lastResolvedUkVoiceLabel = resolvedLabel
-                    onVoiceResolved?.invoke(if (resolvedLabel.isNotBlank()) "UK TTS · $resolvedLabel" else "UK TTS · $enginePrefix")
+                    if (resolvedLabel.isNotBlank()) "UK TTS · $resolvedLabel" else "UK TTS · $enginePrefix"
                 } else {
                     lastResolvedUkVoiceLabel = ""
                     val r = runCatching { engine.setLanguage(Locale.UK) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
                     if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
                         runCatching { engine.language = Locale.ENGLISH }
                     }
-                    onVoiceResolved?.invoke("UK TTS · $enginePrefix")
+                    "UK TTS · $enginePrefix"
                 }
-                true
             }
         }
     }
@@ -739,7 +790,8 @@ class TtsSpeaker(context: Context) {
                 if (manageAudioFocus) {
                     requestTransientAudioFocus(id, clearExisting = true)
                 }
-                if (!applyVoice(engine, accent, preferredUkVoiceName, randomizeUkVoice, onVoiceResolved)) return@synchronized TextToSpeech.ERROR
+                val resolvedLabel = applyVoice(engine, accent, preferredUkVoiceName, randomizeUkVoice)
+                    ?: return@synchronized TextToSpeech.ERROR
                 engine.setSpeechRate(speechRate.coerceIn(0.6f, 1.4f))
                 val stillValid = synchronized(stateLock) {
                     if (isShutdown || stopSeq.get() != expectedSeq || speakSeq.get() != expectedSpeakSeq) {
@@ -753,7 +805,11 @@ class TtsSpeaker(context: Context) {
                 if (!stillValid) {
                     return@synchronized TextToSpeech.STOPPED
                 }
-                engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
+                val speakStatus = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
+                if (speakStatus == TextToSpeech.SUCCESS) {
+                    onVoiceResolved?.invoke(resolvedLabel)
+                }
+                speakStatus
             }
             queued = status == TextToSpeech.SUCCESS
         } catch (_: Throwable) {
@@ -855,7 +911,8 @@ class TtsSpeaker(context: Context) {
                         completeAllInFlightExcept(keepId = null)
                         inFlight[id] = deferred
                         if (manageAudioFocus) requestTransientAudioFocus(id, clearExisting = true)
-                        voiceReady = applyVoice(engine!!, accent, preferredUkVoiceName, randomizeUkVoice, onVoiceResolved)
+                        val resolvedLabel = applyVoice(engine!!, accent, preferredUkVoiceName, randomizeUkVoice)
+                        voiceReady = resolvedLabel != null
                         if (!voiceReady) return@synchronized
                         engine.setSpeechRate(speechRate.coerceIn(0.6f, 1.4f))
                         val nextQueuedSeq = synchronized(stateLock) {
@@ -874,6 +931,7 @@ class TtsSpeaker(context: Context) {
                         myQueuedSeq.set(nextQueuedSeq)
                         if (engine.speak(clean, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS) {
                             queuedFlag.set(true)
+                            onVoiceResolved?.invoke(resolvedLabel!!)
                         }
                     }
                 } catch (_: Throwable) {

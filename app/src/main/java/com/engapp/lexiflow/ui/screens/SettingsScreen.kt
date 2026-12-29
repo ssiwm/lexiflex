@@ -18,9 +18,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -101,6 +103,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -109,6 +112,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -231,9 +236,9 @@ fun SettingsScreen(
     val coroutineScope = rememberCoroutineScope()
     var widgetPinMessage by remember { mutableStateOf<String?>(null) }
     var csvFeedback by remember { mutableStateOf<String?>(null) }
-    var showTimePicker by remember { mutableStateOf(false) }
-    var voiceSheetAccent by remember { mutableStateOf<String?>(null) }
-    var ttsSettingsError by remember { mutableStateOf<String?>(null) }
+    var showTimePicker by rememberSaveable { mutableStateOf(false) }
+    var voiceSheetAccent by rememberSaveable { mutableStateOf<String?>(null) }
+    var ttsSettingsError by rememberSaveable { mutableStateOf<String?>(null) }
     var reminderFeedback by remember { mutableStateOf<ReminderFeedbackKind?>(null) }
     var pendingPermissionAction by remember { mutableStateOf<String?>(null) }
 
@@ -446,7 +451,7 @@ fun SettingsScreen(
     val currentKey = draft.activeApiKey()
     val currentModel = draft.activeModel()
 
-    var showApiHelp by remember { mutableStateOf(false) }
+    var showApiHelp by rememberSaveable { mutableStateOf(false) }
     val isApple = LexiTheme.isApple
     val lc = LexiTheme.colors
     Scaffold(
@@ -498,7 +503,7 @@ fun SettingsScreen(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "${activeBand.badge} • ${goal.title(lang)}",
+                            text = "${activeBand.badge} • ${goal.title(lang, activeBand)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -543,23 +548,29 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                        AppLang.entries.forEachIndexed { idx, opt ->
-                            SegmentedButton(
-                                selected = lang == opt,
-                                onClick = {
-                                    draft = draft.copy(appLanguage = opt.code)
-                                    viewModel.setAppLanguage(opt)
-                                },
-                                shape = SegmentedButtonDefaults.itemShape(idx, AppLang.entries.size),
-                                icon = {}
-                            ) {
-                                Text(
-                                    if (opt == AppLang.PL) "🇵🇱 Polski" else "🇬🇧 English",
-                                    fontWeight = FontWeight.SemiBold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                    val langSegBase = LocalDensity.current
+                    val langSegDensity = remember(langSegBase.density, langSegBase.fontScale) {
+                        Density(langSegBase.density, langSegBase.fontScale.coerceAtMost(1.15f))
+                    }
+                    CompositionLocalProvider(LocalDensity provides langSegDensity) {
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            AppLang.entries.forEachIndexed { idx, opt ->
+                                SegmentedButton(
+                                    selected = lang == opt,
+                                    onClick = {
+                                        draft = draft.copy(appLanguage = opt.code)
+                                        viewModel.setAppLanguage(opt)
+                                    },
+                                    shape = SegmentedButtonDefaults.itemShape(idx, AppLang.entries.size),
+                                    icon = {}
+                                ) {
+                                    Text(
+                                        if (opt == AppLang.PL) "🇵🇱 Polski" else "🇬🇧 English",
+                                        fontWeight = FontWeight.SemiBold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
                     }
@@ -597,19 +608,26 @@ fun SettingsScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        val pillBaseDensity = LocalDensity.current
+                        val pillDensity = remember(pillBaseDensity.density, pillBaseDensity.fontScale) {
+                            Density(pillBaseDensity.density, pillBaseDensity.fontScale.coerceAtMost(1.10f))
+                        }
                         Surface(
                             color = MaterialTheme.colorScheme.primaryContainer,
                             shape = RoundedCornerShape(999.dp)
                         ) {
-                            Text(
-                                text = "${activeTextPreset.label(lang)} · ${activeTextPreset.percentLabel}",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
+                            CompositionLocalProvider(LocalDensity provides pillDensity) {
+                                Text(
+                                    text = "${activeTextPreset.label(lang)} · ${activeTextPreset.percentLabel}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
                         }
                     }
                     val baseDensity = androidx.compose.ui.platform.LocalDensity.current
@@ -661,7 +679,7 @@ fun SettingsScreen(
                             sentence = previewSentence,
                             targetTerm = previewTerm,
                             contextLabel = tr("Podgląd na żywo", "Live preview"),
-                            onSpeak = { viewModel.speak(previewSentence, "UK") }
+                            onSpeak = { viewModel.speak(previewSentence, draft.accent) }
                         )
                     }
                 }
@@ -683,9 +701,9 @@ fun SettingsScreen(
                 )
             }
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(
                     1.dp,
                     if (draft.reminderEnabled) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
                     else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
@@ -1023,13 +1041,14 @@ fun SettingsScreen(
                             },
                             enabled = !testState.isTesting,
                             modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(12.dp),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
                         ) {
                             if (testState.isTesting) {
                                 CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                 Spacer(modifier = Modifier.width(6.dp))
                             }
-                            Text(tr("Testuj połączenie", "Test Connection"))
+                            Text(tr("Testuj", "Test"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         SettingsPrimaryButton(
                             onClick = {
@@ -1114,7 +1133,7 @@ fun SettingsScreen(
             val selectedPlOption = remember(plVoices, draft.plVoiceName) {
                 plVoices.firstOrNull { it.name == draft.plVoiceName }
             }
-            var showMoreVoiceTools by remember { mutableStateOf(false) }
+            var showMoreVoiceTools by rememberSaveable { mutableStateOf(false) }
             val canRotateUk = remember(ukVoices) {
                 val offlineCount = ukVoices.count { it.isOffline }
                 offlineCount >= 2 || (offlineCount == 0 && ukVoices.size >= 2)
@@ -1156,7 +1175,7 @@ fun SettingsScreen(
             val voiceTitle = when {
                 !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank() ->
                     tr("Losowy głos UK", "Random UK voice")
-                selectedVoiceOption != null -> selectedVoiceOption.displayName
+                selectedVoiceOption != null -> selectedVoiceOption.localizedDisplayName(lang)
                 isUsAccent -> tr("Auto (najlepszy US)", "Auto Best US")
                 else -> tr("Auto (najlepszy UK)", "Auto Best UK")
             }
@@ -1189,8 +1208,9 @@ fun SettingsScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = lc.textPrimary
                             )
+                            val displayEngineLabel = VoiceMetadataFormatter.formatEngineLabel(ttsEnginePkg, lang)
                             Text(
-                                tr("Silnik: $ttsEngineLabel", "Engine: $ttsEngineLabel"),
+                                tr("Silnik: $displayEngineLabel", "Engine: $displayEngineLabel"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -1315,8 +1335,17 @@ fun SettingsScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             if (!lastPlaybackSource.isNullOrBlank()) {
+                                val localizedSource = lastPlaybackSource.orEmpty().let { raw ->
+                                    if (lang == AppLang.PL) {
+                                        raw.replace("UK Native MP3", "Oryginalne MP3 UK")
+                                            .replace("UK Voice ", "Głos UK ")
+                                            .replace("US Voice ", "Głos US ")
+                                            .replace("PL Voice ", "Głos PL ")
+                                            .replace(Regex("(\\d+)\\.(\\d+)×"), "$1,$2×")
+                                    } else raw
+                                }
                                 Text(
-                                    text = lastPlaybackSource.orEmpty(),
+                                    text = localizedSource,
                                     style = MaterialTheme.typography.labelSmall,
                                     color = voiceAccent,
                                     maxLines = 1,
@@ -1327,7 +1356,9 @@ fun SettingsScreen(
                         }
 
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Min),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -1338,6 +1369,7 @@ fun SettingsScreen(
                                 border = controlBorder,
                                 modifier = Modifier
                                     .weight(1f)
+                                    .fillMaxHeight()
                                     .heightIn(min = 56.dp)
                                     .clip(RoundedCornerShape(16.dp))
                                     .clickable { voiceSheetAccent = if (isUsAccent) "US" else "UK" }
@@ -1379,7 +1411,9 @@ fun SettingsScreen(
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(width = 48.dp, height = 56.dp)
+                                    .width(48.dp)
+                                    .fillMaxHeight()
+                                    .heightIn(min = 56.dp)
                                     .clip(RoundedCornerShape(16.dp))
                                     .background(primaryActionBrush)
                                     .then(
@@ -1408,12 +1442,15 @@ fun SettingsScreen(
                             }
 
                             // Compact Slow Preview Button (0.7×)
+                            val slowDesc = tr("Odsłuchaj wolno 0.7×", "Preview slowly at 0.7×")
                             Surface(
                                 color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                                 shape = RoundedCornerShape(16.dp),
                                 border = controlBorder,
                                 modifier = Modifier
+                                    .fillMaxHeight()
                                     .heightIn(min = 56.dp)
+                                    .semantics { contentDescription = slowDesc }
                                     .clip(RoundedCornerShape(16.dp))
                                     .clickable {
                                         val accentCode = if (isUsAccent) "US" else "UK"
@@ -1603,19 +1640,19 @@ fun SettingsScreen(
                                     border = controlBorder,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .heightIn(min = 44.dp)
+                                        .heightIn(min = 48.dp)
                                         .clip(RoundedCornerShape(13.dp))
                                         .clickable { voiceSheetAccent = "PL" }
                                 ) {
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                                            .padding(horizontal = 12.dp, vertical = 10.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = selectedPlOption?.displayName ?: tr("Auto (najlepszy PL)", "Auto Best PL"),
+                                            text = selectedPlOption?.localizedDisplayName(lang) ?: tr("Auto (najlepszy PL)", "Auto Best PL"),
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = FontWeight.SemiBold,
                                             color = lc.textPrimary,
@@ -1636,7 +1673,7 @@ fun SettingsScreen(
                                     shape = RoundedCornerShape(13.dp),
                                     border = controlBorder,
                                     modifier = Modifier
-                                        .size(44.dp)
+                                        .size(48.dp)
                                         .clip(RoundedCornerShape(13.dp))
                                         .clickable {
                                             viewModel.speak(
@@ -1689,6 +1726,10 @@ fun SettingsScreen(
                         )
                     }
 
+                    ttsSettingsError?.let { msg ->
+                        Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    }
+
                     if (showMoreVoiceTools) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (!isUsAccent) {
@@ -1700,6 +1741,7 @@ fun SettingsScreen(
                                         onClick = { viewModel.warmUpBritishAudio(limit = 40, onlyToLearn = false) },
                                         enabled = !audioWarmup.isRunning,
                                         shape = RoundedCornerShape(12.dp),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         if (audioWarmup.isRunning && audioWarmup.mode == "TOP") {
@@ -1720,6 +1762,7 @@ fun SettingsScreen(
                                         onClick = { viewModel.warmUpBritishAudio(limit = 60, onlyToLearn = true) },
                                         enabled = !audioWarmup.isRunning,
                                         shape = RoundedCornerShape(12.dp),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         if (audioWarmup.isRunning && audioWarmup.mode == "TO_LEARN") {
@@ -1745,6 +1788,7 @@ fun SettingsScreen(
                                 OutlinedButton(
                                     onClick = openSystemTtsSettings,
                                     shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                     modifier = Modifier.weight(1f)
                                 ) {
                                     Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(15.dp))
@@ -1754,6 +1798,7 @@ fun SettingsScreen(
                                 OutlinedButton(
                                     onClick = { viewModel.refreshTtsVoices() },
                                     shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                     modifier = Modifier.weight(1f)
                                 ) {
                                     Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
@@ -1781,9 +1826,6 @@ fun SettingsScreen(
                             }
                             audioWarmup.message?.let { msg ->
                                 Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
-                            }
-                            ttsSettingsError?.let { msg ->
-                                Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                             }
                         }
                     }
@@ -1849,7 +1891,7 @@ fun SettingsScreen(
                             val ok = LexiFlowWidgetProvider.requestPinWidget(context)
                             LexiFlowWidgetProvider.refreshAllWidgets(context)
                             widgetPinMessage = if (ok) lang.pick("Prośba wysłana! Potwierdź na ekranie głównym.", "Widget pin request sent! Confirm on your home screen.")
-                            else lang.pick("Przytrzymaj pulpit → Widżety → LexiFlow Word of the Day.", "Long-press your home screen → Widgets → LexiFlow Word of the Day.")
+                            else lang.pick("Przytrzymaj pulpit → Widżety → LexiFlow Słowo dnia.", "Long-press your home screen → Widgets → LexiFlow Word of the Day.")
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -1938,8 +1980,9 @@ fun SettingsScreen(
                             ApplePalette.NEON_CRIMSON to tr("Neon", "Neon"),
                             ApplePalette.CLASSIC_BLUE to tr("Blue", "Blue")
                         )
-                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                            applePalettes.forEachIndexed { idx, (palette, label) ->
+                        CompositionLocalProvider(LocalDensity provides cappedSegDensity) {
+                            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                                applePalettes.forEachIndexed { idx, (palette, label) ->
                                 SegmentedButton(
                                     selected = ApplePalette.fromKey(draft.applePalette) == palette,
                                     onClick = {
@@ -1990,6 +2033,7 @@ fun SettingsScreen(
                                 }
                             }
                         }
+                    }
                     }
                     Text(
                         tr("Dzienny cel powtórek: ${draft.dailyGoal} kart", "Daily review goal: ${draft.dailyGoal} cards"),
@@ -2301,10 +2345,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.46.3"
+                    val verName = pkgInfo?.versionName ?: "1.47.0"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 49L
+                    } ?: 50L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,
@@ -2674,7 +2718,8 @@ fun SettingsScreen(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 420.dp),
+                        .heightIn(max = 420.dp)
+                        .selectableGroup(),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     item(key = "header_auto") {
@@ -2702,6 +2747,34 @@ fun SettingsScreen(
                             onPreview = { previewSheetVoice("") }
                         )
                     }
+                    if (sheetAccent == "UK") {
+                        val offlineUkCount = ukVoices.count { it.isOffline }
+                        val canRotateInSheet = offlineUkCount >= 2 || (offlineUkCount == 0 && ukVoices.size >= 2)
+                        if (canRotateInSheet) {
+                            item(key = "voice_random_uk") {
+                                val rotCount = offlineUkCount.takeIf { it > 0 } ?: ukVoices.size
+                                VoicePickerRow(
+                                    title = tr("Losowy głos UK", "Random UK voice"),
+                                    subtitle = tr("Rotacja $rotCount głosów między kartami", "Rotates $rotCount voices across cards"),
+                                    selected = draft.randomizeUkVoice && currentSheetSelectedName.isBlank(),
+                                    isApple = isApple,
+                                    onSelect = {
+                                        draft = draft.copy(randomizeUkVoice = true, ukVoiceName = "")
+                                        viewModel.updateSettingsField { it.copy(randomizeUkVoice = true, ukVoiceName = "") }
+                                    },
+                                    onPreview = {
+                                        viewModel.speak(
+                                            text = sheetSampleText,
+                                            accentOverride = "UK",
+                                            speechRateOverride = draft.speechRate,
+                                            voiceOverride = "",
+                                            randomizeOverride = true
+                                        )
+                                    }
+                                )
+                            }
+                        }
+                    }
 
                     if (offlineSheetVoices.isNotEmpty()) {
                         item(key = "header_offline") {
@@ -2717,7 +2790,7 @@ fun SettingsScreen(
                             val isSel = currentSheetSelectedName == voice.name &&
                                 (sheetAccent != "UK" || !draft.randomizeUkVoice)
                             VoicePickerRow(
-                                title = voice.displayName,
+                                title = voice.localizedDisplayName(lang),
                                 subtitle = voice.subtitle(lang),
                                 selected = isSel,
                                 isApple = isApple,
@@ -2741,7 +2814,7 @@ fun SettingsScreen(
                             val isSel = currentSheetSelectedName == voice.name &&
                                 (sheetAccent != "UK" || !draft.randomizeUkVoice)
                             VoicePickerRow(
-                                title = voice.displayName,
+                                title = voice.localizedDisplayName(lang),
                                 subtitle = voice.subtitle(lang),
                                 selected = isSel,
                                 isApple = isApple,
@@ -2892,52 +2965,71 @@ private fun VoicePickerRow(
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .background(AppleSystemColors.primaryGradientBrush())
-                        .then(if (playBorder != null) Modifier.border(playBorder, CircleShape) else Modifier)
                         .clickable(onClick = onPreview)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.PlayArrow,
-                        contentDescription = tr("Odsłuchaj $title", "Preview $title"),
-                        tint = Color.White,
-                        modifier = Modifier.size(20.dp)
-                    )
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(AppleSystemColors.primaryGradientBrush())
+                            .then(if (playBorder != null) Modifier.border(playBorder, CircleShape) else Modifier)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = tr("Odsłuchaj $title", "Preview $title"),
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             } else if (selected) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary)
-                        .clickable(onClick = onPreview)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.PlayArrow,
-                        contentDescription = tr("Odsłuchaj $title", "Preview $title"),
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            } else {
-                Surface(
-                    color = lc.elevated,
-                    shape = CircleShape,
-                    border = BorderStroke(0.5.dp, lc.border.copy(alpha = if (lc.isDark) 0.55f else 0.75f)),
-                    modifier = Modifier
-                        .size(40.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
                         .clickable(onClick = onPreview)
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary)
+                    ) {
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = tr("Odsłuchaj $title", "Preview $title"),
-                            tint = lc.textPrimary,
+                            tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(20.dp)
                         )
+                    }
+                }
+            } else {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onPreview)
+                ) {
+                    Surface(
+                        color = lc.elevated,
+                        shape = CircleShape,
+                        border = BorderStroke(0.5.dp, lc.border.copy(alpha = if (lc.isDark) 0.55f else 0.75f)),
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Default.PlayArrow,
+                                contentDescription = tr("Odsłuchaj $title", "Preview $title"),
+                                tint = lc.textPrimary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                 }
             }

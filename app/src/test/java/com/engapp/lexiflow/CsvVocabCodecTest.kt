@@ -258,4 +258,13 @@ class CsvVocabCodecTest {
         assertEquals("/ˈkəʊ.dʒənt/", parsed[0].phoneticUk)
         assertEquals("Clear argument", parsed[0].definitionEn)
     }
+
+    @Test
+    fun defaultCefrParameterAppliesWhenColumnMissing() {
+        val raw = "Term,Translation\nreliable,niezawodny"
+        val b2Parsed = CsvVocabCodec.parseCsvOrTsvDetailed(raw, defaultCefr = "B2")
+        assertEquals("B2", b2Parsed.rows.first().cefrLevel)
+        val defaultParsed = CsvVocabCodec.parseCsvOrTsvDetailed(raw)
+        assertEquals("C1", defaultParsed.rows.first().cefrLevel)
+    }
 }

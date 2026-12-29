@@ -36,9 +36,10 @@ class VoiceMetadataFormatterTest {
             accent = "UK",
             index = 1
         )
-        assertEquals("♂ Oliver (High, Online)", oliver.label)
+        assertEquals("♀ Oliver (High, Online)".replace("♀", "♂"), oliver.label)
         assertEquals("♂ Oliver", oliver.displayName)
-        assertEquals("High · Online · męski", oliver.subtitle(AppLang.PL))
+        assertEquals("Wysoka · Online · męski", oliver.subtitle(AppLang.PL))
+        assertEquals("High · Online · male", oliver.subtitle(AppLang.EN))
         assertEquals(VoiceGender.MALE, oliver.gender)
         assertFalse(oliver.isOffline)
 
@@ -84,7 +85,10 @@ class VoiceMetadataFormatterTest {
         )
         assertEquals("US Voice 1 (High, Online)", unk.label)
         assertEquals("US Voice 1", unk.displayName)
-        assertEquals("High · Online", unk.subtitle(AppLang.PL))
+        assertEquals("Głos US 1", unk.localizedDisplayName(AppLang.PL))
+        assertEquals("US Voice 1", unk.localizedDisplayName(AppLang.EN))
+        assertEquals("Wysoka · Online", unk.subtitle(AppLang.PL))
+        assertEquals("High · Online", unk.subtitle(AppLang.EN))
         assertEquals(VoiceGender.UNKNOWN, unk.gender)
     }
 
@@ -93,6 +97,7 @@ class VoiceMetadataFormatterTest {
         assertEquals("Google Speech", VoiceMetadataFormatter.formatEngineLabel("com.google.android.tts"))
         assertEquals("Samsung TTS", VoiceMetadataFormatter.formatEngineLabel("com.samsung.SMT"))
         assertEquals("System TTS", VoiceMetadataFormatter.formatEngineLabel(null))
+        assertEquals("Systemowy TTS", VoiceMetadataFormatter.formatEngineLabel(null, AppLang.PL))
         assertTrue(VoiceMetadataFormatter.isSamsungEngine("com.samsung.SMT"))
         assertFalse(VoiceMetadataFormatter.isSamsungEngine("com.google.android.tts"))
     }
