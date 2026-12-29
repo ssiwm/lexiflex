@@ -37,7 +37,7 @@ enum class CommutePlaylistMode(val label: String) {
     BY_TRACK("By Track"),
     BAND_1("Band 1 Top 100"),
     IDIOMS_PHRASALS("Idioms & Phrasals"),
-    ALL_SHUFFLE("All 1,000 Shuffle");
+    ALL_SHUFFLE("All Shuffle");
 
     fun label(lang: AppLang): String = when (this) {
         TO_LEARN -> lang.pick("Do nauki (SRS)", "To Learn (SRS)")
@@ -45,7 +45,7 @@ enum class CommutePlaylistMode(val label: String) {
         BY_TRACK -> lang.pick("Ścieżka", "By Track")
         BAND_1 -> lang.pick("Pasmo 1 Top 100", "Band 1 Top 100")
         IDIOMS_PHRASALS -> lang.pick("Idiomy i Phrasale", "Idioms & Phrasals")
-        ALL_SHUFFLE -> lang.pick("Wszystkie 1 000", "All 1,000 Shuffle")
+        ALL_SHUFFLE -> lang.pick("Wszystkie (losowo)", "All Shuffle")
     }
 }
 
@@ -150,9 +150,17 @@ class CommuteSessionManager(
         playbackJob?.cancel()
         playbackJob = null
         britishAudioPlayer.stop()
-        val all = run {
+        val allRaw = run {
             runCatching { repository.ensureSeeded() }
             repository.allEntriesFlow.first()
+        }
+        val activeBand = runCatching {
+            repository.settingsFlow.first().profile.resolvedLevelBand()
+        }.getOrDefault(com.engapp.lexiflow.data.local.LevelBand.C1_C2)
+        val all = if (mode == CommutePlaylistMode.BY_TRACK) {
+            allRaw
+        } else {
+            allRaw.filter { activeBand.matchesEntry(it) }.ifEmpty { allRaw }
         }
         val crossRefs = if (mode == CommutePlaylistMode.BY_TRACK) {
             repository.allCrossRefsFlow.first()

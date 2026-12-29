@@ -1,0 +1,4818 @@
+[
+  {
+    "term": "algorithm",
+    "phoneticUk": "/ˈæl.ɡə.rɪ.ðəm/",
+    "phoneticUs": "/ˈæl.ɡə.rɪ.ðəm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A set of mathematical rules or step-by-step instructions that a computer follows to solve a problem, sort information, or decide what to show users online.",
+    "translationPl": "algorytm",
+    "nuanceNote": "More precise than 'computer programme' when explaining how social media feeds, search engines, or recommendation tools rank content automatically.",
+    "collocations": [
+      "social media algorithm",
+      "search algorithm",
+      "recommendation algorithm",
+      "beat the algorithm",
+      "tweak an algorithm"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social Media",
+        "sentence": "Ever since the platform updated its algorithm, local independent cafés have struggled to appear in anyone's feed."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Our engineering team designed a lightweight algorithm that detects fraudulent card payments in under a second."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I watched one video about baking sourdough and now the recommendation algorithm thinks I run a bakery."
+      }
+    ],
+    "synonyms": [
+      "formula",
+      "procedure",
+      "calculation",
+      "ruleset"
+    ],
+    "etymology": "From Medieval Latin algorismus, named after the 9th-century Persian mathematician Muhammad ibn Musa al-Khwarizmi.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Glowing interlocking clockwork gears smoothly sorting colourful floating spheres down neatly branching glass chutes.",
+    "wordFamily": "algorithm (n), algorithmic (adj), algorithmically (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "attachment",
+    "phoneticUk": "/əˈtætʃ.mənt/",
+    "phoneticUs": "/əˈtætʃ.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A file, such as a document, photo, or spreadsheet, that is sent along with an email or online message.",
+    "translationPl": "załącznik",
+    "nuanceNote": "More natural than 'added file' when writing business emails; standard polite phrases include 'please find attached' or 'I've included it as an attachment'.",
+    "collocations": [
+      "email attachment",
+      "open an attachment",
+      "download an attachment",
+      "large attachment",
+      "missing attachment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "I pressed send a second too early and had to send a second email with the forgotten attachment."
+      },
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Never click on an unexpected attachment from an unfamiliar sender, even if the message looks urgent."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The signed tenancy agreement was too large to go through as a single attachment, so I split it into two PDFs."
+      }
+    ],
+    "synonyms": [
+      "enclosure",
+      "file",
+      "addendum",
+      "document"
+    ],
+    "etymology": "From Old French atachier ('to fasten, fix'), via attach + -ment; adopted for email files in the early 1990s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A gleaming paperclip bridge linking a glowing sealed envelope to a neat bundle of folded parchment parcels.",
+    "wordFamily": "attach (v), attachment (n), attached (adj), detachable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "backup",
+    "phoneticUk": "/ˈbæk.ʌp/",
+    "phoneticUs": "/ˈbæk.ʌp/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An extra copy of computer files, photos, or data stored separately so you can recover them if the original is lost or damaged.",
+    "translationPl": "kopia zapasowa; zapas",
+    "nuanceNote": "More precise than 'second copy' for digital files and devices; it can also refer to a reserve person or emergency plan.",
+    "collocations": [
+      "automatic backup",
+      "cloud backup",
+      "make a backup",
+      "backup copy",
+      "backup drive"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "When my laptop died the night before my dissertation deadline, an automatic cloud backup saved months of research."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "IT runs an encrypted backup of the entire client database every Friday at midnight."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I keep an external hard drive in the drawer purely as a backup for family holiday photographs."
+      }
+    ],
+    "synonyms": [
+      "copy",
+      "duplicate",
+      "archive",
+      "reserve"
+    ],
+    "etymology": "Compound of back + up, originally meaning military or moral support before gaining its computing sense in the 1960s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A luminous miniature safe vault mirroring a glowing stack of crystal folders beside a sturdy shield.",
+    "wordFamily": "backup (n/adj), back up (phr v)",
+    "polishTrap": "Write the noun and adjective as one word ('a backup file'), but the verb as two words ('to back up your files'). Avoid the Polish colloquialism 'bekap' in formal English writing."
+  },
+  {
+    "term": "bandwidth",
+    "phoneticUk": "/ˈbænd.wɪdθ/",
+    "phoneticUs": "/ˈbænd.wɪdθ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The maximum amount of data that can travel across an internet or network connection in a given time; figuratively, a person's available time and mental energy.",
+    "translationPl": "przepustowość; przenośnie: moce przerobowe",
+    "nuanceNote": "More precise than 'internet speed' when talking about video calls freezing or several people sharing one Wi-Fi router; in office English it also means capacity for extra tasks.",
+    "collocations": [
+      "limited bandwidth",
+      "high bandwidth",
+      "save bandwidth",
+      "consume bandwidth",
+      "bandwidth limit"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "Turning off our cameras helped save bandwidth when the whole Manchester office joined the video briefing."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Our broadband barely has enough bandwidth for two 4K streams and an online game at the same time."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "I would love to help draft the proposal, but I genuinely don't have the bandwidth before Thursday."
+      }
+    ],
+    "synonyms": [
+      "capacity",
+      "throughput",
+      "data rate",
+      "headroom"
+    ],
+    "etymology": "Compound of band (a range of radio frequencies) + width, coined in telecommunications in the 1920s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A wide glowing turquoise river channel carrying bright flowing ribbons of light beneath a narrow stone archway.",
+    "wordFamily": "bandwidth (n), broad-band (adj), narrowband (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "bookmark",
+    "phoneticUk": "/ˈbʊk.mɑːk/",
+    "phoneticUs": "/ˈbʊk.mɑːrk/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A saved web address in a browser that lets you return to a page quickly; as a verb, to save a webpage for later.",
+    "translationPl": "zakładka; dodać do zakładek",
+    "nuanceNote": "More natural than 'save the link' when referring to the browser's built-in list of favourite pages, especially for articles or recipes you revisit often.",
+    "collocations": [
+      "add a bookmark",
+      "bookmark a page",
+      "bookmark bar",
+      "organise bookmarks",
+      "delete old bookmarks"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Study",
+        "sentence": "I created a separate folder of bookmarks for every module so my exam revision links stay tidy."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Bookmark that train timetable now before you forget which site had the cheaper off-peak fares."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "My browser bar is so full of unread bookmarks that I can barely see the page titles."
+      }
+    ],
+    "synonyms": [
+      "favourite",
+      "saved link",
+      "marker",
+      "pin"
+    ],
+    "etymology": "From book + mark, originally a ribbon or slip of paper placed between printed pages in the 19th century.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A bright crimson silk ribbon gently tucking into a glowing floating glass page inside a cosy digital library.",
+    "wordFamily": "bookmark (n/v), bookmarked (adj), bookmarking (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "broadband",
+    "phoneticUk": "/ˈbrɔːd.bænd/",
+    "phoneticUs": "/ˈbrɑːd.bænd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A high-speed, always-on internet connection provided via fibre-optic, cable, or telephone lines.",
+    "translationPl": "internet szerokopasmowy",
+    "nuanceNote": "Widely used in British English as a single noun where speakers might otherwise say 'fast home internet' or 'Wi-Fi contract'.",
+    "collocations": [
+      "fibre broadband",
+      "superfast broadband",
+      "broadband connection",
+      "broadband provider",
+      "broadband package"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "Moving to a rural cottage in Devon was idyllic until we discovered how slow the local broadband was."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Our broadband contract expires next month, so we're comparing cheaper fibre deals online."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Reliable broadband is essential now that half the team works remotely three days a week."
+      }
+    ],
+    "synonyms": [
+      "high-speed internet",
+      "fibre internet",
+      "cable internet"
+    ],
+    "etymology": "From broad (wide) + band (frequency range), originally describing wide radio channels capable of carrying heavy traffic.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A sweeping multi-lane bridge of luminous fibre-optic cables linking cosy stone cottages to a bright distant skyline.",
+    "wordFamily": "broadband (n/adj)",
+    "polishTrap": "Usually uncountable in English ('good broadband', NOT 'a fast broadband'). In UK ads it refers to the whole home internet service, whereas Polish 'łącze szerokopasmowe' sounds more technical."
+  },
+  {
+    "term": "browser",
+    "phoneticUk": "/ˈbraʊ.zər/",
+    "phoneticUs": "/ˈbraʊ.zɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A software programme used to open, view, and move between websites on the internet.",
+    "translationPl": "przeglądarka internetowa",
+    "nuanceNote": "More precise than 'the internet' when troubleshooting websites—clearing your browser history or switching browsers is very different from losing your Wi-Fi signal.",
+    "collocations": [
+      "web browser",
+      "browser window",
+      "browser history",
+      "open in a browser",
+      "update your browser"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "Try opening the booking form in a different browser if the payment button refuses to load."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He keeps forty tabs open in his browser at once and wonders why his laptop fan sounds like a jet engine."
+      },
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Remember to update your browser regularly so it stays protected against newly discovered security flaws."
+      }
+    ],
+    "synonyms": [
+      "web browser",
+      "viewer",
+      "client",
+      "navigator"
+    ],
+    "etymology": "From the verb browse ('to look casually through shops or books'), adapted for navigating hypertext pages in 1990.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A sleek golden compass hovering over floating translucent windows framing miniature vistas of mountains and cities.",
+    "wordFamily": "browse (v), browser (n), browsing (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "bug",
+    "phoneticUk": "/bʌɡ/",
+    "phoneticUs": "/bʌɡ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A fault or mistake in a computer programme or app that makes it behave unexpectedly or stop working properly.",
+    "translationPl": "błąd w programie; usterka",
+    "nuanceNote": "More natural than 'error in the software' in everyday tech conversation; note that 'bug' also means a mild illness going around or a small insect.",
+    "collocations": [
+      "fix a bug",
+      "software bug",
+      "report a bug",
+      "minor bug",
+      "known bug"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "Developers released an overnight update to fix a frustrating bug that logged users out after five minutes."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "I spotted a tiny bug in the checkout page whenever someone entered a Scottish postcode."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Don't worry about the calendar jumping to 1970—it's just a harmless bug the app makers already know about."
+      }
+    ],
+    "synonyms": [
+      "fault",
+      "defect",
+      "flaw",
+      "error"
+    ],
+    "etymology": "Used by engineers since the 1870s for hidden mechanical faults, later popularised in computing after a real moth jammed a relay in 1947.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A glowing magnifying glass illuminating a cheeky little copper clockwork beetle stuck inside neat spinning machine gears.",
+    "wordFamily": "bug (n/v), buggy (adj), debug (v), debugger (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "cache",
+    "phoneticUk": "/kæʃ/",
+    "phoneticUs": "/kæʃ/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A temporary storage area in a computer or browser that keeps copies of recently used files so websites and apps load faster.",
+    "translationPl": "pamięć podręczna",
+    "nuanceNote": "Pronounced identically to 'cash' (/kæʃ/), never 'catch' or 'cashay'. Clearing the cache is the first fix tech support usually recommends when an old page stays stuck.",
+    "collocations": [
+      "clear the cache",
+      "browser cache",
+      "cached page",
+      "cache memory",
+      "empty the cache"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "If you still see yesterday's prices on the website, clear your browser cache and refresh the page."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "The map app stores a small cache of local streets so you can still navigate inside the Tube tunnels."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our server keeps popular product photos in its cache to cope with sudden weekend traffic spikes."
+      }
+    ],
+    "synonyms": [
+      "temporary storage",
+      "buffer",
+      "store",
+      "repository"
+    ],
+    "etymology": "From French cacher ('to hide'), originally a hidden stash of supplies for explorers before entering computing in the 1960s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A cosy squirrel-sized glass pantry shelf filled with neatly labelled glowing energy jars kept right beside a fast wooden desk.",
+    "wordFamily": "cache (n/v), cached (adj), caching (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "clickbait",
+    "phoneticUk": "/ˈklɪk.beɪt/",
+    "phoneticUs": "/ˈklɪk.beɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "Online content or headlines designed deliberately to shock, tease, or exaggerate just to make people click a link and earn advertising money.",
+    "translationPl": "klikbajt; sensacyjny tytuł nastawiony na kliknięcia",
+    "nuanceNote": "More vivid than 'misleading headline' because it highlights the commercial trap—bait on a hook—used to lure curious readers into clicking.",
+    "collocations": [
+      "obvious clickbait",
+      "clickbait headline",
+      "fall for clickbait",
+      "cheap clickbait",
+      "clickbait article"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "The headline promised a shocking scientific discovery, yet the article turned out to be pure clickbait."
+      },
+      {
+        "contextLabel": "Social Media",
+        "sentence": "I immediately unfollow any news account that fills my morning feed with sensational clickbait."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Curiosity got the better of me and I clicked on a clickbait quiz about which biscuit matches my personality."
+      }
+    ],
+    "synonyms": [
+      "lure",
+      "teaser",
+      "sensational content",
+      "link-bait"
+    ],
+    "etymology": "Modern blend of click (mouse press) + bait (food on a fishing hook), widely used from around 2006.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A sparkling golden fishing hook dangling a tempting jewel-toned envelope above a curious floating computer mouse.",
+    "wordFamily": "clickbait (n/adj), clickbaity (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "cookie",
+    "phoneticUk": "/ˈkʊk.i/",
+    "phoneticUs": "/ˈkʊk.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A tiny text file that a website saves on your device to remember your preferences, login state, or items in a shopping basket.",
+    "translationPl": "plik cookie; ciasteczko (internetowe)",
+    "nuanceNote": "In British English the baked snack is normally called a 'biscuit' (except soft American-style cookies), whereas 'cookie' online is universal across UK and US English.",
+    "collocations": [
+      "accept cookies",
+      "reject cookies",
+      "essential cookies",
+      "third-party cookies",
+      "clear cookies"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Before reading a single paragraph, I have to dismiss another giant pop-up asking me to accept cookies."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Because the shop uses essential cookies, the trainers stayed in my basket even after I closed the tab."
+      },
+      {
+        "contextLabel": "Privacy",
+        "sentence": "Switching off third-party cookies significantly reduces the number of adverts that follow you across the web."
+      }
+    ],
+    "synonyms": [
+      "tracking file",
+      "browser token",
+      "data crumb"
+    ],
+    "etymology": "From Dutch koekje ('little cake'); adopted in computing from 'magic cookie', an old programmer term for a small token passed between systems.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Tiny glowing golden biscuit-shaped tokens carrying miniature brass keys neatly placed beside a bright digital doorstep.",
+    "wordFamily": "cookie (n)",
+    "polishTrap": "Online 'cookies' is used in the plural ('accept cookies'). In UK cafés, remember a crunchy snack with tea is a 'biscuit', not usually a 'cookie' (which refers to a soft, chunky chocolate-chip type)."
+  },
+  {
+    "term": "copyright",
+    "phoneticUk": "/ˈkɒp.i.raɪt/",
+    "phoneticUs": "/ˈkɑː.pi.raɪt/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The legal right giving the creator of an original work—such as a book, song, photo, or film—exclusive control over who can copy or share it.",
+    "translationPl": "prawo autorskie",
+    "nuanceNote": "More precise than 'ownership' when talking about creative media; you can own a physical vinyl record without owning the copyright to play it in a commercial advert.",
+    "collocations": [
+      "copyright law",
+      "copyright infringement",
+      "protected by copyright",
+      "breach copyright",
+      "copyright holder"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "Video creators must use royalty-free music unless they want their clip muted for a copyright claim."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Always credit the photographer properly, because most images found through search engines remain under copyright."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "The publisher bought the global copyright to her novel before it even hit the bookshop shelves."
+      }
+    ],
+    "synonyms": [
+      "intellectual property",
+      "publishing right",
+      "authorship"
+    ],
+    "etymology": "Compound of copy + right, coined in early 18th-century Britain during the Statute of Anne (1710).",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "An ornate glowing crystal shield gently enclosing a miniature open book, vinyl record, and painted canvas in golden light.",
+    "wordFamily": "copyright (n/v/adj), copyrighted (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "cyberbullying",
+    "phoneticUk": "/ˈsaɪ.bəˌbʊl.i.ɪŋ/",
+    "phoneticUs": "/ˈsaɪ.bɚˌbʊl.i.ɪŋ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The use of phones, social media, or messaging apps to repeatedly harass, threaten, humiliate, or exclude someone.",
+    "translationPl": "cyberprzemoc; nękanie w internecie",
+    "nuanceNote": "More precise than 'being mean online' because it describes sustained, harmful behaviour often involving group chats, fake accounts, or embarrassing posts.",
+    "collocations": [
+      "tackle cyberbullying",
+      "victim of cyberbullying",
+      "prevent cyberbullying",
+      "report cyberbullying",
+      "rise in cyberbullying"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Education",
+        "sentence": "Schools across Leeds are running workshops to teach teenagers how to recognise and report cyberbullying."
+      },
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Unlike playground arguments, cyberbullying follows a child home and never truly stops when the bell rings."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "The charity urged social platforms to introduce tougher penalties to curb persistent cyberbullying."
+      }
+    ],
+    "synonyms": [
+      "online harassment",
+      "digital bullying",
+      "trolling",
+      "online abuse"
+    ],
+    "etymology": "Blend of cyber- (related to computers and networks) + bullying, widely adopted in the early 2000s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A calm warm translucent dome deflecting harsh spiky red paper aeroplanes away from a solitary glowing lantern.",
+    "wordFamily": "cyberbully (n/v), cyberbullying (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "cybersecurity",
+    "phoneticUk": "/ˌsaɪ.bə.sɪˈkjʊə.rə.ti/",
+    "phoneticUs": "/ˌsaɪ.bɚ.sɪˈkjʊr.ə.t̬i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The practices, tools, and systems used to protect computers, networks, and personal data from digital attacks or theft.",
+    "translationPl": "cyberbezpieczeństwo",
+    "nuanceNote": "More precise than 'online safety' when discussing companies, hospitals, banks, or technical defences such as firewalls and encryption.",
+    "collocations": [
+      "cybersecurity threat",
+      "cybersecurity expert",
+      "invest in cybersecurity",
+      "cybersecurity breach",
+      "strong cybersecurity"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "After a scare last winter, the council doubled its annual budget for staff training and cybersecurity."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Demand for skilled cybersecurity graduates has grown faster than almost any other sector in the UK."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Poor basic cybersecurity left thousands of customer records exposed for nearly three weeks."
+      }
+    ],
+    "synonyms": [
+      "information security",
+      "digital security",
+      "network protection"
+    ],
+    "etymology": "Combination of cyber- (from Greek kybernetes, 'steersman') + security, widespread since the late 1990s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A shimmering hexagonal steel-and-glass fortress wall surrounding a peaceful glowing cluster of crystal towers.",
+    "wordFamily": "cybersecurity (n), cyber (adj), secure (v/adj), security (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "dashboard",
+    "phoneticUk": "/ˈdæʃ.bɔːd/",
+    "phoneticUs": "/ˈdæʃ.bɔːrd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A single screen or control panel in an app or website that displays key statistics, charts, and shortcuts at a glance.",
+    "translationPl": "panel główny; kokpit; deska rozdzielcza",
+    "nuanceNote": "More precise than 'main page' in business software and analytics apps; originally the front panel inside a car showing speed and fuel level.",
+    "collocations": [
+      "analytics dashboard",
+      "admin dashboard",
+      "interactive dashboard",
+      "user dashboard",
+      "check the dashboard"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Every Monday morning our editor opens the live dashboard to see which stories readers actually finished."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "The redesigned banking dashboard groups your bills, savings goals, and spending trends onto one tidy screen."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "A wall-mounted energy dashboard shows how much electricity the solar panels have generated since dawn."
+      }
+    ],
+    "synonyms": [
+      "control panel",
+      "overview screen",
+      "interface",
+      "console"
+    ],
+    "etymology": "Originally a wooden board on a horse-drawn carriage that blocked mud dashed up by hooves; adopted for software in the 1990s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "A sleek curved control desk glowing with smooth rainbow gauges, soft wave dials, and tiny illuminated bar sculptures.",
+    "wordFamily": "dashboard (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "debug",
+    "phoneticUk": "/ˌdiːˈbʌɡ/",
+    "phoneticUs": "/ˌdiːˈbʌɡ/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To identify, trace, and remove errors or faults from a computer programme or electronic system.",
+    "translationPl": "debugować; usuwać błędy z programu",
+    "nuanceNote": "More precise than 'fix the code' because it describes the systematic process of tracking down exactly why a fault happens before repairing it.",
+    "collocations": [
+      "debug code",
+      "debug an app",
+      "debug mode",
+      "debug an issue",
+      "help debug"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "She spent the entire rainy afternoon trying to debug a stubborn payment error that only appeared on Fridays."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Learning how to debug calmly teaches you far more about programming than writing flawless code first try."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Two senior engineers stayed late with a pot of tea to debug the ticketing system before the festival launch."
+      }
+    ],
+    "synonyms": [
+      "troubleshoot",
+      "diagnose",
+      "fix",
+      "repair"
+    ],
+    "etymology": "From de- ('remove') + bug ('fault'); originally used in aviation engineering in the 1940s before becoming core software slang.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A precision silver tweezer guided by a warm magnifying lens gently lifting a tiny glowing tangled spark out of smooth clockwork.",
+    "wordFamily": "debug (v), debugger (n), debugging (n), bug (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "default",
+    "phoneticUk": "/dɪˈfɔːlt/",
+    "phoneticUs": "/dɪˈfɑːlt/",
+    "partOfSpeech": "noun / adjective / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The pre-selected option or setting that a computer, app, or system uses automatically unless you deliberately change it.",
+    "translationPl": "domyślny; ustawienie domyślne",
+    "nuanceNote": "More precise than 'normal setting' when talking about software preferences, browsers, or device privacy; also used formally in finance for failing to repay a debt.",
+    "collocations": [
+      "default setting",
+      "by default",
+      "default browser",
+      "default option",
+      "restore defaults"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Privacy",
+        "sentence": "Most social apps share your rough location by default unless you switch it off inside the settings."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "After the upgrade, my laptop kept opening PDF files in the wrong viewer, so I reset the default app."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Coffee has become my default answer whenever someone asks how I survived an eight-o'clock train."
+      }
+    ],
+    "synonyms": [
+      "standard",
+      "preset",
+      "automatic",
+      "fallback"
+    ],
+    "etymology": "From Old French defaut ('failure, lack'); originally legal and financial ('failure to pay') before entering computing in the 1960s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A polished brass dial automatically resting back onto a glowing warm star-shaped groove among several optional side notches.",
+    "wordFamily": "default (n/adj/v), defaulted (adj)",
+    "polishTrap": "In tech, 'by default' means 'domyślnie' (pre-set). Don't confuse it with the legal/banking meaning 'niewywiązanie się z płatności' (to default on a loan), which appears mainly in financial news."
+  },
+  {
+    "term": "download",
+    "phoneticUk": "/ˌdaʊnˈləʊd/",
+    "phoneticUs": "/ˌdaʊnˈloʊd/",
+    "partOfSpeech": "verb / noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "To copy or transfer a file, app, song, or document from the internet or a remote server onto your own device.",
+    "translationPl": "pobierać; ściągać; plik do pobrania",
+    "nuanceNote": "More natural than 'take from the internet'; notice the stress shifts to the second syllable in the verb (/ˌdaʊnˈləʊd/) and the first in the noun (/ˈdaʊn.ləʊd/).",
+    "collocations": [
+      "download an app",
+      "free download",
+      "download speed",
+      "download offline",
+      "download a file"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "I always download a couple of podcasts onto my phone before a long flight so I'm not relying on pricey Wi-Fi."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Wait until we get back onto the house router before you download that enormous film update."
+      },
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Only download software directly from official developer websites rather than random pop-up adverts."
+      }
+    ],
+    "synonyms": [
+      "fetch",
+      "save",
+      "retrieve",
+      "install"
+    ],
+    "etymology": "Compound of down + load, coined in computing in the late 1970s to describe pulling data down from a central mainframe.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Streams of glowing sapphire data droplets gently descending from a luminous fluffy cloud straight into an open miniature laptop.",
+    "wordFamily": "download (v/n), downloadable (adj), downloader (n)",
+    "polishTrap": "Polish speakers sometimes mix up 'download' (pobierać NA swoje urządzenie) and 'upload' (wysyłać ZE swojego urządzenia do sieci). Remember: DOWN comes down to your hands; UP goes up to the cloud."
+  },
+  {
+    "term": "emoji",
+    "phoneticUk": "/ɪˈməʊ.dʒi/",
+    "phoneticUs": "/ɪˈmoʊ.dʒi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A small digital picture or symbol used in text messages, emails, and social media posts to express an emotion or idea.",
+    "translationPl": "emoji; emotikon",
+    "nuanceNote": "More natural than 'little picture icon' when describing modern phone keyboards; the plural in British English can be either 'emojis' or 'emoji'.",
+    "collocations": [
+      "send an emoji",
+      "laughing emoji",
+      "emoji keyboard",
+      "use emojis",
+      "heart emoji"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Adding a quick smiling emoji softens a short message so it doesn't sound abrupt or annoyed."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Most colleagues stay friendly on chat with an occasional thumbs-up emoji, yet keep formal emails completely plain."
+      },
+      {
+        "contextLabel": "Communication",
+        "sentence": "Younger and older generations sometimes interpret the exact same waving-hand emoji completely differently."
+      }
+    ],
+    "synonyms": [
+      "emoticon",
+      "smiley",
+      "reaction icon",
+      "pictogram"
+    ],
+    "etymology": "Borrowed from Japanese 絵文字 (emoji), from e ('picture') + moji ('character'); unrelated to the English word 'emotion'.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Cheerful glossy floating spheres shaped like smiling suns, hearts, and sparkling stars rising softly from a pastel smartphone.",
+    "wordFamily": "emoji (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "encryption",
+    "phoneticUk": "/ɪnˈkrɪp.ʃən/",
+    "phoneticUs": "/ɪnˈkrɪp.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The process of scrambling digital messages or files into secret code so only people with the proper key can read them.",
+    "translationPl": "szyfrowanie",
+    "nuanceNote": "More precise than 'password protection' because encryption protects the actual content even if a message is intercepted in transit.",
+    "collocations": [
+      "end-to-end encryption",
+      "strong encryption",
+      "data encryption",
+      "encryption key",
+      "enable encryption"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Privacy",
+        "sentence": "End-to-end encryption ensures not even the messaging company can read your private family chats."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Hospital laptops use full-disk encryption so patient data stays unreadable if a device is ever stolen."
+      },
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "That tiny padlock symbol in the address bar confirms the shop uses encryption for your card details."
+      }
+    ],
+    "synonyms": [
+      "encoding",
+      "scrambling",
+      "cryptography",
+      "ciphering"
+    ],
+    "etymology": "From en- + Greek kryptos ('hidden'), formed in the 1940s alongside 'encrypt' and 'decrypt'.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A glowing folded letter dissolving into sparkling geometric crystal shards that only unlock back together beside a brass skeleton key.",
+    "wordFamily": "encrypt (v), encryption (n), encrypted (adj), decrypt (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "firewall",
+    "phoneticUk": "/ˈfaɪə.wɔːl/",
+    "phoneticUs": "/ˈfaɪr.wɑːl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A digital security barrier that monitors incoming and outgoing network traffic and blocks unauthorised access.",
+    "translationPl": "zapora sieciowa; firewall",
+    "nuanceNote": "More precise than 'antivirus'—an antivirus hunts malicious files already on your computer, whereas a firewall guards the doorway between your network and the outside internet.",
+    "collocations": [
+      "block by a firewall",
+      "corporate firewall",
+      "configure a firewall",
+      "bypass a firewall",
+      "firewall settings"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The office firewall blocks gaming sites and unverified downloads to keep the shared network safe."
+      },
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "Check whether your home firewall is accidentally stopping the video-calling app from reaching its server."
+      },
+      {
+        "contextLabel": "Cybersecurity",
+        "sentence": "A basic router firewall is helpful, though large banks rely on several layered defences working together."
+      }
+    ],
+    "synonyms": [
+      "security barrier",
+      "network filter",
+      "digital shield"
+    ],
+    "etymology": "Originally a brick wall built inside buildings to stop flames spreading between rooms; adopted in computing around 1990.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A majestic glowing amber-and-glass barrier wall standing firmly between calm bright houses and spiky dark storms outside.",
+    "wordFamily": "firewall (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "gadget",
+    "phoneticUk": "/ˈɡædʒ.ɪt/",
+    "phoneticUs": "/ˈɡædʒ.ɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A small, clever electronic device or mechanical tool designed to make an everyday task easier or more enjoyable.",
+    "translationPl": "gadżet; sprytne urządzenie",
+    "nuanceNote": "More natural than 'small machine' for smartwatches, wireless earbuds, or clever kitchen tools—though it can sound slightly playful or sceptical if something feels unnecessary.",
+    "collocations": [
+      "tech gadget",
+      "latest gadget",
+      "clever gadget",
+      "kitchen gadget",
+      "electronic gadget"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My uncle loves buying every new gadget on the market, even if he forgets where he put the charger a week later."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "That smart thermostat turned out to be the one household gadget that genuinely lowered our winter heating bill."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "A compact travel adaptor with four USB ports is the handiest gadget I keep in my carry-on bag."
+      }
+    ],
+    "synonyms": [
+      "device",
+      "gizmo",
+      "appliance",
+      "tool"
+    ],
+    "etymology": "Emerged in British naval slang around 1886 for a small mechanical part whose exact name sailors forgot, possibly influenced by French gâchette.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A charming collection of sleek pocket-sized silver-and-mint glowing devices arranged like jewels on a warm velvet workshop tray.",
+    "wordFamily": "gadget (n), gadgetry (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "glitch",
+    "phoneticUk": "/ɡlɪtʃ/",
+    "phoneticUs": "/ɡlɪtʃ/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A sudden, usually temporary fault or hiccup in a device, video, game, or electronic system.",
+    "translationPl": "usterka; zacięcie; zakłócenie",
+    "nuanceNote": "More natural than 'small problem' when audio crackles on a call, pixels freeze on screen, or a booking website briefly shows a strange price.",
+    "collocations": [
+      "technical glitch",
+      "minor glitch",
+      "audio glitch",
+      "system glitch",
+      "temporary glitch"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "A brief sound glitch interrupted the live news interview before the presenter smoothly switched to a backup line."
+      },
+      {
+        "contextLabel": "Gaming",
+        "sentence": "Players laughed about a harmless glitch that sent their virtual horse floating gently over the castle wall."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The ticket machine refused to print my return stub because of a quick glitch after the contactless tap."
+      }
+    ],
+    "synonyms": [
+      "hiccup",
+      "bug",
+      "snag",
+      "malfunction"
+    ],
+    "etymology": "Popularised by US astronauts in the 1960s, probably from Yiddish glitsh ('slippery place') or German glitschen ('to slide').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A playful glowing hologram character slightly shimmering into colourful split prism stripes for a split second before snapping crisp.",
+    "wordFamily": "glitch (n/v), glitchy (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "hardware",
+    "phoneticUk": "/ˈhɑːd.weər/",
+    "phoneticUs": "/ˈhɑːrd.wer/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The physical parts of a computer or electronic system—such as the screen, keyboard, hard drive, and microchips—that you can touch.",
+    "translationPl": "sprzęt komputerowy",
+    "nuanceNote": "More precise than 'computer parts' when contrasting physical machines with 'software' (the apps and code running inside them). Remember: always uncountable!",
+    "collocations": [
+      "computer hardware",
+      "upgrade hardware",
+      "hardware failure",
+      "hardware issue",
+      "new hardware"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "Restarting the laptop won't solve a hardware fault like a cracked motherboard or dying cooling fan."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our design studio replaces its heaviest editing hardware every four years to keep video rendering fast."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "No clever software update can make ten-year-old hardware run modern 3D games smoothly."
+      }
+    ],
+    "synonyms": [
+      "equipment",
+      "machinery",
+      "devices",
+      "components"
+    ],
+    "etymology": "Compound of hard + ware (goods); used for metal tools since the 1500s and contrasted with software in computing from the 1950s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Gleaming precision circuit boards, smooth copper heat pipes, and matte titanium laptop parts floating in neat exploded assembly.",
+    "wordFamily": "hardware (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "hashtag",
+    "phoneticUk": "/ˈhæʃ.tæɡ/",
+    "phoneticUs": "/ˈhæʃ.tæɡ/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A word or phrase placed after the symbol # on social media to label a topic and group related posts together.",
+    "translationPl": "hasztag",
+    "nuanceNote": "More natural than 'tag with a hash sign'; in British English the symbol '#' is called a 'hash' (whereas Americans often call it a 'pound sign').",
+    "collocations": [
+      "trending hashtag",
+      "use a hashtag",
+      "add a hashtag",
+      "popular hashtag",
+      "campaign hashtag"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social Media",
+        "sentence": "Local bakers shared photos of their charity cakes under a single hashtag so customers could find every stall."
+      },
+      {
+        "contextLabel": "Marketing",
+        "sentence": "Keep your event hashtag short and easy to spell so guests actually remember to type it properly."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Cramming twenty unrelated hashtags under a holiday sunset photo looks desperate rather than clever."
+      }
+    ],
+    "synonyms": [
+      "topic tag",
+      "label",
+      "keyword tag"
+    ],
+    "etymology": "From hash (the # symbol, linked to 'hatch' lines) + tag; popularised on microblogging networks in 2007.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A cheerful golden crossroads grid symbol gathering bright floating paper notes into colourful themed lanterns.",
+    "wordFamily": "hashtag (n/v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "influencer",
+    "phoneticUk": "/ˈɪn.flu.ən.sər/",
+    "phoneticUs": "/ˈɪn.flu.ən.sɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person with a large social media following whose opinions, lifestyle, or recommendations can shape what followers buy or do.",
+    "translationPl": "influencer; osoba wpływowa w sieci",
+    "nuanceNote": "More precise than 'internet celebrity' when someone earns income through sponsored posts, product reviews, or brand partnerships on video and photo platforms.",
+    "collocations": [
+      "social media influencer",
+      "travel influencer",
+      "beauty influencer",
+      "paid influencer",
+      "influencer marketing"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "UK advertising rules require every influencer to mark paid product promotions clearly at the start of a post."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "The small Brighton skincare brand grew faster by partnering with three trusted niche influencers than by buying TV adverts."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "A quiet café near the station became packed overnight after a food influencer filmed their cinnamon buns."
+      }
+    ],
+    "synonyms": [
+      "content creator",
+      "tastemaker",
+      "online personality",
+      "trendsetter"
+    ],
+    "etymology": "From influence (Latin influentia, 'a flowing in') + -er; used in marketing for key opinion formers from around 2010.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A stylish smiling miniature presenter holding a glowing ring-light lamp while gentle golden ripples spread out to tiny floating paper stars.",
+    "wordFamily": "influence (n/v), influencer (n), influential (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "interface",
+    "phoneticUk": "/ˈɪn.tə.feɪs/",
+    "phoneticUs": "/ˈɪn.t̬ɚ.feɪs/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The layout, buttons, menus, and visual controls through which a person interacts with a device, app, or piece of software.",
+    "translationPl": "interfejs",
+    "nuanceNote": "More precise than 'design' or 'look' because it judges how smoothly and intuitively you can actually use an app, not just whether its colours look pretty.",
+    "collocations": [
+      "user interface",
+      "clean interface",
+      "intuitive interface",
+      "cluttered interface",
+      "voice interface"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "The language app owes most of its popularity to a wonderfully calm, uncluttered interface that works well one-handed."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "New staff picked up the payroll system in a morning thanks to its clear interface and plain-English prompts."
+      },
+      {
+        "contextLabel": "Review",
+        "sentence": "Although the camera sensor is impressive, the awkward touch interface makes switching modes frustrating."
+      }
+    ],
+    "synonyms": [
+      "layout",
+      "display",
+      "controls",
+      "front end"
+    ],
+    "etymology": "From inter- ('between') + face, originally a 19th-century scientific term for the surface separating two liquids or materials.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A glowing translucent glass touch-bridge connecting a warm friendly wooden hand to graceful spinning crystal dials.",
+    "wordFamily": "interface (n/v), interfacing (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "livestream",
+    "phoneticUk": "/ˈlaɪv.striːm/",
+    "phoneticUs": "/ˈlaɪv.striːm/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "To broadcast video and audio over the internet in real time as an event happens; the real-time broadcast itself.",
+    "translationPl": "transmisja na żywo; transmitować na żywo",
+    "nuanceNote": "More natural than 'show live on the internet' for concerts, gaming sessions, charity fundraisers, and town-hall meetings streamed directly online.",
+    "collocations": [
+      "watch a livestream",
+      "host a livestream",
+      "livestream an event",
+      "join the livestream",
+      "livestream chat"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "Fans across forty countries tuned in to a charity livestream from the acoustic studio in Bristol."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "Students who couldn't travel to the lecture theatre joined the university livestream and typed questions live."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Our grandparents watched my sister's graduation livestream from their sofa with a pot of tea."
+      }
+    ],
+    "synonyms": [
+      "live broadcast",
+      "webcast",
+      "stream",
+      "live feed"
+    ],
+    "etymology": "Modern compound of live ('happening now') + stream ('continuous flow of data'), popularised around 2010.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A glowing warm vintage microphone and camera broadcasting a sparkling stream of live light beams around a smiling miniature globe.",
+    "wordFamily": "livestream (n/v), livestreamer (n), livestreaming (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "malware",
+    "phoneticUk": "/ˈmæl.weər/",
+    "phoneticUs": "/ˈmæl.wer/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Harmful software—such as viruses, spyware, or ransomware—secretly designed to damage devices, spy on users, or steal data.",
+    "translationPl": "złośliwe oprogramowanie",
+    "nuanceNote": "More precise than 'virus' as an umbrella term: every virus is malware, but malware also covers spyware, adware, and ransomware.",
+    "collocations": [
+      "scan for malware",
+      "remove malware",
+      "malware attack",
+      "infected with malware",
+      "protect against malware"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Pirated film sites frequently hide nasty malware inside fake 'click to play' video buttons."
+      },
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "The technician disconnected the laptop from Wi-Fi immediately so the malware could not spread across the office."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "A timely software patch blocked a wave of malware targeting older home routers across Europe."
+      }
+    ],
+    "synonyms": [
+      "malicious software",
+      "virus",
+      "spyware",
+      "trojan"
+    ],
+    "etymology": "Blend of malicious + software, coined in computing security circles in 1990.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "A sneaky dark glowing thorny shadow creature slipping beneath a bright crystal glass screen while a warm golden lantern reveals it.",
+    "wordFamily": "malware (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "notification",
+    "phoneticUk": "/ˌnəʊ.tɪ.fɪˈkeɪ.ʃən/",
+    "phoneticUs": "/ˌnoʊ.t̬ə.fəˈkeɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A short alert or pop-up message sent by an app, phone, or website to let you know about a new message, update, or event.",
+    "translationPl": "powiadomienie",
+    "nuanceNote": "More natural than 'information sound' or 'phone ping' when talking about silencing apps, banners, and badges on your lock screen.",
+    "collocations": [
+      "push notification",
+      "mute notifications",
+      "turn off notifications",
+      "email notification",
+      "receive a notification"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I muted every non-essential notification during my lunch hour and instantly felt calmer."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "A rail-app notification warned me about a ten-minute platform change just as I walked into the station."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Constant notifications break your concentration every few minutes when you are trying to read a tricky chapter."
+      }
+    ],
+    "synonyms": [
+      "alert",
+      "ping",
+      "notice",
+      "reminder"
+    ],
+    "etymology": "From Latin notificare ('to make known'), via notify + -ation; adapted for smartphone banners in the late 2000s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A friendly glowing brass bell hanging over a miniature pastel phone, chiming softly with floating sparkles.",
+    "wordFamily": "notify (v), notification (n), notice (n/v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "phishing",
+    "phoneticUk": "/ˈfɪʃ.ɪŋ/",
+    "phoneticUs": "/ˈfɪʃ.ɪŋ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The online fraud of sending fake emails, texts, or links disguised as trusted organisations to trick people into giving away passwords or bank details.",
+    "translationPl": "phishing; wyłudzanie danych w internecie",
+    "nuanceNote": "More precise than 'fake email' because it specifically describes the trick of posing as a real bank, courier, or tax office to 'fish' for sensitive credentials.",
+    "collocations": [
+      "phishing email",
+      "phishing scam",
+      "phishing attack",
+      "spot a phishing attempt",
+      "phishing link"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "A text claiming my parcel needed a tiny redelivery fee turned out to be a classic phishing link."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our IT department sends practice phishing emails once a quarter to keep staff sharp and cautious."
+      },
+      {
+        "contextLabel": "Banking",
+        "sentence": "Genuine banks never ask you to read out a one-time passcode—that is always a warning sign of phishing."
+      }
+    ],
+    "synonyms": [
+      "credential theft",
+      "email fraud",
+      "spoofing",
+      "scam"
+    ],
+    "etymology": "Deliberate respelling of 'fishing' with ph- (influenced by 1970s phone-hack slang 'phreaking'), coined in the mid-1990s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A deceptive shiny golden fishing lure wearing a charming paper mask suspended near a cautious miniature glass envelope.",
+    "wordFamily": "phish (v), phishing (n), phisher (n)",
+    "polishTrap": "Pronounced identically to 'fishing' (/ˈfɪʃ.ɪŋ/), NOT 'fajshing'. In writing always spell it with 'ph-' when referring to online scams, and with 'f-' only for catching fish."
+  },
+  {
+    "term": "widget",
+    "phoneticUk": "/ˈwɪdʒ.ɪt/",
+    "phoneticUs": "/ˈwɪdʒ.ɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A small interactive panel on a phone or computer screen that displays live information such as weather, notes, or daily vocabulary.",
+    "translationPl": "widżet, mini-panel na ekranie",
+    "nuanceNote": "More precise than 'mini app' when talking about glanceable home-screen cards that update without opening the full application.",
+    "collocations": [
+      "home-screen widget",
+      "weather widget",
+      "add a widget",
+      "compact widget",
+      "interactive widget"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "Pin a vocabulary widget to your home screen so you spot a fresh English phrase every morning."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Her phone's rain widget warned her to grab an umbrella five minutes before the shower hit."
+      },
+      {
+        "contextLabel": "Design",
+        "sentence": "A clean calendar widget lets busy commuters glance at their next meeting without unlocking ten apps."
+      }
+    ],
+    "synonyms": [
+      "gadget",
+      "module",
+      "mini-panel"
+    ],
+    "etymology": "Early 20th-century alteration of 'gadget', popularised in software interfaces in the 1980s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A sleek glowing frosted-glass mini card hovering playfully above a smartphone screen with tiny weather sun and cloud icons",
+    "wordFamily": "widget (n), widgets (pl n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "podcast",
+    "phoneticUk": "/ˈpɒd.kɑːst/",
+    "phoneticUs": "/ˈpɑːd.kæst/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A digital audio programme, usually split into episodes, that you can stream or download to listen to whenever you like.",
+    "translationPl": "podcast; audycja internetowa",
+    "nuanceNote": "More natural than 'internet radio show' when episodes are recorded on demand rather than broadcast live at a fixed time.",
+    "collocations": [
+      "listen to a podcast",
+      "host a podcast",
+      "popular podcast",
+      "podcast episode",
+      "true-crime podcast"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "A witty history podcast makes my rainy forty-minute commute feel half as long."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Two retired teachers started a gardening podcast in their shed and unexpectedly reached fifty thousand listeners."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Listening to a conversational English podcast while cooking is a relaxed way to absorb natural rhythm."
+      }
+    ],
+    "synonyms": [
+      "audio show",
+      "broadcast",
+      "audio series",
+      "programme"
+    ],
+    "etymology": "Coined in 2004 as a blend of portable digital player ('pod') + broadcast.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm cosy desk microphone glowing softly beside plush headphones floating amidst gentle pastel sound waves.",
+    "wordFamily": "podcast (n/v), podcaster (n), podcasting (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "privacy",
+    "phoneticUk": "/ˈprɪv.ə.si/",
+    "phoneticUs": "/ˈpraɪ.və.si/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The right and ability to keep your personal life, messages, and digital information free from unwanted attention or tracking.",
+    "translationPl": "prywatność",
+    "nuanceNote": "Notice the classic British pronunciation (/ˈprɪv.ə.si/, rhyming with 'give') versus American (/ˈpraɪ.və.si/, rhyming with 'drive').",
+    "collocations": [
+      "privacy settings",
+      "privacy policy",
+      "protect your privacy",
+      "invade someone's privacy",
+      "online privacy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Take five minutes to review your privacy settings so strangers cannot browse your family photo albums."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Campaigners warned that facial-recognition cameras on high streets raise serious privacy concerns."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Most users tick the box agreeing to a twelve-page privacy policy without reading a single line."
+      }
+    ],
+    "synonyms": [
+      "confidentiality",
+      "seclusion",
+      "secrecy",
+      "data protection"
+    ],
+    "etymology": "From private (Latin privatus, 'set apart, belonging to oneself') + -cy, recorded since the late 16th century.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A soft frosted glass garden screen wrapped in warm golden mist gently shielding a cosy lantern-lit cottage window.",
+    "wordFamily": "private (adj), privacy (n), privately (adv)",
+    "polishTrap": "Always uncountable in English ('value your privacy', NOT 'privacies'). Also watch the phrase 'privacy settings' (ustawienia prywatności) rather than the clumsy literal 'private settings'."
+  },
+  {
+    "term": "prototype",
+    "phoneticUk": "/ˈprəʊ.tə.taɪp/",
+    "phoneticUs": "/ˈproʊ.t̬ə.taɪp/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An early working model or sample version of a product, gadget, or app built to test ideas before mass production.",
+    "translationPl": "prototyp",
+    "nuanceNote": "More precise than 'first version' because a prototype is intentionally unfinished and built mainly to gather feedback and spot flaws early.",
+    "collocations": [
+      "working prototype",
+      "build a prototype",
+      "test a prototype",
+      "early prototype",
+      "app prototype"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "Before hiring developers, the founder sketched a clickable prototype of the delivery app on a tablet."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Engineers tested a cardboard-and-solar prototype of the weather sensor on the windy Yorkshire moors."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Showing a rough working prototype to customers saves far more money than debating slides for six months."
+      }
+    ],
+    "synonyms": [
+      "model",
+      "sample",
+      "mock-up",
+      "pilot version"
+    ],
+    "etymology": "From Greek protos ('first') + typos ('impression, mould'), via French in the late 16th century.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A charming hand-crafted miniature wooden-and-glass flying model resting on a bright blueprint-covered workbench under warm light.",
+    "wordFamily": "prototype (n/v), prototypical (adj), prototyping (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "reboot",
+    "phoneticUk": "/ˌriːˈbuːt/",
+    "phoneticUs": "/ˌriːˈbuːt/",
+    "partOfSpeech": "verb / noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To shut down and start up a computer, phone, or router again; also, to relaunch a classic film or TV series with a fresh cast.",
+    "translationPl": "zrestartować; uruchomić ponownie; nowa wersja filmu/serii",
+    "nuanceNote": "More natural than 'turn off and on again' in IT conversations, and widely used in entertainment journalism for modern remakes of older franchises.",
+    "collocations": [
+      "reboot the router",
+      "reboot the system",
+      "quick reboot",
+      "force a reboot",
+      "film reboot"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "A full reboot of the Wi-Fi router fixed the slow loading speeds within two minutes."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The office laptop insisted on a sudden reboot just as I started sharing my screen with the client."
+      },
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "Critics praised the nostalgic reboot of the 1990s detective drama for keeping its dry British humour."
+      }
+    ],
+    "synonyms": [
+      "restart",
+      "reset",
+      "relaunch",
+      "revive"
+    ],
+    "etymology": "From re- ('again') + boot (short for 'bootstrap', pulling a computer up by its own straps), adopted around 1980.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A glowing circular power arrow sweeping warmly around a miniature sleeping laptop that wakes up with bright golden sparks.",
+    "wordFamily": "reboot (v/n), boot (v/n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "router",
+    "phoneticUk": "/ˈruː.tər/",
+    "phoneticUs": "/ˈraʊ.t̬ɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The small box-like device in a home or office that connects all your devices to the internet and spreads a wireless signal.",
+    "translationPl": "router",
+    "nuanceNote": "Watch the pronunciation difference: British English normally says /ˈruː.tər/ (like 'route'), whereas American English usually says /ˈraʊ.t̬ɚ/ (like 'out').",
+    "collocations": [
+      "Wi-Fi router",
+      "reset the router",
+      "wireless router",
+      "router password",
+      "restart the router"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "Moving the router off the floor behind the sofa immediately doubled the Wi-Fi signal upstairs."
+      },
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "If the little globe light on the front of the router turns amber, the line outside may be down."
+      },
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Change the default admin password printed on the sticker underneath your router as soon as it arrives."
+      }
+    ],
+    "synonyms": [
+      "hub",
+      "modem box",
+      "gateway",
+      "access point"
+    ],
+    "etymology": "From route + -er ('one that directs paths'), adopted for internet packet traffic devices in the 1980s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A sleek minimalist white porcelain box radiating warm concentric cyan glowing rings gracefully through cosy rooms of a cutaway cottage.",
+    "wordFamily": "route (n/v), router (n), routing (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "scam",
+    "phoneticUk": "/skæm/",
+    "phoneticUs": "/skæm/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A dishonest trick or scheme designed to steal money, goods, or personal information from unsuspecting people.",
+    "translationPl": "oszustwo; przekręt",
+    "nuanceNote": "More natural than 'illegal trick' in everyday UK news and conversation; it covers anything from fake concert tickets to elaborate investment frauds online.",
+    "collocations": [
+      "online scam",
+      "fall for a scam",
+      "scam text",
+      "ticket scam",
+      "avoid a scam"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "If a deal for sold-out festival tickets looks impossibly cheap, it is almost certainly a scam."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Police warned pensioners about a clever phone scam involving callers pretending to be from the electricity firm."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He nearly fell for a rental scam until a quick map search showed the advertised flat didn't even exist."
+      }
+    ],
+    "synonyms": [
+      "fraud",
+      "con",
+      "swindle",
+      "hoax"
+    ],
+    "etymology": "Emerged in US slang in the 1960s, probably from carnival slang 'scamp' or 'scam' for a rigged game.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A smiling polished wooden fox puppet holding out a glittering fake golden box over a sneaky trapdoor.",
+    "wordFamily": "scam (n/v), scammer (n)",
+    "polishTrap": "Don't confuse 'scam' (oszustwo finansowe lub wyłudzenie) with 'spam' (niechciana masowa poczta/reklamy). A spam email can sometimes contain a scam, but they mean different things."
+  },
+  {
+    "term": "screenshot",
+    "phoneticUk": "/ˈskriːn.ʃɒt/",
+    "phoneticUs": "/ˈskriːn.ʃɑːt/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A still photograph or saved image capturing exactly what is displayed on your phone, tablet, or computer screen at that moment.",
+    "translationPl": "zrzut ekranu",
+    "nuanceNote": "More natural than 'photo of my screen' when saving receipts, error messages, or funny chats directly through your device buttons.",
+    "collocations": [
+      "take a screenshot",
+      "send a screenshot",
+      "save a screenshot",
+      "crop a screenshot",
+      "attach a screenshot"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "Please email me a screenshot of the error message so I can see exactly what went wrong."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Take a quick screenshot of your QR boarding pass in case the airport signal drops at the gate."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "She sent our group chat a screenshot of the terrible weather forecast for our seaside picnic."
+      }
+    ],
+    "synonyms": [
+      "screen capture",
+      "screengrab",
+      "snapshot",
+      "capture"
+    ],
+    "etymology": "Compound of screen + shot (like 'photograph/snapshot'), established in computing in the late 1980s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A crisp glowing camera shutter softly framing a floating smartphone display to lift off a shiny laminated polaroid copy.",
+    "wordFamily": "screenshot (n/v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "scroll",
+    "phoneticUk": "/skrəʊl/",
+    "phoneticUs": "/skroʊl/",
+    "partOfSpeech": "verb / noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "To move text, images, or a feed up, down, or sideways across a screen using a mouse wheel, trackpad, or thumb.",
+    "translationPl": "przewijać (ekran); zwój",
+    "nuanceNote": "More precise than 'move down the page' when describing browsing social media feeds or long documents; 'doomscrolling' has become popular for reading endless bad news.",
+    "collocations": [
+      "scroll down",
+      "scroll up",
+      "scroll through a feed",
+      "endlessly scroll",
+      "scroll past"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Scroll down to the bottom of the menu page if you want to check the vegan dessert options."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Leaving my phone charging in the kitchen stopped me from scrolling through social feeds until one in the morning."
+      },
+      {
+        "contextLabel": "Social Media",
+        "sentence": "Most readers scroll past a wall of dense text within two seconds unless the opening photo catches their eye."
+      }
+    ],
+    "synonyms": [
+      "browse",
+      "skim",
+      "move through",
+      "roll"
+    ],
+    "etymology": "From Old French escroe ('strip of parchment'); named after ancient rolled paper scrolls that unfurled vertically.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A luminous modern ribbon of floating miniature postcard images unrolling smoothly like an elegant ancient silk parchment.",
+    "wordFamily": "scroll (v/n), scrolling (n), scrollable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "shortcut",
+    "phoneticUk": "/ˈʃɔːt.kʌt/",
+    "phoneticUs": "/ˈʃɔːrt.kʌt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A quicker way of doing something—either a combination of keys on a computer, a quick icon, or a shorter physical path.",
+    "translationPl": "skrót (klawiszowy lub drogi)",
+    "nuanceNote": "More precise than 'fast trick' when describing keyboard combinations like Ctrl+C or desktop icons, and equally natural for a footpath saving ten minutes.",
+    "collocations": [
+      "keyboard shortcut",
+      "take a shortcut",
+      "handy shortcut",
+      "desktop shortcut",
+      "create a shortcut"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Learning five basic keyboard shortcuts cut the time I spend formatting weekly spreadsheets in half."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "We know a lovely woodland shortcut through the park that shaves fifteen minutes off the walk to the station."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "There is no real shortcut to speaking naturally—steady daily listening beats cramming the night before."
+      }
+    ],
+    "synonyms": [
+      "quick key",
+      "hotkey",
+      "bypass",
+      "quicker route"
+    ],
+    "etymology": "Compound of short + cut ('direct path'), used for roads since the 1600s and for computer keys since the 1980s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A sparkling glowing arched garden path leaping effortlessly across a winding maze straight to a bright golden doorway.",
+    "wordFamily": "shortcut (n/v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "software",
+    "phoneticUk": "/ˈsɒft.weər/",
+    "phoneticUs": "/ˈsɑːft.wer/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The programmes, apps, and operating instructions that tell a computer, phone, or machine what to do.",
+    "translationPl": "oprogramowanie",
+    "nuanceNote": "Always uncountable in English ('a piece of software' or 'some software', never 'a software' or 'softwares').",
+    "collocations": [
+      "software update",
+      "software engineer",
+      "editing software",
+      "install software",
+      "free software"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The hospital switched to newer scheduling software that noticeably reduced missed clinic appointments."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Running outdated software is one of the easiest mistakes that leaves a home laptop vulnerable to hackers."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "After completing an evening coding course, Marek landed his first junior software role in Edinburgh."
+      }
+    ],
+    "synonyms": [
+      "programmes",
+      "applications",
+      "code",
+      "apps"
+    ],
+    "etymology": "Coined in 1958 by statistician John Tukey as a humorous contrast to the physical term 'hardware'.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Weightless glowing translucent sheets of music and pastel light beams flowing harmoniously into a sleek brushed-aluminium laptop.",
+    "wordFamily": "software (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "spam",
+    "phoneticUk": "/spæm/",
+    "phoneticUs": "/spæm/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "Unwanted electronic messages—usually adverts, junk emails, or repetitive comments—sent in huge numbers to people who did not ask for them.",
+    "translationPl": "spam; niechciane wiadomości",
+    "nuanceNote": "More natural than 'useless emails' for the junk flooding inboxes and comment sections; always uncountable ('a lot of spam', never 'spams').",
+    "collocations": [
+      "spam folder",
+      "spam filter",
+      "mark as spam",
+      "spam call",
+      "cut down on spam"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My confirmation email ended up hidden inside the spam folder right underneath thirty lottery adverts."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our company installed a stricter spam filter after cold callers flooded every employee's inbox on Monday."
+      },
+      {
+        "contextLabel": "Social Media",
+        "sentence": "Automated bots try to spam popular videos with fake cryptocurrency links within seconds of upload."
+      }
+    ],
+    "synonyms": [
+      "junk mail",
+      "unsolicited mail",
+      "nuisance messages"
+    ],
+    "etymology": "Named after a famous 1970 British TV comedy sketch in which diners could not escape a menu endlessly repeating the canned meat brand.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A cheerful swirling blizzard of identical tiny grey paper aeroplanes bouncing harmlessly off a glowing umbrella-like inbox filter.",
+    "wordFamily": "spam (n/v), spammer (n), spammy (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "storage",
+    "phoneticUk": "/ˈstɔː.rɪdʒ/",
+    "phoneticUs": "/ˈstɔːr.ɪdʒ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The space available on a phone, computer, hard drive, or cloud service to keep files, apps, photos, and videos.",
+    "translationPl": "pamięć masowa; miejsce na dane; przechowywanie",
+    "nuanceNote": "More precise than 'memory' when buying a phone or saving photos—'RAM' is short-term working memory, while 'storage' is the long-term cupboard holding your files.",
+    "collocations": [
+      "cloud storage",
+      "storage space",
+      "run out of storage",
+      "extra storage",
+      "internal storage"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My phone refuses to film another ten seconds of the concert until I free up some storage."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Paying two pounds a month for cloud storage keeps all my laptop backups safe if anything breaks."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Better battery storage is vital so wind turbines can supply homes even on calm, windless evenings."
+      }
+    ],
+    "synonyms": [
+      "capacity",
+      "space",
+      "memory",
+      "archive"
+    ],
+    "etymology": "From store (Old French estorer, 'to stock, furnish') + -age, used for physical warehouses before digital drives.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A neat glowing vertical glass chest of drawers filled with bright neatly stacked miniature photo albums and crystal film reels.",
+    "wordFamily": "store (v/n), storage (n), storable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "stream",
+    "phoneticUk": "/striːm/",
+    "phoneticUs": "/striːm/",
+    "partOfSpeech": "verb / noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "To watch video or listen to audio directly over the internet in real time without downloading the whole file first.",
+    "translationPl": "streamować; oglądać/słuchać online; strumień",
+    "nuanceNote": "More natural than 'watch from the internet' in modern English; notice it contrasts directly with 'download' (saving a permanent copy locally).",
+    "collocations": [
+      "stream a film",
+      "stream music",
+      "streaming service",
+      "video stream",
+      "live stream"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "Instead of buying DVDs, almost everyone in our flat prefers to stream classic comedies on rainy Sundays."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "You can stream the whole acoustic album on your walk home without filling up your phone storage."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "If the film keeps pausing to buffer, drop the stream quality from HD down to standard definition."
+      }
+    ],
+    "synonyms": [
+      "broadcast",
+      "play online",
+      "cast",
+      "flow"
+    ],
+    "etymology": "From Old English stream ('running water'); metaphorically adapted for continuous flows of digital media in the 1990s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A sparkling ribbon of glowing musical notes and tiny film frames flowing effortlessly like a clear brook straight to a cosy sofa screen.",
+    "wordFamily": "stream (v/n), streamer (n), streaming (n/adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "subscribe",
+    "phoneticUk": "/səbˈskraɪb/",
+    "phoneticUs": "/səbˈskraɪb/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To sign up—either for free or by paying regularly—to receive updates, magazines, videos, or a digital service.",
+    "translationPl": "subskrybować; zaprenumerować",
+    "nuanceNote": "More natural than 'pay every month for' or 'follow updates' for podcasts, newsletters, video channels, and streaming memberships.",
+    "collocations": [
+      "subscribe to a channel",
+      "subscribe to a newsletter",
+      "subscribe monthly",
+      "subscribe for free",
+      "cancel and subscribe"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "I decided to subscribe to their weekend newsletter because it summarises local science news in five calm minutes."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Check your bank statement once a year—it is astonishing how many forgotten apps people still subscribe to."
+      },
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "If you subscribe to the cooking channel before Friday, you'll get every autumn pie recipe automatically."
+      }
+    ],
+    "synonyms": [
+      "sign up",
+      "follow",
+      "join",
+      "register"
+    ],
+    "etymology": "From Latin subscribere ('to write underneath'), originally meaning to sign your name at the bottom of a list of buyers or supporters.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A sleek golden feather pen signing beside a bright bell icon on a glowing floating invitation card.",
+    "wordFamily": "subscribe (v), subscriber (n), subscription (n), unsubscribe (v)",
+    "polishTrap": "ALWAYS use the preposition 'to': 'subscribe TO a channel / newsletter' (NOT 'subscribe a channel', transferring the Polish transitive verb 'subskrybować kanał')."
+  },
+  {
+    "term": "subscriber",
+    "phoneticUk": "/səbˈskraɪ.bər/",
+    "phoneticUs": "/səbˈskraɪ.bɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person who has signed up to receive a channel, newsletter, magazine, or streaming service on a regular basis.",
+    "translationPl": "subskrybent; prenumerator; abonent",
+    "nuanceNote": "More precise than 'follower' or 'viewer' because a subscriber actively opts in for regular deliveries or pays a recurring fee.",
+    "collocations": [
+      "paid subscriber",
+      "loyal subscriber",
+      "gain subscribers",
+      "subscriber count",
+      "subscriber exclusive"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "The small woodworking channel threw a quiet celebration when it reached its first ten thousand subscribers."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Offering early access to tickets helped the theatre convert casual readers into loyal annual subscribers."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Print sales dipped slightly, yet digital subscribers grew by almost a fifth over the past twelve months."
+      }
+    ],
+    "synonyms": [
+      "member",
+      "follower",
+      "reader",
+      "patron"
+    ],
+    "etymology": "Formed from subscribe + -er; in use since the 17th century for supporters who funded printed books in advance.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A cheerful circle of warm glowing lantern-holding fans gathered around a cosy stage podium in gentle starlight.",
+    "wordFamily": "subscribe (v), subscriber (n), subscription (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "swipe",
+    "phoneticUk": "/swaɪp/",
+    "phoneticUs": "/swaɪp/",
+    "partOfSpeech": "verb / noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "To slide your finger quickly across a touchscreen to turn pages, dismiss alerts, or browse options; also to pass a bank card through a reader.",
+    "translationPl": "przesunąć palcem (po ekranie); przeciągnąć kartą",
+    "nuanceNote": "More natural than 'move your finger across' on phones and tablets; British English also uses 'tap' for contactless card payments.",
+    "collocations": [
+      "swipe left",
+      "swipe right",
+      "swipe up",
+      "swipe through photos",
+      "swipe a card"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Just swipe up from the bottom of the screen to close apps you have finished using."
+      },
+      {
+        "contextLabel": "Social Media",
+        "sentence": "I asked to see one holiday photo, and five minutes later we had swiped through forty pictures of seagulls."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Don't swipe your old paper ticket at the barrier—hold the QR code flat underneath the glass scanner."
+      }
+    ],
+    "synonyms": [
+      "slide",
+      "flick",
+      "brush",
+      "sweep"
+    ],
+    "etymology": "Scottish and Northern English dialect variant of 'sweep', meaning a sweeping blow, adapted for touchscreens in the late 2000s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A graceful glowing pastel trail curving sideways as floating miniature photo cards glide smoothly across a glossy tablet screen.",
+    "wordFamily": "swipe (v/n), swipeable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "thumbnail",
+    "phoneticUk": "/ˈθʌm.neɪl/",
+    "phoneticUs": "/ˈθʌm.neɪl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A very small preview image representing a larger photo, document, or video before you click to open it.",
+    "translationPl": "miniatura (obrazka lub filmu)",
+    "nuanceNote": "More precise than 'tiny picture' when browsing photo galleries, file folders, or video channels.",
+    "collocations": [
+      "video thumbnail",
+      "thumbnail preview",
+      "click the thumbnail",
+      "custom thumbnail",
+      "thumbnail image"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "Video creators spend surprisingly long designing a bright, clear thumbnail that stands out on small phone screens."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Switch the folder view to thumbnails so you can spot the cottage photo without opening fifty files."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "If the thumbnail looks blurry, tap it once to load the crisp full-resolution picture."
+      }
+    ],
+    "synonyms": [
+      "preview",
+      "miniature",
+      "icon",
+      "small image"
+    ],
+    "etymology": "From thumb + nail; used since the 19th century for tiny sketches roughly the size of a human thumbnail.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A charming postage-stamp-sized glowing landscape painting resting on a translucent palm next to its giant vivid cinema twin.",
+    "wordFamily": "thumbnail (n/adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "tracker",
+    "phoneticUk": "/ˈtræk.ər/",
+    "phoneticUs": "/ˈtræk.ɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A piece of software, invisible web script, or small device that monitors and records someone's online activity, location, or habits.",
+    "translationPl": "narzędzie śledzące; lokalizator; tracker",
+    "nuanceNote": "More precise than 'spy tool' because trackers can be completely legitimate and helpful (like a fitness tracker or parcel tracker) as well as intrusive ad trackers.",
+    "collocations": [
+      "fitness tracker",
+      "block trackers",
+      "ad tracker",
+      "location tracker",
+      "parcel tracker"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Privacy",
+        "sentence": "My browser automatically blocked fourteen invisible advertising trackers on a single recipe website."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Wearing a simple fitness tracker nudged him into taking a brisk evening walk around the park."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "According to the courier's live tracker, the sofa van is only two streets away from our house."
+      }
+    ],
+    "synonyms": [
+      "monitor",
+      "sensor",
+      "locator",
+      "beacon"
+    ],
+    "etymology": "From track (Old French trac, 'footprint trail') + -er, referring to a person who follows animal prints before digital monitoring.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "A sleek spinning emerald radar ring highlighting glowing soft footprints winding gracefully along a miniature digital map.",
+    "wordFamily": "track (v/n), tracker (n), tracking (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "trending",
+    "phoneticUk": "/ˈtren.dɪŋ/",
+    "phoneticUs": "/ˈtren.dɪŋ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "Popular and widely shared, searched, or talked about on social media and news sites right at this moment.",
+    "translationPl": "popularny obecnie; na topie; zyskujący rozgłos",
+    "nuanceNote": "More natural than 'very popular right now' for topics climbing fast on social media charts, search bars, or streaming menus.",
+    "collocations": [
+      "trending topic",
+      "trending hashtag",
+      "trending video",
+      "currently trending",
+      "start trending"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social Media",
+        "sentence": "Within twenty minutes of the final whistle, the goalkeeper's dramatic save was trending nationwide."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "A quiet indie comedy climbed into the platform's top trending films solely through word of mouth."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I avoid checking the trending list before breakfast because it is usually filled with petty arguments."
+      }
+    ],
+    "synonyms": [
+      "viral",
+      "popular",
+      "buzzing",
+      "hot"
+    ],
+    "etymology": "Present participle of trend (Old English trendan, 'to turn, roll'), popularised in digital news feeds around 2009.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A bright glowing rocket-shaped paper aeroplane soaring upward along a luminous rising golden spark curve.",
+    "wordFamily": "trend (n/v), trending (adj), trendy (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "troll",
+    "phoneticUk": "/trɒl/",
+    "phoneticUs": "/troʊl/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "Someone who deliberately posts rude, offensive, or provocative comments online solely to upset people or start arguments.",
+    "translationPl": "troll internetowy; prowokować w sieci",
+    "nuanceNote": "More vivid than 'rude commenter' because it captures deliberate baiting for attention; remember the classic advice: 'don't feed the trolls'.",
+    "collocations": [
+      "internet troll",
+      "online troll",
+      "feed the trolls",
+      "block a troll",
+      "target by trolls"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "The best response to an anonymous troll is almost always silence and the block button."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Journalists who cover climate science regularly face waves of coordinated abuse from hostile trolls."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He clearly wasn't interested in debating local buses—he was just trying to troll the neighbourhood forum."
+      }
+    ],
+    "synonyms": [
+      "provocateur",
+      "heckler",
+      "harasser",
+      "baiter"
+    ],
+    "etymology": "Both from Scandinavian folklore monsters under bridges and the fishing term 'trolling' (dragging bait slowly through water).",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A grumpy mischievous clay goblin peeking out from beneath a miniature glowing glass bridge blowing tiny dark soap bubbles.",
+    "wordFamily": "troll (n/v), trolling (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "troubleshoot",
+    "phoneticUk": "/ˈtrʌb.əl.ʃuːt/",
+    "phoneticUs": "/ˈtrʌb.əl.ʃuːt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To inspect a broken device, network, or process logically in order to find the root cause of a problem and fix it.",
+    "translationPl": "rozwiązywać problemy techniczne; diagnozować usterki",
+    "nuanceNote": "More precise than 'try to fix' in IT and workplace emails because it implies working calmly step by step through likely causes.",
+    "collocations": [
+      "troubleshoot an issue",
+      "troubleshoot a connection",
+      "help troubleshoot",
+      "troubleshooting guide",
+      "troubleshoot errors"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "The support engineer walked me patiently through each step to troubleshoot the silent microphone."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Whenever the office printer jams, half the floor looks to Tomasz to troubleshoot it in thirty seconds."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Consult the online troubleshooting checklist before paying anyone to repair a slow laptop."
+      }
+    ],
+    "synonyms": [
+      "diagnose",
+      "debug",
+      "resolve",
+      "fix"
+    ],
+    "etymology": "Back-formation from troubleshooter (late 19th-century US railway and telegraph inspectors who 'shot down' faults).",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A calm gloved hand holding a glowing lantern and precision spanner beside a friendly neat row of twinkling machine dials.",
+    "wordFamily": "troubleshoot (v), troubleshooter (n), troubleshooting (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "tutorial",
+    "phoneticUk": "/tjuːˈtɔː.ri.əl/",
+    "phoneticUs": "/tuːˈtɔːr.i.əl/",
+    "partOfSpeech": "noun / adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A step-by-step video, guide, or lesson that teaches you how to do a practical task or use a piece of software; also a small university discussion class.",
+    "translationPl": "samouczek; poradnik; ćwiczenia / konsultacje na uczelni",
+    "nuanceNote": "More natural than 'how-to lesson' for online videos teaching photo editing, knitting, or spreadsheet formulas.",
+    "collocations": [
+      "video tutorial",
+      "step-by-step tutorial",
+      "follow a tutorial",
+      "online tutorial",
+      "beginner tutorial"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I watched a clear five-minute video tutorial and finally learned how to patch a punctured bicycle inner tube."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "The design app greets first-time users with an interactive tutorial showing every shortcut on the canvas."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "At Oxford and Cambridge, small-group tutorials give students direct feedback on their weekly essays."
+      }
+    ],
+    "synonyms": [
+      "guide",
+      "walkthrough",
+      "lesson",
+      "demonstration"
+    ],
+    "etymology": "From tutor (Latin tutor, 'guardian, teacher') + -ial; used at British universities since the 19th century before booming online.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Glowing floating stepping stones rising from an open illustrated handbook toward a sparkling miniature easel and laptop.",
+    "wordFamily": "tutor (n/v), tutorial (n/adj), tutoring (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "upload",
+    "phoneticUk": "/ˌʌpˈləʊd/",
+    "phoneticUs": "/ˌʌpˈloʊd/",
+    "partOfSpeech": "verb / noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "To send or transfer a file, photo, video, or document from your own device up onto the internet, a website, or a cloud server.",
+    "translationPl": "przesyłać (na serwer); wrzucać do sieci; plik do przesłania",
+    "nuanceNote": "Notice the stress shifts just like 'download': verb /ˌʌpˈləʊd/ ('upload the CV'), noun /ˈʌp.ləʊd/ ('a slow upload').",
+    "collocations": [
+      "upload a photo",
+      "upload a video",
+      "upload speed",
+      "upload a document",
+      "upload to the cloud"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Candidates must upload their CV and cover letter as PDF files before five o'clock on Friday."
+      },
+      {
+        "contextLabel": "Social Media",
+        "sentence": "She waited until she reached hotel Wi-Fi to upload the heavy holiday clips from her camera."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Home broadband plans often advertise fast downloads while quietly keeping upload speeds much slower."
+      }
+    ],
+    "synonyms": [
+      "post",
+      "submit",
+      "send up",
+      "publish"
+    ],
+    "etymology": "Compound of up + load, coined alongside 'download' in the late 1970s for pushing data from a local terminal to a host computer.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Warm golden glowing photo frames and documents rising effortlessly upward on floating light beams into a soft luminous sky cloud.",
+    "wordFamily": "upload (v/n), uploader (n), uploadable (adj)",
+    "polishTrap": "Never confuse 'upload' (wysłać plik Z urządzenia DO internetu/chmury) with 'download' (pobrać NA swoje urządzenie), and avoid saying 'load up a photo' in standard English."
+  },
+  {
+    "term": "username",
+    "phoneticUk": "/ˈjuː.zə.neɪm/",
+    "phoneticUs": "/ˈjuː.zɚ.neɪm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "The unique name or handle you choose to identify yourself when signing into a website, app, forum, or online game.",
+    "translationPl": "nazwa użytkownika; login",
+    "nuanceNote": "More natural than 'account name' when filling out sign-in forms; remember it is written as one single word with no space.",
+    "collocations": [
+      "choose a username",
+      "unique username",
+      "enter your username",
+      "forget your username",
+      "change your username"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Online Safety",
+        "sentence": "Pick a creative username for gaming forums rather than revealing your full legal name and birth year."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Every sensible username I tried was already taken, so I settled on a silly nickname about rain."
+      },
+      {
+        "contextLabel": "Tech Support",
+        "sentence": "Resetting your password is easy once you type in the exact username or email linked to the account."
+      }
+    ],
+    "synonyms": [
+      "handle",
+      "login name",
+      "screen name",
+      "ID"
+    ],
+    "etymology": "Compound of user + name, standard on shared university computer networks by the 1970s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A cheerful glossy wooden name badge hovering beside a shining golden padlock doorway inside a pastel digital lobby.",
+    "wordFamily": "username (n), user (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "webcam",
+    "phoneticUk": "/ˈweb.kæm/",
+    "phoneticUs": "/ˈweb.kæm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A small video camera built into or attached to a computer that sends live pictures over the internet for calls, classes, or streams.",
+    "translationPl": "kamera internetowa",
+    "nuanceNote": "More natural than 'computer camera' for video meetings, remote interviews, or live views of beaches and wildlife nests.",
+    "collocations": [
+      "switch on the webcam",
+      "external webcam",
+      "cover the webcam",
+      "live webcam",
+      "webcam quality"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Prop your laptop on two thick books so the webcam sits at eye level before the video interview starts."
+      },
+      {
+        "contextLabel": "Privacy",
+        "sentence": "Many cautious remote workers slide a tiny plastic shutter across their webcam whenever they finish a call."
+      },
+      {
+        "contextLabel": "Nature",
+        "sentence": "A wildlife charity set up a hidden webcam overlooking a Scottish osprey nest so schoolchildren could watch live."
+      }
+    ],
+    "synonyms": [
+      "video camera",
+      "desktop camera",
+      "live cam"
+    ],
+    "etymology": "Shortened blend of web + camera, coined in the early 1990s after a famous camera filmed a Cambridge coffee pot online.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A cute rounded porcelain camera eye perched atop a warm minimalist monitor glowing softly with a welcoming emerald light.",
+    "wordFamily": "webcam (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "wireless",
+    "phoneticUk": "/ˈwaɪə.ləs/",
+    "phoneticUs": "/ˈwaɪr.ləs/",
+    "partOfSpeech": "adjective / noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Connecting to devices or the internet using radio signals rather than physical cables; in older British English, a radio set.",
+    "translationPl": "bezprzewodowy; dawniej w UK: radio",
+    "nuanceNote": "More natural than 'without cables' for headphones, chargers, mice, and printers; note that in the UK 'a wireless' was your grandparents' word for the kitchen radio.",
+    "collocations": [
+      "wireless headphones",
+      "wireless charger",
+      "wireless mouse",
+      "wireless network",
+      "go wireless"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Switching to wireless earbuds saved me from untangling a knot of cables every morning on the bus."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "A neat wireless printer lets everyone in the house print boarding passes straight from the sofa."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Wireless charging pads are wonderfully tidy, though a plain cable still tops up the phone much faster."
+      }
+    ],
+    "synonyms": [
+      "cordless",
+      "cable-free",
+      "Wi-Fi",
+      "radio"
+    ],
+    "etymology": "From wire + -less, coined in the 1890s for Marconi's telegraph before shifting to Wi-Fi and Bluetooth gadgets.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Sleek minimalist cream earbuds glowing gently as soft golden wave arcs drift through open air to a floating music player.",
+    "wordFamily": "wireless (adj/n), wire (n/v)",
+    "polishTrap": "In modern tech, 'wireless' means 'bezprzewodowy' (and Wi-Fi stands for wireless internet). Don't be puzzled if an older British novel or relative says 'turn on the wireless'—they simply mean the radio!"
+  },
+  {
+    "term": "broadcast",
+    "phoneticUk": "/ˈbrɔːd.kɑːst/",
+    "phoneticUs": "/ˈbrɑːd.kæst/",
+    "partOfSpeech": "verb / noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To transmit a television, radio, or online programme so a wide audience can watch or hear it; the programme itself.",
+    "translationPl": "nadawać; transmitować; audycja / transmisja",
+    "nuanceNote": "More formal and precise than 'show on TV' for news bulletins, live matches, royal ceremonies, and radio dramas.",
+    "collocations": [
+      "live broadcast",
+      "broadcast live",
+      "radio broadcast",
+      "public broadcast",
+      "broadcast news"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "The charity concert will be broadcast live across twelve European networks on Saturday evening."
+      },
+      {
+        "contextLabel": "History",
+        "sentence": "Millions of families huddled around radios to hear the historic lunar landing broadcast in 1969."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Local volunteers broadcast weather alerts and harbour news every hour during severe winter storms."
+      }
+    ],
+    "synonyms": [
+      "transmit",
+      "air",
+      "telecast",
+      "programme"
+    ],
+    "etymology": "Originally an 18th-century farming word meaning to scatter seeds widely by hand across a field.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A classic brass vintage radio tower softly sending rippling turquoise waves over charming twilight rooftops and hills.",
+    "wordFamily": "broadcast (v/n/adj), broadcaster (n), broadcasting (n)",
+    "polishTrap": "IRREGULAR verb! The past tense and past participle are 'broadcast – broadcast – broadcast' ('The match was broadcast live'), NOT 'broadcasted' (though occasionally heard informally, exams mark 'broadcasted' wrong)."
+  },
+  {
+    "term": "channel",
+    "phoneticUk": "/ˈtʃæn.əl/",
+    "phoneticUs": "/ˈtʃæn.əl/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A television station, online video account, or communication route through which programmes, messages, or resources flow.",
+    "translationPl": "kanał (TV, internetowy, komunikacji)",
+    "nuanceNote": "More natural than 'station' for online video creators and team chat apps, while still being the everyday British word for TV numbers.",
+    "collocations": [
+      "TV channel",
+      "news channel",
+      "change the channel",
+      "official channel",
+      "communication channel"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "Stop flicking through every channel and let's just agree on one decent mystery film."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "She launched a calm watercolour channel during lockdown that now teaches beginners worldwide."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Please keep project updates inside the shared design channel instead of sending scattered private messages."
+      }
+    ],
+    "synonyms": [
+      "station",
+      "network",
+      "outlet",
+      "medium"
+    ],
+    "etymology": "From Latin canalis ('pipe, groove'), via Old French chanel; originally a stretch of sea like the English Channel.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A series of glowing parallel crystal waterways carrying distinct coloured boats of music, film, and news gently forward.",
+    "wordFamily": "channel (n/v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "comedy",
+    "phoneticUk": "/ˈkɒm.ə.di/",
+    "phoneticUs": "/ˈkɑː.mə.di/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A film, TV show, play, or live performance intended to make audiences laugh through witty dialogue, funny characters, or humorous situations.",
+    "translationPl": "komedia",
+    "nuanceNote": "More natural than 'funny film' when naming genres on cinema listings or recommending a dry British sitcom.",
+    "collocations": [
+      "romantic comedy",
+      "stand-up comedy",
+      "black comedy",
+      "comedy series",
+      "comedy club"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "After a stressful week of deadlines, we wanted a warm, gentle comedy rather than another grim crime thriller."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "Edinburgh fills up every August with hundreds of stand-up comedy acts performing in cosy cellar venues."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "British comedy often relies on awkward politeness, understatement, and wonderfully dry timing."
+      }
+    ],
+    "synonyms": [
+      "sitcom",
+      "farce",
+      "humour",
+      "satire"
+    ],
+    "etymology": "From Greek komoidia, originally festive songs and playful theatrical performances honouring Dionysus.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A bright smiling gilded theatrical mask perched beside a vintage velvet stage curtain bathed in cheerful golden spotlights.",
+    "wordFamily": "comedy (n), comedian (n), comic (adj/n), comical (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "documentary",
+    "phoneticUk": "/ˌdɒk.jʊˈmen.tər.i/",
+    "phoneticUs": "/ˌdɑː.kjəˈmen.t̬ɚ.i/",
+    "partOfSpeech": "noun / adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A factual film, TV programme, or radio report that examines real people, historical events, science, or nature.",
+    "translationPl": "film dokumentalny; dokument",
+    "nuanceNote": "More precise than 'real-life movie' when talking about wildlife specials, investigative journalism, or historical series.",
+    "collocations": [
+      "nature documentary",
+      "watch a documentary",
+      "award-winning documentary",
+      "documentary filmmaker",
+      "documentary series"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "That breathtaking nature documentary filmed snow leopards in the Himalayas using remote motion-triggered cameras."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "Our history teacher showed a twenty-minute documentary on wartime code-breakers to kick off the topic."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Filming an independent documentary about vanishing coastal villages took the director nearly three winters."
+      }
+    ],
+    "synonyms": [
+      "docuseries",
+      "factual film",
+      "non-fiction film",
+      "reportage"
+    ],
+    "etymology": "From document (Latin documentum, 'lesson, proof') + -ary; first used for factual cinema in 1926 by Scottish filmmaker John Grierson.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A rugged vintage cinema camera on a hilltop tripod warmly capturing snow-capped peaks and soaring eagles at golden hour.",
+    "wordFamily": "document (n/v), documentary (n/adj), documentation (n)",
+    "polishTrap": "In Polish 'dokument' means BOTH an official paper/ID and a documentary film. In English, NEVER say 'I watched a good document'—say 'a documentary' for the film/programme and 'a document' only for files or official papers."
+  },
+  {
+    "term": "drama",
+    "phoneticUk": "/ˈdrɑː.mə/",
+    "phoneticUs": "/ˈdrɑː.mə/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A serious play, film, or television story focusing on emotional conflict; also, exciting or exaggerated real-life tension.",
+    "translationPl": "dramat; serial obyczajowy; teatr",
+    "nuanceNote": "In UK television listings, 'drama' covers serious fictional series (period dramas, crime dramas) without implying a sad ending.",
+    "collocations": [
+      "period drama",
+      "crime drama",
+      "drama series",
+      "courtroom drama",
+      "unnecessary drama"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "Sunday nights in Britain are practically built for a cup of tea and a slow-burning period drama."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "Joining the school drama society gave her the confidence to speak clearly in front of large crowds."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "We managed to catch the ferry without any last-minute drama despite the heavy coastal fog."
+      }
+    ],
+    "synonyms": [
+      "play",
+      "theatrical piece",
+      "serial",
+      "tension"
+    ],
+    "etymology": "From Greek drama ('action, deed, stage play'), tied to the verb dran ('to act or do').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A poised silver theatrical mask bathed in moody sapphire moonlight beside a tall arched candlelit stage window.",
+    "wordFamily": "drama (n), dramatic (adj), dramatically (adv), dramatist (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "episode",
+    "phoneticUk": "/ˈep.ɪ.səʊd/",
+    "phoneticUs": "/ˈep.ə.soʊd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "One single self-contained instalment of a television series, radio programme, or podcast; also a memorable short event in someone's life.",
+    "translationPl": "odcinek; epizod",
+    "nuanceNote": "More natural than 'part of the series' when referring to numbered shows ('Episode 3'), and watch the UK/US pronunciation of the final vowel.",
+    "collocations": [
+      "final episode",
+      "new episode",
+      "binge-watch episodes",
+      "opening episode",
+      "latest episode"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "We promised to watch just one episode before bed and somehow stayed up until the finale at midnight."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Fresh episodes of the astronomy podcast drop every Tuesday morning at seven."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The whole family would rather forget that embarrassing camping episode during the summer gale."
+      }
+    ],
+    "synonyms": [
+      "instalment",
+      "chapter",
+      "part",
+      "incident"
+    ],
+    "etymology": "From Greek epeisodion ('coming in besides'), originally a spoken dialogue section placed between sung choral odes in Greek plays.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A neat row of glowing numbered film-reel lanterns hanging gently across a starry cinema string, one shining brighter.",
+    "wordFamily": "episode (n), episodic (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "exhibition",
+    "phoneticUk": "/ˌek.sɪˈbɪʃ.ən/",
+    "phoneticUs": "/ˌek.səˈbɪʃ.ən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A public display or show of artworks, photographs, historical objects, or new inventions held in a gallery, museum, or hall.",
+    "translationPl": "wystawa",
+    "nuanceNote": "More natural than 'show of paintings' for museum collections, photography displays, and design showcases; in the UK many major museum exhibitions are free.",
+    "collocations": [
+      "art exhibition",
+      "hold an exhibition",
+      "temporary exhibition",
+      "photography exhibition",
+      "visit an exhibition"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "Book tickets a week ahead because the autumn impressionist exhibition usually sells out on weekends."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We ducked out of the drizzle into a quiet maritime museum and stumbled upon a fascinating map exhibition."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "Final-year photography students invited parents and local editors to their summer degree exhibition."
+      }
+    ],
+    "synonyms": [
+      "display",
+      "show",
+      "showcase",
+      "retrospective"
+    ],
+    "etymology": "From Latin exhibere ('to hold out, present'), entering English in the late Middle Ages.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A sunlit high-ceilinged curved museum hall illuminated by warm pools of spotlight highlighting framed floating paintings and sculptures.",
+    "wordFamily": "exhibit (v/n), exhibition (n), exhibitor (n)",
+    "polishTrap": "Don't mix up 'exhibition' (cała wystawa / ekspozycja) with 'exhibit' (pojedynczy eksponat, choć czasem też oznacza wystawę). You visit an exhibition to admire the exhibits."
+  },
+  {
+    "term": "gallery",
+    "phoneticUk": "/ˈɡæl.ər.i/",
+    "phoneticUs": "/ˈɡæl.ɚ.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A room or building where paintings, sculptures, and photographs are displayed; also the folder on a phone storing your photos.",
+    "translationPl": "galeria sztuki; galeria zdjęć (w telefonie)",
+    "nuanceNote": "More precise than 'art shop' for public display spaces and equally standard for browsing snapshots on your mobile.",
+    "collocations": [
+      "art gallery",
+      "photo gallery",
+      "national gallery",
+      "private gallery",
+      "scroll through your gallery"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "The small coastal gallery in Cornwall exhibits bold seascapes painted by local artists."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I dug back through my phone gallery to find the picture of the receipt from last summer."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "London has dozens of world-class galleries where you can wander among masterpieces without paying entry."
+      }
+    ],
+    "synonyms": [
+      "museum",
+      "exhibition space",
+      "salon",
+      "photo library"
+    ],
+    "etymology": "From Medieval Latin galeria ('long covered portico or walkway'), originally a bright hallway built to hang portraits.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A serene airy white gallery corridor with tall arched skylights casting warm rainbow light across colourful framed canvases.",
+    "wordFamily": "gallery (n)",
+    "polishTrap": "Classic Polish false friend! NEVER call a shopping centre 'a gallery' (translating 'galeria handlowa'). In English, a 'gallery' is for art or photos; where you buy clothes and coffee is a 'shopping centre' (UK) or 'mall' (US)."
+  },
+  {
+    "term": "journalist",
+    "phoneticUk": "/ˈdʒɜː.nə.lɪst/",
+    "phoneticUs": "/ˈdʒɝː.nə.lɪst/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person whose job is to investigate, write, edit, or report news stories for newspapers, magazines, television, radio, or websites.",
+    "translationPl": "dziennikarz; dziennikarka",
+    "nuanceNote": "More accurate than 'newspaper writer' because it includes broadcast reporters, freelance editors, and investigative specialists across every medium.",
+    "collocations": [
+      "investigative journalist",
+      "freelance journalist",
+      "local journalist",
+      "award-winning journalist",
+      "sports journalist"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "A determined local journalist uncovered the council planning error that saved the town's century-old library."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Working as a freelance journalist offers freedom over topics, though income can swing wildly from month to month."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Good journalists double-check every claim with at least two independent sources before pressing publish."
+      }
+    ],
+    "synonyms": [
+      "reporter",
+      "correspondent",
+      "columnist",
+      "writer"
+    ],
+    "etymology": "From French journaliste, derived from journal ('daily record', ultimately Latin diurnalis, 'daily').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A determined smiling miniature writer holding a sleek notebook, vintage pen, and warm brass recorder beside fluttering glowing press pages.",
+    "wordFamily": "journal (n), journalist (n), journalism (n), journalistic (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "narrator",
+    "phoneticUk": "/nəˈreɪ.tər/",
+    "phoneticUs": "/ˈner.eɪ.t̬ɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The person or voice who tells a story in a novel, film, audiobook, or documentary.",
+    "translationPl": "narrator; lektor",
+    "nuanceNote": "More precise than 'story voice' or 'speaker' when discussing literature, wildlife films, or audiobooks—and literary critics often talk about an 'unreliable narrator'.",
+    "collocations": [
+      "unreliable narrator",
+      "first-person narrator",
+      "calm narrator",
+      "documentary narrator",
+      "audiobook narrator"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Literature",
+        "sentence": "Halfway through the novel you realise the polite narrator has been hiding the truth from chapter one."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "A soothing narrator turned an ordinary documentary about British hedgerows into pure evening magic."
+      },
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "Choosing the right audiobook narrator matters just as much as choosing a gripping plot."
+      }
+    ],
+    "synonyms": [
+      "storyteller",
+      "voiceover artist",
+      "chronicler",
+      "speaker"
+    ],
+    "etymology": "From Latin narrare ('to relate, tell'), via narrate + -or.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A cosy velvet armchair beside an open glowing storybook and warm brass microphone as golden storybook wisps float upward.",
+    "wordFamily": "narrate (v), narrator (n), narrative (n/adj), narration (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "presenter",
+    "phoneticUk": "/prɪˈzen.tər/",
+    "phoneticUs": "/prɪˈzen.t̬ɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The person who introduces guests, links segments, and speaks directly to the audience on a television, radio, or live stage programme.",
+    "translationPl": "prezenter; prowadzący (program)",
+    "nuanceNote": "Very common British English equivalent of American 'host' or 'anchor' for weather forecasts, chat shows, quizzes, and morning radio.",
+    "collocations": [
+      "TV presenter",
+      "radio presenter",
+      "news presenter",
+      "weather presenter",
+      "charismatic presenter"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "The warm, quick-witted radio presenter has kept early-morning commuters smiling across Wales for twenty years."
+      },
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "When a live studio light snapped off, the presenter cracked a joke and didn't miss a beat."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our keynote presenter arrived early to test the clicker and microphone with the venue technician."
+      }
+    ],
+    "synonyms": [
+      "host",
+      "compere",
+      "anchor",
+      "broadcaster"
+    ],
+    "etymology": "From present (Latin praesentare, 'to place before') + -er.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A poised smiling miniature speaker standing under warm glowing studio spotlights beside a sleek floating broadcast camera.",
+    "wordFamily": "present (v/n/adj), presenter (n), presentation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "press",
+    "phoneticUk": "/pres/",
+    "phoneticUs": "/pres/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Journalists, newspapers, and news organisations considered together as a group; also a formal briefing or printing machine.",
+    "translationPl": "prasa; media; naciskać",
+    "nuanceNote": "More formal than 'the newspapers' when speaking about 'freedom of the press', 'bad press', or a 'press conference'.",
+    "collocations": [
+      "freedom of the press",
+      "press conference",
+      "press release",
+      "bad press",
+      "local press"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "After receiving fierce bad press over hidden fees, the airline scrapped the extra baggage surcharge."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our communications team issued a brief press release explaining why the museum will reopen a week late."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "An independent, fearless press plays a crucial role in holding public officials accountable."
+      }
+    ],
+    "synonyms": [
+      "media",
+      "news outlets",
+      "journalism",
+      "fourth estate"
+    ],
+    "etymology": "From Latin pressare ('to press'); named after Gutenberg's printing press, then transferred to the entire news industry.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A charming gleaming vintage rotary printing press warmly sending crisp folded broadsheets drifting gently into morning sunlight.",
+    "wordFamily": "press (n/v), pressing (adj), pressure (n)",
+    "polishTrap": "In British English 'the press' takes either a singular or plural verb depending on whether you mean the industry or the journalists ('The press are waiting outside'). Also remember: 'press' never means ironing clothes in casual UK English—that is 'iron'."
+  },
+  {
+    "term": "producer",
+    "phoneticUk": "/prəˈdjuː.sər/",
+    "phoneticUs": "/prəˈduː.sɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The person responsible for planning, funding, hiring, and overseeing the making of a film, TV programme, play, or music album.",
+    "translationPl": "producent",
+    "nuanceNote": "More precise than 'director'—the director guides the creative performance on set, whereas the producer handles budgets, schedules, and overall logistics.",
+    "collocations": [
+      "film producer",
+      "music producer",
+      "executive producer",
+      "record producer",
+      "local producer"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "The producer somehow kept the historical drama on budget even after three weeks of torrential rain delayed filming."
+      },
+      {
+        "contextLabel": "Music",
+        "sentence": "Working with an inventive producer transformed the band's simple acoustic demo into a shimmering album."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Shoppers are paying slightly more to support organic food producers within thirty miles of the market."
+      }
+    ],
+    "synonyms": [
+      "maker",
+      "creator",
+      "financier",
+      "impresario"
+    ],
+    "etymology": "From produce (Latin producere, 'to bring forth') + -er.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A cheerful poised organiser holding a sleek glowing clipboard and brass stopwatch while coordinating floating film reels and spotlights.",
+    "wordFamily": "produce (v/n), producer (n), production (n), productive (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "publisher",
+    "phoneticUk": "/ˈpʌb.lɪ.ʃər/",
+    "phoneticUs": "/ˈpʌb.lɪ.ʃɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A company or person that prepares, prints, distributes, and markets books, magazines, music, or video games for the public.",
+    "translationPl": "wydawca; wydawnictwo",
+    "nuanceNote": "More precise than 'printing shop'—a publisher edits, designs covers, acquires rights, and promotes the finished work across shops and platforms.",
+    "collocations": [
+      "book publisher",
+      "independent publisher",
+      "major publisher",
+      "games publisher",
+      "publisher rejected"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Books",
+        "sentence": "Her debut mystery novel collected eleven rejections before a bold independent publisher offered a deal."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Many legacy newspaper publishers now earn more from digital subscriptions than from printed Sunday editions."
+      },
+      {
+        "contextLabel": "Gaming",
+        "sentence": "The publisher pushed the game's release date back by six months to avoid launching an unfinished sequel."
+      }
+    ],
+    "synonyms": [
+      "publishing house",
+      "imprint",
+      "press",
+      "distributor"
+    ],
+    "etymology": "From publish (Latin publicare, 'to make public') + -er.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A warm sunlit bookshop workshop where neatly bound colourful hardcover books glide down a golden conveyor arch out into the town.",
+    "wordFamily": "publish (v), publisher (n), publishing (n), publication (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "reporter",
+    "phoneticUk": "/rɪˈpɔː.tər/",
+    "phoneticUs": "/rɪˈpɔːr.t̬ɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A journalist who gathers facts directly on the scene and writes or broadcasts news stories about events as they unfold.",
+    "translationPl": "reporter; korespondent",
+    "nuanceNote": "More specific than 'journalist' because a reporter usually goes out into the field to interview eyewitnesses and deliver live updates from the location.",
+    "collocations": [
+      "news reporter",
+      "live reporter",
+      "sports reporter",
+      "field reporter",
+      "crime reporter"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "A soaked TV reporter stood beside the flooded harbour explaining when the coastal train line might reopen."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Local reporters often know a town's real concerns far better than commentators sitting in a London studio."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "She cut her teeth as a junior reporter covering council meetings and village fetes in Norfolk."
+      }
+    ],
+    "synonyms": [
+      "correspondent",
+      "journalist",
+      "newscaster",
+      "scribe"
+    ],
+    "etymology": "From Old French reporter ('to carry back'), literally someone who brings news back from the scene.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A brisk miniature journalist in a warm trench coat holding a glowing microphone under gentle raindrops beside a bright camera light.",
+    "wordFamily": "report (v/n), reporter (n), reportage (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "script",
+    "phoneticUk": "/skrɪpt/",
+    "phoneticUs": "/skrɪpt/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The written text of a film, play, broadcast, or podcast containing dialogue and stage directions; also a short automated computer programme.",
+    "translationPl": "scenariusz; skrypt (informatyczny)",
+    "nuanceNote": "More precise than 'story text' for films, theatre, and video essays—and standard in IT for small automation files.",
+    "collocations": [
+      "film script",
+      "write a script",
+      "stick to the script",
+      "original script",
+      "automation script"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "Brilliant actors can elevate a modest story, yet even legends struggle to rescue a dull, wooden script."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "The podcast host keeps a loose bullet-point script on her desk so the conversation never feels stiff."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "One tiny automation script renamed all four hundred holiday photos by date in less than two seconds."
+      }
+    ],
+    "synonyms": [
+      "screenplay",
+      "text",
+      "dialogue",
+      "code snippet"
+    ],
+    "etymology": "From Latin scriptum ('something written'), related to 'describe', 'manuscript', and 'subscribe'.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Crisp neatly bound cream pages softly curled beside a vintage clapperboard and golden fountain pen under warm desk light.",
+    "wordFamily": "script (n/v), scriptwriter (n), scripted (adj), unscripted (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "sculpture",
+    "phoneticUk": "/ˈskʌlp.tʃər/",
+    "phoneticUs": "/ˈskʌlp.tʃɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A three-dimensional work of art created by carving, shaping, or casting materials such as stone, wood, bronze, or clay.",
+    "translationPl": "rzeźba",
+    "nuanceNote": "More precise than 'statue'—a 'statue' normally depicts a recognisable person or animal, whereas a 'sculpture' can be abstract, curved, or modern.",
+    "collocations": [
+      "bronze sculpture",
+      "modern sculpture",
+      "sculpture park",
+      "carve a sculpture",
+      "stone sculpture"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "We spent a crisp autumn afternoon wandering past giant weathered steel sculptures across the hillside park."
+      },
+      {
+        "contextLabel": "Art",
+        "sentence": "The gallery commissioned a twisting driftwood sculpture gathered entirely from nearby Welsh beaches."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Sunlight poured through the skylight, bringing the delicate marble sculpture unexpectedly to life."
+      }
+    ],
+    "synonyms": [
+      "statue",
+      "carving",
+      "bust",
+      "installation"
+    ],
+    "etymology": "From Latin sculpere ('to carve, engrave') + -ture.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "An elegant flowing curved white marble and bronze abstract wave sculpture glowing gently on a grassy sunlit hillside plinth.",
+    "wordFamily": "sculpture (n), sculptor (n), sculpt (v), sculptural (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "series",
+    "phoneticUk": "/ˈsɪə.riːz/",
+    "phoneticUs": "/ˈsɪr.iːz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A set of related TV programmes, podcasts, books, or events released under one title in sequence.",
+    "translationPl": "serial; seria; cykl",
+    "nuanceNote": "In British English 'series' often means one season as well as the whole show ('Series 2 starts tonight'), whereas Americans say 'Season 2'.",
+    "collocations": [
+      "TV series",
+      "comedy series",
+      "drama series",
+      "new series",
+      "book series"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "A six-part Scottish detective series kept the whole office guessing right until Sunday evening."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Two gripping series are returning this autumn after a long break in filming."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "The library is hosting a free evening series on local architecture and sustainable housing."
+      }
+    ],
+    "synonyms": [
+      "show",
+      "serial",
+      "sequence",
+      "cycle"
+    ],
+    "etymology": "From Latin series ('row, chain, connected succession'), linked to serere ('to join together').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A graceful glowing row of matching porcelain lantern boxes linked cleanly along a delicate golden chain in twilight.",
+    "wordFamily": "series (n), serial (n/adj)",
+    "polishTrap": "Singular and plural are IDENTICAL! Say 'a great series IS on tonight' and 'three new series ARE out this month'. NEVER drop the '-s' to say 'a serie'!"
+  },
+  {
+    "term": "soundtrack",
+    "phoneticUk": "/ˈsaʊnd.træk/",
+    "phoneticUs": "/ˈsaʊnd.træk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The recorded music, songs, and atmospheric audio written or chosen to accompany a film, TV drama, or video game.",
+    "translationPl": "ścieżka dźwiękowa",
+    "nuanceNote": "More natural than 'music of the film'; figuratively people also describe a favourite playlist as the soundtrack to a memorable summer.",
+    "collocations": [
+      "film soundtrack",
+      "original soundtrack",
+      "haunting soundtrack",
+      "soundtrack album",
+      "game soundtrack"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "The sweeping orchestral soundtrack lifted an already moving final scene straight into cinema history."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I often play calm instrumental video-game soundtracks while revising because they keep me focused without lyrics."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "A vinyl pressing of the retro thriller's soundtrack sold out across independent record shops within hours."
+      }
+    ],
+    "synonyms": [
+      "score",
+      "musical score",
+      "theme music",
+      "audio track"
+    ],
+    "etymology": "Compound of sound + track, coined in the late 1920s when talkies printed audio directly along the edge of celluloid film strips.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Shimmering golden musical ribbons curving gracefully alongside a gleaming floating strip of classic cinema film frames.",
+    "wordFamily": "soundtrack (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "spoiler",
+    "phoneticUk": "/ˈspɔɪ.lər/",
+    "phoneticUs": "/ˈspɔɪ.lɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "Information about an important plot twist or ending of a film, book, or series that ruins the surprise for anyone who has not finished it yet.",
+    "translationPl": "spojler (zdradzenie fabuły); spojler samochodowy",
+    "nuanceNote": "More natural than 'telling the ending'; always polite to drop a quick 'spoiler alert' before discussing last night's episode.",
+    "collocations": [
+      "spoiler alert",
+      "avoid spoilers",
+      "major spoiler",
+      "no spoilers",
+      "spoiler-free review"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "No spoilers, please—I still haven't watched the final two episodes of the mystery series!"
+      },
+      {
+        "contextLabel": "Social Media",
+        "sentence": "I had to mute the show's hashtag all weekend just to avoid stumbling across spoilers before Sunday night."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Good film critics write thoughtful, spoiler-free reviews that hint at mood without giving away the twist."
+      }
+    ],
+    "synonyms": [
+      "plot leak",
+      "giveaway",
+      "reveal",
+      "ruiner"
+    ],
+    "etymology": "From spoil ('to ruin enjoyment') + -er; used for plot leaks in magazines and early internet forums since the 1970s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A cheeky miniature lantern character gently clapping hands over its mouth next to a tightly sealed glowing velvet mystery envelope.",
+    "wordFamily": "spoil (v), spoiler (n), spoiled (adj), spoilt (adj UK)",
+    "polishTrap": "In English 'spoil' means 'zepsuć przyjemność / rozpieszczać / psuć się (jedzenie)'. Don't forget 'spoiler' works both for ruined plot twists ('spoiler alert') and car rear wings—though the film sense dominates everyday chat."
+  },
+  {
+    "term": "subtitle",
+    "phoneticUk": "/ˈsʌbˌtaɪ.təl/",
+    "phoneticUs": "/ˈsʌbˌtaɪ.t̬əl/",
+    "partOfSpeech": "noun / verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Printed words displayed near the bottom of a film or TV screen translating or transcribing spoken dialogue; also a secondary title under a book's main title.",
+    "translationPl": "napisy (filmowe); podtytuł",
+    "nuanceNote": "More natural than 'text under the movie'; for English-language learners, watching British dramas with English subtitles is far more effective than translated ones.",
+    "collocations": [
+      "English subtitles",
+      "turn on subtitles",
+      "watch with subtitles",
+      "read subtitles",
+      "auto-generated subtitles"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Study",
+        "sentence": "Turning on English subtitles helped me catch fast regional accents without slipping back into translation."
+      },
+      {
+        "contextLabel": "Cinema",
+        "sentence": "I always prefer foreign films with original voices and crisp subtitles over clumsy voice dubbing."
+      },
+      {
+        "contextLabel": "Accessibility",
+        "sentence": "Accurate live subtitles make evening news programmes far more accessible to deaf and hard-of-hearing viewers."
+      }
+    ],
+    "synonyms": [
+      "captions",
+      "screen text",
+      "translation",
+      "subheading"
+    ],
+    "etymology": "From sub- ('under') + title, used for book subheadings since the 18th century and cinema translations since the 1920s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Warm glowing translucent horizontal light strips floating gracefully beneath a vibrant miniature cinema screen in a cosy room.",
+    "wordFamily": "subtitle (n/v), subtitled (adj), subtitling (n)",
+    "polishTrap": "Always use the plural 'subtitles' for film dialogue ('watch a film with subtitles', NOT 'with subtitle' or 'with inscriptions'). Note that 'captions' also describes sound cues like music or laughter."
+  },
+  {
+    "term": "trailer",
+    "phoneticUk": "/ˈtreɪ.lər/",
+    "phoneticUs": "/ˈtreɪ.lɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "A short edited preview clip made to advertise an upcoming film, series, or video game; also a wheeled vehicle pulled behind a car or lorry.",
+    "translationPl": "zwiastun (filmu/gry); przyczepa",
+    "nuanceNote": "More natural than 'film advertisement' when chatting about cinema releases—though modern fans complain when a trailer shows too many key scenes.",
+    "collocations": [
+      "official trailer",
+      "teaser trailer",
+      "watch the trailer",
+      "release a trailer",
+      "film trailer"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Cinema",
+        "sentence": "The atmospheric teaser trailer barely gave away the plot yet instantly convinced me to book opening-night seats."
+      },
+      {
+        "contextLabel": "Gaming",
+        "sentence": "Fans picked apart every tiny frame of the new adventure game's trailer looking for hidden clues."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Never trust a comedy trailer blindly—sometimes the studio packs the only three funny jokes into two minutes."
+      }
+    ],
+    "synonyms": [
+      "preview",
+      "teaser",
+      "promo",
+      "caravan"
+    ],
+    "etymology": "From trail ('to follow behind') + -er; film previews were originally screened at the very end ('trailing') of a cinema programme.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A sparkling ribbon of dramatic golden mini film frames unspooling rapidly out of a glowing vintage cinema projector.",
+    "wordFamily": "trailer (n), trail (v/n)",
+    "polishTrap": "Watch the double meaning! In media, 'trailer' means 'zwiastun filmu'. On British roads, 'trailer' means 'przyczepa' (towable cargo/boat carrier)—while a holiday camper pulled by a car is normally called a 'caravan' in UK English."
+  },
+  {
+    "term": "carbon",
+    "phoneticUk": "/ˈkɑː.bən/",
+    "phoneticUs": "/ˈkɑːr.bən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A chemical element found in all living things; in everyday environmental news, shorthand for carbon dioxide emissions released by burning fuel.",
+    "translationPl": "węgiel (pierwiastek); dwutlenek węgla (skrótowo)",
+    "nuanceNote": "More concise than 'greenhouse gas from fuel' in climate phrases such as 'carbon footprint', 'low-carbon travel', and 'carbon-neutral'.",
+    "collocations": [
+      "carbon footprint",
+      "carbon emissions",
+      "low-carbon",
+      "carbon neutral",
+      "cut carbon"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Taking the overnight train instead of a short-haul flight cuts your trip's carbon footprint dramatically."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "The bakery aims to become carbon neutral by switching its delivery vans to electric power next spring."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Healthy peatlands and old-growth forests act as giant natural sponges locking away atmospheric carbon."
+      }
+    ],
+    "synonyms": [
+      "carbon dioxide",
+      "CO2",
+      "greenhouse gas",
+      "emissions"
+    ],
+    "etymology": "From French carbone, derived from Latin carbo ('charcoal'), named by Antoine Lavoisier in 1789.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A delicate golden balance scale weighing glowing green woodland leaves against light translucent swirling puffs of smoky charcoal mist.",
+    "wordFamily": "carbon (n), carbonise (v), decarbonise (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "climate",
+    "phoneticUk": "/ˈklaɪ.mət/",
+    "phoneticUs": "/ˈklaɪ.mət/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The typical long-term weather pattern of a region over decades; figuratively, the general mood or atmosphere of a workplace or society.",
+    "translationPl": "klimat; atmosfera (społeczna/w pracy)",
+    "nuanceNote": "More precise than 'weather'—a single rainy Tuesday is weather, whereas thirty years of mild wet winters in Britain is climate.",
+    "collocations": [
+      "climate change",
+      "climate crisis",
+      "mild climate",
+      "coastal climate",
+      "economic climate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Scientists warn that extreme summer heatwaves are becoming far more frequent as the global climate warms."
+      },
+      {
+        "contextLabel": "Geography",
+        "sentence": "Britain's mild, damp maritime climate keeps countryside meadows astonishingly green all year round."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Independent bookshops face a tough economic climate when energy bills and rents rise simultaneously."
+      }
+    ],
+    "synonyms": [
+      "weather pattern",
+      "atmosphere",
+      "environment",
+      "conditions"
+    ],
+    "etymology": "From Greek klima ('slope, zone of the earth'), originally describing how sharply sunlight angled across different latitudes.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A miniature crystal globe displaying four harmonious seasonal quadrants—sunny meadows, soft rain, amber autumn leaves, and gentle snow.",
+    "wordFamily": "climate (n), climatic (adj), climatology (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "conservation",
+    "phoneticUk": "/ˌkɒn.səˈveɪ.ʃən/",
+    "phoneticUs": "/ˌkɑːn.sɚˈveɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The careful protection and management of nature, wildlife, historic buildings, or limited resources so they survive for future generations.",
+    "translationPl": "ochrona (przyrody, zabytków); konserwacja",
+    "nuanceNote": "More formal and precise than 'saving nature'; avoid confusing it with 'conversation' (rozmowa)—a classic quick-reading mix-up.",
+    "collocations": [
+      "wildlife conservation",
+      "conservation effort",
+      "nature conservation",
+      "conservation area",
+      "energy conservation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Years of dedicated coastal conservation helped puffin colonies slowly rebound along the northern cliffs."
+      },
+      {
+        "contextLabel": "Heritage",
+        "sentence": "Strict local conservation rules prevent developers from demolishing the village's limestone cottages."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Simple habits like turning off unused lights still play a quiet part in energy conservation."
+      }
+    ],
+    "synonyms": [
+      "preservation",
+      "protection",
+      "stewardship",
+      "upkeep"
+    ],
+    "etymology": "From Latin conservare ('to keep intact, guard closely') + -ation.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "Warm caring wooden hands gently shielding a lush mossy terrarium island housing delicate wild orchids and tiny bright birds.",
+    "wordFamily": "conserve (v), conservation (n), conservationist (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "ecosystem",
+    "phoneticUk": "/ˈiː.kəʊˌsɪs.təm/",
+    "phoneticUs": "/ˈiː.koʊˌsɪs.təm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "All the living plants, animals, and microbes in one area interacting together with their surrounding water, soil, and air.",
+    "translationPl": "ekosystem",
+    "nuanceNote": "More precise than 'nature around here' because it stresses how removing a single species can ripple across every connected creature and plant.",
+    "collocations": [
+      "fragile ecosystem",
+      "marine ecosystem",
+      "balance of the ecosystem",
+      "protect an ecosystem",
+      "local ecosystem"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Science",
+        "sentence": "Coral reefs make up a tiny fraction of the sea floor yet shelter a breathtakingly diverse marine ecosystem."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Reintroducing beavers to fenced Welsh wetlands restored a thriving freshwater ecosystem within three seasons."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "By analogy, journalists often speak of a thriving startup ecosystem clustering around university research hubs."
+      }
+    ],
+    "synonyms": [
+      "habitat",
+      "biome",
+      "biosphere",
+      "environment"
+    ],
+    "etymology": "Coined in 1935 by British ecologist Arthur Tansley from eco- (Greek oikos, 'house, dwelling') + system.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A luminous crystal dome pond where glowing fish, dragonflies, reeds, sunlit ripples, and mossy stones interconnect harmoniously.",
+    "wordFamily": "ecosystem (n), ecological (adj), ecology (n), ecologist (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "emission",
+    "phoneticUk": "/ɪˈmɪʃ.ən/",
+    "phoneticUs": "/ɪˈmɪʃ.ən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The release of gas, heat, light, or smoke into the air, especially pollutants produced by vehicles, factories, and power stations.",
+    "translationPl": "emisja (spalin, gazów)",
+    "nuanceNote": "More formal and precise than 'smoke' or 'fumes' in news reports, science essays, and government targets; usually plural ('cut emissions').",
+    "collocations": [
+      "carbon emissions",
+      "reduce emissions",
+      "zero emissions",
+      "harmful emissions",
+      "exhaust emissions"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Clean-air zones encourage drivers to switch to cleaner engines and lower harmful city emissions."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Rapid expansion of offshore wind helped national power-sector emissions fall sharply last year."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Electric ferries operating across short fjords produce zero local exhaust emissions during the crossing."
+      }
+    ],
+    "synonyms": [
+      "discharge",
+      "release",
+      "fumes",
+      "output"
+    ],
+    "etymology": "From Latin emittere ('to send out'), via emit + -ion.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "Soft translucent grey ribbons curling from a miniature chimney dissolving cleanly into fresh breezy blue clouds above green hills.",
+    "wordFamily": "emit (v), emission (n), emitter (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "endangered",
+    "phoneticUk": "/ɪnˈdeɪn.dʒəd/",
+    "phoneticUs": "/ɪnˈdeɪn.dʒɚd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "At serious risk of dying out completely or disappearing forever because numbers have fallen dangerously low.",
+    "translationPl": "zagrożony (wyginięciem)",
+    "nuanceNote": "More precise than 'rare'—a species might be naturally rare on a small island without being endangered, whereas endangered signals active danger of extinction.",
+    "collocations": [
+      "endangered species",
+      "critically endangered",
+      "endangered wildlife",
+      "endangered habitat",
+      "endangered language"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Volunteers patrol the pebble beaches overnight to shield endangered sea turtles hatching under the stars."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Seed banks preserve thousands of endangered wildflower varieties against future drought and disease."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "Digital recordings and local choirs help keep endangered regional languages alive for younger speakers."
+      }
+    ],
+    "synonyms": [
+      "threatened",
+      "at risk",
+      "vulnerable",
+      "imperilled"
+    ],
+    "etymology": "Past participle of endanger (en- + danger, 'put into peril'), applied widely to wildlife from the mid-20th century.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A delicate glowing miniature lantern bird perched safely inside a warm protective glass sanctuary high above soft swirling mist.",
+    "wordFamily": "endanger (v), endangered (adj), danger (n), dangerous (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "extinct",
+    "phoneticUk": "/ɪkˈstɪŋkt/",
+    "phoneticUs": "/ɪkˈstɪŋkt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "No longer existing anywhere on Earth, as with a species that has completely died out; also used for volcanoes that will never erupt again.",
+    "translationPl": "wymarły; wygasły (wulkan)",
+    "nuanceNote": "More precise than 'gone forever' or 'dead' when talking about entire species, prehistoric creatures, or ancient volcanoes.",
+    "collocations": [
+      "become extinct",
+      "go extinct",
+      "extinct species",
+      "extinct volcano",
+      "practically extinct"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Science",
+        "sentence": "The dodo became extinct less than a century after sailors first arrived on Mauritius."
+      },
+      {
+        "contextLabel": "Geography",
+        "sentence": "Edinburgh Castle sits dramatically atop the jagged dark rock of an ancient extinct volcano."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Without urgent wetland protection, several migratory songbirds risk going extinct within our lifetimes."
+      }
+    ],
+    "synonyms": [
+      "wiped out",
+      "vanished",
+      "died out",
+      "dormant"
+    ],
+    "etymology": "From Latin exstinctus ('quenched, put out like a flame'), related to 'extinguish'.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "An ethereal glowing fossil silhouette fading peacefully into soft golden dust beside a quiet antique glass hourglass.",
+    "wordFamily": "extinct (adj), extinction (n), extinguish (v)",
+    "polishTrap": "Use 'extinct' for entire species (or volcanoes), NEVER for individual relatives or old traditions (say 'deceased' or 'late' for people, 'dying out' or 'obsolete' for customs)."
+  },
+  {
+    "term": "fossil",
+    "phoneticUk": "/ˈfɒs.əl/",
+    "phoneticUs": "/ˈfɑː.səl/",
+    "partOfSpeech": "noun / adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The preserved remains or impression of an ancient plant or animal turned to stone; also used in 'fossil fuel' for coal, oil, and natural gas.",
+    "translationPl": "skamieniałość; paliwo kopalne (w 'fossil fuel')",
+    "nuanceNote": "More precise than 'old fuel' when forming the key climate collocation 'fossil fuels' (coal, oil, gas), essential for B2 essays.",
+    "collocations": [
+      "fossil fuel",
+      "burn fossil fuels",
+      "dinosaur fossil",
+      "fossil record",
+      "phase out fossil fuels"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Replacing fossil fuels with wind and solar power remains the fastest way to slow global warming."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "After winter storms along England's Jurassic Coast, walkers occasionally spot spiral ammonite fossils on the beach."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Every newly discovered fossil fills another tiny gap in our picture of prehistoric ocean life."
+      }
+    ],
+    "synonyms": [
+      "relic",
+      "petrified remains",
+      "imprint",
+      "ancient fuel"
+    ],
+    "etymology": "From Latin fossilis ('dug up from the earth'), tied to fodere ('to dig').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A luminous golden spiral ammonite shell delicately embedded inside smooth layered coastal slate bathed in misty seaside morning light.",
+    "wordFamily": "fossil (n/adj), fossilise (v), fossilisation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "greenhouse",
+    "phoneticUk": "/ˈɡriːn.haʊs/",
+    "phoneticUs": "/ˈɡriːn.haʊs/",
+    "partOfSpeech": "noun / adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A glass building that traps warm sunlight for growing plants; in science, describing gases that trap heat around the Earth like glass.",
+    "translationPl": "szklarnia; cieplarniany (w 'greenhouse effect / gas')",
+    "nuanceNote": "More natural than 'heat-trapping gases' in the fixed B2 phrases 'greenhouse effect' and 'greenhouse gas emissions'.",
+    "collocations": [
+      "greenhouse gas",
+      "greenhouse effect",
+      "greenhouse emissions",
+      "glass greenhouse",
+      "grow in a greenhouse"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Methane is a shorter-lived greenhouse gas than carbon dioxide, yet it traps far more heat per tonne."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Grandad grows astonishingly sweet cherry tomatoes inside his tidy wooden greenhouse all summer long."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Without the natural greenhouse effect, Earth would be a frozen rock far too cold for liquid oceans."
+      }
+    ],
+    "synonyms": [
+      "glasshouse",
+      "conservatory",
+      "heat-trapping",
+      "hothouse"
+    ],
+    "etymology": "Compound of green + house, recorded in the 17th century for buildings keeping delicate 'greens' alive through winter.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A glowing Victorian glasshouse radiating soft golden trapped sunbeams gently swirling with thriving lush emerald tomato vines inside.",
+    "wordFamily": "greenhouse (n/adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "habitat",
+    "phoneticUk": "/ˈhæb.ɪ.tæt/",
+    "phoneticUs": "/ˈhæb.ə.tæt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The natural environment—such as woodland, marsh, desert, or coral reef—where a particular plant or animal normally lives and thrives.",
+    "translationPl": "środowisko naturalne; siedlisko",
+    "nuanceNote": "More precise than 'home' when talking about wildlife, deforestation, or nature reserves—for example, 'loss of habitat' rather than 'losing homes'.",
+    "collocations": [
+      "natural habitat",
+      "habitat loss",
+      "destroy a habitat",
+      "wildlife habitat",
+      "protect habitats"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Hedgerows around British farmland provide vital shelter and breeding habitat for nesting birds and hedgehogs."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Urban foxes have adapted remarkably well to a new concrete habitat filled with gardens and parks."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Habitat loss remains the single greatest threat facing amphibians across tropical forests."
+      }
+    ],
+    "synonyms": [
+      "environment",
+      "surroundings",
+      "territory",
+      "home"
+    ],
+    "etymology": "From Latin habitat ('it dwells'), originally written by 18th-century naturalists in Latin plant notes.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A cosy dappled woodland hollow cradling a gentle miniature badger family beneath glowing mossy oak roots and ferns.",
+    "wordFamily": "habitat (n), inhabit (v), inhabitant (n), habitable (adj)",
+    "polishTrap": "Don't confuse 'habitat' (siedlisko dzikich zwierząt/roślin) with 'habit' (nawyk, przyzwyczajenie)! Also don't use 'habitat' for a human flat or house—say 'home' or 'accommodation'."
+  },
+  {
+    "term": "nuclear",
+    "phoneticUk": "/ˈnjuː.kli.ər/",
+    "phoneticUs": "/ˈnuː.kli.ɚ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Relating to the energy stored inside the central core (nucleus) of an atom, used both for low-carbon power stations and weapons.",
+    "translationPl": "jądrowy; nuklearny",
+    "nuanceNote": "Watch the pronunciation carefully: /ˈnjuː.kli.ər/ (three syllables: NEW-klee-uh), never 'new-kyoo-lar'.",
+    "collocations": [
+      "nuclear power",
+      "nuclear energy",
+      "nuclear waste",
+      "nuclear plant",
+      "nuclear reactor"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Energy",
+        "sentence": "Debate continues over whether new nuclear power stations are worth their long build time and high cost."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Although nuclear reactors generate almost no carbon emissions, safely storing nuclear waste remains a thorny issue."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Modern medical scanners rely on tiny, carefully controlled doses of nuclear science to spot illness early."
+      }
+    ],
+    "synonyms": [
+      "atomic",
+      "fission-powered",
+      "radioactive",
+      "reactor-based"
+    ],
+    "etymology": "From nucleus (Latin nucleus, 'kernel, nut inside a shell') + -ar.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Smooth glowing sapphire atomic rings orbiting gracefully around a radiant warm golden pearl inside a serene clean dome.",
+    "wordFamily": "nucleus (n), nuclear (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "organic",
+    "phoneticUk": "/ɔːˈɡæn.ɪk/",
+    "phoneticUs": "/ɔːrˈɡæn.ɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Everyday",
+    "entryType": "WORD",
+    "definitionEn": "Grown or produced naturally without synthetic pesticides, chemical fertilisers, or artificial additives; also relating to living matter or natural growth.",
+    "translationPl": "ekologiczny; bio; organiczny",
+    "nuanceNote": "More natural than 'eco-food' in British supermarkets and cafés, where labels say 'organic milk', 'organic veg box', or 'organic cotton'.",
+    "collocations": [
+      "organic food",
+      "organic farming",
+      "organic vegetables",
+      "certified organic",
+      "organic growth"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Every Thursday morning a local farm drops off a muddy wooden crate of seasonal organic vegetables."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Organic farming avoids harsh chemical sprays so wildflowers, bees, and earthworms thrive in the soil."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "The small bookshop relied on slow, organic growth driven by loyal neighbours rather than flashy adverts."
+      }
+    ],
+    "synonyms": [
+      "chemical-free",
+      "natural",
+      "ecological",
+      "pesticide-free"
+    ],
+    "etymology": "From Greek organikos ('serving as an instrument or organ'), expanding from biology into chemical-free farming in the 1940s.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A bright woven wicker basket overflowing with crisp sunlit carrots, leafy herbs, and glowing dewdrops beside smiling ladybirds.",
+    "wordFamily": "organic (adj), organically (adv), organism (n)",
+    "polishTrap": "In supermarkets, Polish 'ekologiczny / bio' normally translates to English 'organic' ('organic apples', NOT 'ecological apples'). In English, 'ecological' is reserved for science and ecosystems."
+  },
+  {
+    "term": "ozone",
+    "phoneticUk": "/ˈəʊ.zəʊn/",
+    "phoneticUs": "/ˈoʊ.zoʊn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A pale blue form of oxygen found high in the atmosphere that forms a protective shield blocking harmful ultraviolet rays from the sun.",
+    "translationPl": "ozon",
+    "nuanceNote": "More precise than 'upper air shield' in science discussions; remember the 'ozone hole' story is a rare, encouraging example of successful global cooperation.",
+    "collocations": [
+      "ozone layer",
+      "ozone depletion",
+      "ozone hole",
+      "protect the ozone layer",
+      "ground-level ozone"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Science",
+        "sentence": "Global bans on harmful fridge chemicals allowed the fragile ozone layer above Antarctica to begin healing."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Without the ozone layer absorbing harsh ultraviolet radiation, life on land could never have thrived."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "Hot, still city afternoons can trap unhealthy ground-level ozone near busy ring roads."
+      }
+    ],
+    "synonyms": [
+      "trioxygen",
+      "UV shield",
+      "atmospheric gas"
+    ],
+    "etymology": "Coined in 1840 from Greek ozein ('to smell'), because the gas produces a sharp, crisp scent after lightning storms.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A delicate shimmering pale-sapphire translucent halo gently arcing above planet Earth to bounce harsh golden sun rays softly outward.",
+    "wordFamily": "ozone (n), ozonise (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "pesticide",
+    "phoneticUk": "/ˈpes.tɪ.saɪd/",
+    "phoneticUs": "/ˈpes.tə.saɪd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A chemical substance sprayed on crops or gardens to kill insects, weeds, or fungi that damage plants.",
+    "translationPl": "pestycyd; środek ochrony roślin",
+    "nuanceNote": "More precise than 'farm poison' in debates about food safety, bee declines, and sustainable agriculture.",
+    "collocations": [
+      "chemical pesticide",
+      "pesticide residue",
+      "ban a pesticide",
+      "pesticide-free",
+      "spray pesticides"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Conservationists blamed certain widespread pesticides for causing sharp declines in wild bumblebee colonies."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Always rinse supermarket berries thoroughly under cold running water to wash away any faint pesticide residue."
+      },
+      {
+        "contextLabel": "Farming",
+        "sentence": "Many innovative growers now release helpful ladybirds instead of spraying heavy chemical pesticides."
+      }
+    ],
+    "synonyms": [
+      "insecticide",
+      "weedkiller",
+      "crop spray",
+      "herbicide"
+    ],
+    "etymology": "From pest + -cide (Latin caedere, 'to kill'), coined in the 1930s alongside 'herbicide' and 'insecticide'.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "A bright warning-amber mist sprayer facing off against an approaching shield of smiling bees guarding blooming clover flowers.",
+    "wordFamily": "pesticide (n), pest (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "pollution",
+    "phoneticUk": "/pəˈluː.ʃən/",
+    "phoneticUs": "/pəˈluː.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The damage caused when harmful substances, rubbish, noise, or excessive light contaminate air, water, or land.",
+    "translationPl": "zanieczyszczenie (środowiska)",
+    "nuanceNote": "Uncountable in English ('air pollution is rising', never 'pollutions'); notice it also applies cleanly to 'noise pollution' and 'light pollution'.",
+    "collocations": [
+      "air pollution",
+      "water pollution",
+      "plastic pollution",
+      "noise pollution",
+      "light pollution"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Switching urban buses to electric fleets noticeably cuts street-level air pollution around busy school gates."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Far away from city light pollution, you can see the glowing band of the Milky Way clearly above Snowdonia."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Volunteers pulled over forty bags of river pollution from a single stretch of canal towpath."
+      }
+    ],
+    "synonyms": [
+      "contamination",
+      "emissions",
+      "smog",
+      "toxicity"
+    ],
+    "etymology": "From Latin polluere ('to make dirty, defile') + -tion.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A stark contrast of a hazy murky cloud drifting away from a sparkling pure teal river lined with clean bright reeds.",
+    "wordFamily": "pollute (v), pollution (n), pollutant (n), polluted (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "renewable",
+    "phoneticUk": "/rɪˈnjuː.ə.bəl/",
+    "phoneticUs": "/rɪˈnuː.ə.bəl/",
+    "partOfSpeech": "adjective / noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Describing natural energy sources—such as wind, sunlight, water, or tides—that refill naturally and never run out when used.",
+    "translationPl": "odnawialny; energia odnawialna",
+    "nuanceNote": "More precise than 'green energy' because it specifically describes infinite natural replenishment rather than simply lower pollution.",
+    "collocations": [
+      "renewable energy",
+      "renewable source",
+      "renewable power",
+      "invest in renewables",
+      "renewable resource"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Energy",
+        "sentence": "On blustery winter nights, renewable wind farms occasionally supply more than half of Britain's electricity."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "The university campus signed a long-term contract guaranteeing one hundred per cent renewable electricity."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Remember that a library card or passport is also renewable when its expiry date approaches."
+      }
+    ],
+    "synonyms": [
+      "sustainable",
+      "clean",
+      "green",
+      "replenishable"
+    ],
+    "etymology": "From renew (re- + new) + -able ('able to be made new again').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A bright gleaming miniature valley where sunlit glass solar roofs, gracefully spinning wind turbines, and clear waterfalls glow in harmony.",
+    "wordFamily": "renew (v), renewable (adj/n), renewal (n), renewed (adj)",
+    "polishTrap": "Don't confuse 'renewable' (odnawialny z natury lub do przedłużenia) with 'renewed' (odnowiony / wznowiony, np. 'renewed effort'). Say 'renewable energy', NEVER 'renewed energy'."
+  },
+  {
+    "term": "solar",
+    "phoneticUk": "/ˈsəʊ.lər/",
+    "phoneticUs": "/ˈsoʊ.lɚ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Relating to the sun or powered by collecting heat and light directly from the sun's rays.",
+    "translationPl": "słoneczny; solarny",
+    "nuanceNote": "More precise than 'sun-powered' in standard phrases like 'solar panel', 'solar farm', and 'solar system'.",
+    "collocations": [
+      "solar panel",
+      "solar energy",
+      "solar power",
+      "solar farm",
+      "solar system"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "Fitting rooftop solar panels trimmed our summer electricity bills right down to almost nothing."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "We strung tiny solar fairy lights along the garden fence so they glow softly after dusk without plugs."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Solar energy reaches Earth even on cloudy British afternoons through diffused daylight."
+      }
+    ],
+    "synonyms": [
+      "sun-powered",
+      "photovoltaic",
+      "sunny",
+      "celestial"
+    ],
+    "etymology": "From Latin solaris, derived from sol ('sun').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Sleek deep-blue shimmering glass roof tiles drinking in crisp warm golden sunbeams atop a cheerful sunlit cottage.",
+    "wordFamily": "solar (adj), solar-powered (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "species",
+    "phoneticUk": "/ˈspiː.ʃiːz/",
+    "phoneticUs": "/ˈspiː.ʃiːz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A distinct biological group of similar plants, animals, or organisms that can naturally breed with one another.",
+    "translationPl": "gatunek (biologiczny)",
+    "nuanceNote": "More precise than 'kind of animal' in biology lessons, documentaries, and environmental essays.",
+    "collocations": [
+      "endangered species",
+      "rare species",
+      "invasive species",
+      "native species",
+      "protect a species"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Science",
+        "sentence": "Marine biologists discover dozens of previously unknown deep-sea species almost every year."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "A single native oak tree can support hundreds of tiny insect species throughout the seasons."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Volunteers pulled invasive weeds from the riverbank so native wildflower species could return."
+      }
+    ],
+    "synonyms": [
+      "kind",
+      "breed",
+      "organism",
+      "type"
+    ],
+    "etymology": "From Latin species ('appearance, kind, sort'), adopted by biologists in the 17th century.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A luminous botanical sketchbook unfolding into a vivid gallery of delicate butterflies, songbirds, ferns, and glowing seahorses.",
+    "wordFamily": "species (n), subspecies (n)",
+    "polishTrap": "Just like 'series', singular and plural are IDENTICAL! Say 'a rare species IS protected' and 'many rare species ARE protected'. NEVER invent a singular form 'a specie'!"
+  },
+  {
+    "term": "sustainable",
+    "phoneticUk": "/səˈsteɪ.nə.bəl/",
+    "phoneticUs": "/səˈsteɪ.nə.bəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Able to continue over the long term without damaging the environment, exhausting natural resources, or causing burnout.",
+    "translationPl": "zrównoważony; przyjazny środowisku; możliwy do utrzymania",
+    "nuanceNote": "More precise than 'eco-friendly' because it judges long-term balance across ecology, fairness, and economic durability.",
+    "collocations": [
+      "sustainable development",
+      "sustainable fashion",
+      "sustainable energy",
+      "environmentally sustainable",
+      "sustainable choice"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Repairing well-made boots and buying second-hand coats is far more sustainable than chasing fast fashion."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Customers increasingly look for coffee roasters that guarantee fair pay and sustainable farming practices."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Working twelve-hour days may look impressive briefly, yet it is never sustainable over a whole year."
+      }
+    ],
+    "synonyms": [
+      "eco-friendly",
+      "renewable",
+      "viable",
+      "long-lasting"
+    ],
+    "etymology": "From sustain (Latin sustinere, 'to hold up, endure') + -able.",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A serene lush tree gently growing inside an infinite warm glowing circular glass terrarium cycle of sun, rain, and soil.",
+    "wordFamily": "sustain (v), sustainable (adj), sustainability (n), unsustainable (adj)",
+    "polishTrap": "In Polish 'sustainable' translates to 'zrównoważony' (especially in ecology/business). Don't confuse it with 'sustained' (długotrwały/nieprzerwany, np. 'sustained effort') or 'balanced' (zrównoważony w sensie diety lub charakteru)."
+  },
+  {
+    "term": "turbine",
+    "phoneticUk": "/ˈtɜː.baɪn/",
+    "phoneticUs": "/ˈtɝː.bɪn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A tall machine with rotating blades spun by wind, water, or steam to generate electricity cleanly and efficiently.",
+    "translationPl": "turbina (wiatrowa, wodna, parowa)",
+    "nuanceNote": "More precise than 'windmill'—traditional windmills grind grain directly, whereas sleek modern wind turbines generate electrical power.",
+    "collocations": [
+      "wind turbine",
+      "offshore turbine",
+      "steam turbine",
+      "turbine blade",
+      "gas turbine"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Energy",
+        "sentence": "Giant offshore wind turbines spinning in the North Sea now power millions of British homes."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "From the coastal cliff path you could watch white turbine blades turning slowly against a dramatic grey sky."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Engineers shape each lightweight turbine blade carefully to capture energy from even a gentle evening breeze."
+      }
+    ],
+    "synonyms": [
+      "generator",
+      "rotor",
+      "wind generator",
+      "impeller"
+    ],
+    "etymology": "From French turbine, ultimately from Latin turbo ('whirling object, spinning top').",
+    "trackIds": [
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Graceful towering ivory wind turbines turning calmly atop vibrant emerald rolling coastal hills beside a sparkling sapphire sea.",
+    "wordFamily": "turbine (n), turbo (n/adj)",
+    "polishTrap": ""
+  }
+]

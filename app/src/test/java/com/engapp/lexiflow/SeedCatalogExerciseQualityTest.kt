@@ -437,4 +437,73 @@ class SeedCatalogExerciseQualityTest {
             assertFalse("mandate must prefer non-catalog synonym over 'remit': $hint", hint.equals("remit", ignoreCase = true))
         }
     }
+
+    @Test
+    fun b1B2CatalogGeneratesCleanClozeCollocationTrapsAndUpgradeQuestions() {
+        val file = listOf(
+            File("src/main/assets/seed_b1_b2.json"),
+            File("app/src/main/assets/seed_b1_b2.json")
+        ).firstOrNull { it.exists() } ?: error("Could not locate seed_b1_b2.json")
+        val seed = file.bufferedReader(Charsets.UTF_8).use { Gson().fromJson(it, SeedFile::class.java) }
+        val catalog = seed.entries.mapIndexed { idx, e ->
+            VocabEntryEntity(
+                id = (idx + 2001).toLong(),
+                term = e.term.trim(),
+                phoneticUk = e.phoneticUk,
+                phoneticUs = e.phoneticUs,
+                partOfSpeech = e.partOfSpeech,
+                cefrLevel = e.cefrLevel,
+                registerTag = e.registerTag,
+                entryType = e.entryType,
+                definitionEn = e.definitionEn,
+                translationPl = e.translationPl,
+                nuanceNote = e.nuanceNote,
+                collocationsJson = encodeStrings(e.collocations),
+                examplesJson = encodeExamples(e.examples),
+                synonymsJson = encodeStrings(e.synonyms),
+                etymology = e.etymology,
+                visualScene = e.visualScene,
+                artAssetKey = e.artAssetKey,
+                frequencyRank = e.frequencyRank,
+                wordFamily = e.wordFamily,
+                polishTrap = e.polishTrap
+            )
+        }
+        assertEquals(1000, catalog.size)
+
+        var clozeBuilt = 0
+        var collocBuilt = 0
+        for (entry in catalog.take(120)) {
+            val cloze = PracticeExerciseGenerator.buildClozeQuestion(entry, catalog, seed = 0)
+            if (cloze != null) {
+                assertTrue("Cloze options must contain 4 items for ${entry.term}", cloze.options.size == 4)
+                clozeBuilt++
+            }
+            val colloc = PracticeExerciseGenerator.buildCollocationQuestion(entry, catalog, seed = 0)
+            if (colloc != null) {
+                assertTrue("Collocation options must contain 4 items for ${entry.term}", colloc.options.size == 4)
+                collocBuilt++
+            }
+        }
+        assertTrue("Expected >= 80 clean Cloze items in sample, got $clozeBuilt", clozeBuilt >= 80)
+        assertTrue("Expected >= 80 clean Collocation items in sample, got $collocBuilt", collocBuilt >= 80)
+
+        val traps = PolishTrapsQuizEngine.generateSession(entries = catalog, count = 15, seed = 7)
+        assertTrue("Expected >= 10 B1-B2 Polish trap quiz questions, got ${traps.size}", traps.size >= 10)
+        traps.forEach { q -> assertEquals(4, q.options.size) }
+
+        val upgrade = QuizArenaEngine.buildMcqQuestions(
+            mode = com.engapp.lexiflow.domain.QuizMode.UPGRADE_B2_C2,
+            pool = catalog,
+            allEntries = catalog,
+            count = 15,
+            seed = 11,
+            lang = AppLang.PL
+        )
+        assertEquals(15, upgrade.size)
+        upgrade.forEach { q ->
+            assertEquals(4, q.options.size)
+            assertTrue("Expected A2 -> B badge on B1-B2 upgrade item, got ${q.badge}", q.badge.startsWith("A2 → B"))
+        }
+    }
 }

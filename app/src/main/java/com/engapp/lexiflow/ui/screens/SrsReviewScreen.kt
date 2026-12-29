@@ -1159,8 +1159,8 @@ fun SrsReviewScreen(
 
                                     Text(
                                         text = tr(
-                                            "Przypomnij sobie słowo C1–C2 z pamięci (PL → EN):",
-                                            "Recall the C1–C2 English term from memory (PL → EN):"
+                                            "Przypomnij sobie angielskie słowo z pamięci (PL → EN):",
+                                            "Recall the English term from memory (PL → EN):"
                                         ),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = lc.textMuted,

@@ -1,0 +1,4572 @@
+[
+  {
+    "term": "personality",
+    "phoneticUk": "/ˌpɜː.sənˈæl.ə.ti/",
+    "phoneticUs": "/ˌpɝː.sənˈæl.ə.t̬i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The combination of qualities, attitudes, and habits that make a person distinct from everyone else.",
+    "translationPl": "osobowość, charakter",
+    "nuanceNote": "More natural than 'character' when talking about everyday warmth, charm, and social style; 'character' leans more towards moral strength and integrity.",
+    "collocations": [
+      "bubbly personality",
+      "strong personality",
+      "clash of personalities",
+      "personality trait"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Despite being identical twins, Hannah and Chloe have completely different personalities."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The hiring manager cared as much about Maya's warm personality as her software skills."
+      },
+      {
+        "contextLabel": "Social Life",
+        "sentence": "Once he stops worrying about making mistakes, his lively personality really shines through."
+      }
+    ],
+    "synonyms": [
+      "character",
+      "nature",
+      "disposition"
+    ],
+    "etymology": "From Late Latin personalitas (condition of being a person), from Latin persona (theatrical mask, role).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "White light passing through a cut crystal prism and splitting into a distinct personal spectrum of colours.",
+    "wordFamily": "person (n), personal (adj), personally (adv), personality (n), personalise (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "temperament",
+    "phoneticUk": "/ˈtem.prə.mənt/",
+    "phoneticUs": "/ˈtem.pɚ.ə.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person's or animal's natural, inborn way of reacting emotionally to situations and other people.",
+    "translationPl": "temperament, usposobienie",
+    "nuanceNote": "More precise than 'mood' because temperament describes a lasting baseline nature rather than how someone happens to feel this afternoon.",
+    "collocations": [
+      "calm temperament",
+      "fiery temperament",
+      "artistic temperament",
+      "by temperament"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Parenting",
+        "sentence": "Even as a baby, Oliver had a remarkably calm temperament and rarely cried on long train journeys."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Working in A&E requires both sharp clinical judgement and a steady temperament under pressure."
+      },
+      {
+        "contextLabel": "Pets",
+        "sentence": "The rescue centre checks each dog's temperament carefully before matching it with a young family."
+      }
+    ],
+    "synonyms": [
+      "disposition",
+      "nature",
+      "constitution"
+    ],
+    "etymology": "From Latin temperamentum (proper mixture or proportion), reflecting ancient ideas of balancing bodily humours.",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A finely tuned brass scale settling naturally into its preferred resting tilt after any gust of wind.",
+    "wordFamily": "temperament (n), temperamental (adj), temperamentally (adv)",
+    "polishTrap": "In Polish 'temperament' often hints at being fiery or energetic, whereas in English it is neutral and always needs an adjective such as calm, gentle, or fiery."
+  },
+  {
+    "term": "cheerful",
+    "phoneticUk": "/ˈtʃɪə.fəl/",
+    "phoneticUs": "/ˈtʃɪr.fəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Noticeably happy, positive, and pleasant in manner, often lifting the mood of people nearby.",
+    "translationPl": "pogodny, radosny, wesoły",
+    "nuanceNote": "More natural than 'happy' when describing someone's outward energy, greeting, or bright, welcoming decor.",
+    "collocations": [
+      "cheerful mood",
+      "cheerful smile",
+      "bright and cheerful",
+      "remain cheerful"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The postman gave us a cheerful wave from the gate even though the rain was pouring down."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "We painted the cramped hallway a warm yellow to make the flat feel more cheerful."
+      },
+      {
+        "contextLabel": "Hospital",
+        "sentence": "The nurses kept everyone cheerful with endless cups of tea and gentle banter."
+      }
+    ],
+    "synonyms": [
+      "upbeat",
+      "bright",
+      "light-hearted"
+    ],
+    "etymology": "From cheer (Old French chiere, face, hence facial expression and mood) plus -ful.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm paper lantern glowing softly at a doorway on a grey, drizzly British evening.",
+    "wordFamily": "cheer (n, v), cheerful (adj), cheerfully (adv), cheerfulness (n), cheerless (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "stubborn",
+    "phoneticUk": "/ˈstʌb.ən/",
+    "phoneticUs": "/ˈstʌb.ɚn/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Unwilling to change your mind, plan, or behaviour even when given strong reasons to do so.",
+    "translationPl": "uparty, nieustępliwy",
+    "nuanceNote": "More vivid than 'strict' or 'firm' when describing someone digging their heels in out of pride, or a stain or problem refusing to shift.",
+    "collocations": [
+      "stubborn as a mule",
+      "stubborn stain",
+      "stubborn refusal",
+      "too stubborn to admit"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "Grandad is far too stubborn to ask for directions, so we drove around Bath twice."
+      },
+      {
+        "contextLabel": "Household",
+        "sentence": "Nothing short of boiling water would lift the stubborn tea stain from the linen tablecloth."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "She could be stubborn in meetings, yet that same grit kept the project alive during tough months."
+      }
+    ],
+    "synonyms": [
+      "obstinate",
+      "headstrong",
+      "unyielding"
+    ],
+    "etymology": "From Middle English stiborne (hard to move, untamed), probably related to Old English stybb (tree stump).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A heavy iron anchor wedged firmly into the seabed while currents pull uselessly at the chain.",
+    "wordFamily": "stubborn (adj), stubbornly (adv), stubbornness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "impatient",
+    "phoneticUk": "/ɪmˈpeɪ.ʃənt/",
+    "phoneticUs": "/ɪmˈpeɪ.ʃənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Easily annoyed when kept waiting, or eager for something to happen right away.",
+    "translationPl": "niecierpliwy",
+    "nuanceNote": "More precise than 'angry' when frustration specifically comes from delays, slow progress, or wanting to move faster.",
+    "collocations": [
+      "grow impatient",
+      "impatient with someone",
+      "impatient sigh",
+      "impatient to start"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Commuting",
+        "sentence": "Commuters grew impatient on the platform as the delayed Leeds service slipped back another ten minutes."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Try not to get impatient with Marek while he practises reversing into that narrow parking bay."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "The children were impatient to unpack their buckets and race straight down to the beach."
+      }
+    ],
+    "synonyms": [
+      "restless",
+      "eager",
+      "short-tempered"
+    ],
+    "etymology": "From Latin impatiens (unable to endure), from in- (not) plus pati (to suffer, wait patiently).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Someone tapping the glass of an hourglass, trying to coax each falling grain through faster.",
+    "wordFamily": "patient (adj, n), patiently (adv), impatient (adj), impatiently (adv), impatience (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "reliable",
+    "phoneticUk": "/rɪˈlaɪ.ə.bəl/",
+    "phoneticUs": "/rɪˈlaɪ.ə.bəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Consistently good in quality or performance and able to be trusted to do what is expected.",
+    "translationPl": "godny zaufania, rzetelny, niezawodny",
+    "nuanceNote": "More natural than 'good' or 'sure' when praising a colleague who meets deadlines, a source of news, or a car that always starts in winter.",
+    "collocations": [
+      "reliable source",
+      "reliable car",
+      "highly reliable",
+      "reliable employee"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Katarzyna is the most reliable member of the team; if she promises a draft by Friday, it arrives on Thursday."
+      },
+      {
+        "contextLabel": "Transport",
+        "sentence": "Before moving to the Cotswolds, we traded our sporty hatchback for a reliable estate car."
+      },
+      {
+        "contextLabel": "Research",
+        "sentence": "Always verify health claims on a reliable medical site rather than trusting random forum threads."
+      }
+    ],
+    "synonyms": [
+      "dependable",
+      "trustworthy",
+      "consistent"
+    ],
+    "etymology": "From rely (Old French relier, to bind together or attach closely) plus -able.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A stone footbridge that holds steady year after year regardless of winter floods.",
+    "wordFamily": "rely (v), reliable (adj), reliably (adv), reliability (n), unreliable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "selfish",
+    "phoneticUk": "/ˈsel.fɪʃ/",
+    "phoneticUs": "/ˈsel.fɪʃ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Caring mainly about your own advantage, comfort, or pleasure without considering other people's needs.",
+    "translationPl": "samolubny, egoistyczny",
+    "nuanceNote": "More everyday than 'egotistical'; use 'selfish' for refusing to share or ignoring others, and 'self-centred' for talking only about yourself.",
+    "collocations": [
+      "selfish attitude",
+      "selfish motive",
+      "purely selfish",
+      "sound selfish"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Flatsharing",
+        "sentence": "It feels a bit selfish to leave a single unwashed mug in the sink when everyone else tidies up."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "I know it sounds selfish, yet I really need one quiet Sunday entirely to myself."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "He realised too late that cancelling every holiday to chase bonuses had been deeply selfish."
+      }
+    ],
+    "synonyms": [
+      "self-centred",
+      "inconsiderate",
+      "egoistic"
+    ],
+    "etymology": "Coined in 17th-century English from self plus -ish, originally used in theological debates about self-love.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A small wooden shield turned inward to hoard coins while everyone else stands out in the rain.",
+    "wordFamily": "self (n), selfish (adj), selfishly (adv), selfishness (n), selfless (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "modest",
+    "phoneticUk": "/ˈmɒd.ɪst/",
+    "phoneticUs": "/ˈmɑː.dɪst/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Not boasting about your own abilities or achievements; also meaning relatively small, simple, or moderate.",
+    "translationPl": "skromny, umiarkowany",
+    "nuanceNote": "More refined than 'not proud' when describing quiet humility, and a handy formal word for small sums such as 'a modest salary'.",
+    "collocations": [
+      "modest salary",
+      "modest house",
+      "too modest",
+      "modest success"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Character",
+        "sentence": "Despite winning a national baking prize, Tomasz stayed remarkably modest and credited his grandmother's recipe."
+      },
+      {
+        "contextLabel": "Housing",
+        "sentence": "They bought a modest two-bedroom terrace on the edge of York with a tiny herb garden."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Even a modest monthly increase in savings builds a comforting cushion over five years."
+      }
+    ],
+    "synonyms": [
+      "humble",
+      "unassuming",
+      "moderate"
+    ],
+    "etymology": "From Latin modestus (keeping within measure), related to modus (measure, manner).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A small wildflower growing quietly beneath taller blooms, never demanding the spotlight.",
+    "wordFamily": "modest (adj), modestly (adv), modesty (n), immodest (adj)",
+    "polishTrap": "Do not confuse modest (skromny) with Polish modny (fashionable/trendy); 'a modest flat' means simple and small, never stylish."
+  },
+  {
+    "term": "arrogant",
+    "phoneticUk": "/ˈær.ə.ɡənt/",
+    "phoneticUs": "/ˈer.ə.ɡənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Behaving as if you are superior to other people and know better than everyone around you.",
+    "translationPl": "arogancki, wyniosły, zarozumiały",
+    "nuanceNote": "More sharply critical than 'too confident'; confidence trusts your own skill, whereas arrogance looks down on everybody else.",
+    "collocations": [
+      "arrogant tone",
+      "arrogant attitude",
+      "sound arrogant",
+      "incredibly arrogant"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Interviews",
+        "sentence": "There is a fine line between sounding assured in an interview and coming across as arrogant."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "The captain's arrogant smirk after the penalty alienated even his own supporters."
+      },
+      {
+        "contextLabel": "Customer Service",
+        "sentence": "Nobody minds waiting for a table, yet an arrogant waiter ruins the whole evening instantly."
+      }
+    ],
+    "synonyms": [
+      "haughty",
+      "pompous",
+      "conceited"
+    ],
+    "etymology": "From Latin arrogans (claiming too much for oneself), from ad- (to) plus rogare (to ask, claim).",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A solitary figure perched on a stone pedestal gazing down over everyone else with a raised chin.",
+    "wordFamily": "arrogant (adj), arrogantly (adv), arrogance (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "shy",
+    "phoneticUk": "/ʃaɪ/",
+    "phoneticUs": "/ʃaɪ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Nervous, quiet, or uncomfortable when meeting or speaking to other people, especially strangers.",
+    "translationPl": "nieśmiały, wstydliwy",
+    "nuanceNote": "More natural than 'scared of people' for someone who simply needs time to warm up in new company.",
+    "collocations": [
+      "shy smile",
+      "painfully shy",
+      "shy around strangers",
+      "camera shy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "School",
+        "sentence": "My nephew is shy on the first day of term, yet he never stops chatting once he makes a mate."
+      },
+      {
+        "contextLabel": "Social Life",
+        "sentence": "She offered a shy smile when the whole pub burst into singing Happy Birthday."
+      },
+      {
+        "contextLabel": "Photography",
+        "sentence": "He is terribly camera shy and always ducks behind the birthday cake when phones come out."
+      }
+    ],
+    "synonyms": [
+      "timid",
+      "bashful",
+      "reserved"
+    ],
+    "etymology": "From Old English sceoh (easily frightened, skittish), originally describing nervous horses.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A songbird peeking cautiously from a misty hedgerow before deciding it is safe to sing.",
+    "wordFamily": "shy (adj, v), shyly (adv), shyness (n)",
+    "polishTrap": "Polish learners often mix up shy (nieśmiały — personality trait) with ashamed (zawstydzony — feeling guilty about an action). Never say 'I am shy of what I did'."
+  },
+  {
+    "term": "outgoing",
+    "phoneticUk": "/ˌaʊtˈɡəʊ.ɪŋ/",
+    "phoneticUs": "/ˈaʊtˌɡoʊ.ɪŋ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Friendly, sociable, and genuinely enjoying meeting new people and joining conversations.",
+    "translationPl": "otwarty, towarzyski, ekstrawertyczny",
+    "nuanceNote": "More natural than 'open' when describing a warm, chatty personality; 'open' in English usually refers to honesty or receptiveness to ideas.",
+    "collocations": [
+      "outgoing personality",
+      "warm and outgoing",
+      "naturally outgoing",
+      "outgoing nature"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Networking",
+        "sentence": "Because Dan is so outgoing, he had spoken to half the room before the coffee break finished."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Travelling solo pushed me to become far more outgoing at hostel dinners."
+      },
+      {
+        "contextLabel": "Careers",
+        "sentence": "We need an outgoing volunteer to welcome nervous newcomers at Tuesday's running club."
+      }
+    ],
+    "synonyms": [
+      "sociable",
+      "extroverted",
+      "gregarious"
+    ],
+    "etymology": "Compound of out and going, shifting in the 19th century from literal departure to warmth flowing outward to others.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A cheerful spark hopping effortlessly from lantern to lantern until the whole garden glows.",
+    "wordFamily": "outgoing (adj), outgoings (n pl, BrE — regular expenses)",
+    "polishTrap": "In BrE, the plural noun outgoings means regular monthly expenses (wydatki), completely separate from the personality adjective outgoing."
+  },
+  {
+    "term": "moody",
+    "phoneticUk": "/ˈmuː.di/",
+    "phoneticUs": "/ˈmuː.di/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "Prone to sudden changes of mood, especially becoming quiet, gloomy, or easily annoyed for no clear reason.",
+    "translationPl": "humorzasty, zmienny w nastroju",
+    "nuanceNote": "More specific than 'sad' or 'difficult' because it captures unpredictability — smiling one moment and snapping the next.",
+    "collocations": [
+      "moody teenager",
+      "get moody",
+      "moody weather",
+      "moody atmosphere"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Parenting",
+        "sentence": "Our normally sunny son turned moody overnight the week he started secondary school."
+      },
+      {
+        "contextLabel": "Flatsharing",
+        "sentence": "He gets terribly moody whenever his favourite striker misses an open goal on Sunday afternoon."
+      },
+      {
+        "contextLabel": "Atmosphere",
+        "sentence": "Low cloud drifted over the Scottish loch, giving the landscape a moody, dramatic feel."
+      }
+    ],
+    "synonyms": [
+      "temperamental",
+      "sullen",
+      "brooding"
+    ],
+    "etymology": "From Old English modig (brave, proud, spirited), whose meaning shifted over centuries toward changeable emotions.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A harbour surface flipping rapidly between glassy calm and choppy dark grey swells.",
+    "wordFamily": "mood (n), moody (adj), moodily (adv), moodiness (n)",
+    "polishTrap": "Watch out for visual similarity: moody (humorzasty) has nothing to do with Polish modny (fashionable) or modest (skromny)."
+  },
+  {
+    "term": "irritable",
+    "phoneticUk": "/ˈɪr.ɪ.tə.bəl/",
+    "phoneticUs": "/ˈɪr.ə.t̬ə.bəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Becoming annoyed or snappish very quickly, often because of tiredness, hunger, stress, or illness.",
+    "translationPl": "drażliwy, poirytowany, zrzędliwy",
+    "nuanceNote": "More precise than 'angry' because it describes low tolerance for minor annoyances rather than deep rage.",
+    "collocations": [
+      "feel irritable",
+      "irritable mood",
+      "grow irritable",
+      "irritable skin"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Cutting out caffeine abruptly left him foggy-headed and noticeably irritable for three mornings."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I always turn irritable when the flat gets too stuffy and someone leaves a video playing loudly."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "By hour four on the motorway without a service stop, even the calmest passengers were irritable."
+      }
+    ],
+    "synonyms": [
+      "tetchy",
+      "grumpy",
+      "cranky"
+    ],
+    "etymology": "From Latin irritabilis (easily provoked), from irritare (to excite, provoke, stir up).",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Dry brushwood ready to crackle into flames from the tiniest careless spark.",
+    "wordFamily": "irritate (v), irritating (adj), irritated (adj), irritable (adj), irritability (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "thoughtful",
+    "phoneticUk": "/ˈθɔːt.fəl/",
+    "phoneticUs": "/ˈθɑːt.fəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Showing quiet care and consideration for other people's feelings; also meaning deeply absorbed in thought.",
+    "translationPl": "taktowny, troskliwy, zamyślony",
+    "nuanceNote": "More natural than 'kind' when someone remembers a small personal detail, like bringing lactose-free milk for one guest.",
+    "collocations": [
+      "thoughtful gesture",
+      "thoughtful gift",
+      "thoughtful silence",
+      "deeply thoughtful"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Friendship",
+        "sentence": "Leaving a jar of homemade soup on our doorstep after my flu was such a thoughtful gesture."
+      },
+      {
+        "contextLabel": "Gifts",
+        "sentence": "She gave him a thoughtful second-hand edition of the map book he used as a child."
+      },
+      {
+        "contextLabel": "Conversation",
+        "sentence": "Martin stayed thoughtful for a moment before giving an honest reply to the question."
+      }
+    ],
+    "synonyms": [
+      "considerate",
+      "attentive",
+      "reflective"
+    ],
+    "etymology": "From thought (Old English poht) plus -ful, carrying both reflective thinking and mindful kindness.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A traveller noticing someone behind them in the dark and tilting a lantern back to light their step.",
+    "wordFamily": "thought (n), thoughtful (adj), thoughtfully (adv), thoughtfulness (n), thoughtless (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "polite",
+    "phoneticUk": "/pəˈlaɪt/",
+    "phoneticUs": "/pəˈlaɪt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Using respectful language and good manners so that other people feel treated properly.",
+    "translationPl": "uprzejmy, grzeczny",
+    "nuanceNote": "More natural than 'nice' for everyday courtesy such as queueing, saying please, and phrasing requests softly in British English.",
+    "collocations": [
+      "polite request",
+      "polite conversation",
+      "politely decline",
+      "strictly polite"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday UK",
+        "sentence": "A polite excuse me goes much further than pushing past commuters on a packed tube escalator."
+      },
+      {
+        "contextLabel": "Work Emails",
+        "sentence": "She sent a firm yet polite email reminding the supplier that the invoice was overdue."
+      },
+      {
+        "contextLabel": "Hospitality",
+        "sentence": "He gave a polite nod and steered the conversation away from house prices."
+      }
+    ],
+    "synonyms": [
+      "courteous",
+      "well-mannered",
+      "respectful"
+    ],
+    "etymology": "From Latin politus (polished, refined), past participle of polire (to smooth or polish).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Smoothly polished stepping stones laid carefully so two people can cross without friction.",
+    "wordFamily": "polite (adj), politely (adv), politeness (n), impolite (adj)",
+    "polishTrap": "Distinguish polite (uprzejmy, warm good manners) from civil (minimal, chilly politeness, as in 'barely civil'), and note that 'well-behaved' fits small children better than 'polite' for simply sitting still."
+  },
+  {
+    "term": "rude",
+    "phoneticUk": "/ruːd/",
+    "phoneticUs": "/ruːd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Showing a lack of respect or good manners toward others; in British English also sometimes cheeky or indecent.",
+    "translationPl": "niegrzeczny, grubiański, bezczelny",
+    "nuanceNote": "More direct than 'not polite' for sharp interruptions, staring, ignoring someone, or abrupt replies.",
+    "collocations": [
+      "terribly rude",
+      "rude interruption",
+      "rude awakening",
+      "don't be rude"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social Life",
+        "sentence": "It felt terribly rude to stare at his phone while Julia was explaining her dad's diagnosis."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Sorry if that sounded rude — I simply meant we have missed the last ferry."
+      },
+      {
+        "contextLabel": "Idiom",
+        "sentence": "First-year rent prices in London came as a rude awakening after living in student halls."
+      }
+    ],
+    "synonyms": [
+      "impolite",
+      "discourteous",
+      "abrupt"
+    ],
+    "etymology": "From Latin rudis (raw, rough, unpolished), contrasting directly with polite (polished).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "A blunt wooden door slammed shut in mid-sentence before anyone can finish speaking.",
+    "wordFamily": "rude (adj), rudely (adv), rudeness (n)",
+    "polishTrap": "Polish learners sometimes think rude means 'vulgar' only, or 'red-haired' (Polish 'rudy'). In English rude primarily means niegrzeczny / bezczelny, and occasionally 'naughty/indecent' in BrE jokes."
+  },
+  {
+    "term": "tolerant",
+    "phoneticUk": "/ˈtɒl.ər.ənt/",
+    "phoneticUs": "/ˈtɑː.lɚ.ənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Willing to accept beliefs, habits, or opinions that differ from your own without reacting harshly.",
+    "translationPl": "tolerancyjny, wyrozumiały",
+    "nuanceNote": "More precise than 'open' when highlighting patience with different viewpoints, traditions, or minor mistakes.",
+    "collocations": [
+      "tolerant society",
+      "tolerant of criticism",
+      "mutually tolerant",
+      "heat-tolerant"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Society",
+        "sentence": "A healthy, tolerant neighbourhood lets people live differently while still looking out for one another."
+      },
+      {
+        "contextLabel": "Teaching",
+        "sentence": "Our tutor was remarkably tolerant of beginners nervously mixing up past tenses."
+      },
+      {
+        "contextLabel": "Gardening",
+        "sentence": "Lavender is drought-tolerant and thrives on sunny balconies with very little watering."
+      }
+    ],
+    "synonyms": [
+      "accepting",
+      "broad-minded",
+      "forbearing"
+    ],
+    "etymology": "From Latin tolerare (to bear, endure, put up with), related to the root of atlas (carrying weight).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A wide courtyard gate opened generously so neighbours from many streets can pass through comfortably.",
+    "wordFamily": "tolerate (v), tolerant (adj), tolerantly (adv), tolerance (n), intolerant (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "curious",
+    "phoneticUk": "/ˈkjʊə.ri.əs/",
+    "phoneticUs": "/ˈkjʊr.i.əs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Eager to know, explore, or learn more about something; also meaning unusual or surprising.",
+    "translationPl": "ciekawy, dociekliwy, osobliwy",
+    "nuanceNote": "More natural than 'interested' for a lively instinct to ask why, poke around, and figure out how things work.",
+    "collocations": [
+      "curious mind",
+      "curious to know",
+      "genuinely curious",
+      "curious coincidence"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Learning",
+        "sentence": "Staying curious about small everyday words helps B2 learners sound far more natural than memorising rare lists."
+      },
+      {
+        "contextLabel": "Conversation",
+        "sentence": "Out of curiosity — sorry, I am genuinely curious — how did you end up moving to Cardiff?"
+      },
+      {
+        "contextLabel": "Mystery",
+        "sentence": "It was a curious coincidence that both envelopes arrived without a postcode on the same Tuesday."
+      }
+    ],
+    "synonyms": [
+      "inquisitive",
+      "eager",
+      "unusual"
+    ],
+    "etymology": "From Latin curiosus (careful, attentive, inquisitive), related to cura (care).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A magnifying glass leaning eagerly over a tiny clock mechanism to inspect every spinning cog.",
+    "wordFamily": "curious (adj), curiously (adv), curiosity (n)",
+    "polishTrap": "Polish 'ciekawy' translates as curious only for people wanting to know something. To describe a good film or book, say interesting, never 'a curious book' (which means weird/strange)."
+  },
+  {
+    "term": "determined",
+    "phoneticUk": "/dɪˈtɜː.mɪnd/",
+    "phoneticUs": "/dɪˈtɝː.mɪnd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Having made a firm decision and refusing to let obstacles stop you from achieving your goal.",
+    "translationPl": "zdeterminowany, zdecydowany",
+    "nuanceNote": "More positive and purposeful than 'stubborn'; determination listens to good advice while keeping the goal firmly in sight.",
+    "collocations": [
+      "determined to succeed",
+      "fiercely determined",
+      "determined expression",
+      "determined effort"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Fitness",
+        "sentence": "After twisting her ankle in March, Agnieszka remained determined to finish the Bristol half-marathon."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "He is determined to pass the driving test on the first attempt before his contract begins."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "With a determined look, she rolled up her sleeves and cleared the entire shed in one Saturday."
+      }
+    ],
+    "synonyms": [
+      "resolute",
+      "driven",
+      "committed"
+    ],
+    "etymology": "From Latin determinare (to set clear boundaries or settle firmly), from de- plus terminus (boundary, end).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A compass needle locking tightly onto north even when shaken vigorously.",
+    "wordFamily": "determine (v), determined (adj), determinedly (adv), determination (n)",
+    "polishTrap": "Watch spelling and form: say determined (NOT 'determinated'), and always follow it with to + infinitive ('determined to learn', not 'for learning')."
+  },
+  {
+    "term": "cheeky",
+    "phoneticUk": "/ˈtʃiː.ki/",
+    "phoneticUs": "/ˈtʃiː.ki/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "Slightly disrespectful or bold in an amusing, playful way that usually makes people smile rather than feel angry.",
+    "translationPl": "bezczelny w uroczy sposób, zadziorny, zuchwały",
+    "nuanceNote": "More playful and distinctly British than 'rude'; calling a grin or extra biscuit request 'cheeky' softens it into charm.",
+    "collocations": [
+      "cheeky grin",
+      "cheeky comment",
+      "cheeky pint",
+      "cheeky request"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Pub Culture",
+        "sentence": "After finishing the project early, the team slipped out for a cheeky pint in the sunshine."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "The toddler flashed a cheeky grin while hiding both dad's keys inside a Wellington boot."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Can I be cheeky and ask if you could check one tiny paragraph before five?"
+      }
+    ],
+    "synonyms": [
+      "impudent",
+      "mischievous",
+      "bold"
+    ],
+    "etymology": "From cheek (originally in slang phrases like 'give someone cheek', meaning bold talk), popularised in 19th-century British speech.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A theatrical grin peeking mischievously around a velvet curtain right after telling a playful joke.",
+    "wordFamily": "cheek (n), cheeky (adj), cheekily (adv), cheekiness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "anxious",
+    "phoneticUk": "/ˈæŋk.ʃəs/",
+    "phoneticUs": "/ˈæŋk.ʃəs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling tense, worried, and uneasy about what might happen, often with a racing mind or tight chest.",
+    "translationPl": "niespokojny, zatroskany, odczuwający lęk",
+    "nuanceNote": "More precise than 'worried' when describing deeper physical tension, ongoing unease, or anticipation before a big moment.",
+    "collocations": [
+      "feel anxious",
+      "anxious wait",
+      "anxious about the future",
+      "anxious to please"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Sitting in the clinic waiting for blood test results made it impossible not to feel anxious."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "A few slow breaths before opening the paper kept her anxious thoughts from spiralling."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "New graduates are often anxious to make a strong impression during their very first month."
+      }
+    ],
+    "synonyms": [
+      "uneasy",
+      "apprehensive",
+      "worried"
+    ],
+    "etymology": "From Latin anxius (troubled, distressed), related to angere (to choke or squeeze tightly).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "A tight rope knot pulled just a fraction too hard inside the chest before big news arrives.",
+    "wordFamily": "anxious (adj), anxiously (adv), anxiety (n)",
+    "polishTrap": "Polish learners often say 'nervous' for every kind of worry, or confuse English anxious/nervous with Polish 'zdenerwowany' (which can mean angry!). Use anxious for deep worry/lęk and angry/annoyed for anger."
+  },
+  {
+    "term": "ambitious",
+    "phoneticUk": "/æmˈbɪʃ.əs/",
+    "phoneticUs": "/æmˈbɪʃ.əs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Having a strong desire to achieve success, advance further, or complete a bold and challenging plan.",
+    "translationPl": "ambitny",
+    "nuanceNote": "More vivid than 'hard-working' because it describes aiming high and chasing big targets, not just putting in hours.",
+    "collocations": [
+      "ambitious plan",
+      "ambitious target",
+      "deeply ambitious",
+      "overly ambitious"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "He is ambitious enough to apply for the Edinburgh branch manager role despite having just turned thirty."
+      },
+      {
+        "contextLabel": "Project Planning",
+        "sentence": "Finishing the kitchen renovation before Christmas sounds ambitious, even with extra builders."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "The club set an ambitious target of introducing twenty new junior players this season."
+      }
+    ],
+    "synonyms": [
+      "driven",
+      "aspiring",
+      "bold"
+    ],
+    "etymology": "From Latin ambitiosus (eager for honour or office), from ambire (literally 'to go around' seeking votes).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A climber standing on a comfortable ledge yet eyeing the highest snow-dusted ridge above the clouds.",
+    "wordFamily": "ambition (n), ambitious (adj), ambitiously (adv), unambitious (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "optimistic",
+    "phoneticUk": "/ˌɒp.tɪˈmɪs.tɪk/",
+    "phoneticUs": "/ˌɑːp.təˈmɪs.tɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Expecting good things to happen or believing that a difficult situation will turn out well.",
+    "translationPl": "optymistyczny",
+    "nuanceNote": "More natural than 'positive' when specifically forecasting a favourable outcome rather than describing an encouraging comment.",
+    "collocations": [
+      "cautiously optimistic",
+      "remain optimistic",
+      "optimistic outlook",
+      "optimistic estimate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Medicine",
+        "sentence": "After seeing the latest scans, the consultant sounded cautiously optimistic about a full recovery."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Packing sunglasses for a weekend in Wales is wonderfully optimistic, if slightly brave."
+      },
+      {
+        "contextLabel": "Housing",
+        "sentence": "First-time buyers stayed optimistic despite steep mortgage rates across the south-east."
+      }
+    ],
+    "synonyms": [
+      "hopeful",
+      "upbeat",
+      "sanguine"
+    ],
+    "etymology": "From Latin optimus (best), coined in the 18th century to describe the belief in the best possible outcome.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A sailor squinting past grey horizon clouds at a clear golden strip of sunrise breaking through.",
+    "wordFamily": "optimism (n), optimist (n), optimistic (adj), optimistically (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "pessimistic",
+    "phoneticUk": "/ˌpes.ɪˈmɪs.tɪk/",
+    "phoneticUs": "/ˌpes.əˈmɪs.tɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Expecting bad results and focusing on what could go wrong rather than what could succeed.",
+    "translationPl": "pesymistyczny",
+    "nuanceNote": "More precise than 'negative' when describing someone's predictions about the future rather than their mood right now.",
+    "collocations": [
+      "pessimistic view",
+      "pessimistic forecast",
+      "deeply pessimistic",
+      "pessimistic about the outcome"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Economy",
+        "sentence": "Small café owners grew pessimistic as heating bills climbed for a second winter in a row."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "Do not be so pessimistic before kick-off — our away record has quietly improved."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Being realistic about risks does not mean adopting a pessimistic attitude toward every fresh plan."
+      }
+    ],
+    "synonyms": [
+      "gloomy",
+      "bleak",
+      "defeatist"
+    ],
+    "etymology": "From Latin pessimus (worst), formed as the direct opposite of optimism.",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A thick drizzle obscuring every bright sign on the road while highlighting every pothole ahead.",
+    "wordFamily": "pessimism (n), pessimist (n), pessimistic (adj), pessimistically (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "exhausted",
+    "phoneticUk": "/ɪɡˈzɔː.stɪd/",
+    "phoneticUs": "/ɪɡˈzɑː.stɪd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Extremely tired, completely drained of physical or mental energy; also used for supplies that have run out.",
+    "translationPl": "wyczerpany, wykończony",
+    "nuanceNote": "More natural than 'very tired' when you feel completely wiped out after a gruelling shift, hike, or sleepless night.",
+    "collocations": [
+      "utterly exhausted",
+      "physically exhausted",
+      "mentally exhausted",
+      "look exhausted"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Parenting",
+        "sentence": "After three nights of soothing a teething baby, both parents looked utterly exhausted by breakfast."
+      },
+      {
+        "contextLabel": "Hiking",
+        "sentence": "We collapsed onto the pub bench in Keswick, muddy and exhausted yet thrilled to have reached the summit."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Even when your body has rested, constant video calls can leave you mentally exhausted."
+      }
+    ],
+    "synonyms": [
+      "drained",
+      "worn out",
+      "spent"
+    ],
+    "etymology": "From Latin exhaurire (to draw out completely, drain dry), from ex- (out) plus haurire (to draw water).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "An hourglass with every last grain of sand resting motionless at the bottom.",
+    "wordFamily": "exhaust (v), exhausted (adj), exhausting (adj), exhaustion (n), exhaustive (adj)",
+    "polishTrap": "Exhausted is an extreme (ungradable) adjective: never say 'very exhausted'. Use absolutely, utterly, or completely exhausted — or swap back to 'very tired'. Also avoid confusing exhausted (zmęczony) with exhaustive (wyczerpujący temat)."
+  },
+  {
+    "term": "stressed",
+    "phoneticUk": "/strest/",
+    "phoneticUs": "/strest/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling tense, pressured, and unable to relax because of too many demands or worries.",
+    "translationPl": "zestresowany, napięty",
+    "nuanceNote": "More everyday than 'overburdened' for describing tight shoulders, racing thoughts, and feeling squeezed by deadlines.",
+    "collocations": [
+      "feel stressed",
+      "stressed out",
+      "deeply stressed",
+      "stressed about exams"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "He gets noticeably stressed whenever two client deadlines land in the same week."
+      },
+      {
+        "contextLabel": "Moving Home",
+        "sentence": "Packing up a whole flat while chasing solicitors left everyone completely stressed out."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "A brisk twenty-minute walk through the park clears my head whenever I feel stressed."
+      }
+    ],
+    "synonyms": [
+      "overwhelmed",
+      "tense",
+      "pressured"
+    ],
+    "etymology": "Shortened from distress (Latin distringere, to stretch tight or pull apart), originally used in physics and engineering.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A steel cable stretched far too tightly between two poles, humming with tension.",
+    "wordFamily": "stress (n, v), stressed (adj), stressful (adj), stressor (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "relaxed",
+    "phoneticUk": "/rɪˈlækst/",
+    "phoneticUs": "/rɪˈlækst/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Calm, comfortable, and free from tension or worry; also meaning informal and easy-going in atmosphere.",
+    "translationPl": "zrelaksowany, odprężony, swobodny",
+    "nuanceNote": "More natural than 'not nervous' when describing shoulders dropping after good news or an unhurried dinner atmosphere.",
+    "collocations": [
+      "relaxed atmosphere",
+      "feel relaxed",
+      "relaxed attitude",
+      "relaxed dress code"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Dining",
+        "sentence": "We chose the corner bistro because it serves decent pasta in a relaxed atmosphere."
+      },
+      {
+        "contextLabel": "Holidays",
+        "sentence": "It usually takes two full days beside the sea before I genuinely feel relaxed."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our Brighton studio has a relaxed dress code, so trainers and jumpers are totally fine."
+      }
+    ],
+    "synonyms": [
+      "at ease",
+      "calm",
+      "unhurried"
+    ],
+    "etymology": "From Latin relaxare (to loosen again), from re- (again) plus laxare (to slacken or loosen).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A smooth silk ribbon floating effortlessly on warm, gentle water after a storm clears.",
+    "wordFamily": "relax (v), relaxed (adj), relaxing (adj), relaxation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "relieved",
+    "phoneticUk": "/rɪˈliːvd/",
+    "phoneticUs": "/rɪˈliːvd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling sudden comfort and calm because something worrying or unpleasant has not happened or has ended.",
+    "translationPl": "odczuwający ulgę, uspokojony",
+    "nuanceNote": "More precise than 'happy' when the real emotion is lifting a heavy weight of worry rather than pure celebration.",
+    "collocations": [
+      "hugely relieved",
+      "relieved to hear",
+      "relieved sigh",
+      "vastly relieved"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "I was hugely relieved to find my passport tucked safely inside the front zip of my rucksack."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "The whole family let out a relieved sigh when the vet confirmed the lump was harmless."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "Once the final listening track stopped, she felt more relieved than triumphant."
+      }
+    ],
+    "synonyms": [
+      "reassured",
+      "comforted",
+      "unburdened"
+    ],
+    "etymology": "From Latin relevare (to lift up or lighten a burden), from re- (again) plus levare (to lift).",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A heavy iron weight finally sliding off a tired shoulder, letting someone breathe deeply again.",
+    "wordFamily": "relieve (v), relieved (adj), relief (n), unrelieved (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "disappointed",
+    "phoneticUk": "/ˌdɪs.əˈpɔɪn.tɪd/",
+    "phoneticUs": "/ˌdɪs.əˈpɔɪn.tɪd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Sad or let down because someone or something did not turn out as well as you had hoped.",
+    "translationPl": "rozczarowany, zawiedziony",
+    "nuanceNote": "More natural than 'sad' when a specific expectation — a film, match, or promise — fell noticeably short.",
+    "collocations": [
+      "bitterly disappointed",
+      "disappointed with",
+      "disappointed in someone",
+      "quietly disappointed"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Reviews",
+        "sentence": "We were disappointed with the cold chips after queueing twenty minutes in the rain."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "Supporters walked home disappointed after conceding a soft goal in stoppage time."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "She was not angry with her brother, just deeply disappointed that he missed the graduation."
+      }
+    ],
+    "synonyms": [
+      "let down",
+      "disheartened",
+      "dismayed"
+    ],
+    "etymology": "From Old French desapointer (to remove from an office or fail to meet an arranged plan).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A beautifully wrapped gift box opened to reveal something far smaller and duller than imagined.",
+    "wordFamily": "disappoint (v), disappointed (adj), disappointing (adj), disappointment (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "frustrated",
+    "phoneticUk": "/frʌsˈtreɪ.tɪd/",
+    "phoneticUs": "/ˈfrʌs.treɪ.t̬ɪd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling annoyed and discouraged because you cannot achieve something, solve a problem, or change a situation.",
+    "translationPl": "sfrustrowany, rozgoryczony",
+    "nuanceNote": "More precise than 'angry' when your irritation comes from feeling stuck, blocked, or repeatedly thwarted.",
+    "collocations": [
+      "grow frustrated",
+      "frustrated with the system",
+      "frustrated sigh",
+      "frustrated by delays"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "He grew increasingly frustrated as the online form timed out for the third time in a row."
+      },
+      {
+        "contextLabel": "Learning",
+        "sentence": "It is completely normal to feel frustrated when you understand a word yet freeze mid-sentence."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Doctors are frustrated by paperwork that steals valuable minutes away from actual patients."
+      }
+    ],
+    "synonyms": [
+      "exasperated",
+      "thwarted",
+      "annoyed"
+    ],
+    "etymology": "From Latin frustrare (to deceive or disappoint), from frustra (in vain, to no purpose).",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A brass key turning cleanly in a lock that stubbornly refuses to click open.",
+    "wordFamily": "frustrate (v), frustrated (adj), frustrating (adj), frustration (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "ashamed",
+    "phoneticUk": "/əˈʃeɪmd/",
+    "phoneticUs": "/əˈʃeɪmd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling deep guilt, regret, or loss of self-respect because of something wrong or foolish you did.",
+    "translationPl": "zawstydzony, odczuwający wstyd",
+    "nuanceNote": "More serious than 'embarrassed': dropping coffee on your shirt is embarrassing, whereas lying to a loyal friend makes you ashamed.",
+    "collocations": [
+      "deeply ashamed",
+      "ashamed of yourself",
+      "ashamed to admit",
+      "feel ashamed"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Personal",
+        "sentence": "I am ashamed to admit that I forgot my own mum's birthday until the following morning."
+      },
+      {
+        "contextLabel": "Conflict",
+        "sentence": "Once his temper cooled, Jack felt genuinely ashamed of how sharply he had spoken."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Nobody should ever feel ashamed to ask a GP for help with anxiety or low mood."
+      }
+    ],
+    "synonyms": [
+      "guilty",
+      "remorseful",
+      "mortified"
+    ],
+    "etymology": "From Old English ascamian (to feel shame), reinforced by the Germanic root skamo (covering oneself).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A lowered face turning away from a clear mirror after realising a mistake was avoidable.",
+    "wordFamily": "shame (n, v), ashamed (adj), shameful (adj), shameless (adj)",
+    "polishTrap": "Do not swap ashamed (zawstydzony — moral guilt, usually after a verb like feel/be) with shy (nieśmiały — quiet personality trait). Note also: never place ashamed before a noun (*an ashamed boy)."
+  },
+  {
+    "term": "proud",
+    "phoneticUk": "/praʊd/",
+    "phoneticUs": "/praʊd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling warm satisfaction about your own or someone else's achievement; occasionally meaning unwilling to accept help.",
+    "translationPl": "dumny, zadowolony z osiągnięć",
+    "nuanceNote": "More expressive than 'happy with' when highlighting effort, achievement, and quiet dignity — or stubborn pride.",
+    "collocations": [
+      "proud of someone",
+      "proud moment",
+      "too proud to ask",
+      "fiercely proud"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "Her dad sat in the front row looking fiercely proud as she received her nursing degree."
+      },
+      {
+        "contextLabel": "Personal Growth",
+        "sentence": "You should be proud of keeping up your daily study streak throughout a hectic December."
+      },
+      {
+        "contextLabel": "Character",
+        "sentence": "He was too proud to mention he had lost his job until his savings ran low."
+      }
+    ],
+    "synonyms": [
+      "pleased",
+      "honoured",
+      "dignified"
+    ],
+    "etymology": "From Late Old English prud (arrogant, stately), borrowed from Old French prud (brave, capable, worthy).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A hiker standing tall beside a small summit marker after a long, steep climb.",
+    "wordFamily": "proud (adj), proudly (adv), pride (n)",
+    "polishTrap": "Preposition trap: Polish says 'dumny z kogoś', so learners sometimes write *proud from. In English it is always proud of someone/something, or proud to + infinitive."
+  },
+  {
+    "term": "grateful",
+    "phoneticUk": "/ˈɡreɪt.fəl/",
+    "phoneticUs": "/ˈɡreɪt.fəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling or showing sincere thanks to someone for help, kindness, or a fortunate circumstance.",
+    "translationPl": "wdzięczny",
+    "nuanceNote": "More heartfelt and formal than 'thankful' when directed toward a specific person; 'thankful' often expresses relief at avoiding danger.",
+    "collocations": [
+      "deeply grateful",
+      "grateful to someone",
+      "grateful for your help",
+      "eternally grateful"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "We are genuinely grateful to our neighbours for watering the tomatoes while we visited Gdańsk."
+      },
+      {
+        "contextLabel": "Emails",
+        "sentence": "I would be grateful if you could confirm the updated appointment time by Thursday."
+      },
+      {
+        "contextLabel": "Recovery",
+        "sentence": "Breaking his collarbone reminded him how grateful he was for simple walks without pain."
+      }
+    ],
+    "synonyms": [
+      "thankful",
+      "appreciative",
+      "indebted"
+    ],
+    "etymology": "From obsolete adjective grate (pleasing, agreeable), from Latin gratus (pleasing, thankful).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Two cupped hands holding a warm ceramic mug passed across a garden fence.",
+    "wordFamily": "grateful (adj), gratefully (adv), gratitude (n), ungrateful (adj)",
+    "polishTrap": "Watch both spelling and prepositions: write grateful (NEVER *greatful — it is not from 'great'), and use grateful to someone for something (wdzięczny komuś za coś)."
+  },
+  {
+    "term": "hopeful",
+    "phoneticUk": "/ˈhəʊp.fəl/",
+    "phoneticUs": "/ˈhoʊp.fəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling confident or quietly expecting that a wished-for result might actually happen.",
+    "translationPl": "pełen nadziei, obiecujący",
+    "nuanceNote": "More natural than 'sure' when you want a good result without over-promising, especially in cautious British phrasing.",
+    "collocations": [
+      "remain hopeful",
+      "hopeful sign",
+      "feel hopeful",
+      "cautiously hopeful"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Careers",
+        "sentence": "The interview ran fifteen minutes over schedule, so Marta felt hopeful about hearing back."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "A brighter second-half performance gave supporters a hopeful sign before the derby."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "The sky above the downs is thinning out, so we are hopeful of a dry picnic."
+      }
+    ],
+    "synonyms": [
+      "optimistic",
+      "encouraged",
+      "promising"
+    ],
+    "etymology": "From hope (Old English hopa) plus -ful, recorded from the 16th century.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A pale green shoot pushing confidently up through late-winter frost toward early sunlight.",
+    "wordFamily": "hope (n, v), hopeful (adj), hopefully (adv), hopefulness (n), hopeless (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "guilty",
+    "phoneticUk": "/ˈɡɪl.ti/",
+    "phoneticUs": "/ˈɡɪl.ti/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling bad because you believe you did something wrong; in law, formally judged to have committed a crime.",
+    "translationPl": "winny, mający poczucie winy",
+    "nuanceNote": "More natural than 'bad' when naming the uneasy conscience after letting someone down, skipping exercise, or telling a white lie.",
+    "collocations": [
+      "feel guilty",
+      "guilty conscience",
+      "plead guilty",
+      "guilty pleasure"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I felt slightly guilty leaving the office early while everyone else tackled the inbox backlog."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "After hearing the CCTV evidence, the driver decided to plead guilty to careless driving."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "Watching old seaside quiz shows on Sunday nights is my harmless guilty pleasure."
+      }
+    ],
+    "synonyms": [
+      "culpable",
+      "remorseful",
+      "at fault"
+    ],
+    "etymology": "From Old English gyltig, from gylt (offence, sin, unpaid debt).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A heavy dark pebble tucked into a coat pocket, subtly tugging one side off balance all day.",
+    "wordFamily": "guilt (n), guilty (adj), guiltily (adv), guiltless (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "lonely",
+    "phoneticUk": "/ˈləʊn.li/",
+    "phoneticUs": "/ˈloʊn.li/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Sad or empty because you lack close company or feel disconnected from other people.",
+    "translationPl": "samotny, osamotniony",
+    "nuanceNote": "More exact than 'alone' because it expresses emotional disconnection — you can feel lonely in a crowded London carriage yet cheerful alone at home.",
+    "collocations": [
+      "feel lonely",
+      "lonely life",
+      "get lonely",
+      "lonely stretch"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Moving Abroad",
+        "sentence": "Her first autumn in Manchester felt lonely until she joined a local pottery workshop."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Many elderly residents go days without a proper chat and quietly feel lonely during winter."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Working remotely saves commuting time, though eating lunch solo every day can grow lonely."
+      }
+    ],
+    "synonyms": [
+      "isolated",
+      "lonesome",
+      "solitary"
+    ],
+    "etymology": "From lone (shortened from alone, literally 'all one') plus -ly.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A single lit window glowing across a quiet, misty street late at night.",
+    "wordFamily": "lonely (adj), loneliness (n), alone (adj, adv)",
+    "polishTrap": "Classic Polish learner trap: do not confuse lonely (samotny — unhappy without company) with alone (sam — purely physical state, with no negative feeling implied). Note also that 'lively' is an adjective, and lonely is an adjective too, not an adverb!"
+  },
+  {
+    "term": "homesick",
+    "phoneticUk": "/ˈhəʊm.sɪk/",
+    "phoneticUs": "/ˈhoʊm.sɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling sad and longing for your home, family, and familiar surroundings while living or travelling away.",
+    "translationPl": "stęskniony za domem",
+    "nuanceNote": "More natural than 'missing my house' when capturing that heavy, nostalgic ache for family meals, local streets, and speaking your first language.",
+    "collocations": [
+      "feel homesick",
+      "terribly homesick",
+      "homesick student",
+      "get homesick"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "Plenty of freshers feel unexpectedly homesick around week three, once the welcome party buzz fades."
+      },
+      {
+        "contextLabel": "Expats",
+        "sentence": "Smelling fresh rye bread in a Polish bakery instantly made Piotr a little homesick for Kraków."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "By month five of backpacking, she was tired of living out of a rucksack and genuinely homesick."
+      }
+    ],
+    "synonyms": [
+      "nostalgic",
+      "longing",
+      "wistful"
+    ],
+    "etymology": "Loan-translation of Swiss German Heimweh (home-pain), recorded in English from the mid-18th century.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A pocket compass whose needle stubbornly drifts back across the map towards a glowing kitchen window.",
+    "wordFamily": "homesick (adj), homesickness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "thrilled",
+    "phoneticUk": "/θrɪld/",
+    "phoneticUs": "/θrɪld/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Extremely happy, excited, and delighted about wonderful news or an unforgettable experience.",
+    "translationPl": "zachwycony, podekscytowany, przeszczęśliwy",
+    "nuanceNote": "More vivid than 'very happy' when announcing a dream job offer, engagement, or surprise visit.",
+    "collocations": [
+      "absolutely thrilled",
+      "thrilled to bits",
+      "thrilled to hear",
+      "thrilled with"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "I am absolutely thrilled to tell you that the fellowship committee accepted my proposal."
+      },
+      {
+        "contextLabel": "BrE Everyday",
+        "sentence": "Mum was thrilled to bits when we surprised her with afternoon tea tickets for York."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "The children were thrilled to spot three puffins perched right beside the coastal path."
+      }
+    ],
+    "synonyms": [
+      "delighted",
+      "overjoyed",
+      "elated"
+    ],
+    "etymology": "From Old English pyrlian (to pierce), shifting metaphorically from piercing the body to sending a shiver of excitement through it.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A burst of golden sparklers lighting up grinning faces on a crisp November evening.",
+    "wordFamily": "thrill (n, v), thrilled (adj), thrilling (adj), thriller (n)",
+    "polishTrap": "Extreme adjective rule: avoid saying *very thrilled. Pair thrilled with absolutely, completely, or the classic British idiom thrilled to bits (przeszczęśliwy)."
+  },
+  {
+    "term": "amazed",
+    "phoneticUk": "/əˈmeɪzd/",
+    "phoneticUs": "/əˈmeɪzd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Filled with strong, pleasant surprise and wonder at something impressive or unexpected.",
+    "translationPl": "zdumiony, zachwycony, zaskoczony",
+    "nuanceNote": "More vivid than 'very surprised' when reacting to remarkable skill, breathtaking scenery, or rapid progress.",
+    "collocations": [
+      "absolutely amazed",
+      "amazed at how",
+      "amazed to see",
+      "utterly amazed"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Learning",
+        "sentence": "I was amazed at how naturally she handled the telephone call after only six months in Glasgow."
+      },
+      {
+        "contextLabel": "Nature",
+        "sentence": "We stood amazed on the ferry deck as dolphins sliced effortlessly beside the bow."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Even the mechanic looked amazed that the old hatchback sailed through its MOT."
+      }
+    ],
+    "synonyms": [
+      "astonished",
+      "stunned",
+      "astounded"
+    ],
+    "etymology": "From Middle English amasen (to bewilder or stun), related to maze (a confusing labyrinth).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Wide eyes reflecting a sudden vivid rainbow arcing cleanly over wet slate rooftops.",
+    "wordFamily": "amaze (v), amazed (adj), amazing (adj), amazingly (adv), amazement (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "terrified",
+    "phoneticUk": "/ˈter.ɪ.faɪd/",
+    "phoneticUs": "/ˈter.ə.faɪd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Extremely frightened or gripped by intense fear.",
+    "translationPl": "przerażony",
+    "nuanceNote": "More vivid than 'very scared' for phobias like heights or flying, or heart-pounding moments of panic.",
+    "collocations": [
+      "terrified of heights",
+      "absolutely terrified",
+      "look terrified",
+      "terrified to move"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Phobias",
+        "sentence": "He loves hiking along valley trails yet stays absolutely terrified of steep metal ladders."
+      },
+      {
+        "contextLabel": "Public Speaking",
+        "sentence": "Before delivering her first conference talk, Elena felt terrified of forgetting the opening line."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "Our spaniel gets terrified during fireworks night and hides under the kitchen radiator."
+      }
+    ],
+    "synonyms": [
+      "petrified",
+      "panic-stricken",
+      "horrified"
+    ],
+    "etymology": "From Latin terrificare (to frighten), from terror (great fear) plus facere (to make).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A frozen silhouette staring straight down from a narrow wooden plank suspended high in swirling fog.",
+    "wordFamily": "terrify (v), terrified (adj), terrifying (adj), terror (n)",
+    "polishTrap": "Extreme adjective & preposition trap: never say *very terrified (say absolutely terrified or very scared), and always pair with of ('terrified of flying', NOT *terrified from flying)."
+  },
+  {
+    "term": "furious",
+    "phoneticUk": "/ˈfjʊə.ri.əs/",
+    "phoneticUs": "/ˈfjʊr.i.əs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Extremely angry and outraged; also used for fierce energy or speed, such as a furious storm or pace.",
+    "translationPl": "wściekły, rozwścieczony, gwałtowny",
+    "nuanceNote": "More vivid than 'very angry' when someone's blood is boiling over unfairness, dishonesty, or sudden disruption.",
+    "collocations": [
+      "furious with someone",
+      "furious about",
+      "absolutely furious",
+      "furious row"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Residents were furious about the council cancelling the night bus without warning them first."
+      },
+      {
+        "contextLabel": "Conflict",
+        "sentence": "He was furious with himself for leaving the bike unlocked outside the station for five minutes."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "A furious gale rattled the conservatory panes along the Devon coast until dawn."
+      }
+    ],
+    "synonyms": [
+      "enraged",
+      "incensed",
+      "irate"
+    ],
+    "etymology": "From Latin furiosus (full of madness or rage), from furia (frenzy, rage).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "White-capped storm waves smashing violently against a dark stone sea wall.",
+    "wordFamily": "fury (n), furious (adj), furiously (adv)",
+    "polishTrap": "Extreme adjective & preposition trap: avoid *very furious (say absolutely furious). Use furious with a person, and furious about/at a situation."
+  },
+  {
+    "term": "apologetic",
+    "phoneticUk": "/əˌpɒl.əˈdʒet.ɪk/",
+    "phoneticUs": "/əˌpɑː.ləˈdʒet.ɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Showing clear regret for a mistake, inconvenience, or hurt caused to someone else.",
+    "translationPl": "skruszony, przepraszający",
+    "nuanceNote": "More natural than 'sorry' as a descriptive adjective before a noun or when commenting on someone's tone of voice.",
+    "collocations": [
+      "apologetic tone",
+      "apologetic smile",
+      "terribly apologetic",
+      "deeply apologetic"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Customer Service",
+        "sentence": "The hotel receptionist was terribly apologetic about the noisy lift right outside our room."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "He walked in twenty minutes late with an apologetic grin and a box of warm croissants."
+      },
+      {
+        "contextLabel": "Everyday UK",
+        "sentence": "British speakers sometimes sound overly apologetic even when somebody else steps on their toes."
+      }
+    ],
+    "synonyms": [
+      "contrite",
+      "regretful",
+      "remorseful"
+    ],
+    "etymology": "From Greek apologetikos (speaking in defence of oneself), shifting later toward expressing regret.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A traveller offering a hand softly across a wooden fence to mend a minor scrape.",
+    "wordFamily": "apology (n), apologise (v, BrE), apologetic (adj), apologetically (adv), unapologetic (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "friendship",
+    "phoneticUk": "/ˈfrend.ʃɪp/",
+    "phoneticUs": "/ˈfrend.ʃɪp/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The close, supportive bond and mutual affection between people who care for and trust each other.",
+    "translationPl": "przyjaźń",
+    "nuanceNote": "More personal and warm than 'relationship', which can cover romantic partners, bosses, or trade links between countries.",
+    "collocations": [
+      "close friendship",
+      "lifelong friendship",
+      "strike up a friendship",
+      "value a friendship"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Personal",
+        "sentence": "Their friendship began during a soaking-wet camping trip in the Lake District ten years ago."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Maintaining a long-distance friendship takes honest voice notes more than constant texting."
+      },
+      {
+        "contextLabel": "Community",
+        "sentence": "She struck up a genuine friendship with the retired baker living upstairs."
+      }
+    ],
+    "synonyms": [
+      "companionship",
+      "camaraderie",
+      "bond"
+    ],
+    "etymology": "From Old English freondscipe, combining freond (friend, originally 'loving one') with -scipe (-ship).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two sunlit footpaths curving together until they run comfortably side by side across a meadow.",
+    "wordFamily": "friend (n), friendly (adj), friendship (n), befriend (v), unfriendly (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "acquaintance",
+    "phoneticUk": "/əˈkweɪn.təns/",
+    "phoneticUs": "/əˈkweɪn.təns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person you know slightly and chat to politely, but who is not a close friend.",
+    "translationPl": "znajomy, znajoma",
+    "nuanceNote": "More accurate than 'friend' when describing someone you met briefly at a conference or recognise from the dog park.",
+    "collocations": [
+      "casual acquaintance",
+      "mutual acquaintance",
+      "make someone's acquaintance",
+      "nodding acquaintance"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Networking",
+        "sentence": "We are casual acquaintances from a Bristol tech meetup rather than close mates."
+      },
+      {
+        "contextLabel": "Social Life",
+        "sentence": "A mutual acquaintance recommended a trustworthy plumber when our boiler broke on Sunday."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Living in a big city leaves you with dozens of nodding acquaintances on the morning bus."
+      }
+    ],
+    "synonyms": [
+      "associate",
+      "contact",
+      "peer"
+    ],
+    "etymology": "From Old French acointance, based on Latin accognitus (made known to).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two people waving politely from opposite sides of a broad, sunny square without stopping for tea.",
+    "wordFamily": "acquaint (v), acquainted (adj), acquaintance (n)",
+    "polishTrap": "Classic Polish learner trap: Polish 'znajomy' is normally translated as acquaintance, NOT friend. Calling someone your friend in English signals real closeness and loyalty."
+  },
+  {
+    "term": "flatmate",
+    "phoneticUk": "/ˈflæt.meɪt/",
+    "phoneticUs": "/ˈruːm.meɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person who shares a rented flat with you, each usually having a separate bedroom.",
+    "translationPl": "współlokator (w mieszkaniu)",
+    "nuanceNote": "More accurate in British English than 'roommate', which traditionally suggests two people sleeping in the exact same bedroom.",
+    "collocations": [
+      "former flatmate",
+      "noisy flatmate",
+      "look for a flatmate",
+      "get on with your flatmate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Renting UK",
+        "sentence": "My flatmate works night shifts at the hospital, so I always tip-toe past the kitchen before noon."
+      },
+      {
+        "contextLabel": "Social Life",
+        "sentence": "We started as strangers answering a spare-room advert and ended up lifelong flatmates and friends."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Sharing a tiny fridge calmly is the true test of finding a decent flatmate in London."
+      }
+    ],
+    "synonyms": [
+      "housemate",
+      "sharer",
+      "roommate"
+    ],
+    "etymology": "British compound of flat (Scottish/English for a level floor of living space) plus mate (companion).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Two brass front-door keys resting side by side in a painted hallway bowl.",
+    "wordFamily": "flat (n), flatmate (n), flatshare (n)",
+    "polishTrap": "Use British flatmate (or housemate for a shared house) when everyone has their own bedroom. Reserve roommate for people sharing the same bedroom (e.g. student dorms), or note that roommate is standard AmE."
+  },
+  {
+    "term": "relative",
+    "phoneticUk": "/ˈrel.ə.tɪv/",
+    "phoneticUs": "/ˈrel.ə.t̬ɪv/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A member of your extended family by blood or marriage, such as an aunt, uncle, or cousin.",
+    "translationPl": "krewny, krewna",
+    "nuanceNote": "More everyday than 'relation' when talking about visiting cousins or inviting aunts to a wedding.",
+    "collocations": [
+      "close relative",
+      "distant relative",
+      "elderly relative",
+      "visiting relatives"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "Every August we drive north to visit relatives scattered across Newcastle and Durham."
+      },
+      {
+        "contextLabel": "Celebrations",
+        "sentence": "Around sixty close relatives squeezed into the village hall for Grandma's eightieth birthday."
+      },
+      {
+        "contextLabel": "Genealogy",
+        "sentence": "Tracing old shipping records led her to a distant relative living in Melbourne."
+      }
+    ],
+    "synonyms": [
+      "relation",
+      "family member",
+      "kin"
+    ],
+    "etymology": "From Latin relativus (having reference or connection to), used for family members from the 17th century.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Branches spreading outward from a sturdy old oak trunk, linking every leaf back to the same roots.",
+    "wordFamily": "relate (v), relation (n), relationship (n), relative (n, adj), relatively (adv)",
+    "polishTrap": "Do not forget the everyday noun meaning! Learners often remember relative only as 'względny' (adjective), forgetting it is the standard word for krewny (family member)."
+  },
+  {
+    "term": "sibling",
+    "phoneticUk": "/ˈsɪb.lɪŋ/",
+    "phoneticUs": "/ˈsɪb.lɪŋ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "A brother or sister, regardless of gender.",
+    "translationPl": "rodzeństwo (brat lub siostra)",
+    "nuanceNote": "More concise and neutral than saying 'brother or sister' on forms, medical histories, or discussions of family dynamics.",
+    "collocations": [
+      "older sibling",
+      "younger sibling",
+      "sibling rivalry",
+      "only sibling"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Forms",
+        "sentence": "The university application simply asked how many siblings live in the household."
+      },
+      {
+        "contextLabel": "Psychology",
+        "sentence": "Harmless sibling rivalry often fades into warm friendship once everyone reaches adulthood."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Growing up as the youngest sibling meant wearing handed-down jumpers and learning quick jokes."
+      }
+    ],
+    "synonyms": [
+      "brother or sister",
+      "kin"
+    ],
+    "etymology": "Revived in 20th-century anthropology from Old English sibb (kin, blood relation) plus -ling.",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Two acorns sprouted side by side from the exact same branch, growing slightly differently in the same light.",
+    "wordFamily": "sibling (n)",
+    "polishTrap": "Polish 'rodzeństwo' is uncountable/collective, whereas English sibling is countable! Ask 'Do you have any siblings?' (plural), never '*a siblings'."
+  },
+  {
+    "term": "twin",
+    "phoneticUk": "/twɪn/",
+    "phoneticUs": "/twɪn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "One of two children or animals born at the same birth; also describes two matched rooms, beds, or cities.",
+    "translationPl": "bliźniak, bliźniaczka",
+    "nuanceNote": "More natural than 'double' when talking about siblings born together or booking a hotel room with two single beds.",
+    "collocations": [
+      "identical twin",
+      "twin brother",
+      "twin room",
+      "twin town"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "Even their own teacher struggles to tell which twin wrote the tidier essay."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Could we swap the double bed for a twin room overlooking the courtyard, please?"
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "Oxford maintains a lively twin-town partnership with Leiden and several other European cities."
+      }
+    ],
+    "synonyms": [
+      "lookalike",
+      "counterpart",
+      "double"
+    ],
+    "etymology": "From Old English getwinn (twofold, double), linked to the Indo-European root for two.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Two matched brass chimes hung side by side, ringing in slightly different pitches when the breeze passes.",
+    "wordFamily": "twin (n, adj, v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "generation",
+    "phoneticUk": "/ˌdʒen.əˈreɪ.ʃən/",
+    "phoneticUs": "/ˌdʒen.əˈreɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "All the people born and living at about the same time, roughly spanning twenty-five to thirty years.",
+    "translationPl": "pokolenie, generacja",
+    "nuanceNote": "More exact than 'age group' when comparing how grandparents, parents, and teenagers use technology or view careers.",
+    "collocations": [
+      "younger generation",
+      "generation gap",
+      "future generations",
+      "passed down a generation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Society",
+        "sentence": "Housing affordability looks dramatically harder for this generation than it did thirty years ago."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "That wooden soup ladle has survived three generations of Sunday dinners in Poznań."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Cooking together every weekend helps bridge the generation gap between teens and grandparents."
+      }
+    ],
+    "synonyms": [
+      "cohort",
+      "age group",
+      "era"
+    ],
+    "etymology": "From Latin generatio (bringing forth, lineage), from generare (to produce or beget).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Stepping-stone rings inside a freshly cut tree trunk, each recording a distinct era of growth.",
+    "wordFamily": "generate (v), generation (n), generational (adj), generator (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "wedding",
+    "phoneticUk": "/ˈwed.ɪŋ/",
+    "phoneticUs": "/ˈwed.ɪŋ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The ceremony and celebration where two people officially marry each other.",
+    "translationPl": "ślub, wesele",
+    "nuanceNote": "More specific than 'marriage': the wedding lasts a day or weekend, whereas marriage is the lasting relationship afterwards.",
+    "collocations": [
+      "wedding reception",
+      "wedding guest",
+      "wedding ring",
+      "summer wedding"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Celebrations",
+        "sentence": "We drove down to Kent for a relaxed barn wedding filled with wildflowers and acoustic music."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "Polish guests always tease British friends about how short a one-day UK wedding feels."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Do not forget to RSVP to Clara's wedding before the caterers lock the menu."
+      }
+    ],
+    "synonyms": [
+      "ceremony",
+      "nuptials",
+      "celebration"
+    ],
+    "etymology": "From Old English weddung (pledging, betrothal), from wedd (a pledge or promise).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Two gold rings catching evening fairy lights above a long wooden table lined with linen.",
+    "wordFamily": "wed (v), wedding (n), newlywed (n)",
+    "polishTrap": "Do not mix up wedding (ślub / wesele — the event) with marriage (małżeństwo — the state of being married). You invite friends to your wedding, not your marriage."
+  },
+  {
+    "term": "divorce",
+    "phoneticUk": "/dɪˈvɔːs/",
+    "phoneticUs": "/dɪˈvɔːrs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The legal and official ending of a marriage.",
+    "translationPl": "rozwód",
+    "nuanceNote": "More formal and definitive than 'break-up' or 'separation', which may happen without ending a legal marriage.",
+    "collocations": [
+      "file for divorce",
+      "messy divorce",
+      "go through a divorce",
+      "divorce rate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "Even an amicable divorce leaves children juggling two bedrooms and two calendars."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Sociologists point out that the falling divorce rate partly reflects couples marrying later."
+      },
+      {
+        "contextLabel": "Support",
+        "sentence": "Good friends helped her through a bruising divorce by turning up every week without judgement."
+      }
+    ],
+    "synonyms": [
+      "separation",
+      "dissolution",
+      "split"
+    ],
+    "etymology": "From Latin divortium (separation, parting of ways), from divertere (to turn apart).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A quiet fork in a gravel path where two travellers turn calmly down separate tree-lined lanes.",
+    "wordFamily": "divorce (n, v), divorced (adj), divorcée (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "custody",
+    "phoneticUk": "/ˈkʌs.tə.di/",
+    "phoneticUs": "/ˈkʌs.tə.di/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The legal right and duty to care for a child after separation; also, being held under police guard.",
+    "translationPl": "opieka prawna nad dzieckiem; areszt policyjny",
+    "nuanceNote": "More precise than 'looking after' in legal contexts — joint custody formally divides schooling, housing, and major decisions.",
+    "collocations": [
+      "joint custody",
+      "sole custody",
+      "custody battle",
+      "taken into custody"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family Law",
+        "sentence": "Both parents agreed to joint custody so the boys could keep attending the same primary school."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Police confirmed that a suspect was taken into custody near Brighton station early Tuesday."
+      },
+      {
+        "contextLabel": "Mediation",
+        "sentence": "Family mediators try hard to settle custody arrangements without dragging children through court."
+      }
+    ],
+    "synonyms": [
+      "guardianship",
+      "care",
+      "detention"
+    ],
+    "etymology": "From Latin custodia (guarding, safekeeping), from custos (guardian, keeper).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "Two cupped palms resting protectively over a small paper house framed beneath a courthouse arch.",
+    "wordFamily": "custody (n), custodian (n), custodial (adj)",
+    "polishTrap": "Custody has two sharp legal meanings: opieka nad dzieckiem (family court) or areszt policyjny (criminal law). Do not confuse it with bail (kaucja) or probation officer (kurator)."
+  },
+  {
+    "term": "apology",
+    "phoneticUk": "/əˈpɒl.ə.dʒi/",
+    "phoneticUs": "/əˈpɑː.lə.dʒi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Words spoken or written to say you are genuinely sorry for a mistake, failure, or offence.",
+    "translationPl": "przeprosiny",
+    "nuanceNote": "More natural than 'excuse' when admitting fault cleanly — an apology takes responsibility, whereas an excuse tries to dodge it.",
+    "collocations": [
+      "sincere apology",
+      "owe someone an apology",
+      "formal apology",
+      "accept an apology"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "After snapping unfairly during a tiring drive, I definitely owed him a sincere apology."
+      },
+      {
+        "contextLabel": "Service",
+        "sentence": "The rail operator issued a formal apology for leaving passengers stranded without announcements."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "A brief, honest apology usually repairs trust faster than a long list of defensive reasons."
+      }
+    ],
+    "synonyms": [
+      "regret",
+      "amends",
+      "mea culpa"
+    ],
+    "etymology": "From Greek apologia (a speech in defence), which evolved in modern English into admitting error and asking pardon.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A carefully folded cream envelope slid across a wooden table between two quiet cups of tea.",
+    "wordFamily": "apology (n), apologise (v, BrE), apologetic (adj)",
+    "polishTrap": "Watch singular vs plural: Polish 'przeprosiny' is always plural, whereas English apology is singular countable (an apology, NOT *apologies are needed when you owe an apology — though 'my apologies' works as a polite phrase)."
+  },
+  {
+    "term": "forgiveness",
+    "phoneticUk": "/fəˈɡɪv.nəs/",
+    "phoneticUs": "/fɚˈɡɪv.nəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The willingness to stop feeling angry or bitter towards someone who has hurt or wronged you.",
+    "translationPl": "przebaczenie, wybaczenie",
+    "nuanceNote": "More profound than 'forgetting'; forgiveness lets go of resentment even when you still remember what happened.",
+    "collocations": [
+      "ask for forgiveness",
+      "show forgiveness",
+      "mutual forgiveness",
+      "beyond forgiveness"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Relationships",
+        "sentence": "True forgiveness takes quiet time and cannot be forced on the afternoon after an argument."
+      },
+      {
+        "contextLabel": "Literature",
+        "sentence": "The novel explores how stubborn pride makes asking for forgiveness harder than bearing a grudge."
+      },
+      {
+        "contextLabel": "Self-Care",
+        "sentence": "Sometimes self-forgiveness is the trickiest step when you look back on youthful mistakes."
+      }
+    ],
+    "synonyms": [
+      "pardon",
+      "mercy",
+      "clemency"
+    ],
+    "etymology": "From Old English forgiefness, combining for- (completely) and giefan (to give) — literally 'to give away' resentment.",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "Tight fingers slowly uncurling to release a crumpled note into a calm breeze.",
+    "wordFamily": "forgive (v), forgiving (adj), forgiveness (n), unforgiving (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "compliment",
+    "phoneticUk": "/ˈkɒm.plɪ.mənt/",
+    "phoneticUs": "/ˈkɑːm.plə.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A polite, genuine remark praising someone's appearance, skill, work, or character.",
+    "translationPl": "komplement, pochwała",
+    "nuanceNote": "More personal and social than 'praise', which fits teachers, managers, or critics evaluating performance.",
+    "collocations": [
+      "pay a compliment",
+      "backhanded compliment",
+      "take a compliment",
+      "huge compliment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Many British people still blush and dodge the subject when they try to take a compliment."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Hearing our toughest client praise the clear layout felt like a huge compliment."
+      },
+      {
+        "contextLabel": "Social Nuance",
+        "sentence": "Saying 'that looks surprisingly good on you' is really a backhanded compliment."
+      }
+    ],
+    "synonyms": [
+      "praise",
+      "tribute",
+      "flattery"
+    ],
+    "etymology": "From Italian complimento (fulfilment of politeness), via Latin complere (to fill up, complete).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A small warm compliment dropped casually in conversation, brightening someone's face like sunlight.",
+    "wordFamily": "compliment (n, v), complimentary (adj)",
+    "polishTrap": "Classic spelling trap: compliment (komplement / praise) uses an **i**; complement (uzupełnienie, as in 'cheese complements wine') uses an **e**. Note the verb collocates with pay: 'pay someone a compliment'."
+  },
+  {
+    "term": "quarrel",
+    "phoneticUk": "/ˈkwɒr.əl/",
+    "phoneticUs": "/ˈkwɔːr.əl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An angry, heated disagreement or argument, often between friends, partners, or family members.",
+    "translationPl": "kłótnia, sprzeczka, spór",
+    "nuanceNote": "More expressive and literary than 'argument' when referring to personal rows rather than logical points in a debate.",
+    "collocations": [
+      "bitter quarrel",
+      "petty quarrel",
+      "pick a quarrel",
+      "patch up a quarrel"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "A petty quarrel over who should drive ended happily once they stopped for chips by the pier."
+      },
+      {
+        "contextLabel": "History",
+        "sentence": "The two village bakers patched up a decade-long quarrel after sharing flour during a shortage."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He looks tired tonight, so please do not pick a quarrel over the unwashed saucepan."
+      }
+    ],
+    "synonyms": [
+      "row",
+      "argument",
+      "dispute"
+    ],
+    "etymology": "From Latin querela (complaint, lament), from queri (to complain).",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "Sharp porcelain cups clinking crossly beside raised voices across a narrow kitchen counter.",
+    "wordFamily": "quarrel (n, v), quarrelsome (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "loyalty",
+    "phoneticUk": "/ˈlɔɪ.əl.ti/",
+    "phoneticUs": "/ˈlɔɪ.əl.ti/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Steady, unwavering support and faithfulness towards a person, team, belief, or brand.",
+    "translationPl": "lojalność, wierność",
+    "nuanceNote": "More durable than 'friendship' because loyalty shows itself clearly during setbacks, rumours, or hard seasons.",
+    "collocations": [
+      "fierce loyalty",
+      "customer loyalty",
+      "divided loyalties",
+      "loyalty card"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Friendship",
+        "sentence": "You discover who values genuine loyalty when things turn messy rather than when everything glows."
+      },
+      {
+        "contextLabel": "Shopping UK",
+        "sentence": "Half the queue searched their wallets for a supermarket loyalty card at the self-checkout."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Staff loyalty plummeted after management cut flexible hours without consulting a single team."
+      }
+    ],
+    "synonyms": [
+      "faithfulness",
+      "devotion",
+      "allegiance"
+    ],
+    "etymology": "From Old French loialte, from Latin legalis (lawful, bound by law and honour).",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A dog sitting steadfastly beside a weathered gatepost waiting in the rain until its owner returns.",
+    "wordFamily": "loyal (adj), loyally (adv), loyalty (n), disloyal (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "kindness",
+    "phoneticUk": "/ˈkaɪnd.nəs/",
+    "phoneticUs": "/ˈkaɪnd.nəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The warm quality of being generous, gentle, and genuinely helpful to others without expecting reward.",
+    "translationPl": "życzliwość, dobroć, uprzejmość",
+    "nuanceNote": "More human and emotional than 'politeness'; politeness follows rules, while kindness comes from genuine care.",
+    "collocations": [
+      "act of kindness",
+      "unexpected kindness",
+      "treat with kindness",
+      "simple kindness"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "A stranger's simple kindness in lending us an umbrella saved our drenched walk back to the station."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Small acts of kindness, like letting a hurried parent ahead in the queue, soften city life."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Being shown real kindness during a scary hospital stay matters almost as much as medicine."
+      }
+    ],
+    "synonyms": [
+      "compassion",
+      "generosity",
+      "warmth"
+    ],
+    "etymology": "From Old English cynd (nature, kin), reflecting the idea of treating others as warmly as your own family.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A steaming thermos quietly offered to someone shivering at an early-morning rural bus stop.",
+    "wordFamily": "kind (adj, n), kindly (adv, adj), kindness (n), unkind (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "symptom",
+    "phoneticUk": "/ˈsɪmp.təm/",
+    "phoneticUs": "/ˈsɪmp.təm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A physical or mental sign that someone has an illness; also a sign of a wider social or organisational problem.",
+    "translationPl": "objaw, symptom",
+    "nuanceNote": "More precise than 'problem' in health conversations — a headache is a symptom, whereas dehydration or flu is the cause.",
+    "collocations": [
+      "mild symptom",
+      "common symptom",
+      "relieve symptoms",
+      "early symptoms"
+    ],
+    "examples": [
+      {
+        "contextLabel": "GP Visit",
+        "sentence": "Jot down when each symptom started so the GP can piece together an accurate timeline."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Persistent insomnia and irritability are often overlooked symptoms of chronic work stress."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "High staff turnover is rarely the root issue; it is usually a symptom of poor management."
+      }
+    ],
+    "synonyms": [
+      "sign",
+      "indication",
+      "manifestation"
+    ],
+    "etymology": "From Greek symptoma (a happening, misfortune, falling together), from syn- (together) plus piptein (to fall).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "Early warning pips flickering softly across a calm green diagnostic radar screen.",
+    "wordFamily": "symptom (n), symptomatic (adj), asymptomatic (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "fever",
+    "phoneticUk": "/ˈfiː.vər/",
+    "phoneticUs": "/ˈfiː.vɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An illness state where your body temperature rises well above normal; figuratively, intense excitement.",
+    "translationPl": "gorączka",
+    "nuanceNote": "In everyday British English, people also frequently say 'have a high temperature' — 'fever' sounds slightly sharper or more clinical.",
+    "collocations": [
+      "high fever",
+      "develop a fever",
+      "break a fever",
+      "hay fever"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Keep drinking cool water and rest until the fever breaks before returning to the office."
+      },
+      {
+        "contextLabel": "Spring UK",
+        "sentence": "High pollen across southern England always triggers awful hay fever every May."
+      },
+      {
+        "contextLabel": "Figurative",
+        "sentence": "Tournament fever swept the entire town once the local under-21s reached the semi-final."
+      }
+    ],
+    "synonyms": [
+      "high temperature",
+      "pyrexia",
+      "frenzy"
+    ],
+    "etymology": "From Latin febris (heat, fever), borrowed into Old English as fefor.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A glass thermometer column climbing brightly past the safe line in warm amber light.",
+    "wordFamily": "fever (n), feverish (adj), feverishly (adv)",
+    "polishTrap": "Article trap: fever is countable when referring to an episode — say 'I have a fever' or 'a high fever' (never *I have fever). Remember hay fever means katar sienny (pollen allergy)."
+  },
+  {
+    "term": "cough",
+    "phoneticUk": "/kɒf/",
+    "phoneticUs": "/kɔːf/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A sudden, forceful push of air out of the throat and lungs, or an illness marked by coughing.",
+    "translationPl": "kaszel",
+    "nuanceNote": "More natural in collocations like 'tickly cough', 'dry cough', or 'hacking cough' than saying 'bad cough' every time.",
+    "collocations": [
+      "dry cough",
+      "tickly cough",
+      "chesty cough",
+      "cough syrup"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Pharmacy",
+        "sentence": "The pharmacist recommended warm honey and lemon alongside lozenges for my tickly cough."
+      },
+      {
+        "contextLabel": "Theatre",
+        "sentence": "She tried to stifle a quiet cough during the silent piano solo at Wigmore Hall."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Any persistent cough lasting longer than three weeks deserves a quick check at your GP surgery."
+      }
+    ],
+    "synonyms": [
+      "hack",
+      "wheeze"
+    ],
+    "etymology": "Imitative Middle English verb coghen, mimicking the sharp sound of clearing the throat.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Sharp concentric ripples radiating suddenly from a frosted breath in crisp winter air.",
+    "wordFamily": "cough (n, v), coughing (n)",
+    "polishTrap": "Pronunciation trap: despite the -ough spelling (compare through, tough, dough), cough rhymes with off: UK /kɒf/."
+  },
+  {
+    "term": "headache",
+    "phoneticUk": "/ˈhed.eɪk/",
+    "phoneticUs": "/ˈhed.eɪk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A continuous pain inside your head; figuratively, an annoying, troublesome problem.",
+    "translationPl": "ból głowy; kłopot, problem",
+    "nuanceNote": "More idiomatic than 'head pain' — English builds everyday aches with '-ache' (headache, toothache, stomachache) plus 'a' for headache.",
+    "collocations": [
+      "splitting headache",
+      "mild headache",
+      "ease a headache",
+      "major headache"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Staring at bright spreadsheets without lunch nearly always gives me a splitting headache."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "A pint of water and twenty minutes away from the laptop usually clears a mild headache."
+      },
+      {
+        "contextLabel": "Logistics",
+        "sentence": "Finding affordable overnight parking near the ferry terminal turned into a real headache."
+      }
+    ],
+    "synonyms": [
+      "migraine",
+      "throb",
+      "nuisance"
+    ],
+    "etymology": "Compound of head plus ache (Old English ece, pain), used figuratively for trouble since the 1930s.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "A tight iron band gently squeezing around the temples under harsh fluorescent light.",
+    "wordFamily": "headache (n), ache (n, v)",
+    "polishTrap": "Countability trap: always say 'I have a headache' (with a), never *I have headache."
+  },
+  {
+    "term": "migraine",
+    "phoneticUk": "/ˈmiː.ɡreɪn/",
+    "phoneticUs": "/ˈmaɪ.ɡreɪn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A severe, recurring headache often felt on one side of the head, accompanied by nausea or sensitivity to light and sound.",
+    "translationPl": "migrena",
+    "nuanceNote": "More precise than 'bad headache' — a genuine migraine often forces someone to lie quietly in a darkened room for hours.",
+    "collocations": [
+      "severe migraine",
+      "migraine trigger",
+      "suffer from migraines",
+      "migraine attack"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Flickering tube lights and skipped meals are classic migraine triggers for Zofia."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "She shut the blinds, silenced her phone, and rested until the migraine eased after tea."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Keeping a brief sleep and caffeine diary helped him spot what sparked each migraine."
+      }
+    ],
+    "synonyms": [
+      "severe headache",
+      "attack"
+    ],
+    "etymology": "Via French from Greek hemikrania (pain on one side of the skull), from hemi- (half) plus kranion (skull).",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A harsh bright camera flash pulsing behind one darkened pane of frosted glass.",
+    "wordFamily": "migraine (n)",
+    "polishTrap": "Pronunciation note: British English prefers /ˈmiː.ɡreɪn/ (MEE-grayn), whereas American English uses /ˈmaɪ.ɡreɪn/ (MY-grayn)."
+  },
+  {
+    "term": "infection",
+    "phoneticUk": "/ɪnˈfek.ʃən/",
+    "phoneticUs": "/ɪnˈfek.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An illness or localised inflammation caused by harmful bacteria, viruses, or fungi entering the body.",
+    "translationPl": "infekcja, zakażenie",
+    "nuanceNote": "More exact than 'illness' when specifying that antibiotics or antiseptic cream are needed to clear germs.",
+    "collocations": [
+      "ear infection",
+      "chest infection",
+      "clear an infection",
+      "risk of infection"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Clean even a tiny kitchen cut straight away with warm water to lower the risk of infection."
+      },
+      {
+        "contextLabel": "GP Visit",
+        "sentence": "The GP prescribed a short course of antibiotics after confirming it was a chest infection."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Swimming with scratched skin can occasionally invite a stubborn ear infection."
+      }
+    ],
+    "synonyms": [
+      "bug",
+      "virus",
+      "inflammation"
+    ],
+    "etymology": "From Latin inficere (to dye, stain, taint, or contaminate), from in- plus facere (to do, put).",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "Tiny red sparks testing a microscopic protective barrier guarding healthy cells.",
+    "wordFamily": "infect (v), infection (n), infectious (adj), disinfectant (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "injury",
+    "phoneticUk": "/ˈɪn.dʒər.i/",
+    "phoneticUs": "/ˈɪn.dʒɚ.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Physical harm or damage to a person's body, especially from an accident, fall, or sport.",
+    "translationPl": "uraz, kontuzja, obrażenie",
+    "nuanceNote": "More precise than 'illness' or 'pain': use injury for damage caused by an event (a sprained ankle, concussion), not a cold or infection.",
+    "collocations": [
+      "sports injury",
+      "minor injury",
+      "serious injury",
+      "injury time"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sport",
+        "sentence": "A recurring hamstring injury kept the winger out of every autumn fixture."
+      },
+      {
+        "contextLabel": "Safety",
+        "sentence": "Thankfully nobody suffered a serious injury when the van skidded onto the grass verge."
+      },
+      {
+        "contextLabel": "Hospital UK",
+        "sentence": "For a cut finger or twisted wrist, the local minor injuries unit is far quicker than A&E."
+      }
+    ],
+    "synonyms": [
+      "wound",
+      "trauma",
+      "harm"
+    ],
+    "etymology": "From Latin injuria (wrongful act, injustice), from in- (not) plus jus (law, right).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A protective wrap resting snugly across a footballer's strained knee beside the touchline.",
+    "wordFamily": "injure (v), injured (adj), injury (n), uninjured (adj)",
+    "polishTrap": "People suffer an injury (kontuzja), NOT *an illness, when hurt playing football; note the verb pair: 'people are injured', whereas 'cars or roofs are damaged'."
+  },
+  {
+    "term": "bruise",
+    "phoneticUk": "/bruːz/",
+    "phoneticUs": "/bruːz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A dark blue, purple, or yellowish mark on the skin where blood vessels under the surface were knocked and broken.",
+    "translationPl": "siniak, stłuczenie",
+    "nuanceNote": "More specific than 'mark' or 'injury' for closed skin discolouration after bumping a table corner or taking a rugby tackle.",
+    "collocations": [
+      "nasty bruise",
+      "fading bruise",
+      "bruise easily",
+      "covered in bruises"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I walked straight into the open dishwasher door and earned an impressive bruise on my shin."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "The boxer wore a fading purple bruise beneath his eye during the post-match interview."
+      },
+      {
+        "contextLabel": "Fruit",
+        "sentence": "Avoid dropping pears into the bottom of the tote bag or they will bruise before you get home."
+      }
+    ],
+    "synonyms": [
+      "contusion",
+      "mark",
+      "discolouration"
+    ],
+    "etymology": "From Old English brysan (to crush or batter), mixed with Old French bruisier (to break).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A swirling violet-and-amber watercolour stain slowly fading across pale paper over a week.",
+    "wordFamily": "bruise (n, v), bruised (adj), bruising (n)",
+    "polishTrap": "Do not confuse bruise (siniak — unbroken skin) with wound (rana — open cut). Watch pronunciation too: bruise sounds like /bruːz/ (like 'cruise'), never /brujs/."
+  },
+  {
+    "term": "sprain",
+    "phoneticUk": "/spreɪn/",
+    "phoneticUs": "/spreɪn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An injury caused by twisting or overstretching a ligament around a joint such as an ankle or wrist.",
+    "translationPl": "skręcenie (stawu)",
+    "nuanceNote": "More accurate than 'broken' or 'pulled muscle' when swelling sits around a twisted joint like an ankle rolled on wet pavement.",
+    "collocations": [
+      "ankle sprain",
+      "mild sprain",
+      "badly sprain",
+      "wrist sprain"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Walking",
+        "sentence": "Stepping awkwardly off a cobbled kerb in York left him with a swollen ankle sprain."
+      },
+      {
+        "contextLabel": "First Aid",
+        "sentence": "Rest, an ice pack wrapped in a tea towel, and elevation helped the sprain settle overnight."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "The physio confirmed it was only a mild sprain, so she should jog again within a fortnight."
+      }
+    ],
+    "synonyms": [
+      "twist",
+      "strain",
+      "wrench"
+    ],
+    "etymology": "From Old French espreindre (to press or squeeze out), linked to Latin exprimere.",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "An elastic band pulled just slightly past its natural curl around a wooden hinge.",
+    "wordFamily": "sprain (n, v), sprained (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "bandage",
+    "phoneticUk": "/ˈbæn.dɪdʒ/",
+    "phoneticUs": "/ˈbæn.dɪdʒ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A long strip of soft cloth or elastic material wrapped around an injured body part to protect or support it.",
+    "translationPl": "bandaż, opatrunek",
+    "nuanceNote": "More specific than 'plaster': in British English a plaster is a tiny sticky strip for paper cuts, whereas a bandage wraps around a wrist, knee, or wound.",
+    "collocations": [
+      "elastic bandage",
+      "tight bandage",
+      "change a bandage",
+      "wrap a bandage"
+    ],
+    "examples": [
+      {
+        "contextLabel": "First Aid",
+        "sentence": "The nurse wound a fresh elastic bandage around his sprained wrist and checked his fingers moved freely."
+      },
+      {
+        "contextLabel": "Outdoor",
+        "sentence": "Every group walking in the Pennines should carry at least one clean bandage in their kit."
+      },
+      {
+        "contextLabel": "Recovery",
+        "sentence": "Make sure you change the bandage daily to keep the healing skin clean and dry."
+      }
+    ],
+    "synonyms": [
+      "dressing",
+      "wrap",
+      "compress"
+    ],
+    "etymology": "From French bandage, from bande (strip, ribbon), related to the English word band.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "Crisp white woven linen neatly spiralling around a resting forearm to keep it safe.",
+    "wordFamily": "bandage (n, v), bandaged (adj)",
+    "polishTrap": "In British English, remember plaster (plaster z opatrunkiem, NOT *bandage) for tiny cuts on fingers; reserve bandage for wrapped cloth strips."
+  },
+  {
+    "term": "recovery",
+    "phoneticUk": "/rɪˈkʌv.ər.i/",
+    "phoneticUs": "/rɪˈkʌv.ɚ.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The process of returning to normal health, strength, or balance after an illness, injury, or setback.",
+    "translationPl": "powrót do zdrowia, rekonwalescencja, ożywienie",
+    "nuanceNote": "More natural than 'getting better' in formal health advice, sports journalism, and economic summaries.",
+    "collocations": [
+      "speedy recovery",
+      "full recovery",
+      "slow recovery",
+      "recovery time"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Cards & Emails",
+        "sentence": "Everyone in the Sheffield office wishes you a speedy recovery and a restful week at home."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "Proper sleep and gentle walking matter just as much as hard sessions for athletic recovery."
+      },
+      {
+        "contextLabel": "Economy",
+        "sentence": "Local high-street cafés enjoyed a steady recovery once summer footfall returned."
+      }
+    ],
+    "synonyms": [
+      "recuperation",
+      "rehabilitation",
+      "convalescence"
+    ],
+    "etymology": "From Latin recuperare (to regain, get back), related to modern English 'recuperate'.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A bent sapling steadily straightening its trunk toward bright spring light after a heavy storm.",
+    "wordFamily": "recover (v), recovery (n), recoverable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "treatment",
+    "phoneticUk": "/ˈtriːt.mənt/",
+    "phoneticUs": "/ˈtriːt.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Medical care, medicine, or therapy given to help someone heal; also, the way someone behaves towards a person or thing.",
+    "translationPl": "leczenie, terapia; traktowanie",
+    "nuanceNote": "More comprehensive than 'medicine' because treatment covers physiotherapy, rest, surgery, and talking therapies alongside pills.",
+    "collocations": [
+      "medical treatment",
+      "effective treatment",
+      "undergo treatment",
+      "fair treatment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Healthcare",
+        "sentence": "Early diagnosis means patients can begin gentle treatment weeks before symptoms worsen."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Every temporary worker deserves the same fair treatment and clear safety briefing as permanent staff."
+      },
+      {
+        "contextLabel": "Dentistry",
+        "sentence": "The hygienist explained each step of the treatment clearly before touching a single instrument."
+      }
+    ],
+    "synonyms": [
+      "therapy",
+      "care",
+      "handling"
+    ],
+    "etymology": "From treat (Latin tractare, to handle, manage, or discuss) plus -ment.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Neat apothecary bottles and linen wraps arranged calmly beside a brass dish on a sunlit shelf.",
+    "wordFamily": "treat (v, n), treatment (n), untreatable (adj), mistreat (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "surgery",
+    "phoneticUk": "/ˈsɜː.dʒər.i/",
+    "phoneticUs": "/ˈsɝː.dʒɚ.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Medical treatment involving cutting into the body to repair damage; in British English, also a GP's or dentist's local clinic.",
+    "translationPl": "operacja, chirurgia; (UK) gabinet lekarski / przychodnia",
+    "nuanceNote": "More formal than 'operation' when talking about medical care in general (e.g. 'heart surgery'), and uniquely British when naming your local GP's clinic.",
+    "collocations": [
+      "minor surgery",
+      "undergo surgery",
+      "doctor's surgery",
+      "plastic surgery"
+    ],
+    "examples": [
+      {
+        "contextLabel": "BrE Clinic",
+        "sentence": "Ring the doctor's surgery at eight sharp if you want a same-day telephone appointment."
+      },
+      {
+        "contextLabel": "Hospital",
+        "sentence": "She recovered smoothly at home after keyhole surgery on her left knee."
+      },
+      {
+        "contextLabel": "Politics UK",
+        "sentence": "Local MPs hold weekly constituency surgeries where residents can raise housing or transport concerns."
+      }
+    ],
+    "synonyms": [
+      "operation",
+      "procedure",
+      "clinic"
+    ],
+    "etymology": "Via Old French from Greek kheirourgia (working with the hands), from kheir (hand) plus ergon (work).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A neat brass plaque reading Surgery beside a calm frosted-glass doorway on a leafy British street.",
+    "wordFamily": "surgeon (n), surgery (n), surgical (adj), surgically (adv)",
+    "polishTrap": "Essential British English trap! Saying 'I went to the surgery this morning' usually means you visited your local GP's clinic (przychodnia / gabinet), NOT that you had an operation!"
+  },
+  {
+    "term": "vaccine",
+    "phoneticUk": "/ˈvæk.siːn/",
+    "phoneticUs": "/vækˈsiːn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A substance given to protect the body against a specific disease by training the immune system safely.",
+    "translationPl": "szczepionka",
+    "nuanceNote": "More accurate than 'injection' or 'jab', which describe the physical needle method rather than the immune-training substance inside.",
+    "collocations": [
+      "flu vaccine",
+      "develop a vaccine",
+      "annual vaccine",
+      "effective vaccine"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Healthcare",
+        "sentence": "Most high-street pharmacies offer the seasonal flu vaccine without needing a GP referral."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Check whether you need any extra travel vaccines at least six weeks before flying."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Clear public communication matters almost as much as creating an effective vaccine."
+      }
+    ],
+    "synonyms": [
+      "immunisation",
+      "jab",
+      "inoculation"
+    ],
+    "etymology": "From Latin vaccinus (of cows), after Edward Jenner's 1796 smallpox discovery using cowpox in Gloucestershire.",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A shimmering transparent shield gently teaching sentinel guards to recognise an unwelcome shape.",
+    "wordFamily": "vaccine (n), vaccinate (v), vaccination (n), unvaccinated (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "insomnia",
+    "phoneticUk": "/ɪnˈsɒm.ni.ə/",
+    "phoneticUs": "/ɪnˈsɑːm.ni.ə/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A sleep condition involving repeated difficulty falling asleep or staying asleep long enough to feel rested.",
+    "translationPl": "bezsenność",
+    "nuanceNote": "More precise than 'bad sleep' when restlessness drags on for weeks and begins draining focus during the day.",
+    "collocations": [
+      "suffer from insomnia",
+      "chronic insomnia",
+      "bouts of insomnia",
+      "trigger insomnia"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Scrolling news feeds right before turning out the lamp only deepened his insomnia."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "After three weeks of chronic insomnia, she spoke to a pharmacist and started a calming bedtime routine."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Late espresso meetings across time zones triggered unwelcome bouts of insomnia."
+      }
+    ],
+    "synonyms": [
+      "sleeplessness",
+      "wakefulness",
+      "restlessness"
+    ],
+    "etymology": "From Latin insomnia (sleeplessness), from in- (not) plus somnus (sleep).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A glowing bedside clock ticking past three a.m. while pale moonlight paints blinds across a wide-awake ceiling.",
+    "wordFamily": "insomnia (n), insomniac (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "yawn",
+    "phoneticUk": "/jɔːn/",
+    "phoneticUs": "/jɑːn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An involuntary wide opening of the mouth accompanied by a deep breath, usually from tiredness or boredom.",
+    "translationPl": "ziewnięcie",
+    "nuanceNote": "More vivid than 'looking tired' when setting a lively scene in a sleepy morning lecture or late train ride.",
+    "collocations": [
+      "big yawn",
+      "stifle a yawn",
+      "let out a yawn",
+      "contagious yawn"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Meetings",
+        "sentence": "He tried politely to stifle a yawn behind his notebook during the third spreadsheet slide."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "One huge yawn across the sofa immediately set the dog and both flatmates off too."
+      },
+      {
+        "contextLabel": "Mornings",
+        "sentence": "She greeted the kettle with a sleepy yawn before reaching for the tea caddy."
+      }
+    ],
+    "synonyms": [
+      "gape",
+      "sigh"
+    ],
+    "etymology": "From Old English ganian (to gape or open wide).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A sleepy ribbon of breath curling lazily beside a warm bedside mug at dawn.",
+    "wordFamily": "yawn (n, v), yawning (adj, n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "sneeze",
+    "phoneticUk": "/sniːz/",
+    "phoneticUs": "/sniːz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A sudden, forceful burst of air through the nose and mouth caused by dust, pollen, pepper, or a cold.",
+    "translationPl": "kichnięcie",
+    "nuanceNote": "More exact than 'cough' — remember the British response 'Bless you!' after someone lets out a sneeze.",
+    "collocations": [
+      "loud sneeze",
+      "suppress a sneeze",
+      "sneeze into a tissue",
+      "nothing to sneeze at"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday UK",
+        "sentence": "Three strangers politely called out 'bless you' after his enormous sneeze echoed down the carriage."
+      },
+      {
+        "contextLabel": "Spring",
+        "sentence": "Mowing the damp grass on Sunday sparked a sudden fit of sneezes from the flowerbed."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Always cover a sneeze with your elbow or a clean tissue to protect people sitting beside you."
+      }
+    ],
+    "synonyms": [
+      "snort",
+      "achoo"
+    ],
+    "etymology": "From Middle English fnese (to snort or sneeze), altered in spelling by early printers misreading fn- as sn-.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Golden pollen motes dancing away on a sudden breezy puff in morning sunlight.",
+    "wordFamily": "sneeze (n, v), sneezing (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "breath",
+    "phoneticUk": "/breθ/",
+    "phoneticUs": "/breθ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The air taken into or pushed out of the lungs as you inhale and exhale.",
+    "translationPl": "oddech, tchnienie",
+    "nuanceNote": "More idiomatic in strong collocations like 'catch your breath', 'out of breath', and 'a breath of fresh air' than 'breathing'.",
+    "collocations": [
+      "deep breath",
+      "out of breath",
+      "hold your breath",
+      "catch your breath"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Fitness",
+        "sentence": "Jogging up the steep hill in Greenwich Park left both of us pleasantly out of breath."
+      },
+      {
+        "contextLabel": "Calm",
+        "sentence": "Take one slow, deep breath before answering a tricky question in your speaking exam."
+      },
+      {
+        "contextLabel": "Idiom",
+        "sentence": "Our new manager is a breath of fresh air — direct, warm, and wonderfully practical."
+      }
+    ],
+    "synonyms": [
+      "respiration",
+      "gasp",
+      "puff"
+    ],
+    "etymology": "From Old English bræþ (odour, vapour, warm air), shifting later toward living air in the lungs.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A delicate silver plume rising gently from lips into crisp frosty park air.",
+    "wordFamily": "breath (n), breathe (v), breathing (n), breathless (adj), breathtaking (adj)",
+    "polishTrap": "Classic spelling & sound trap: noun breath (oddech) has no final -e and rhymes with death /breθ/. Verb breathe (oddychać) ends in -e and rhymes with seethe /briːð/."
+  },
+  {
+    "term": "pulse",
+    "phoneticUk": "/pʌls/",
+    "phoneticUs": "/pʌls/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The regular beat of blood felt through an artery in the wrist or neck as the heart pumps; figuratively, the lively rhythm of a city.",
+    "translationPl": "puls, tętno",
+    "nuanceNote": "More natural than 'heart sound' when measuring fitness effort at your wrist or describing the buzz of a city district.",
+    "collocations": [
+      "resting pulse",
+      "take someone's pulse",
+      "racing pulse",
+      "finger on the pulse"
+    ],
+    "examples": [
+      {
+        "contextLabel": "First Aid",
+        "sentence": "Press two gentle fingers against the inside of the wrist to take someone's pulse accurately."
+      },
+      {
+        "contextLabel": "Fitness",
+        "sentence": "After three months of steady cycling, her resting pulse dropped by nearly eight beats per minute."
+      },
+      {
+        "contextLabel": "Idiom",
+        "sentence": "Chatting with local shopkeepers keeps the journalist's finger on the pulse of the neighbourhood."
+      }
+    ],
+    "synonyms": [
+      "heartbeat",
+      "rhythm",
+      "beat"
+    ],
+    "etymology": "From Latin pulsus (a beating, striking, or push), from pellere (to strike or drive).",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A steady emerald line pulsing softly across a quiet dark watch dial.",
+    "wordFamily": "pulse (n, v), pulsate (v)",
+    "polishTrap": "Note that in plural, pulses also means edible legumes (rośliny strączkowe — lentils, chickpeas, beans) on British supermarket shelves!"
+  },
+  {
+    "term": "wheelchair",
+    "phoneticUk": "/ˈwiːl.tʃeər/",
+    "phoneticUs": "/ˈwiːl.tʃer/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A chair fitted with large wheels designed for someone who cannot walk easily or at all.",
+    "translationPl": "wózek inwalidzki",
+    "nuanceNote": "More respectful and natural to say 'wheelchair user' rather than outdated phrases like 'confined to a wheelchair'.",
+    "collocations": [
+      "wheelchair user",
+      "wheelchair accessible",
+      "wheelchair ramp",
+      "manual wheelchair"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Access",
+        "sentence": "Every newly refurbished theatre in Manchester must provide smooth wheelchair access to all tiers."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Please leave the wide ramp clear so any wheelchair user or parent with a pram can pass comfortably."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "Wheelchair tennis draws packed crowds each July because of its astonishing pace and precision."
+      }
+    ],
+    "synonyms": [
+      "mobility chair",
+      "transport chair"
+    ],
+    "etymology": "Compound of wheel and chair, replacing earlier 18th-century terms such as 'Bath chair' in Britain.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A gently sloped stone ramp opening effortlessly onto a sunlit museum terrace for everyone.",
+    "wordFamily": "wheelchair (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "posture",
+    "phoneticUk": "/ˈpɒs.tʃər/",
+    "phoneticUs": "/ˈpɑːs.tʃɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The position in which you hold your head, shoulders, and spine when sitting, standing, or walking.",
+    "translationPl": "postawa (ciała), sylwetka",
+    "nuanceNote": "More precise than 'position' when linking desk habits to neck tension, breathing, or confident body language.",
+    "collocations": [
+      "good posture",
+      "poor posture",
+      "improve your posture",
+      "upright posture"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home Office",
+        "sentence": "Raising my laptop onto two thick dictionaries dramatically improved my posture within days."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Poor posture during long commutes often shows up as tight shoulders before Friday arrives."
+      },
+      {
+        "contextLabel": "Presentation",
+        "sentence": "Relaxed breathing and an upright posture instantly project calm authority in a room."
+      }
+    ],
+    "synonyms": [
+      "stance",
+      "bearing",
+      "carriage"
+    ],
+    "etymology": "From Latin positura (position, arrangement), from ponere (to place or set).",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A plumb line hanging straight and light from the crown of a dancer's head to the floorboards.",
+    "wordFamily": "posture (n, v), postural (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "hydration",
+    "phoneticUk": "/haɪˈdreɪ.ʃən/",
+    "phoneticUs": "/haɪˈdreɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The process of supplying and maintaining enough water in the body or skin for healthy functioning.",
+    "translationPl": "nawodnienie",
+    "nuanceNote": "More modern and precise than 'drinking water' in fitness coaching, medical guidance, and skincare labels.",
+    "collocations": [
+      "proper hydration",
+      "maintain hydration",
+      "hydration level",
+      "daily hydration"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sport",
+        "sentence": "During warm July races, steady hydration prevents cramps far better than chugging litres at the end."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Herbal tea, broth, and watery fruit all count calmly toward your daily hydration."
+      },
+      {
+        "contextLabel": "Office",
+        "sentence": "Keeping a reusable bottle beside your mug makes maintaining hydration completely effortless."
+      }
+    ],
+    "synonyms": [
+      "fluid balance",
+      "moisture"
+    ],
+    "etymology": "From Greek hydor (water), shaped with scientific suffix -ation.",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Cool clear water rippling softly through a sunlit glass carafe beside fresh mint leaves.",
+    "wordFamily": "hydrate (v), hydrated (adj), hydration (n), dehydrated (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "lifestyle",
+    "phoneticUk": "/ˈlaɪf.staɪl/",
+    "phoneticUs": "/ˈlaɪf.staɪl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The typical way a person or group lives, including daily habits, work balance, diet, leisure, and spending.",
+    "translationPl": "styl życia",
+    "nuanceNote": "More natural than 'way of living' when discussing health changes, remote work, or moving to the countryside.",
+    "collocations": [
+      "healthy lifestyle",
+      "active lifestyle",
+      "sedentary lifestyle",
+      "lifestyle change"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Swapping two car journeys a week for cycling was the easiest lifestyle change he ever made."
+      },
+      {
+        "contextLabel": "Housing",
+        "sentence": "They traded London wages for a slower coastal lifestyle in Cornwall near the beach."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Desk jobs make a sedentary lifestyle surprisingly easy to drift into without noticing."
+      }
+    ],
+    "synonyms": [
+      "way of life",
+      "routine",
+      "habits"
+    ],
+    "etymology": "Compound of life and style, popularised in early 20th-century psychology by Alfred Adler.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A pocket compass resting beside walking boots, a tea mug, and a fresh linen notebook.",
+    "wordFamily": "lifestyle (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "routine",
+    "phoneticUk": "/ruːˈtiːn/",
+    "phoneticUs": "/ruːˈtiːn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The regular, repeated order in which you usually do things each day or week; also meaning ordinary and standard.",
+    "translationPl": "rutyna, stały rytm dnia, codzienny plan",
+    "nuanceNote": "Unlike Polish 'rutyna' (which often sounds dull), English routine is frequently positive — a calming morning or bedtime structure.",
+    "collocations": [
+      "daily routine",
+      "morning routine",
+      "stick to a routine",
+      "routine check-up"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "A quiet thirty-minute reading routine before bed completely changed how quickly she fell asleep."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Do not postpone your routine dental check-up just because nothing hurts at the moment."
+      },
+      {
+        "contextLabel": "Learning",
+        "sentence": "Reviewing ten vocabulary cards on the morning bus turned revision into an automatic routine."
+      }
+    ],
+    "synonyms": [
+      "schedule",
+      "pattern",
+      "habit"
+    ],
+    "etymology": "From French routine (beaten path, regular way), related to route (road).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Smooth brass clockwork wheels meshing quietly into an effortless morning rhythm.",
+    "wordFamily": "routine (n, adj), routinely (adv)",
+    "polishTrap": "Nuance trap: Polish 'rutyna' often carries a negative hint of boredom or mechanical habit; English routine is largely neutral or positive (e.g. a healthy bedtime routine)."
+  },
+  {
+    "term": "nutrition",
+    "phoneticUk": "/njuːˈtrɪʃ.ən/",
+    "phoneticUs": "/nuːˈtrɪʃ.ən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The science and process of getting the food and nutrients your body needs for energy, growth, and health.",
+    "translationPl": "żywienie, odżywianie, wartości odżywcze",
+    "nuanceNote": "More accurate than 'diet' — 'diet' often sounds like temporary restriction to lose weight, whereas nutrition covers overall nourishment.",
+    "collocations": [
+      "good nutrition",
+      "sports nutrition",
+      "poor nutrition",
+      "nutrition label"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sport",
+        "sentence": "Marathon training fails quickly when runners obsess over mileage and neglect basic nutrition."
+      },
+      {
+        "contextLabel": "Schools",
+        "sentence": "Better canteen nutrition keeps afternoon classrooms far calmer and sharper."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Checking the nutrition panel reveals how much sugar hides inside savoury bottled sauces."
+      }
+    ],
+    "synonyms": [
+      "nourishment",
+      "sustenance",
+      "diet"
+    ],
+    "etymology": "From Latin nutrire (to feed, suckle, or cherish).",
+    "trackIds": [
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Vibrant fresh herbs, oats, berries, and nuts laid harmoniously across a rustic wooden board.",
+    "wordFamily": "nutrition (n), nutritious (adj), nutrient (n), nutritionist (n), malnutrition (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "vitamin",
+    "phoneticUk": "/ˈvɪt.ə.mɪn/",
+    "phoneticUs": "/ˈvaɪ.t̬ə.mɪn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Any of a group of natural organic substances needed in tiny amounts to keep the body healthy.",
+    "translationPl": "witamina",
+    "nuanceNote": "Notice British pronunciation starts with a short /ɪ/ ('VIT-uh-min'), contrasting cleanly with American /aɪ/ ('VY-tuh-min').",
+    "collocations": [
+      "vitamin D",
+      "rich in vitamins",
+      "take a vitamin",
+      "vitamin deficiency"
+    ],
+    "examples": [
+      {
+        "contextLabel": "UK Winter",
+        "sentence": "NHS advisers suggest taking vitamin D between October and March when British daylight turns scarce."
+      },
+      {
+        "contextLabel": "Cooking",
+        "sentence": "Steaming broccoli lightly keeps far more vitamin C than boiling it until it turns mushy."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Most healthy adults get enough essential vitamins from colourful everyday meals."
+      }
+    ],
+    "synonyms": [
+      "micronutrient",
+      "supplement"
+    ],
+    "etymology": "Coined in 1912 by Polish biochemist Kazimierz Funk from Latin vita (life) plus amine.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Bright citrus slices glowing like stained glass beside a small ceramic jar of morning sunlight.",
+    "wordFamily": "vitamin (n), multivitamin (n)",
+    "polishTrap": "Pronunciation trap: in British English vitamin begins with short /ɪ/ (/ˈvɪt.ə.mɪn/), NOT /aɪ/ (which is American English)."
+  },
+  {
+    "term": "calorie",
+    "phoneticUk": "/ˈkæl.ər.i/",
+    "phoneticUs": "/ˈkæl.ɚ.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A unit measuring the amount of energy a food or drink provides to the body.",
+    "translationPl": "kaloria",
+    "nuanceNote": "More natural in practical collocations like 'burn calories' or 'empty calories' than awkwardly saying 'count energy units'.",
+    "collocations": [
+      "burn calories",
+      "count calories",
+      "empty calories",
+      "low-calorie"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Fitness",
+        "sentence": "A brisk coastal walk with the dog burns far more calories than most people guess."
+      },
+      {
+        "contextLabel": "Dining UK",
+        "sentence": "Larger British pub chains now print calorie figures softly beside every dish on the menu."
+      },
+      {
+        "contextLabel": "Nutrition",
+        "sentence": "Focus on filling meals rather than empty calories that leave you hungry an hour later."
+      }
+    ],
+    "synonyms": [
+      "energy unit",
+      "kilocalorie"
+    ],
+    "etymology": "From French calorie, derived from Latin calor (heat).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A delicate brass kitchen scale balancing glowing fuel embers on one side with running shoes on the other.",
+    "wordFamily": "calorie (n), caloric (adj), low-calorie (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "protein",
+    "phoneticUk": "/ˈprəʊ.tiːn/",
+    "phoneticUs": "/ˈproʊ.tiːn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A vital nutrient found in foods like beans, eggs, fish, lentils, and meat that builds and repairs body tissues.",
+    "translationPl": "białko, proteina",
+    "nuanceNote": "More natural in everyday UK nutrition talk as an uncountable noun ('rich in protein', not 'many proteins' unless discussing biochemistry).",
+    "collocations": [
+      "rich in protein",
+      "high-protein snack",
+      "plant protein",
+      "protein source"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Cooking",
+        "sentence": "Lentils, chickpeas, and thick Greek yoghurt make effortless everyday sources of protein."
+      },
+      {
+        "contextLabel": "Fitness",
+        "sentence": "Pairing wholegrain toast with poached eggs gave her enough protein to stay full until two."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Older adults need steady protein intake to protect muscle strength and balance."
+      }
+    ],
+    "synonyms": [
+      "nutrient",
+      "macronutrient"
+    ],
+    "etymology": "From Greek proteios (primary, holding first place), from protos (first).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Sturdy interlocking timber beams quietly reinforcing a living structure after every demanding day.",
+    "wordFamily": "protein (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "stamina",
+    "phoneticUk": "/ˈstæm.ɪ.nə/",
+    "phoneticUs": "/ˈstæm.ə.nə/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The physical or mental strength to keep doing something demanding for a long time without giving up.",
+    "translationPl": "wytrzymałość, kondycja",
+    "nuanceNote": "More precise than 'energy': energy gets you off the sofa right now, whereas stamina carries you comfortably through hour three.",
+    "collocations": [
+      "build stamina",
+      "mental stamina",
+      "impressive stamina",
+      "physical stamina"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Running",
+        "sentence": "Slow conversational jogs build genuine aerobic stamina much faster than constant sprinting."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "A three-hour writing paper tests mental stamina just as sharply as grammar accuracy."
+      },
+      {
+        "contextLabel": "Hiking",
+        "sentence": "Crossing the Brecon Beacons in driving wind called for warm layers and stubborn stamina."
+      }
+    ],
+    "synonyms": [
+      "endurance",
+      "staying power",
+      "resilience"
+    ],
+    "etymology": "From Latin stamina (plural of stamen, the strong upright warp threads on a weaver's loom, spun by the Fates).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A steady runner climbing switchback after switchback calmly while mist parts along the ridge.",
+    "wordFamily": "stamina (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "muscle",
+    "phoneticUk": "/ˈmʌs.əl/",
+    "phoneticUs": "/ˈmʌs.əl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Tissues in the body that tighten and relax to produce movement; figuratively, power or influence.",
+    "translationPl": "mięsień; siła, mięśnie",
+    "nuanceNote": "Note the silent letter 'c' — pronounced identically to mussel (the black shellfish eaten by the seaside).",
+    "collocations": [
+      "pull a muscle",
+      "build muscle",
+      "sore muscles",
+      "muscle memory"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sport",
+        "sentence": "Skip the warm-up on a frosty morning and you can easily pull a muscle in minutes."
+      },
+      {
+        "contextLabel": "Language Learning",
+        "sentence": "Speaking short chunks aloud builds natural muscle memory for tricky English sounds."
+      },
+      {
+        "contextLabel": "Fitness",
+        "sentence": "Gentle stretching after gardening stops stiff, sore muscles from ruining Monday."
+      }
+    ],
+    "synonyms": [
+      "strength",
+      "brawn",
+      "sinew"
+    ],
+    "etymology": "From Latin musculus (little mouse), playfully describing how a flexed biceps ripples under the skin.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Woven crimson cords smoothly pulling together beneath calm skin to lift and glide effortlessly.",
+    "wordFamily": "muscle (n, v), muscular (adj)",
+    "polishTrap": "Pronunciation trap: the 'c' in muscle is completely silent — /ˈmʌs.əl/, exact homophone of mussel (małż/omułek)."
+  },
+  {
+    "term": "meditation",
+    "phoneticUk": "/ˌmed.ɪˈteɪ.ʃən/",
+    "phoneticUs": "/ˌmed.əˈteɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The practice of sitting quietly and focusing your attention steadily on your breath or awareness to calm the mind.",
+    "translationPl": "medytacja",
+    "nuanceNote": "More specific than 'relaxing' — meditation actively trains attention to notice racing thoughts without chasing them.",
+    "collocations": [
+      "guided meditation",
+      "daily meditation",
+      "practise meditation",
+      "quiet meditation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Even five minutes of quiet meditation before opening emails lowers my tension noticeably."
+      },
+      {
+        "contextLabel": "Apps",
+        "sentence": "She switched to a brief guided meditation on the train instead of scrolling anxious headlines."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "For some walkers, rhythmic hill climbing feels like a gentle form of moving meditation."
+      }
+    ],
+    "synonyms": [
+      "mindfulness",
+      "contemplation",
+      "reflection"
+    ],
+    "etymology": "From Latin meditatio (thoughtful reflection), from meditari (to measure out carefully in the mind).",
+    "trackIds": [
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A smooth stone resting untouched at the bottom of a crystal-clear pond as surface ripples settle.",
+    "wordFamily": "meditate (v), meditation (n), meditative (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "jogging",
+    "phoneticUk": "/ˈdʒɒɡ.ɪŋ/",
+    "phoneticUs": "/ˈdʒɑː.ɡɪŋ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Running steadily at a gentle, unhurried pace for fitness and fresh air rather than speed.",
+    "translationPl": "jogging, trucht, lekkie bieganie",
+    "nuanceNote": "More relaxed and everyday than 'running' or 'sprinting'; pair it with the verb go ('go jogging', never *do jogging).",
+    "collocations": [
+      "go jogging",
+      "jogging shoes",
+      "morning jogging",
+      "jogging route"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Fitness",
+        "sentence": "We go jogging along the canal towpath every Saturday before the bakery opens."
+      },
+      {
+        "contextLabel": "Parks UK",
+        "sentence": "By seven o'clock, Richmond Park is full of locals jogging through the low golden mist."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Gentle jogging feels much kinder on tired knees than chasing fast personal records."
+      }
+    ],
+    "synonyms": [
+      "trotting",
+      "light running",
+      "loping"
+    ],
+    "etymology": "From jog (to move along with a steady bouncy pace), popularised globally as a fitness craze in the 1960s.",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "Laced trainers lifting lightly over damp fallen leaves along a winding riverside path.",
+    "wordFamily": "jog (v, n), jogger (n), jogging (n)",
+    "polishTrap": "Verb collocation trap: say 'go jogging' (iść pobiegać), never *do jogging or *make jogging."
+  },
+  {
+    "term": "equality",
+    "phoneticUk": "/ɪˈkwɒl.ə.ti/",
+    "phoneticUs": "/ɪˈkwɑː.lə.ti/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The principle that all people share the same rights, respect, status, and fair opportunities regardless of background.",
+    "translationPl": "równość, równouprawnienie",
+    "nuanceNote": "More exact than 'fairness' when framing legal rights, workplace pay scales, or social policy.",
+    "collocations": [
+      "gender equality",
+      "racial equality",
+      "promote equality",
+      "equality of opportunity"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Transparent salary bands remain one of the simplest tools for advancing gender equality."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "True equality of opportunity begins well before anyone steps into a job interview room."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "Campaigners spent decades pushing for equality before parliament finally updated the statute."
+      }
+    ],
+    "synonyms": [
+      "fairness",
+      "parity",
+      "equity"
+    ],
+    "etymology": "From Latin aequalitas (evenness, sameness), from aequus (level, fair, equal).",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A broad level stone beam resting evenly across two matched pillars beneath open sky.",
+    "wordFamily": "equal (adj, v, n), equally (adv), equality (n), inequality (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "diversity",
+    "phoneticUk": "/daɪˈvɜː.sə.ti/",
+    "phoneticUs": "/daɪˈvɝː.sə.t̬i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The presence and variety of many different people, cultures, opinions, or species within a group or place.",
+    "translationPl": "różnorodność",
+    "nuanceNote": "More natural than 'variety' when discussing backgrounds, perspectives, and representation across workplaces or cities.",
+    "collocations": [
+      "cultural diversity",
+      "rich diversity",
+      "biodiversity",
+      "diversity of views"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Cities",
+        "sentence": "Birmingham's rich cultural diversity shows up vividly in its buzzing independent food markets."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Teams benefit from genuine diversity of thought rather than hiring people who all sound alike."
+      },
+      {
+        "contextLabel": "Nature",
+        "sentence": "Restoring wildflower meadows protects local insect diversity along rural lanes."
+      }
+    ],
+    "synonyms": [
+      "variety",
+      "plurality",
+      "multiplicity"
+    ],
+    "etymology": "From Latin diversitas (difference, variety), from divertere (to turn in different directions).",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Distinct coloured threads woven tightly together into a vibrant, strong woollen tapestry.",
+    "wordFamily": "diverse (adj), diversely (adv), diversity (n), diversify (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "volunteering",
+    "phoneticUk": "/ˌvɒl.ənˈtɪə.rɪŋ/",
+    "phoneticUs": "/ˌvɑː.lənˈtɪr.ɪŋ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Giving your time and skills freely to help people, animals, or local causes without being paid.",
+    "translationPl": "wolontariat",
+    "nuanceNote": "More natural than 'unpaid work', which can sound exploited rather than generously offered to a community.",
+    "collocations": [
+      "local volunteering",
+      "community volunteering",
+      "volunteering role",
+      "start volunteering"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Community",
+        "sentence": "Volunteering at the Saturday parkrun helped Tomas meet half his new circle in Leeds."
+      },
+      {
+        "contextLabel": "CV",
+        "sentence": "Regular volunteering shows practical initiative alongside whatever subjects you studied at uni."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Autumn river-bank volunteering clears plastic before winter storms wash it out to sea."
+      }
+    ],
+    "synonyms": [
+      "community service",
+      "helping out"
+    ],
+    "etymology": "From French volontaire (willing, acting by free choice), from Latin voluntas (will, wish).",
+    "trackIds": [
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Pairs of gloved hands planting saplings together happily along a muddy village verge.",
+    "wordFamily": "volunteer (n, v), voluntary (adj), voluntarily (adv), volunteering (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "poverty",
+    "phoneticUk": "/ˈpɒv.ə.ti/",
+    "phoneticUs": "/ˈpɑː.vɚ.t̬i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The state of lacking enough money or resources to afford basic necessities like heating, food, and safe housing.",
+    "translationPl": "ubóstwo, bieda",
+    "nuanceNote": "More dignified and objective than 'being poor' when discussing economic trends, child welfare, or housing policy.",
+    "collocations": [
+      "child poverty",
+      "extreme poverty",
+      "live in poverty",
+      "fuel poverty"
+    ],
+    "examples": [
+      {
+        "contextLabel": "UK News",
+        "sentence": "Steep energy prices pushed thousands more pensioners into quiet fuel poverty last winter."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Reliable childcare and fair wages remain key ways to reduce child poverty long term."
+      },
+      {
+        "contextLabel": "History",
+        "sentence": "Her grandparents climbed out of rural poverty through night-school training and sheer grit."
+      }
+    ],
+    "synonyms": [
+      "hardship",
+      "deprivation",
+      "destitution"
+    ],
+    "etymology": "From Old French poverte, from Latin paupertas (condition of being poor).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "An empty ceramic plate resting quietly beside a frosty, unlit windowpane.",
+    "wordFamily": "poverty (n), poor (adj), impoverished (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "homelessness",
+    "phoneticUk": "/ˈhəʊm.ləs.nəs/",
+    "phoneticUs": "/ˈhoʊm.ləs.nəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The social problem and condition of having no permanent, safe home to live in.",
+    "translationPl": "bezdomność",
+    "nuanceNote": "More compassionate and exact than 'living on the street' — many families facing homelessness sleep temporarily in hostels or sofa-surf.",
+    "collocations": [
+      "tackle homelessness",
+      "rise in homelessness",
+      "hidden homelessness",
+      "end homelessness"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Policy",
+        "sentence": "Councils stressed that building genuinely affordable flats is essential to tackle rising homelessness."
+      },
+      {
+        "contextLabel": "Community",
+        "sentence": "Winter shelters across Liverpool rely heavily on donations to fight hidden homelessness."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Job loss combined with sudden eviction notices can tip even cautious households into homelessness."
+      }
+    ],
+    "synonyms": [
+      "rough sleeping",
+      "destitution",
+      "displacement"
+    ],
+    "etymology": "Formed from home + -less (without) + -ness (state of).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm doorway light shining steadily outward across cold rain-slick cobblestones at dusk.",
+    "wordFamily": "home (n), homeless (adj), homelessness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "witness",
+    "phoneticUk": "/ˈwɪt.nəs/",
+    "phoneticUs": "/ˈwɪt.nəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person who sees an event, accident, or crime happen with their own eyes; someone who gives evidence in court.",
+    "translationPl": "świadek",
+    "nuanceNote": "More precise than 'viewer' or 'observer' for real-world incidents like collisions, signatures, or courtroom testimony.",
+    "collocations": [
+      "eyewitness",
+      "key witness",
+      "witness statement",
+      "call a witness"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Road Safety",
+        "sentence": "Police asked any witness to Tuesday's roundabout collision to share dashcam footage."
+      },
+      {
+        "contextLabel": "Court",
+        "sentence": "The key witness spoke slowly and clearly, sticking firmly to what she actually saw."
+      },
+      {
+        "contextLabel": "Wedding",
+        "sentence": "Two old schoolmates signed the register as official witnesses during the registry-office ceremony."
+      }
+    ],
+    "synonyms": [
+      "eyewitness",
+      "observer",
+      "bystander"
+    ],
+    "etymology": "From Old English witnes (knowledge, testimony), from wit (knowing, mind).",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A sharp camera lens catching one fleeting instant clearly through a rain-speckled bus window.",
+    "wordFamily": "witness (n, v), eyewitness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "victim",
+    "phoneticUk": "/ˈvɪk.tɪm/",
+    "phoneticUs": "/ˈvɪk.tɪm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person harmed, cheated, injured, or killed by a crime, accident, disaster, or unfair behaviour.",
+    "translationPl": "ofiara, poszkodowany",
+    "nuanceNote": "More precise than 'injured person' because victim also covers online scams, bullying, and natural disasters.",
+    "collocations": [
+      "victim of crime",
+      "scam victim",
+      "flood victim",
+      "fall victim to"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Digital Safety",
+        "sentence": "Even careful shoppers can fall victim to a convincing text message mimicking a courier."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Local councils opened emergency centres for flood victims forced out of ground-floor flats."
+      },
+      {
+        "contextLabel": "Support",
+        "sentence": "Victim support volunteers explain each courtroom step gently so nobody feels lost."
+      }
+    ],
+    "synonyms": [
+      "casualty",
+      "sufferer",
+      "target"
+    ],
+    "etymology": "From Latin victima (living creature offered in sacrifice), broadening in the 17th century to any harmed person.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A protective cloak draped gently around a shaken traveller resting inside a quiet shelter.",
+    "wordFamily": "victim (n), victimise (v, BrE), victimisation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "elderly",
+    "phoneticUk": "/ˈel.də.li/",
+    "phoneticUs": "/ˈel.dɚ.li/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Polite, respectful way of describing people who are quite old, generally in their seventies, eighties, or beyond.",
+    "translationPl": "starszy, w podeszłym wieku",
+    "nuanceNote": "More polite and considerate than 'old' when referring respectfully to neighbours, relatives, or bus passengers.",
+    "collocations": [
+      "elderly neighbour",
+      "elderly resident",
+      "elderly relative",
+      "the elderly"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Community",
+        "sentence": "Our elderly neighbour appreciates a quick wave and help lifting heavy shopping up the steps."
+      },
+      {
+        "contextLabel": "Healthcare",
+        "sentence": "Winter heating grants protect elderly residents living alone in older draughty terraces."
+      },
+      {
+        "contextLabel": "Transport",
+        "sentence": "Giving up your seat to an elderly passenger remains an unwritten rule on the London tube."
+      }
+    ],
+    "synonyms": [
+      "older",
+      "senior",
+      "aged"
+    ],
+    "etymology": "From elder (Old English ieldra, older) plus -ly, softening the bluntness of 'old'.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Silver hair catching warm afternoon window light beside a polished wooden walking stick.",
+    "wordFamily": "elder (n, adj), elderly (adj)",
+    "polishTrap": "Grammar note: 'the elderly' takes a plural verb ('The elderly need accessible buses', never *needs). It is much more polite than calling a stranger 'an old man'."
+  },
+  {
+    "term": "teenager",
+    "phoneticUk": "/ˈtiːnˌeɪ.dʒər/",
+    "phoneticUs": "/ˈtiːnˌeɪ.dʒɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A young person aged between thirteen and nineteen inclusive.",
+    "translationPl": "nastolatek, nastolatka",
+    "nuanceNote": "More everyday than 'adolescent', which sounds more medical, psychological, or formal in essays.",
+    "collocations": [
+      "typical teenager",
+      "local teenagers",
+      "bored teenager",
+      "part-time job for teenagers"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "Waking a teenager before eleven on a Sunday morning requires remarkable diplomatic patience."
+      },
+      {
+        "contextLabel": "Community",
+        "sentence": "The skatepark gave local teenagers a free, lively spot to gather safely after school."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Serving weekend brunch teaches teenagers practical teamwork and calm customer manners."
+      }
+    ],
+    "synonyms": [
+      "adolescent",
+      "youth",
+      "teen"
+    ],
+    "etymology": "From the suffix -teen (thirteen to nineteen) plus -ager, popularised widely in the 1940s.",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A skateboard tilted casually against a graffiti-free park bench under changing spring clouds.",
+    "wordFamily": "teen (n, adj), teenage (adj), teenager (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "toddler",
+    "phoneticUk": "/ˈtɒd.lər/",
+    "phoneticUs": "/ˈtɑːd.lɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A young child, roughly aged one to three, who has recently learnt to walk with short, slightly unsteady steps.",
+    "translationPl": "maluch, małe dziecko (uczące się chodzić)",
+    "nuanceNote": "More exact than 'baby' or 'kid' for energetic two-year-olds exploring cupboards, puddles, and single-word jokes.",
+    "collocations": [
+      "toddler group",
+      "energetic toddler",
+      "toddler tantrum",
+      "toddler years"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Parenting",
+        "sentence": "Our fearless toddler discovered that jumping in every muddy puddle requires zero instruction."
+      },
+      {
+        "contextLabel": "Community UK",
+        "sentence": "The church hall hosts a friendly Tuesday toddler group with wooden blocks and builders' tea."
+      },
+      {
+        "contextLabel": "Safety",
+        "sentence": "Locking low kitchen cupboards keeps curious toddlers safe around cleaning bottles."
+      }
+    ],
+    "synonyms": [
+      "tot",
+      "infant",
+      "young child"
+    ],
+    "etymology": "From Scottish/Northern English verb toddle (to walk with short, wobbly steps).",
+    "trackIds": [
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Tiny bright yellow wellies splashing joyfully across a shallow garden puddle.",
+    "wordFamily": "toddle (v), toddler (n)",
+    "polishTrap": ""
+  }
+]

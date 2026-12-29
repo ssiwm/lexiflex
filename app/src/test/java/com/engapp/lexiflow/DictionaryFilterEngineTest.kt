@@ -99,4 +99,22 @@ class DictionaryFilterEngineTest {
             DictionaryFilterEngine.filterAndSort(entries, "", DictFilter.ALL, DictSort.FAVORITES_FIRST, now).map { it.term }
         )
     }
+
+    @Test
+    fun filtersB1AndB2LevelsAccurately() {
+        val mixed = listOf(
+            VocabEntryEntity(id = 10, term = "actually", cefrLevel = "B1", definitionEn = "d", translationPl = "t"),
+            VocabEntryEntity(id = 11, term = "sensible", cefrLevel = "B2", definitionEn = "d", translationPl = "t"),
+            VocabEntryEntity(id = 12, term = "commute", cefrLevel = "B1/B2", definitionEn = "d", translationPl = "t"),
+            VocabEntryEntity(id = 13, term = "ubiquitous", cefrLevel = "C1", definitionEn = "d", translationPl = "t")
+        )
+        assertEquals(
+            listOf("actually", "commute"),
+            DictionaryFilterEngine.filterAndSort(mixed, "", DictFilter.B1, DictSort.ALPHA_AZ, now).map { it.term }
+        )
+        assertEquals(
+            listOf("commute", "sensible"),
+            DictionaryFilterEngine.filterAndSort(mixed, "", DictFilter.B2, DictSort.ALPHA_AZ, now).map { it.term }
+        )
+    }
 }

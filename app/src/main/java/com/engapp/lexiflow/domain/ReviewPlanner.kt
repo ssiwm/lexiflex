@@ -20,8 +20,8 @@ enum class ReviewDeckType(
     QUICK_SPRINT("QUICK_SPRINT", "Sprint 10 kart", "Szybka 5-minutowa powtórka Smart Mix", "10-Card Sprint", "Quick 5-minute Smart Mix review"),
     AHEAD_7D("AHEAD_7D", "Z wyprzedzeniem", "Nadchodzące powtórki z najbliższych 7 dni", "Review ahead", "Upcoming reviews for the next 7 days"),
     KNOWN_REFRESH("KNOWN_REFRESH", "Odświeżenie znanych", "Utrwalenie opanowanych słów", "Known refresh", "Reinforce mastered vocabulary"),
-    IDIOMS_PHRASALS("IDIOMS_PHRASALS", "Idiomy i Phrasale", "Wyrażenia i czasowniki frazowe C1–C2", "Idioms & Phrasals", "C1–C2 idioms & phrasal verbs"),
-    BAND_1_CORE("BAND_1_CORE", "Pasmo 1 Core", "Top 100 kluczowych haseł C1–C2", "Band 1 Core", "Top 100 essential C1–C2 items");
+    IDIOMS_PHRASALS("IDIOMS_PHRASALS", "Idiomy i Phrasale", "Wyrażenia i czasowniki frazowe", "Idioms & Phrasals", "Idioms & phrasal verbs"),
+    BAND_1_CORE("BAND_1_CORE", "Pasmo 1 Core", "Top 100 kluczowych haseł", "Band 1 Core", "Top 100 essential items");
 
     fun title(lang: AppLang): String = lang.pick(title, titleEn)
     fun subtitle(lang: AppLang): String = lang.pick(subtitlePl, subtitleEn)

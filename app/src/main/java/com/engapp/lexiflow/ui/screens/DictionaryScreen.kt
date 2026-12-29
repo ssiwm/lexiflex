@@ -159,7 +159,7 @@ fun DictionaryScreen(
                     placeholder = {
                         Text(
                             if (isApple) tr("Szukaj...", "Search...")
-                            else tr("Szukaj w ${allEntries.size} hasłach C1–C2 (EN/PL)...", "Search ${allEntries.size} C1–C2 entries (EN/PL)...")
+                            else tr("Szukaj w ${allEntries.size} hasłach B1–C2 (EN/PL)...", "Search ${allEntries.size} B1–C2 entries (EN/PL)...")
                         )
                     },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
@@ -268,7 +268,7 @@ fun DictionaryScreen(
                         ) {
                             Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(tr("Wpis AI C1–C2", "AI C1–C2 Entry"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(tr("Wpis AI", "AI Entry"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -402,8 +402,8 @@ fun DictionaryScreen(
                             title = tr("Brak wyników", "No matches"),
                             message = if (isApple) tr("Spróbuj wyszukać online lub dotknij +.", "Search online or tap +.")
                             else tr(
-                                "Wyszukaj online przez Free Dictionary API lub Wpis AI C1–C2 powyżej, albo dotknij +, aby dodać własne hasło.",
-                                "Try searching online using Free Dictionary API or AI C1–C2 Entry above, or tap + to add your own."
+                                "Wyszukaj online przez Free Dictionary API lub Wpis AI powyżej, albo dotknij +, aby dodać własne hasło.",
+                                "Try searching online using Free Dictionary API or AI Entry above, or tap + to add your own."
                             )
                         )
                     }
@@ -670,7 +670,7 @@ private fun AddCustomWordDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(tr("Dodaj własne hasło C1–C2", "Add Custom C1–C2 Entry")) },
+        title = { Text(tr("Dodaj własne hasło", "Add Custom Entry")) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),

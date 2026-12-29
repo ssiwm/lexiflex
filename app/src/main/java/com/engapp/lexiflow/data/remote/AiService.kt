@@ -89,6 +89,17 @@ class AiService(
         }
     }
 
+    private fun levelProfileHint(settings: AppSettings): String {
+        val band = settings.profile.resolvedLevelBand()
+        return when {
+            settings.profile.levelTarget == "B1_TO_B2" || band == com.engapp.lexiflow.data.local.LevelBand.B1_B2 ->
+                "B1-B2 (upper-intermediate British English)"
+            settings.profile.levelTarget == "B2_TO_C1" || band == com.engapp.lexiflow.data.local.LevelBand.ALL ->
+                "B2-C1 (upper-intermediate to advanced British English)"
+            else -> "C1-C2 (advanced British English)"
+        }
+    }
+
     suspend fun evaluateSentence(
         targetTerm: String,
         definitionHint: String,
@@ -97,12 +108,13 @@ class AiService(
     ): WritingEvaluation = withContext(Dispatchers.IO) {
         val lang = settings.resolvedLang()
         val feedbackLangName = if (lang == AppLang.PL) "Polish" else "English"
+        val levelHint = levelProfileHint(settings)
         if (!settings.hasActiveKey()) {
             return@withContext AiResponseParser.localHeuristicEvaluation(targetTerm, userSentence, lang)
         }
 
         val systemPrompt = """
-            You are an elite Cambridge C2 Proficiency (CPE) examiner and native English writing coach tutoring an advanced C1-C2 learner.
+            You are an experienced British English examiner and writing coach tutoring a learner at $levelHint.
             Always respond strictly with a single valid JSON object (no markdown fences, no commentary outside JSON).
             Required JSON schema:
             {
@@ -111,7 +123,7 @@ class AiService(
               "scoreRegister": <integer 1-10>,
               "usedTargetCorrectly": <boolean>,
               "correctedSentence": "<minimal natural fix preserving learner's meaning>",
-              "c2UpgradeSentence": "<polished native C2-level rewrite>",
+              "c2UpgradeSentence": "<polished natural rewrite tailored to $levelHint>",
               "feedbackPl": "<concise, actionable explanation in $feedbackLangName covering grammar, nuance, register, and collocations>",
               "collocationTips": ["<collocation 1>", "<collocation 2>", "<collocation 3>"]
             }
@@ -120,9 +132,9 @@ class AiService(
         val targetBlock = if (targetTerm.isNotBlank()) {
             "Target expression: \"$targetTerm\"\nMeaning hint: $definitionHint\n"
         } else {
-            "Mode: Free C1-C2 writing (no single mandatory target expression).\n"
+            "Mode: Free $levelHint writing (no single mandatory target expression).\n"
         }
-        val userPrompt = "${targetBlock}Learner's sentence:\n\"${userSentence.trim()}\"\nEvaluate rigorously for C1-C2 accuracy, idiomatic flow, and register."
+        val userPrompt = "${targetBlock}Learner's sentence:\n\"${userSentence.trim()}\"\nEvaluate rigorously for $levelHint accuracy, idiomatic flow, and register."
 
         val providerLabel = "${settings.activeProvider.displayName} (${settings.activeModel()})"
         val raw = try {
@@ -156,24 +168,25 @@ class AiService(
             )
         }
 
+        val levelHint = levelProfileHint(settings)
         val systemPrompt = """
-            You are a lexicographer writing C1-C2 English entries for an advanced Polish learner.
+            You are a lexicographer writing British English entries for a Polish learner at $levelHint.
             Respond strictly with a single valid JSON object (no markdown fences):
             {
               "term": "<canonical term>",
               "phoneticUk": "<British IPA>",
               "phoneticUs": "<American IPA>",
               "partOfSpeech": "<noun/verb/adjective/adverb/idiom/phrasal verb>",
-              "cefrLevel": "<C1 or C2>",
+              "cefrLevel": "<B1, B2, C1, or C2>",
               "registerTag": "<Formal|Academic|Business|Literary|Native|Neutral>",
               "definitionEn": "<crisp precise English definition>",
               "translationPl": "<nuanced Polish equivalents>",
               "nuanceNote": "<concise usage nuance, register advice, or contrast in English>",
               "collocations": ["<colloc 1>", "<colloc 2>", "<colloc 3>"],
               "examples": [
-                {"contextLabel": "News", "sentence": "<authentic C1-C2 sentence>"},
-                {"contextLabel": "Business", "sentence": "<authentic C1-C2 sentence>"},
-                {"contextLabel": "Dialogue", "sentence": "<natural C1-C2 spoken sentence>"}
+                {"contextLabel": "News", "sentence": "<authentic sentence>"},
+                {"contextLabel": "Business", "sentence": "<authentic sentence>"},
+                {"contextLabel": "Dialogue", "sentence": "<natural spoken sentence>"}
               ],
               "synonyms": ["<syn 1>", "<syn 2>", "<syn 3>"],
               "etymology": "<brief origin>"
@@ -181,7 +194,7 @@ class AiService(
         """.trimIndent()
 
         try {
-            val raw = callProvider(settings, systemPrompt, "Create a detailed C1-C2 dictionary entry for: \"$term\".")
+            val raw = callProvider(settings, systemPrompt, "Create a detailed dictionary entry tailored to $levelHint for: \"$term\".")
             Result.success(AiResponseParser.parseWordEnrichment(raw, term.trim()))
         } catch (ce: CancellationException) {
             throw ce
@@ -207,13 +220,14 @@ class AiService(
             )
         }
 
+        val levelHint = levelProfileHint(settings)
         val systemPrompt = """
-            You are a C2 English editor. Respond strictly with valid JSON (no markdown fences):
+            You are a British English editor crafting examples for a learner at $levelHint. Respond strictly with valid JSON (no markdown fences):
             {
               "examples": [
-                {"contextLabel": "<Essay|Business|News|Dialogue|Tech>", "sentence": "<vivid C1-C2 sentence>"},
-                {"contextLabel": "<Essay|Business|News|Dialogue|Tech>", "sentence": "<vivid C1-C2 sentence>"},
-                {"contextLabel": "<Essay|Business|News|Dialogue|Tech>", "sentence": "<vivid C1-C2 sentence>"}
+                {"contextLabel": "<Essay|Business|News|Dialogue|Tech>", "sentence": "<vivid natural sentence>"},
+                {"contextLabel": "<Essay|Business|News|Dialogue|Tech>", "sentence": "<vivid natural sentence>"},
+                {"contextLabel": "<Essay|Business|News|Dialogue|Tech>", "sentence": "<vivid natural sentence>"}
               ]
             }
         """.trimIndent()
@@ -222,7 +236,7 @@ class AiService(
             val raw = callProvider(
                 settings,
                 systemPrompt,
-                "Write 3 distinct, natural C1-C2 example sentences using \"$term\" (meaning: $definitionEn)."
+                "Write 3 distinct, natural $levelHint example sentences using \"$term\" (meaning: $definitionEn)."
             )
             val parsed = AiResponseParser.parseExamplesList(raw)
             if (parsed.isEmpty()) error(lang.pick("AI nie zwróciło żadnych przykładów zdań.", "AI returned no example sentences."))
@@ -291,14 +305,14 @@ class AiService(
         }
 
         val systemPrompt = """
-            You are playing "${scenario.roleTitle}" in a sharp, authentic British C1-C2 roleplay: "${scenario.title}" (${scenario.registerBadge}).
-            Stay completely in character in "partnerReplyEn" (2-3 crisp, natural British sentences).
-            Also act as a Cambridge C2 examiner coaching a learner via concise $feedbackLangName feedback.
+            You are playing "${scenario.roleTitle}" in a natural, authentic British ${scenario.levelBand} roleplay: "${scenario.title}" (${scenario.registerBadge}).
+            Stay completely in character in "partnerReplyEn" (2-3 crisp, natural British sentences matched to ${scenario.levelBand}).
+            Also act as a supportive British English coach giving concise $feedbackLangName feedback.
             Respond strictly with a single valid JSON object (no markdown fences):
             {
               "partnerReplyEn": "<in-character British reply advancing the scene${if (turnNumber >= maxTurns) " and wrapping up the conversation naturally" else ""}>",
               "microFeedbackPl": "<1-2 concise sentences in $feedbackLangName evaluating naturalness, register, and collocations>",
-              "c2RewriteSuggestion": "<crisp polished native C2 alternative for the learner's last turn>",
+              "c2RewriteSuggestion": "<crisp polished native ${scenario.levelBand} alternative for the learner's last turn>",
               "newlyUsedTargets": ["<exact mission terms used accurately this turn>"],
               "turnScore": <integer 1-10>,
               "sessionSummaryPl": "<${if (turnNumber >= maxTurns) "short motivating $feedbackLangName debrief summarising strengths & what to refine" else "empty string"}>"

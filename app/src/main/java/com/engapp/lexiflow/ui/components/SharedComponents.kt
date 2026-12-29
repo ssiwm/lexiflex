@@ -73,13 +73,88 @@ fun PillTag(
 
 @Composable
 fun CefrBadge(level: String, modifier: Modifier = Modifier) {
-    val isC2 = level.contains("C2")
+    val isDark = LexiTheme.colors.isDark
+    val (bg, fg) = when {
+        level.contains("C2") -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+        level.contains("C1") -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+        level.contains("B2") -> {
+            val fgColor = if (isDark) Color(0xFF7DD3FC) else Color(0xFF075985)
+            fgColor.copy(alpha = if (isDark) 0.18f else 0.12f) to fgColor
+        }
+        level.contains("B1") -> {
+            val fgColor = if (isDark) Color(0xFF6EE7B7) else Color(0xFF065F46)
+            fgColor.copy(alpha = if (isDark) 0.18f else 0.12f) to fgColor
+        }
+        else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
+    }
     PillTag(
         text = level,
-        containerColor = if (isC2) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = if (isC2) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSecondaryContainer,
+        containerColor = bg,
+        contentColor = fg,
         modifier = modifier
     )
+}
+
+@Composable
+fun LevelBandSelector(
+    activeBand: com.engapp.lexiflow.data.local.LevelBand,
+    onSelect: (com.engapp.lexiflow.data.local.LevelBand) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val lc = LexiTheme.colors
+    val isApple = LexiTheme.isApple
+    val bands = com.engapp.lexiflow.data.local.LevelBand.entries
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = if (isApple) lc.elevated else lc.card,
+        shape = RoundedCornerShape(12.dp),
+        border = if (isApple) BorderStroke(0.5.dp, lc.border.copy(alpha = 0.5f)) else BorderStroke(1.dp, lc.border)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            bands.forEach { band ->
+                val selected = band == activeBand
+                val accent = if (isApple) AppleSystemColors.blueTint() else lc.accentPurple
+                val bgColor = when {
+                    selected && isApple -> lc.card
+                    selected -> accent
+                    else -> Color.Transparent
+                }
+                val fgColor = when {
+                    selected && isApple -> lc.textPrimary
+                    selected -> Color.White
+                    else -> lc.textMuted
+                }
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(9.dp))
+                        .clickable { onSelect(band) },
+                    color = bgColor,
+                    shape = RoundedCornerShape(9.dp),
+                    border = if (selected && isApple) BorderStroke(0.5.dp, lc.borderStrong.copy(alpha = 0.45f)) else null
+                ) {
+                    Text(
+                        text = when (band) {
+                            com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B1–B2"
+                            com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C1–C2"
+                            com.engapp.lexiflow.data.local.LevelBand.ALL -> tr("B1–C2 (2000)", "All B1–C2")
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        color = fgColor,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable

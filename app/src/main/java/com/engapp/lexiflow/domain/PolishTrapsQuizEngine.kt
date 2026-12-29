@@ -425,8 +425,8 @@ object PolishTrapsQuizEngine {
             target = target,
             style = TrapQuestionStyle.TRAP_TO_TERM,
             promptTitle = lang.pick(
-                "Które wyrażenie C1–C2 kryje się za tą pułapką?",
-                "Which C1–C2 item matches this Polish learner trap?"
+                "Które wyrażenie kryje się za tą pułapką?",
+                "Which English item matches this Polish learner trap?"
             ),
             promptBody = maskedTrap,
             options = (listOf(target.term) + distractors).shuffled(rng),

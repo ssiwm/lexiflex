@@ -428,7 +428,7 @@ fun AudioCommuteScreen(
                             )
                         }
                     } else {
-                        Text(tr("Ładowanie playlisty C1–C2...", "Loading C1–C2 playlist..."), color = lc.textMuted, modifier = Modifier.padding(32.dp))
+                        Text(tr("Ładowanie playlisty...", "Loading playlist..."), color = lc.textMuted, modifier = Modifier.padding(32.dp))
                     }
                 }
             }

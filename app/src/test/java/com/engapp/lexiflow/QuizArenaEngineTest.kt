@@ -247,4 +247,29 @@ class QuizArenaEngineTest {
         val eyeQ = qs.first { it.entry.term == "turn a blind eye" }
         assertFalse("Must not split bare article 'a' in idiom: ${eyeQ.promptTitle}", eyeQ.promptTitle.contains("________ a ________"))
     }
+
+    @Test
+    fun b1B2ScopesAndUpgradeLabelsAdaptByLevelBand() {
+        val bPool = listOf(
+            makeEntry(id = 301, term = "exhausted", pl = "wyczerpany", level = "B2", syns = listOf("tired")).copy(
+                nuanceNote = "More natural than 'very tired'.",
+                examplesJson = encodeExamples(listOf(ExampleSentence("Daily", "I was exhausted after the hike.")))
+            ),
+            makeEntry(id = 302, term = "commute", pl = "dojeżdżać", level = "B1", syns = listOf("travel")),
+            makeEntry(id = 303, term = "reliable", pl = "niezawodny", level = "B1", syns = listOf("dependable")),
+            makeEntry(id = 304, term = "bargain", pl = "okazja", level = "B1", syns = listOf("deal")),
+            makeEntry(id = 305, term = "postpone", pl = "przełożyć", level = "B2", syns = listOf("delay")),
+            makeEntry(id = 306, term = "eventually", pl = "w końcu", level = "B2", syns = listOf("finally")),
+            makeEntry(id = 307, term = "sensible", pl = "rozsądny", level = "B2", syns = listOf("practical")),
+            makeEntry(id = 308, term = "cheerful", pl = "pogodny", level = "B1", syns = listOf("happy"))
+        )
+        assertEquals(4, com.engapp.lexiflow.domain.QuizArenaEngine.filterPool(bPool, com.engapp.lexiflow.domain.QuizScope.B1_ONLY).size)
+        assertEquals(4, com.engapp.lexiflow.domain.QuizArenaEngine.filterPool(bPool, com.engapp.lexiflow.domain.QuizScope.B2_ONLY).size)
+        assertEquals(
+            "Upgrade A2 → B2",
+            QuizMode.UPGRADE_B2_C2.title(com.engapp.lexiflow.ui.i18n.AppLang.PL, com.engapp.lexiflow.data.local.LevelBand.B1_B2)
+        )
+        val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.UPGRADE_B2_C2, bPool, bPool, count = 4, seed = 7)
+        assertTrue(qs.all { it.badge.startsWith("A2 → B") })
+    }
 }

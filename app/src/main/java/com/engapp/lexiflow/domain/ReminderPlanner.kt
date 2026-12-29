@@ -247,8 +247,8 @@ object ReminderPlanner {
                     "Keep your $streakDays-day streak in LexiFlow"
                 )
                 val body = lang.pick(
-                    "${namePrefix}0 pkt dzisiaj — krótka sesja C1–C2 zabezpieczy Twoją serię.",
-                    "${namePrefix}0 pts today — a quick C1–C2 session keeps your streak alive."
+                    "${namePrefix}0 pkt dzisiaj — krótka sesja utrzyma Twoją serię.",
+                    "${namePrefix}0 pts today — a quick session keeps your streak alive."
                 )
                 val bigText = lang.pick(
                     "${namePrefix}nie masz jeszcze żadnej aktywności dzisiaj (0/$pointGoal pkt). Otwórz Powtórki, aby zrobić szybki quiz lub utrwalić słówka z listy.",
@@ -268,8 +268,8 @@ object ReminderPlanner {
 
             else -> {
                 val title = lang.pick(
-                    "Codzienna dawka C1–C2",
-                    "Your daily C1–C2 boost"
+                    "Codzienna dawka angielskiego",
+                    "Your daily English boost"
                 )
                 val body = lang.pick(
                     "${namePrefix}brak zaległych kart • dziś ${snapshot.todayPoints}/$pointGoal pkt. Czas na krótki quiz?",

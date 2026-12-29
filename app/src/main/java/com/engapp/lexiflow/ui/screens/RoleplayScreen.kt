@@ -116,6 +116,7 @@ fun RoleplayScreen(
     val history by viewModel.roleplayHistory.collectAsStateWithLifecycle()
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
     val toLearnEntries by viewModel.toLearnEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val lang = LocalAppLang.current
     val lc = LexiTheme.colors
@@ -252,7 +253,16 @@ fun RoleplayScreen(
         }
     ) { padding ->
         if (scenario == null) {
-            // Lobby: choose 1 of 5 authentic British C1–C2 scenarios
+            val orderedScenarios = remember(activeBand) {
+                RoleplayEngine.scenarios.sortedByDescending {
+                    when (activeBand) {
+                        com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> it.levelBand == "B1–B2"
+                        com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> it.levelBand == "C1–C2"
+                        com.engapp.lexiflow.data.local.LevelBand.ALL -> true
+                    }
+                }
+            }
+            // Lobby: choose 1 of 5 authentic British C1–C2 or 4 B1–B2 scenarios
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -304,7 +314,7 @@ fun RoleplayScreen(
                     }
                 }
 
-                items(RoleplayEngine.scenarios, key = { it.id }) { sc ->
+                items(orderedScenarios, key = { it.id }) { sc ->
                     Card(
                         colors = CardDefaults.cardColors(containerColor = lc.card),
                         shape = RoundedCornerShape(20.dp),
@@ -337,17 +347,23 @@ fun RoleplayScreen(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 }
-                                Surface(
-                                    color = (if (isApple) AppleSystemColors.blueTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.18f else 0.12f),
-                                    shape = RoundedCornerShape(999.dp)
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Text(
-                                        sc.registerBadge,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = lc.accentCyan,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
-                                    )
+                                    com.engapp.lexiflow.ui.components.CefrBadge(sc.levelBand)
+                                    Surface(
+                                        color = (if (isApple) AppleSystemColors.blueTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.18f else 0.12f),
+                                        shape = RoundedCornerShape(999.dp)
+                                    ) {
+                                        Text(
+                                            sc.registerBadge,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = lc.accentCyan,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                                        )
+                                    }
                                 }
                             }
                             Text(

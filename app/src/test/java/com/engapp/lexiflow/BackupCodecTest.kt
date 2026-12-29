@@ -744,4 +744,32 @@ class BackupCodecTest {
         assertEquals(3, mergedNoRewind.srsLapses)
         assertEquals(5_000L, mergedNoRewind.srsNextReviewAt)
     }
+
+    @Test
+    fun activeLevelBandExportsRestoresAndDefaultsSafelyOnLegacyV4() {
+        val settings = AppSettings(
+            profile = UserProfile(displayName = "Anna", levelTarget = "B1_TO_B2", activeLevelBand = "B1_B2", onboardingCompleted = true)
+        )
+        val exported = BackupCodec.buildBackupV4(
+            entries = emptyList(),
+            tracks = emptyList(),
+            crossRefs = emptyList(),
+            writingSubmissions = emptyList(),
+            studyLogs = emptyList(),
+            settings = settings,
+            exportedAt = 1_798_500_000_000L
+        )
+        assertTrue(exported.json.contains("\"activeLevelBand\": \"B1_B2\""))
+
+        val parsed = com.google.gson.Gson().fromJson(exported.json, com.engapp.lexiflow.data.local.BackupPayload::class.java)
+        val (restored, applied) = BackupCodec.mergeSettings(AppSettings(), parsed)
+        assertTrue(applied)
+        assertEquals("B1_B2", restored.profile.activeLevelBand)
+
+        val legacyJson = """{"version":4,"exportedAt":123,"settings":{"profile":{"displayName":"Jan","levelTarget":"C1_TO_C2","onboardingCompleted":true}}}"""
+        val legacyPayload = com.google.gson.Gson().fromJson(legacyJson, com.engapp.lexiflow.data.local.BackupPayload::class.java)
+        val (legacyRestored, legacyApplied) = BackupCodec.mergeSettings(AppSettings(), legacyPayload)
+        assertTrue(legacyApplied)
+        assertEquals("C1_C2", legacyRestored.profile.activeLevelBand)
+    }
 }

@@ -73,7 +73,11 @@ fun IdiomsScreen(
     onOpenWord: (Long) -> Unit,
     onStartQuiz: () -> Unit
 ) {
-    val allItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
+    val rawItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val allItems = remember(rawItems, activeBand) {
+        rawItems.filter { activeBand.matchesEntry(it) }.ifEmpty { rawItems }
+    }
     var tabIdx by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
     var search by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
 

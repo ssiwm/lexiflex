@@ -1,0 +1,4625 @@
+[
+  {
+    "term": "a piece of cake",
+    "phoneticUk": "/ə ˌpiːs əv ˈkeɪk/",
+    "phoneticUs": "/ə ˌpiːs əv ˈkeɪk/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Something that is extremely easy to do or requires very little effort.",
+    "translationPl": "bułka z masłem, kaszka z mlekiem",
+    "nuanceNote": "More natural and vivid than 'very easy' in casual conversation when you want to reassure someone or boast lightly about how smoothly a task went.",
+    "collocations": [
+      "be a piece of cake",
+      "turn out to be a piece of cake",
+      "make something look like a piece of cake",
+      "an absolute piece of cake"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Once I watched a quick video on bleeding radiators, the whole job was a piece of cake."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "After all those mock papers, the listening section felt like a piece of cake."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Don't panic about the new booking system; once you try it twice, it's a piece of cake."
+      }
+    ],
+    "synonyms": [
+      "a breeze",
+      "child's play",
+      "dead easy"
+    ],
+    "etymology": "Popularised in 1930s American and British slang, likening an effortless task to eating a slice of sweet cake.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A light, effortless flick of a fork cutting straight through soft sponge cake",
+    "wordFamily": "cake (n) · easy as pie (idiom) · breeze (n)",
+    "polishTrap": "Dosłowne tłumaczenie 'kawałek ciasta' nie przekazuje znaczenia idiomatycznego; naturalny polski odpowiednik to 'bułka z masłem' lub 'kaszka z mlekiem'."
+  },
+  {
+    "term": "once in a blue moon",
+    "phoneticUk": "/ˌwʌns ɪn ə ˌbluː ˈmuːn/",
+    "phoneticUs": "/ˌwʌns ɪn ə ˌbluː ˈmuːn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Very rarely; almost never happening.",
+    "translationPl": "raz na ruski rok, bardzo rzadko",
+    "nuanceNote": "More vivid than 'very rarely' or 'hardly ever', adding a playful sense of how unusual an event really is.",
+    "collocations": [
+      "happen once in a blue moon",
+      "only once in a blue moon",
+      "see someone once in a blue moon",
+      "come along once in a blue moon"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He usually works from home in Leeds and only comes into the London office once in a blue moon."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "My brother cooks a proper Sunday roast once in a blue moon, so nobody dared miss it."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "Snow settles down here on the south coast once in a blue moon, so the whole town stops."
+      }
+    ],
+    "synonyms": [
+      "very rarely",
+      "hardly ever",
+      "few and far between"
+    ],
+    "etymology": "From the rare astronomical phenomenon of a second full moon occurring in a single calendar month, recorded idiomatically since the 19th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A single glowing blue moon appearing in the night sky only after years of ordinary cycles",
+    "wordFamily": "rarely (adv) · infrequent (adj) · blue moon (n)",
+    "polishTrap": "Nie tłumacz tego dosłownie jako 'raz na niebieski księżyc'. Polski idiomatyczny odpowiednik to 'raz na ruski rok' albo 'od wielkiego dzwonu'."
+  },
+  {
+    "term": "under the weather",
+    "phoneticUk": "/ˌʌn.də ðə ˈweð.ə/",
+    "phoneticUs": "/ˌʌn.dər ðə ˈweð.ər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Feeling slightly ill, tired, or not quite your usual self.",
+    "translationPl": "nieswojo, lekko chory, w gorszej formie",
+    "nuanceNote": "More natural and softer than 'sick' when describing mild fatigue, a cold coming on, or a low-energy day.",
+    "collocations": [
+      "feel under the weather",
+      "look a bit under the weather",
+      "be slightly under the weather",
+      "still under the weather"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "I'm feeling a bit under the weather today, so I'll join the afternoon stand-up from home."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Tom sent a text saying he's under the weather and has to give the pub quiz a miss."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "She'd been under the weather since Tuesday with a sore throat and a mild headache."
+      }
+    ],
+    "synonyms": [
+      "out of sorts",
+      "unwell",
+      "off-colour"
+    ],
+    "etymology": "Originated in 19th-century sailing slang: seasick crew members were sent below deck, literally underneath the rough weather.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A grey rain cloud hanging gently over a tired traveller resting indoors",
+    "wordFamily": "weather (n) · unwell (adj) · off-colour (adj)",
+    "polishTrap": "Nie mów 'pod pogodą' ani nie używaj tego idiomu do opisywania pogody na dworze. 'Under the weather' odnosi się wyłącznie do samopoczucia człowieka."
+  },
+  {
+    "term": "over the moon",
+    "phoneticUk": "/ˌəʊ.və ðə ˈmuːn/",
+    "phoneticUs": "/ˌoʊ.vər ðə ˈmuːn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Extremely happy, thrilled, or delighted about something good that has happened.",
+    "translationPl": "wniebowzięty, w siódmym niebie",
+    "nuanceNote": "More enthusiastic and distinctly British than 'very happy', especially popular when reacting to personal news or football results.",
+    "collocations": [
+      "be over the moon",
+      "be absolutely over the moon",
+      "over the moon with something",
+      "over the moon about the news"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Hannah was over the moon when she finally got offered the flat near the park."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My dad is over the moon about his team reaching the cup final at last."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "We're over the moon with the response to our little bakery's opening weekend."
+      }
+    ],
+    "synonyms": [
+      "thrilled to bits",
+      "delighted",
+      "ecstatic"
+    ],
+    "etymology": "Echoes the nursery rhyme image of the cow jumping over the moon, popularised in British everyday and sports speech in the 1970s.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Leaping joyfully high above a glowing crescent moon in a clear sky",
+    "wordFamily": "delight (n) · delighted (adj) · thrilled (adj)",
+    "polishTrap": "Nie tłumacz jako 'nad księżycem' — naturalnym polskim odpowiednikiem jest 'w siódmym niebie' albo 'wniebowzięty'."
+  },
+  {
+    "term": "ring a bell",
+    "phoneticUk": "/ˌrɪŋ ə ˈbel/",
+    "phoneticUs": "/ˌrɪŋ ə ˈbel/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To sound familiar, even if you cannot remember the exact details straight away.",
+    "translationPl": "coś mi świta, brzmieć znajomo",
+    "nuanceNote": "More natural than 'sound familiar' in spoken English when trying to place a name, film title, or address.",
+    "collocations": [
+      "ring a bell",
+      "doesn't ring a bell",
+      "that name rings a bell",
+      "ring a vague bell"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Your cousin's surname rings a bell — did he used to play cricket for Bath?"
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Sorry, that restaurant doesn't ring a bell; is it the new place behind the station?"
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The client mentioned a software called Tally, which rings a faint bell from my old job."
+      }
+    ],
+    "synonyms": [
+      "sound familiar",
+      "jog someone's memory",
+      "strike a familiar note"
+    ],
+    "etymology": "Early 20th-century slang comparing a triggered memory to a bell ringing clearly in one's mind.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A small brass bell gently chiming as a dim memory lights up",
+    "wordFamily": "familiar (adj) · memory (n) · remind (v)",
+    "polishTrap": "Nie oznacza 'zadzwonić dzwonkiem' ani 'zadzwonić telefonem'. Po polsku mówimy wtedy: 'coś mi świta' lub 'to nazwisko brzmi znajomo'."
+  },
+  {
+    "term": "call it a day",
+    "phoneticUk": "/ˌkɔːl ɪt ə ˈdeɪ/",
+    "phoneticUs": "/ˌkɔːl ɪt ə ˈdeɪ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To decide to stop working on something for the rest of the day.",
+    "translationPl": "skończyć na dziś, zakończyć pracę",
+    "nuanceNote": "More idiomatic and relaxed than 'stop working now', often used to suggest wrapping up together after solid effort.",
+    "collocations": [
+      "decide to call it a day",
+      "let's call it a day",
+      "be ready to call it a day",
+      "call it a day early"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "We've cleared half the inbox and the lights are flickering — shall we call it a day?"
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "After painting two walls and spilling emulsion on the carpet, I called it a day."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "My eyes are tired from reading notes, so I'm going to call it a day and watch a film."
+      }
+    ],
+    "synonyms": [
+      "wrap up",
+      "pack it in",
+      "knock off"
+    ],
+    "etymology": "Developed in the early 20th century from workers declaring that a day's work was officially complete.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "Dropping anchor at dusk and folding away tools with quiet satisfaction",
+    "wordFamily": "wrap up (phr v) · finish (v) · knock off (phr v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "keep an eye on",
+    "phoneticUk": "/ˌkiːp ən ˈaɪ ɒn/",
+    "phoneticUs": "/ˌkiːp ən ˈaɪ ɑːn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To watch someone or something carefully to make sure they are safe, tidy, or working properly.",
+    "translationPl": "mieć oko na, przypilnować",
+    "nuanceNote": "More natural than 'watch carefully' for everyday favours like looking after luggage, a simmering pot, or a pet.",
+    "collocations": [
+      "keep an eye on the time",
+      "keep an eye on the kids",
+      "keep a close eye on",
+      "keep an eye on your bag"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "Could you keep an eye on my rucksack while I grab a tea from the kiosk?"
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Keep an eye on the pasta water so it doesn't boil over onto the hob."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "We'd better keep an eye on those dark clouds before setting off along the ridge."
+      }
+    ],
+    "synonyms": [
+      "watch over",
+      "look after",
+      "monitor"
+    ],
+    "etymology": "Literal metaphor of directing one's gaze attentively, in standard English use since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "A steady watchtower beam sweeping gently across a quiet harbour",
+    "wordFamily": "eye (n) · watchful (adj) · lookout (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "time flies",
+    "phoneticUk": "/ˌtaɪm ˈflaɪz/",
+    "phoneticUs": "/ˌtaɪm ˈflaɪz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Time seems to pass extremely quickly, especially when you are enjoying yourself or keeping busy.",
+    "translationPl": "czas leci, czas szybko mija",
+    "nuanceNote": "More expressive than 'time passes quickly', often delivered as a warm sigh at the end of a good trip or long catch-up.",
+    "collocations": [
+      "how time flies",
+      "time flies when you're having fun",
+      "time really flies",
+      "amazing how time flies"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "I can't believe we've been sitting in this café for three hours — time flies!"
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "My niece starts secondary school in September; honestly, how time flies."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Time flies on a long weekend in York, and we still missed the railway museum."
+      }
+    ],
+    "synonyms": [
+      "the hours fly by",
+      "time races past",
+      "before you know it"
+    ],
+    "etymology": "Translates the Latin proverb tempus fugit ('time flees'), common in English since the late 14th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A winged hourglass gliding rapidly across a bright autumn sky",
+    "wordFamily": "fly (v) · fleeting (adj) · tempus fugit (phrase)",
+    "polishTrap": ""
+  },
+  {
+    "term": "better late than never",
+    "phoneticUk": "/ˌbet.ə ˈleɪt ðən ˈnev.ə/",
+    "phoneticUs": "/ˌbet̬.ər ˈleɪt ðən ˈnev.ər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "It is preferable to do something or arrive after the expected time than not to do it at all.",
+    "translationPl": "lepiej późno niż wcale",
+    "nuanceNote": "A light, forgiving comment used both to tease latecomers gently and to excuse your own overdue reply or task.",
+    "collocations": [
+      "say better late than never",
+      "arrive late — better late than never",
+      "reply late, better late than never",
+      "suppose it's better late than never"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "I finally got round to reading that novel you lent me last spring — better late than never."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The council finally patched the pothole outside our gate; better late than never, I suppose."
+      },
+      {
+        "contextLabel": "Small Talk",
+        "sentence": "Sorry I missed the starters, everyone! Well, you're here for the pudding — better late than never."
+      }
+    ],
+    "synonyms": [
+      "at long last",
+      "late is still fine",
+      "better late than not at all"
+    ],
+    "etymology": "Traditional proverb recorded in English as early as Chaucer in the late 14th century, echoing a classical Roman saying.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A traveller arriving after dusk with a warm lantern, still welcomed at the doorway",
+    "wordFamily": "late (adj/adv) · overdue (adj) · belated (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "give someone a hand",
+    "phoneticUk": "/ˌɡɪv ˌsʌm.wʌn ə ˈhænd/",
+    "phoneticUs": "/ˌɡɪv ˌsʌm.wʌn ə ˈhænd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To help someone, especially with a practical or physical task.",
+    "translationPl": "pomóc komuś, podać pomocną dłoń",
+    "nuanceNote": "More natural and friendly than 'assist someone' when offering to carry shopping bags, move furniture, or tidy up.",
+    "collocations": [
+      "give someone a hand with something",
+      "need a hand",
+      "lend a hand",
+      "give me a quick hand"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "Could you give me a hand lifting this sofa up the narrow stairs?"
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "A couple of neighbours kindly gave us a hand clearing the garden after the storm."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "You look swamped with parcels — let me give you a hand packing the last batch."
+      }
+    ],
+    "synonyms": [
+      "help out",
+      "lend a hand",
+      "pitch in"
+    ],
+    "etymology": "Metaphor of extending one's physical hand to assist, current in English since the 17th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two outstretched hands forming a steady bridge across a heavy parcel",
+    "wordFamily": "hand (n) · lend a hand (idiom) · helpful (adj)",
+    "polishTrap": "Nie myl z 'podawać rękę' na powitanie ('shake hands'). 'Give someone a hand' oznacza udzielić praktycznej pomocy — albo (w liczbie pojedynczej z 'for') zaklaskać."
+  },
+  {
+    "term": "keep your fingers crossed",
+    "phoneticUk": "/ˌkiːp jɔː ˌfɪŋ.ɡəz ˈkrɒst/",
+    "phoneticUs": "/ˌkiːp jʊr ˌfɪŋ.ɡərz ˈkrɔːst/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To hope strongly that something good will happen or that a plan will succeed.",
+    "translationPl": "trzymać kciuki",
+    "nuanceNote": "More natural than 'hope for good luck' when wishing a friend well before an interview, exam, or weather-dependent trip.",
+    "collocations": [
+      "keep my fingers crossed for you",
+      "keep your fingers crossed",
+      "fingers crossed it stays dry",
+      "have one's fingers crossed"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Good luck at the driving test tomorrow — I'll keep my fingers crossed for you."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "Keep your fingers crossed that the rain holds off until after the school sports day."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "She sent off her final interview task yesterday, so now she's keeping her fingers crossed."
+      }
+    ],
+    "synonyms": [
+      "wish someone luck",
+      "hope for the best",
+      "touch wood"
+    ],
+    "etymology": "Comes from the old European gesture of crossing the middle finger over the index finger to invoke protection and good fortune.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A tiny sprout being shielded with hopeful hands while waiting for warm sun",
+    "wordFamily": "fingers crossed (phrase) · luck (n) · hopeful (adj)",
+    "polishTrap": "Uwaga na różnicę gestów! Po polsku 'trzyma się kciuki' ('hold thumbs'), a po angielsku zawsze krzyżuje palce: 'keep your fingers crossed'. Nie mów 'keep your thumbs'!"
+  },
+  {
+    "term": "see eye to eye",
+    "phoneticUk": "/ˌsiː ˌaɪ tu ˈaɪ/",
+    "phoneticUs": "/ˌsiː ˌaɪ tu ˈaɪ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To share the same opinion or agree completely with someone about a topic.",
+    "translationPl": "zgadzać się ze sobą, patrzeć na coś tak samo",
+    "nuanceNote": "Most commonly used in the negative ('don't see eye to eye') to describe a calm, ongoing disagreement without sounding harsh.",
+    "collocations": [
+      "not see eye to eye",
+      "see eye to eye on something",
+      "rarely see eye to eye",
+      "see eye to eye with someone"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "My sister and I get on brilliantly, though we don't always see eye to eye on holidays."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Thankfully, the design team and the editor see eye to eye on the new layout."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Even neighbours who rarely see eye to eye agreed the street needed brighter lamps."
+      }
+    ],
+    "synonyms": [
+      "be in agreement",
+      "share the same view",
+      "be of one mind"
+    ],
+    "etymology": "Stems from a biblical image in the Book of Isaiah describing people standing level and seeing the same horizon together.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Two pairs of glasses aligned at the exact same level across a balanced beam",
+    "wordFamily": "agreement (n) · agree (v) · aligned (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "have a sweet tooth",
+    "phoneticUk": "/ˌhæv ə ˌswiːt ˈtuːθ/",
+    "phoneticUs": "/ˌhæv ə ˌswiːt ˈtuːθ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To have a strong liking for sweet food such as biscuits, chocolate, and cakes.",
+    "translationPl": "mieć słabość do słodyczy, być łasuchem",
+    "nuanceNote": "More playful and idiomatic than 'like sweet food', a favourite phrase around tea-time and dessert menus.",
+    "collocations": [
+      "have a real sweet tooth",
+      "satisfy someone's sweet tooth",
+      "have a bit of a sweet tooth",
+      "never had a sweet tooth"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I've always had a sweet tooth, so walking past the bakery on my lunch break is dangerous."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Make sure you bake extra lemon drizzle — Dan has a serious sweet tooth."
+      },
+      {
+        "contextLabel": "Dining",
+        "sentence": "She skipped the starters entirely because her sweet tooth was already eyeing the crumble."
+      }
+    ],
+    "synonyms": [
+      "love desserts",
+      "be partial to sweets",
+      "have a weakness for sugary food"
+    ],
+    "etymology": "Recorded in 14th-century English and later popularised for anyone particularly fond of sugar and pastries.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A little golden sparkle over a plate of warm scones and jam",
+    "wordFamily": "sweet (adj) · dessert (n) · sugary (adj)",
+    "polishTrap": "Nie tłumacz dosłownie jako 'mieć słodkiego zęba'. Po polsku powiemy 'mieć słabość do słodyczy' lub 'być łasuchem'."
+  },
+  {
+    "term": "sleep on it",
+    "phoneticUk": "/ˈsliːp ɒn ɪt/",
+    "phoneticUs": "/ˈsliːp ɑːn ɪt/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To wait until the next day before making an important decision so you can think clearly.",
+    "translationPl": "przespać się z tematem, zastanowić się do jutra",
+    "nuanceNote": "More natural than 'think about it overnight' when politely pausing a big decision about a flat, job, or purchase.",
+    "collocations": [
+      "need to sleep on it",
+      "better sleep on it",
+      "let me sleep on it",
+      "promise to sleep on it"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "The offer sounds promising, but I'd like to sleep on it and give you an answer tomorrow morning."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Don't rush into buying the vintage coat today — sleep on it and see if you still want it."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "After arguing about the kitchen tiles, we decided to sleep on it and look again in daylight."
+      }
+    ],
+    "synonyms": [
+      "think it over overnight",
+      "mull it over",
+      "decide in the morning"
+    ],
+    "etymology": "Reflects the long-standing folk wisdom that rest clears the mind; documented in English since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A bedside lamp switched off so a tangled decision settles calmly overnight",
+    "wordFamily": "sleep (v/n) · mull over (phr v) · clear-headed (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "hit the road",
+    "phoneticUk": "/ˌhɪt ðə ˈrəʊd/",
+    "phoneticUs": "/ˌhɪt ðə ˈroʊd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To leave a place and begin a journey, especially by car.",
+    "translationPl": "ruszać w drogę, wyruszać",
+    "nuanceNote": "More energetic and conversational than 'leave now' or 'start travelling', often signalling the start of a weekend trip.",
+    "collocations": [
+      "time to hit the road",
+      "hit the road early",
+      "get ready to hit the road",
+      "hit the road before traffic builds"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "If we want to beat the Friday queues on the M4, we should hit the road by seven."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Thanks for a lovely lunch — we'd better hit the road before it gets dark."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "Once the boot was packed with waterproofs and flasks, they hit the road for Cornwall."
+      }
+    ],
+    "synonyms": [
+      "set off",
+      "get going",
+      "head out"
+    ],
+    "etymology": "Mid-20th-century colloquial image of feet or tyres firmly meeting the tarmac as a trip begins.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "Car wheels rolling out onto an open country lane pointing toward the horizon",
+    "wordFamily": "set off (phr v) · journey (n) · departure (n)",
+    "polishTrap": "Nie oznacza 'uderzyć w drogę'! W naturalnym języku to po prostu 'ruszać w drogę' lub 'zbierać się do wyjazdu'."
+  },
+  {
+    "term": "on top of the world",
+    "phoneticUk": "/ɒn ˌtɒp əv ðə ˈwɜːld/",
+    "phoneticUs": "/ɑːn ˌtɑːp əv ðə ˈwɜːrld/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Feeling wonderfully happy, proud, and healthy, as though nothing could go wrong.",
+    "translationPl": "czuć się wspaniale, być na szczycie szczęścia",
+    "nuanceNote": "Captures a lasting wave of confidence and wellbeing, slightly broader than 'over the moon', which reacts to one piece of good news.",
+    "collocations": [
+      "feel on top of the world",
+      "be on top of the world",
+      "seem on top of the world",
+      "leave someone feeling on top of the world"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "After a brisk walk along the cliffs and a hot shower, I felt on top of the world."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "She walked out of her final presentation feeling on top of the world."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "With two weeks of holiday ahead and sunshine in the forecast, he's on top of the world."
+      }
+    ],
+    "synonyms": [
+      "in high spirits",
+      "on a high",
+      "feeling brilliant"
+    ],
+    "etymology": "Popularised in early 20th-century English and song lyrics, picturing a triumphant climber standing above every worry.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Standing arms open on a sunlit summit overlooking calm, bright valleys",
+    "wordFamily": "elated (adj) · spirits (n) · euphoric (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "from scratch",
+    "phoneticUk": "/frəm ˈskrætʃ/",
+    "phoneticUs": "/frəm ˈskrætʃ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "From the very beginning, without using anything that was already prepared or built.",
+    "translationPl": "od zera, od podstaw",
+    "nuanceNote": "More natural than 'from the beginning with nothing' for cooking, coding, or rebuilding a project.",
+    "collocations": [
+      "cook from scratch",
+      "start from scratch",
+      "build something from scratch",
+      "learn from scratch"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Cooking",
+        "sentence": "Making tomato soup from scratch only takes half an hour and tastes far better than tinned."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "When the old spreadsheet corrupted, we had to rebuild the whole schedule from scratch."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "She started learning Welsh from scratch last autumn and can already hold a short chat."
+      }
+    ],
+    "synonyms": [
+      "from the ground up",
+      "from zero",
+      "from the very start"
+    ],
+    "etymology": "From 18th-century sport, where a starting line was literally scratched into the dirt to give every runner the same start.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Drawing a clean chalk starting line on a bare workshop table before creating",
+    "wordFamily": "start over (phr v) · homemade (adj) · build (v)",
+    "polishTrap": "Nie kojarz ze słowem 'scratch' jako 'zadrapanie' czy 'podrapać'. 'From scratch' oznacza po prostu 'od zera' lub 'od podstaw'."
+  },
+  {
+    "term": "by heart",
+    "phoneticUk": "/baɪ ˈhɑːt/",
+    "phoneticUs": "/baɪ ˈhɑːrt/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Known so well that you can repeat or perform it completely from memory.",
+    "translationPl": "na pamięć",
+    "nuanceNote": "Natural and concise compared with 'from memory' when talking about poems, songs, scripts, or phone numbers.",
+    "collocations": [
+      "learn something by heart",
+      "know by heart",
+      "recite a poem by heart",
+      "memorise by heart"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exams",
+        "sentence": "Don't just learn essays by heart; examiners spot rehearsed paragraphs straight away."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "My grandad still knows half of Shakespeare's sonnets by heart without opening a book."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I drive to Brighton so often that I know every roundabout on the route by heart."
+      }
+    ],
+    "synonyms": [
+      "off by heart",
+      "from memory",
+      "word for word"
+    ],
+    "etymology": "Dates back to the belief in medieval Europe that the heart, rather than the brain, was the seat of memory.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Words inked warmly inside an open heart-shaped notebook rather than on paper",
+    "wordFamily": "memorise (v) · memory (n) · recite (v)",
+    "polishTrap": "Dosłowne 'sercem' brzmi po polsku błędnie w kontekście zapamiętywania! 'Learn by heart' znaczy 'nauczyć się na pamięć', a nie 'uczyć się sercem'."
+  },
+  {
+    "term": "in a nutshell",
+    "phoneticUk": "/ɪn ə ˈnʌt.ʃel/",
+    "phoneticUs": "/ɪn ə ˈnʌt.ʃel/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Summarised very briefly, using only the most essential points.",
+    "translationPl": "w skrócie, w pigułce",
+    "nuanceNote": "More colourful than 'in summary' or 'briefly', ideal right before giving a two-sentence wrap-up of a long story.",
+    "collocations": [
+      "put it in a nutshell",
+      "in a nutshell, the problem is",
+      "explain something in a nutshell",
+      "that's the plan in a nutshell"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "In a nutshell, the suppliers delayed delivery, so we're moving the launch to May."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "To put it in a nutshell, the cottage was charming, the weather was dreadful, and we laughed the whole week."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Can you explain the plot of the chapter in a nutshell before the seminar starts?"
+      }
+    ],
+    "synonyms": [
+      "in short",
+      "in brief",
+      "in a few words"
+    ],
+    "etymology": "Comes from an ancient Roman anecdote cited by Pliny about writing the entire Iliad on a parchment tiny enough to fit inside a nutshell.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A neat walnut shell cracked open to reveal one crisp, golden summary note",
+    "wordFamily": "concise (adj) · summary (n) · summarise (v)",
+    "polishTrap": "Nie tłumacz jako 'w łupince orzecha'. Naturalne polskie odpowiedniki to 'w pigułce' lub 'w skrócie'."
+  },
+  {
+    "term": "safe and sound",
+    "phoneticUk": "/ˌseɪf ənd ˈsaʊnd/",
+    "phoneticUs": "/ˌseɪf ənd ˈsaʊnd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Completely unharmed and out of danger, especially after a journey or worrying event.",
+    "translationPl": "cały i zdrowy, bezpiecznie",
+    "nuanceNote": "Warmer and more reassuring than 'arrived safely', capturing the relief of knowing someone made it home okay.",
+    "collocations": [
+      "arrive safe and sound",
+      "get home safe and sound",
+      "be back safe and sound",
+      "deliver something safe and sound"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "Text me when your coach gets into Manchester so I know you're safe and sound."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "The lost dog turned up safe and sound outside the village butcher's before supper."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "Despite the icy roads, every guest made it home safe and sound after the party."
+      }
+    ],
+    "synonyms": [
+      "unharmed",
+      "in one piece",
+      "out of danger"
+    ],
+    "etymology": "A classic English alliterative binomial pairing 'safe' with 'sound' (meaning healthy and intact), used since the 13th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A warm cottage glowing safely behind a sturdy wooden gate after a storm",
+    "wordFamily": "safe (adj) · safety (n) · unharmed (adj)",
+    "polishTrap": "Słowo 'sound' nie znaczy tu 'dźwięk'! To przymiotnik oznaczający 'zdrowy, cały, nienaruszony' — stąd polski odpowiednik 'cały i zdrowy'."
+  },
+  {
+    "term": "sick and tired",
+    "phoneticUk": "/ˌsɪk ənd ˈtaɪəd/",
+    "phoneticUs": "/ˌsɪk ənd ˈtaɪərd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Thoroughly annoyed, frustrated, or bored with something that has gone on for too long.",
+    "translationPl": "mieć serdecznie dość, być zmęczonym czymś",
+    "nuanceNote": "Stronger and more emotive than 'annoyed with', showing that someone's patience has finally run out.",
+    "collocations": [
+      "be sick and tired of",
+      "get sick and tired of",
+      "sick and tired of hearing",
+      "sick and tired of waiting"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I'm sick and tired of cancelling trains every time there's a hint of drizzle."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Mum was sick and tired of finding muddy football boots blocking the hallway."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Honestly, I'm sick and tired of paying extra fees for tiny seats on budget flights."
+      }
+    ],
+    "synonyms": [
+      "fed up with",
+      "had enough of",
+      "exasperated by"
+    ],
+    "etymology": "An emphatic pair combining physical illness and exhaustion, documented in English since the 18th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A dark, repetitive tide wearing down a traveller's last reserve of patience",
+    "wordFamily": "fed up (adj) · tired (adj) · exasperation (n)",
+    "polishTrap": "Nie oznacza dosłownej choroby ('chory i zmęczony')! W tym zwrocie chodzi wyłącznie o irytację: 'mieć serdecznie dość'."
+  },
+  {
+    "term": "ups and downs",
+    "phoneticUk": "/ˌʌps ənd ˈdaʊnz/",
+    "phoneticUs": "/ˌʌps ənd ˈdaʊnz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "A mixture of good and bad experiences or periods over time.",
+    "translationPl": "wzloty i upadki",
+    "nuanceNote": "More natural and balanced than 'good and bad times' when reflecting honestly on a year, career, or long friendship.",
+    "collocations": [
+      "have its ups and downs",
+      "life's ups and downs",
+      "through all the ups and downs",
+      "plenty of ups and downs"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Like any long marriage, theirs has had its ups and downs, yet they always pull together."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Running an independent bookshop comes with plenty of ups and downs, especially in winter."
+      },
+      {
+        "contextLabel": "Small Talk",
+        "sentence": "How's the new job? Oh, the usual ups and downs, but overall I'm glad I moved."
+      }
+    ],
+    "synonyms": [
+      "highs and lows",
+      "good and bad patches",
+      "twists and turns"
+    ],
+    "etymology": "Simple spatial metaphor contrasting upward success and downward setbacks, recorded in English from the 17th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A steady sailing boat rising over gentle crests and dipping through quiet troughs",
+    "wordFamily": "highs and lows (idiom) · setback (n) · peak (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "sooner or later",
+    "phoneticUk": "/ˌsuː.nər ɔː ˈleɪ.tə/",
+    "phoneticUs": "/ˌsuː.nər ɔːr ˈleɪ.t̬ər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "At some point in the future, even if you cannot say exactly when; inevitably.",
+    "translationPl": "prędzej czy później",
+    "nuanceNote": "More conversational than 'inevitably', often used as a gentle warning or realistic reassurance.",
+    "collocations": [
+      "sooner or later it happens",
+      "catch up sooner or later",
+      "have to face it sooner or later",
+      "find out sooner or later"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "If you never service that boiler, it's going to pack up sooner or later."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Keep applying — sooner or later someone will notice how strong your portfolio is."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Sooner or later we'll have to clear out the loft before winter arrives."
+      }
+    ],
+    "synonyms": [
+      "eventually",
+      "in the end",
+      "inevitably"
+    ],
+    "etymology": "Fixed comparative pair expressing certainty over an unknown timeline, common in English since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Sand quietly falling toward an unavoidable bottom chamber regardless of pace",
+    "wordFamily": "eventual (adj) · eventually (adv) · inevitable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "now and then",
+    "phoneticUk": "/ˌnaʊ ənd ˈðen/",
+    "phoneticUs": "/ˌnaʊ ənd ˈðen/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Occasionally; sometimes, but not regularly.",
+    "translationPl": "od czasu do czasu, raz po raz",
+    "nuanceNote": "Sounds warmer and less mechanical than 'sometimes', especially in storytelling and casual reflections.",
+    "collocations": [
+      "every now and then",
+      "still meet now and then",
+      "check in now and then",
+      "treat yourself now and then"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "We live in different counties now, but we still catch up for coffee every now and then."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I don't watch much telly, though I enjoy a good mystery drama now and then."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "There's no harm in having fish and chips by the sea now and then."
+      }
+    ],
+    "synonyms": [
+      "from time to time",
+      "occasionally",
+      "every so often"
+    ],
+    "etymology": "Simple rhythmic pairing of 'now' and 'then' to evoke scattered moments across time, used since the 15th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Warm lantern lights flickering on at wide intervals along a quiet evening lane",
+    "wordFamily": "occasion (n) · occasional (adj) · occasionally (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "little by little",
+    "phoneticUk": "/ˌlɪt.əl baɪ ˈlɪt.əl/",
+    "phoneticUs": "/ˌlɪt̬.əl baɪ ˈlɪt̬.əl/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Gradually, in very small steps over a period of time.",
+    "translationPl": "stopniowo, powoli, krok po kroku",
+    "nuanceNote": "More gentle and visual than 'gradually', highlighting steady, patient progress.",
+    "collocations": [
+      "improve little by little",
+      "build confidence little by little",
+      "change little by little",
+      "get better little by little"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Study",
+        "sentence": "Her pronunciation sounded hesitant at first, yet little by little she grew much bolder."
+      },
+      {
+        "contextLabel": "Recovery",
+        "sentence": "After spraining his ankle on the trail, he built up his walking distance little by little."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Little by little, the dusty allotment turned into a bright patch of herbs and flowers."
+      }
+    ],
+    "synonyms": [
+      "bit by bit",
+      "step by step",
+      "gradually"
+    ],
+    "etymology": "Translates a universal iterative pattern expressing incremental change, documented since the 14th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Tiny stepping stones added one by one across a calm garden brook",
+    "wordFamily": "gradual (adj) · incremental (adj) · bit by bit (idiom)",
+    "polishTrap": ""
+  },
+  {
+    "term": "face to face",
+    "phoneticUk": "/ˌfeɪs tə ˈfeɪs/",
+    "phoneticUs": "/ˌfeɪs tə ˈfeɪs/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Meeting or speaking with someone directly in the same physical place, rather than by phone or online.",
+    "translationPl": "twarzą w twarz, osobiście",
+    "nuanceNote": "Often contrasted with emails or video calls; hyphenate it before a noun ('a face-to-face chat').",
+    "collocations": [
+      "meet face to face",
+      "talk face to face",
+      "a face-to-face meeting",
+      "come face to face with"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Misunderstandings over email vanish much quicker once you sit down face to face."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "After two years of video chats, it felt surreal seeing my cousin face to face at Heathrow."
+      },
+      {
+        "contextLabel": "Nature",
+        "sentence": "Turning the bend on the footpath, we came face to face with a startled red deer."
+      }
+    ],
+    "synonyms": [
+      "in person",
+      "directly",
+      "eye to eye"
+    ],
+    "etymology": "Old English and biblical phrasing describing direct presence without barrier or intermediary.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two people seated opposite each other across a warm wooden café table",
+    "wordFamily": "in person (idiom) · direct (adj) · encounter (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "hand in hand",
+    "phoneticUk": "/ˌhænd ɪn ˈhænd/",
+    "phoneticUs": "/ˌhænd ɪn ˈhænd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Closely connected so that one thing naturally accompanies or supports another; also literally holding hands.",
+    "translationPl": "w parze, ręka w rękę",
+    "nuanceNote": "More natural than 'closely connected together' when showing how two habits, trends, or qualities reinforce each other.",
+    "collocations": [
+      "go hand in hand",
+      "work hand in hand",
+      "walk hand in hand",
+      "go hand in hand with"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Good sleep and regular outdoor walks tend to go hand in hand."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "With cheap flights and instant booking apps, spontaneous weekend trips now go hand in hand."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Trust and honest communication go hand in hand in any lasting friendship."
+      }
+    ],
+    "synonyms": [
+      "side by side",
+      "closely linked",
+      "in tandem"
+    ],
+    "etymology": "Moved from the literal image of companions walking together holding hands to figurative partnership by the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two interlocking gears turning smoothly in a shared rhythm",
+    "wordFamily": "partnership (n) · link (v/n) · inseparable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "word of mouth",
+    "phoneticUk": "/ˌwɜːd əv ˈmaʊθ/",
+    "phoneticUs": "/ˌwɜːrd əv ˈmaʊθ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "The informal passing of recommendations, news, or information from one person to another in conversation.",
+    "translationPl": "poczta pantoflowa, polecenie z ust do ust",
+    "nuanceNote": "More precise than 'people talking' when explaining how a café, tutor, or local plumber attracts customers without adverts.",
+    "collocations": [
+      "spread by word of mouth",
+      "by word of mouth",
+      "hear through word of mouth",
+      "rely on word of mouth"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "That tiny Italian deli never pays for adverts — it runs purely on word of mouth."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Most of her freelance photography bookings still come through word of mouth."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "News of the pop-up vinyl market spread quickly by word of mouth across campus."
+      }
+    ],
+    "synonyms": [
+      "personal recommendation",
+      "grapevine",
+      "informal referral"
+    ],
+    "etymology": "Recorded since the 16th century, contrasting spoken personal recommendation with printed or formal announcements.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A ripple of friendly whispers travelling swiftly from neighbour to neighbour",
+    "wordFamily": "word-of-mouth (adj) · recommendation (n) · rumour (n)",
+    "polishTrap": "Nie tłumacz dosłownie jako 'słowo z ust'. Po polsku mówimy naturalnie: 'poczta pantoflowa' lub 'z polecenia znajomych'."
+  },
+  {
+    "term": "at first sight",
+    "phoneticUk": "/ət ˌfɜːst ˈsaɪt/",
+    "phoneticUs": "/ət ˌfɜːrst ˈsaɪt/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Immediately upon seeing someone or something for the first time, before looking more closely.",
+    "translationPl": "na pierwszy rzut oka, od pierwszego wejrzenia",
+    "nuanceNote": "Used both romantically ('love at first sight') and analytically when contrasting a first impression with reality.",
+    "collocations": [
+      "love at first sight",
+      "at first sight it looks",
+      "seemed simple at first sight",
+      "judge at first sight"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "At first sight the village looks sleepy, yet it has a lively theatre and two bookshops."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "They joke that it wasn't love at first sight — they spent the first hour arguing over music."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "The timetable looked daunting at first sight, though it makes plenty of sense once colour-coded."
+      }
+    ],
+    "synonyms": [
+      "at first glance",
+      "on first impression",
+      "initially"
+    ],
+    "etymology": "Common since Middle English, contrasting instant visual impression with deeper acquaintance.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A camera lens clicking quickly before focusing more closely on the finer details",
+    "wordFamily": "glance (n/v) · impression (n) · superficial (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "make up your mind",
+    "phoneticUk": "/ˌmeɪk ʌp jɔː ˈmaɪnd/",
+    "phoneticUs": "/ˌmeɪk ʌp jʊr ˈmaɪnd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To finally decide between two or more choices after thinking or hesitating.",
+    "translationPl": "zdecydować się, podjąć decyzję",
+    "nuanceNote": "More natural and urgent than 'decide' when someone has been hovering over a menu, coat, or plan for too long.",
+    "collocations": [
+      "finally make up your mind",
+      "can't make up my mind",
+      "hurry up and make up your mind",
+      "help someone make up their mind"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "I can't make up my mind between the navy raincoat and the olive one."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We need to make up our minds about the August flights before the fares jump again."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Make up your mind quickly — the waiter has walked past our table three times already."
+      }
+    ],
+    "synonyms": [
+      "decide",
+      "come to a decision",
+      "settle on"
+    ],
+    "etymology": "Figuratively arranging scattered thoughts into one firm mental picture, standard since the 18th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A trembling compass needle finally locking firmly onto due north",
+    "wordFamily": "decision (n) · decisive (adj) · change your mind (idiom)",
+    "polishTrap": "Nie tłumacz jako 'zrobić makijaż umysłu' ani nie myl z 'make up' (pogodzić się / wymyślić). Tu chodzi zawsze o podjęcie decyzji."
+  },
+  {
+    "term": "change your mind",
+    "phoneticUk": "/ˌtʃeɪndʒ jɔː ˈmaɪnd/",
+    "phoneticUs": "/ˌtʃeɪndʒ jʊr ˈmaɪnd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To alter a decision or opinion that you had previously formed.",
+    "translationPl": "zmienić zdanie",
+    "nuanceNote": "Simpler and far more natural than 'modify my opinion' in everyday speech.",
+    "collocations": [
+      "suddenly change your mind",
+      "change your mind about",
+      "let me know if you change your mind",
+      "never change your mind"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "She swore she wouldn't go camping in Wales, then changed her mind when she saw the photos."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "If you change your mind about joining us for curry tonight, just drop me a message."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "He had planned to leave early, but changed his mind after the team offered a hybrid role."
+      }
+    ],
+    "synonyms": [
+      "think again",
+      "reconsider",
+      "have a change of heart"
+    ],
+    "etymology": "Everyday English collocation pairing 'mind' in its sense of 'intention or opinion' with 'change', recorded since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A signpost arrow swinging smoothly from one footpath toward a brighter lane",
+    "wordFamily": "mind (n) · reconsider (v) · U-turn (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "lose your temper",
+    "phoneticUk": "/ˌluːz jɔː ˈtem.pə/",
+    "phoneticUs": "/ˌluːz jʊr ˈtem.pər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To suddenly become very angry and fail to control your irritation.",
+    "translationPl": "stracić panowanie nad sobą, wybuchnąć złością",
+    "nuanceNote": "More accurate than 'get very angry' when describing a sudden snap or loss of self-control.",
+    "collocations": [
+      "nearly lose your temper",
+      "rarely lose your temper",
+      "try not to lose your temper",
+      "completely lose your temper"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I almost lost my temper in the queue when someone pushed straight to the front."
+      },
+      {
+        "contextLabel": "Parenting",
+        "sentence": "It's hard not to lose your temper when you've asked three times for shoes to be put away."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "She kept calm throughout the heated meeting and didn't lose her temper once."
+      }
+    ],
+    "synonyms": [
+      "snap",
+      "blow up",
+      "lose your cool"
+    ],
+    "etymology": "Refers to the old sense of 'temper' meaning balanced composure, like properly tempered steel.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "A taut spring suddenly snapping loose with a sharp metallic ring",
+    "wordFamily": "temper (n) · bad-tempered (adj) · calm (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "keep in touch",
+    "phoneticUk": "/ˌkiːp ɪn ˈtʌtʃ/",
+    "phoneticUs": "/ˌkiːp ɪn ˈtʌtʃ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To continue communicating with someone regularly by messaging, calling, or meeting up.",
+    "translationPl": "utrzymywać kontakt",
+    "nuanceNote": "Much warmer and more idiomatic than 'continue to contact each other' when saying goodbye to a friend or colleague.",
+    "collocations": [
+      "keep in touch with someone",
+      "promise to keep in touch",
+      "easy to keep in touch",
+      "keep in touch by text"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Have a brilliant move to Bristol, and promise you'll keep in touch once you've unpacked."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "It's worth keeping in touch with former tutors — you never know when you'll need a reference."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We met on the ferry to Ireland and somehow kept in touch for nearly ten years."
+      }
+    ],
+    "synonyms": [
+      "stay in contact",
+      "stay in touch",
+      "keep up with each other"
+    ],
+    "etymology": "Early 20th-century metaphor comparing ongoing communication to staying within gentle reach.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two paper cups linked by a warm, unbroken string across rooftops",
+    "wordFamily": "touch (n) · lose touch (idiom) · get in touch (idiom)",
+    "polishTrap": "Nie mów 'keep contact' (kalka z polskiego 'utrzymywać kontakt'). Naturalna forma angielska to zawsze 'keep in touch' albo 'stay in touch'."
+  },
+  {
+    "term": "lose touch",
+    "phoneticUk": "/ˌluːz ˈtʌtʃ/",
+    "phoneticUs": "/ˌluːz ˈtʌtʃ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To stop communicating with someone over time, or to stop being aware of current developments.",
+    "translationPl": "stracić kontakt, wypaść z obiegu",
+    "nuanceNote": "Softer than 'stop being friends', describing the quiet drift that happens after moving cities or changing jobs.",
+    "collocations": [
+      "lose touch with old friends",
+      "gradually lose touch",
+      "sadly lose touch",
+      "lose touch with reality"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "We were inseparable at uni, then life got busy and we slowly lost touch."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Since cancelling my streaming apps, I've completely lost touch with what's popular on TV."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "Don't let us lose touch again — let's put the next Sunday lunch in the diary now."
+      }
+    ],
+    "synonyms": [
+      "drift apart",
+      "fall out of contact",
+      "stop keeping in touch"
+    ],
+    "etymology": "Natural opposite of 'keep in touch', recorded both for friendships and losing awareness of current reality.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "Two faint footpaths gently diverging into soft morning mist",
+    "wordFamily": "drift apart (phr v) · estranged (adj) · keep in touch (idiom)",
+    "polishTrap": ""
+  },
+  {
+    "term": "take it easy",
+    "phoneticUk": "/ˌteɪk ɪt ˈiː.zi/",
+    "phoneticUs": "/ˌteɪk ɪt ˈiː.zi/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To relax and avoid working too hard, or to calm down when someone is getting stressed or angry.",
+    "translationPl": "wyluzować, odpocząć, nie przesadzać",
+    "nuanceNote": "More natural and caring than 'relax yourself' when telling a tired friend to slow down for the weekend.",
+    "collocations": [
+      "take it easy for a while",
+      "just take it easy",
+      "plan to take it easy",
+      "take it easy, mate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "After a frantic fortnight at the clinic, I'm going to take it easy all Sunday."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Take it easy on the hills today — the cobbles are still slick from last night's rain."
+      },
+      {
+        "contextLabel": "Farewell",
+        "sentence": "Lovely seeing you! Take it easy and give your mum my best."
+      }
+    ],
+    "synonyms": [
+      "relax",
+      "unwind",
+      "slow down"
+    ],
+    "etymology": "Colloquial 19th-century phrasing urging someone to treat effort or worry lightly.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A traveller leaning back in a wooden deckchair watching clouds drift by",
+    "wordFamily": "easy (adj) · unwind (v) · rest (v/n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "take your time",
+    "phoneticUk": "/ˌteɪk jɔː ˈtaɪm/",
+    "phoneticUs": "/ˌteɪk jʊr ˈtaɪm/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To do something without rushing, using as much time as you need.",
+    "translationPl": "nie spieszyć się, robić coś spokojnie",
+    "nuanceNote": "Warmer and more polite than 'don't hurry'; reassures someone who apologises for keeping you waiting.",
+    "collocations": [
+      "take your time deciding",
+      "no rush, take your time",
+      "take your time getting ready",
+      "take your time with it"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "There's no rush at all — take your time trying on the boots and call me if you need another size."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Take your time finishing your tea; the next bus isn't due for twenty minutes."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Take your time checking the figures so we only send the invoice once."
+      }
+    ],
+    "synonyms": [
+      "don't rush",
+      "go at your own pace",
+      "bide your time"
+    ],
+    "etymology": "Long-established English idiom framing time as something generously available to use, attested since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Sand trickling gently while a reader turns each page unhurriedly",
+    "wordFamily": "unhurried (adj) · leisurely (adj/adv) · pace (n)",
+    "polishTrap": "Nie tłumacz jako 'zabierz swój czas'. Po polsku mówimy 'nie spiesz się' albo 'rób to na spokojnie'."
+  },
+  {
+    "term": "rain cats and dogs",
+    "phoneticUk": "/ˌreɪn ˌkæts ənd ˈdɒɡz/",
+    "phoneticUs": "/ˌreɪn ˌkæts ənd ˈdɑːɡz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To rain extremely heavily, pouring down in sheets.",
+    "translationPl": "lać jak z cebra",
+    "nuanceNote": "Classic textbook idiom, still used playfully in Britain — though younger speakers also say 'pouring down' or 'chucking it down'.",
+    "collocations": [
+      "raining cats and dogs",
+      "start raining cats and dogs",
+      "be raining cats and dogs outside",
+      "rain cats and dogs all afternoon"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Weather",
+        "sentence": "We stepped out of the station without brollies and it was raining cats and dogs."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "Typical Lake District trip: bright sunshine at breakfast, then raining cats and dogs by noon."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "The garden barbecue was moved into the kitchen once it started raining cats and dogs."
+      }
+    ],
+    "synonyms": [
+      "pour down",
+      "chuck it down",
+      "rain heavily"
+    ],
+    "etymology": "Attested in 17th-century English; its exact origin is uncertain, though likely playful exaggeration of fierce storms.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Playful rain clouds releasing a dramatic downpour over bustling umbrellas",
+    "wordFamily": "downpour (n) · pouring (adj) · drenched (adj)",
+    "polishTrap": "Nie mówi się 'padać koty i psy' — naturalny polski odpowiednik to 'lać jak z cebra'."
+  },
+  {
+    "term": "out of order",
+    "phoneticUk": "/ˌaʊt əv ˈɔː.də/",
+    "phoneticUs": "/ˌaʊt əv ˈɔːr.dər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Not working properly (of a machine or facility); in British informal speech, also unfair or rude behaviour.",
+    "translationPl": "zepsuty, nieczynny; nie w porządku (zachowanie)",
+    "nuanceNote": "In Britain you'll spot this on lift signs AND hear mates say 'that was well out of order' when someone behaves unfairly.",
+    "collocations": [
+      "be out of order",
+      "temporarily out of order",
+      "totally out of order",
+      "a sign saying out of order"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The lift at our flat is out of order again, so we carried the shopping up four flights."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Both ticket machines on platform three were out of order before the morning train."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Cancelling the dinner half an hour before without even apologising was completely out of order."
+      }
+    ],
+    "synonyms": [
+      "broken",
+      "not working",
+      "unacceptable"
+    ],
+    "etymology": "From the sense of 'order' meaning proper working condition or polite social conduct, recorded since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A jammed brass gear behind a neat yellow warning notice on a lift door",
+    "wordFamily": "order (n) · faulty (adj) · malfunction (v/n)",
+    "polishTrap": "Zwrot ma dwa popularne znaczenia w UK: 'nieczynny' (o maszynie) oraz 'nie w porządku / nie fair' (o czyimś zachowaniu)."
+  },
+  {
+    "term": "on purpose",
+    "phoneticUk": "/ɒn ˈpɜː.pəs/",
+    "phoneticUs": "/ɑːn ˈpɜːr.pəs/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Deliberately and intentionally, not by chance or mistake.",
+    "translationPl": "celowo, specjalnie, naumyślnie",
+    "nuanceNote": "More natural than 'intentionally' in spoken English; pairs neatly with its opposite 'by accident'.",
+    "collocations": [
+      "do something on purpose",
+      "leave someone out on purpose",
+      "say it on purpose",
+      "almost certainly on purpose"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "I didn't spill coffee on your notebook on purpose — the dog bumped my elbow!"
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "She left the porch light on purpose so her brother wouldn't trip on the step."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "He scheduled the chat for Friday morning on purpose to avoid interrupting the release."
+      }
+    ],
+    "synonyms": [
+      "deliberately",
+      "intentionally",
+      "by design"
+    ],
+    "etymology": "Dates from Middle English 'upon purpose', emphasising a conscious intention behind an action.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A steady finger deliberately placing a wooden chess piece on an exact square",
+    "wordFamily": "purpose (n) · purposeful (adj) · deliberate (adj)",
+    "polishTrap": "Częsty błąd przyimkowy! Po angielsku mówimy zawsze 'ON purpose' (nie 'for purpose' ani 'with purpose') — w przeciwieństwie do 'BY accident'."
+  },
+  {
+    "term": "by accident",
+    "phoneticUk": "/baɪ ˈæk.sɪ.dənt/",
+    "phoneticUs": "/baɪ ˈæk.sə.dənt/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Unintentionally; without planning or meaning to do something.",
+    "translationPl": "przez przypadek, niechcący",
+    "nuanceNote": "More everyday and natural than 'unintentionally' when explaining a slip, deleted message, or happy coincidence.",
+    "collocations": [
+      "delete something by accident",
+      "meet by accident",
+      "happen by accident",
+      "break a glass by accident"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Technology",
+        "sentence": "I archived the entire group thread by accident and couldn't find the party address."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "We discovered that brilliant noodle shop purely by accident while sheltering from a shower."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "She sent the birthday present note to the recipient by accident and spoilt the surprise."
+      }
+    ],
+    "synonyms": [
+      "accidentally",
+      "by mistake",
+      "by chance"
+    ],
+    "etymology": "Established in Early Modern English to contrast unplanned events with deliberate acts.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A bumped teacup sending a harmless ripple across a wooden kitchen counter",
+    "wordFamily": "accident (n) · accidental (adj) · accidentally (adv)",
+    "polishTrap": "Zawsze 'BY accident' (nie 'on accident' w British English i nie 'through accident'). Porównaj parę: 'on purpose' (celowo) vs 'by accident' (niechcący)."
+  },
+  {
+    "term": "for good",
+    "phoneticUk": "/fə ˈɡʊd/",
+    "phoneticUs": "/fər ˈɡʊd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Permanently; forever, without planning to return or undo the change.",
+    "translationPl": "na dobre, na stałe",
+    "nuanceNote": "More natural and concise than 'permanently forever' when talking about moving abroad, quitting a habit, or shutting a shop.",
+    "collocations": [
+      "move away for good",
+      "close down for good",
+      "give something up for good",
+      "settle down for good"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "After renting in Edinburgh for three years, they've decided to move to Scotland for good."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The old corner ironmonger's closed its shutters for good last Saturday."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "He threw away his last pack of cigarettes and swore he was quitting for good."
+      }
+    ],
+    "synonyms": [
+      "permanently",
+      "for ever",
+      "once and for all"
+    ],
+    "etymology": "Shortened from 'for good and all', recorded in English since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A heavy iron anchor settling firmly into a calm, permanent harbour bed",
+    "wordFamily": "permanent (adj) · lasting (adj) · once and for all (idiom)",
+    "polishTrap": "Nie oznacza 'dla dobra' ('for the good of') ani 'żeby było dobrze'! Samo 'for good' znaczy 'na stałe' lub 'na dobre' (nieodwołalnie)."
+  },
+  {
+    "term": "in person",
+    "phoneticUk": "/ɪn ˈpɜː.sən/",
+    "phoneticUs": "/ɪn ˈpɜːr.sən/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Physically present yourself, rather than sending someone else, calling, or appearing online.",
+    "translationPl": "osobiście",
+    "nuanceNote": "More natural than 'personally' when talking about collecting tickets, attending a class, or apologising directly.",
+    "collocations": [
+      "meet in person",
+      "apply in person",
+      "thank someone in person",
+      "collect tickets in person"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "You have to show your passport at the post office to collect the parcel in person."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The workshop is much livelier in person than staring at tiny squares on a laptop."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "She drove over an hour just to congratulate her friend in person."
+      }
+    ],
+    "synonyms": [
+      "face to face",
+      "physically present",
+      "in the flesh"
+    ],
+    "etymology": "Dates back to Middle English, echoing legal Latin in persona ('in one's own body').",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Stepping out from behind a screen to greet someone warmly at the front door",
+    "wordFamily": "person (n) · face to face (idiom) · physically (adv)",
+    "polishTrap": "Nie myl 'in person' z 'personally'! 'Personally, I think...' to 'moim zdaniem / osobiście uważam', natomiast 'meet in person' oznacza 'spotkać się osobiście (fizycznie)'."
+  },
+  {
+    "term": "to be honest",
+    "phoneticUk": "/tə bi ˈɒn.ɪst/",
+    "phoneticUs": "/tə bi ˈɑː.nɪst/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Used to introduce a frank, slightly blunt, or personal opinion politely.",
+    "translationPl": "szczerze mówiąc",
+    "nuanceNote": "Softer and far more common in British conversation than 'frankly speaking' when admitting you'd rather stay home or disagree gently.",
+    "collocations": [
+      "to be honest, I'm not sure",
+      "to be completely honest",
+      "to be honest with you",
+      "a bit pricey, to be honest"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Small Talk",
+        "sentence": "To be honest, I'm quite relieved they cancelled the hike — my boots are still soaking wet."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "To be honest with you, the second draft reads far more clearly than the first."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "I wasn't keen on the film, to be honest, though the soundtrack was brilliant."
+      }
+    ],
+    "synonyms": [
+      "honestly",
+      "truth be told",
+      "to tell the truth"
+    ],
+    "etymology": "Discourse marker established in polite English conversation to cushion candid opinions.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A clear beam of light revealing honest feelings softly without harshness",
+    "wordFamily": "honest (adj) · honesty (n) · honestly (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "fair enough",
+    "phoneticUk": "/ˌfeər ɪˈnʌf/",
+    "phoneticUs": "/ˌfer ɪˈnʌf/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Used to show that you accept someone's reason, decision, or point of view as reasonable, even if you might feel differently.",
+    "translationPl": "w porządku, rozumiem, słusznie",
+    "nuanceNote": "Essential British conversational response — far more natural than 'that is acceptable to me' or 'I agree with your reason'.",
+    "collocations": [
+      "well, fair enough",
+      "fair enough, I get it",
+      "yeah, fair enough",
+      "fair enough — let's do that"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "You're saving for your summer trip so you're skipping dinner out? Fair enough, let's grab a coffee instead."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "If the client needs an extra day to sign off, fair enough — we'll start testing on Thursday."
+      },
+      {
+        "contextLabel": "Small Talk",
+        "sentence": "He doesn't like horror films at all. Fair enough, let's pick a comedy."
+      }
+    ],
+    "synonyms": [
+      "that's reasonable",
+      "makes sense",
+      "alright then"
+    ],
+    "etymology": "Classic British understatement combining 'fair' (reasonable) with 'enough' to signal calm acceptance.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Two gentle scales settling evenly with a calm nod of agreement",
+    "wordFamily": "fair (adj) · reasonable (adj) · fairness (n)",
+    "polishTrap": "Nie tłumacz dosłownie jako 'wystarczająco sprawiedliwie'. W rozmowie oznacza krótkie, życzliwe: 'rozumiem', 'w porządku', 'ma to sens'."
+  },
+  {
+    "term": "no wonder",
+    "phoneticUk": "/ˌnəʊ ˈwʌn.də/",
+    "phoneticUs": "/ˌnoʊ ˈwʌn.dər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "It is not surprising at all, given what you have just heard or noticed.",
+    "translationPl": "nic dziwnego",
+    "nuanceNote": "More expressive and natural than 'it is not surprising' when reacting instantly to a neat explanation.",
+    "collocations": [
+      "no wonder you're tired",
+      "well, no wonder",
+      "no wonder it broke",
+      "no wonder they left early"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "You walked twelve miles in new trainers? No wonder your feet are aching!"
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "The thermostat was switched off — no wonder the living room felt like a fridge."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "No wonder everyone recommends that café; the cardamom buns sell out by ten."
+      }
+    ],
+    "synonyms": [
+      "small wonder",
+      "little wonder",
+      "not surprisingly"
+    ],
+    "etymology": "Shortened from 'it is no wonder' (meaning 'no cause for astonishment'), standard in English since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A sudden lightbulb clicking on once the missing puzzle piece drops into place",
+    "wordFamily": "wonder (n/v) · unsurprising (adj) · obviously (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "speak of the devil",
+    "phoneticUk": "/ˌspiːk əv ðə ˈdev.əl/",
+    "phoneticUs": "/ˌspiːk əv ðə ˈdev.əl/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Said lightly when the very person you were just talking about unexpectedly walks in, calls, or messages.",
+    "translationPl": "o wilku mowa",
+    "nuanceNote": "Completely friendly and joking — never implies the person is actually bad or unwelcome.",
+    "collocations": [
+      "speak of the devil, here she comes",
+      "oh, speak of the devil",
+      "talk of the devil",
+      "laugh and say speak of the devil"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "We were just asking whether you'd moved back from Cardiff — speak of the devil!"
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Speak of the devil: I hadn't finished mentioning Sam's email when he walked into the kitchen."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Oh, speak of the devil, my phone just lit up with a text from Claire."
+      }
+    ],
+    "synonyms": [
+      "talk of the devil",
+      "we were just talking about you",
+      "right on cue"
+    ],
+    "etymology": "Shortened from the old superstitious proverb 'speak of the devil and he shall appear', recorded since the 17th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A door swinging cheerfully open at the exact moment a friend's name hangs in the air",
+    "wordFamily": "talk of the devil (idiom) · cue (n) · coincidence (n)",
+    "polishTrap": "W języku polskim w tej samej sytuacji mówimy 'o wilku mowa' (lub 'o wilku mowa, a wilk tuż'). Angielski nie używa tu wilka, tylko 'diabła' — zupełnie żartobliwie!"
+  },
+  {
+    "term": "hit it off",
+    "phoneticUk": "/ˌhɪt ɪt ˈɒf/",
+    "phoneticUs": "/ˌhɪt ɪt ˈɑːf/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To like each other immediately and get along wonderfully from the very first meeting.",
+    "translationPl": "od razu złapać wspólny język, przypaść sobie do gustu",
+    "nuanceNote": "More vivid than 'become friends quickly', capturing instant chemistry between new flatmates, colleagues, or dates.",
+    "collocations": [
+      "hit it off straight away",
+      "really hit it off",
+      "hit it off immediately",
+      "didn't quite hit it off"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "My new flatmate and I hit it off straight away — we share the same awful taste in 90s quizzes."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The visiting designer hit it off with the warehouse team before the first tea break."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "They met at a book club in Bath and hit it off over their mutual love of hill walking."
+      }
+    ],
+    "synonyms": [
+      "click immediately",
+      "get on like a house on fire",
+      "bond straight away"
+    ],
+    "etymology": "Late 18th-century theatrical and colloquial slang suggesting two people 'hitting' the exact right note together.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Two smiling strangers clicking instantly like puzzle pieces over steaming mugs",
+    "wordFamily": "click (v) · rapport (n) · get on (phr v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "have a blast",
+    "phoneticUk": "/ˌhæv ə ˈblɑːst/",
+    "phoneticUs": "/ˌhæv ə ˈblæst/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To enjoy yourself enormously; to have a really exciting, fun time.",
+    "translationPl": "świetnie się bawić, mieć frajdę",
+    "nuanceNote": "More energetic and upbeat than 'have a very good time', especially popular after concerts, festivals, or weekend trips.",
+    "collocations": [
+      "have an absolute blast",
+      "have a blast at the festival",
+      "promise you'll have a blast",
+      "everyone had a blast"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "We had an absolute blast at the ceilidh last night, even though nobody knew the steps."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "The kids had a blast crabbing off the harbour wall all afternoon."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "If you enjoy live brass bands, you'll have a blast at the street carnival."
+      }
+    ],
+    "synonyms": [
+      "have a whale of a time",
+      "have a brilliant time",
+      "enjoy oneself thoroughly"
+    ],
+    "etymology": "Popularised in mid-20th-century slang, likening bursts of fun and laughter to a joyful blast of music or energy.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Golden confetti bursting joyfully beneath warm festival string lights",
+    "wordFamily": "fun (n) · thrilling (adj) · memorable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "drive someone crazy",
+    "phoneticUk": "/ˌdraɪv ˌsʌm.wʌn ˈkreɪ.zi/",
+    "phoneticUs": "/ˌdraɪv ˌsʌm.wʌn ˈkreɪ.zi/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To annoy, frustrate, or irritate someone intensely, especially through repetition.",
+    "translationPl": "doprowadzać kogoś do szału, wyprowadzać z równowagi",
+    "nuanceNote": "More dramatic and relatable than 'annoy someone a lot'; British speakers also swap 'crazy' for 'mad' or 'up the wall'.",
+    "collocations": [
+      "drive me crazy",
+      "slowly drive someone crazy",
+      "almost drive you crazy",
+      "that noise drives me crazy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "That dripping kitchen tap is driving me crazy — I'm calling the plumber tomorrow."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My brother leaves wet towels on the sofa, which drives my flatmates crazy."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Constant notifications popping up in the corner of my screen really drive me crazy."
+      }
+    ],
+    "synonyms": [
+      "drive someone mad",
+      "drive someone up the wall",
+      "infuriate"
+    ],
+    "etymology": "Metaphor of pushing or steering someone out of their usual calm state, common since the 19th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A tiny repetitive buzzing clock spring winding tighter and tighter beside a frowning ear",
+    "wordFamily": "drive someone mad (idiom) · infuriating (adj) · irritate (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "on the tip of my tongue",
+    "phoneticUk": "/ɒn ðə ˌtɪp əv maɪ ˈtʌŋ/",
+    "phoneticUs": "/ɑːn ðə ˌtɪp əv maɪ ˈtʌŋ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Almost remembered; you know a word, name, or answer, but cannot quite recall it at that moment.",
+    "translationPl": "mieć coś na końcu języka",
+    "nuanceNote": "Exact vivid match for that frustrating second when a film title or neighbour's name refuses to surface.",
+    "collocations": [
+      "be on the tip of my tongue",
+      "have a name on the tip of my tongue",
+      "right on the tip of my tongue",
+      "stay on the tip of my tongue"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Wait, don't tell me the actor's name — it's right on the tip of my tongue!"
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "During the speaking test, the exact phrasal verb sat on the tip of my tongue until I moved on."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "The street where that bookshop used to be is on the tip of my tongue, just off the square."
+      }
+    ],
+    "synonyms": [
+      "just out of reach",
+      "almost recalled",
+      "eluding my memory"
+    ],
+    "etymology": "Common since the 17th century, picturing a word hovering right at the front of the mouth, ready to be spoken.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A shimmering word hovering just out of focus behind a thin wisp of cloud",
+    "wordFamily": "recall (v) · tip (n) · slip your mind (idiom)",
+    "polishTrap": "Ciekawy wyjątek: polski odpowiednik brzmi prawie identycznie — 'mieć na końcu języka' (po angielsku zawsze 'tip', czyli czubek języka, nie 'end')."
+  },
+  {
+    "term": "in the long run",
+    "phoneticUk": "/ɪn ðə ˈlɒŋ rʌn/",
+    "phoneticUs": "/ɪn ðə ˈlɔːŋ rʌn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Over a long period of time; looking at eventual results rather than short-term effects.",
+    "translationPl": "na dłuższą metę, w dłuższej perspektywie",
+    "nuanceNote": "More natural and idiomatic than 'in the long future' when comparing upfront cost against lasting quality or habits.",
+    "collocations": [
+      "pay off in the long run",
+      "save money in the long run",
+      "better in the long run",
+      "worth it in the long run"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Buying sturdy leather boots costs more now, yet it saves you money in the long run."
+      },
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Sleeping an extra hour each night does wonders for your mood in the long run."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Taking the smaller role to learn editing properly paid off massively in the long run."
+      }
+    ],
+    "synonyms": [
+      "over time",
+      "eventually",
+      "in the long term"
+    ],
+    "etymology": "Originally a 17th-century racing and sports metaphor contrasting a long distance race with a quick sprint.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A winding ridge path stretching past early hills toward a bright distant plain",
+    "wordFamily": "long-term (adj) · short run (idiom) · pay off (phr v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "as a matter of fact",
+    "phoneticUk": "/əz ə ˌmæt.ər əv ˈfækt/",
+    "phoneticUs": "/əz ə ˌmæt̬.ər əv ˈfækt/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Used to add a true, slightly surprising detail or gently correct what someone has just assumed.",
+    "translationPl": "w gruncie rzeczy, prawdę mówiąc, tak właściwie",
+    "nuanceNote": "Slightly more polished than 'actually' when introducing an interesting extra point in discussion or writing.",
+    "collocations": [
+      "as a matter of fact, I do",
+      "well, as a matter of fact",
+      "as a matter of fact, we met",
+      "actually, as a matter of fact"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Do you know Norwich well? As a matter of fact, I spent two summers working near the market."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He looks shy at parties, yet as a matter of fact he runs a local comedy night."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "As a matter of fact, the delivery arrived an hour early, so it's already upstairs."
+      }
+    ],
+    "synonyms": [
+      "actually",
+      "in fact",
+      "in truth"
+    ],
+    "etymology": "Established in 18th-century English prose and polite dialogue to ground a statement in concrete truth.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A crisp magnifying glass shifting focus onto a small unexpected fact",
+    "wordFamily": "factual (adj) · fact (n) · actually (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "trial and error",
+    "phoneticUk": "/ˌtraɪ.əl ənd ˈer.ə/",
+    "phoneticUs": "/ˌtraɪ.əl ənd ˈer.ər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "A method of solving a problem or learning a skill by testing different ways until one works.",
+    "translationPl": "metoda prób i błędów",
+    "nuanceNote": "More precise than 'trying again and again' when describing cooking, fixing gadgets, or teaching yourself software.",
+    "collocations": [
+      "by trial and error",
+      "through trial and error",
+      "a process of trial and error",
+      "learn through trial and error"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Cooking",
+        "sentence": "I perfected my sourdough starter entirely through trial and error over a rainy winter."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Figuring out the timer on the old central heating took a whole week of trial and error."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "With a bit of trial and error, the team finally found a layout that loads smoothly on phones."
+      }
+    ],
+    "synonyms": [
+      "experimentation",
+      "testing things out",
+      "hit and miss"
+    ],
+    "etymology": "Recorded in the late 18th century in scientific and practical writing for empirical problem-solving.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A workbench holding three test sketches beside one smoothly meshing mechanism",
+    "wordFamily": "trial (n) · error (n) · experiment (v/n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "behind someone's back",
+    "phoneticUk": "/bɪˌhaɪnd ˌsʌm.wʌnz ˈbæk/",
+    "phoneticUs": "/bɪˌhaɪnd ˌsʌm.wʌnz ˈbæk/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Secretly, without someone's knowledge or permission, usually in an unfair or disloyal way.",
+    "translationPl": "za czyimiś plecami",
+    "nuanceNote": "More pointed than 'secretly' because it carries a strong sense of betrayal or gossip.",
+    "collocations": [
+      "talk behind someone's back",
+      "go behind someone's back",
+      "do something behind someone's back",
+      "whisper behind someone's back"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Instead of emailing the director behind my back, just tell me if you disagree with the draft."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "I really dislike people who smile to your face and then moan behind your back."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "Grandma slipped him a tenner behind his parents' back so he could buy comics."
+      }
+    ],
+    "synonyms": [
+      "secretly",
+      "in secret",
+      "on the sly"
+    ],
+    "etymology": "Physical image of acting out of someone's field of vision, standard in English since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "Two whispered silhouettes exchanging notes behind a turned shoulder",
+    "wordFamily": "backstabbing (n) · underhand (adj) · discreet (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "a pain in the neck",
+    "phoneticUk": "/ə ˌpeɪn ɪn ðə ˈnek/",
+    "phoneticUs": "/ə ˌpeɪn ɪn ðə ˈnek/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "An extremely annoying, tiresome, or inconvenient person, task, or situation.",
+    "translationPl": "utrapienie, wrzód na tyłku (łagodniej), coś strasznie upierdliwego",
+    "nuanceNote": "Polite enough for everyday office chat and family talk — vivid without resorting to swearing.",
+    "collocations": [
+      "be a real pain in the neck",
+      "a bit of a pain in the neck",
+      "turn into a pain in the neck",
+      "such a pain in the neck"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Filling out three separate forms just to park outside your own house is a real pain in the neck."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "The rail replacement bus at midnight was a pain in the neck, though at least it had heating."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Scraping flaky gloss paint off sash windows is a proper pain in the neck."
+      }
+    ],
+    "synonyms": [
+      "a nuisance",
+      "a hassle",
+      "a nightmare"
+    ],
+    "etymology": "Euphemistic early 20th-century slang softening harsher anatomical complaints into everyday humour.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "A stubborn, tangled shoelace that refuses to loosen on a busy morning",
+    "wordFamily": "nuisance (n) · hassle (n) · irritating (adj)",
+    "polishTrap": "Nie opisuje dosłownego bólu karku ('a stiff neck')! W znaczeniu idiomatycznym to po prostu 'utrapienie' lub 'coś wyjątkowo uciążliwego'."
+  },
+  {
+    "term": "spill the beans",
+    "phoneticUk": "/ˌspɪl ðə ˈbiːnz/",
+    "phoneticUs": "/ˌspɪl ðə ˈbiːnz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To reveal a secret or share confidential information, either by mistake or after someone begs you to tell.",
+    "translationPl": "wygadać się, puścić parę z ust",
+    "nuanceNote": "More playful and lively than 'reveal the secret', often used when coaxing gossip or laughing about a ruined surprise.",
+    "collocations": [
+      "come on, spill the beans",
+      "accidentally spill the beans",
+      "spill the beans about something",
+      "refuse to spill the beans"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Stop smiling mysteriously and spill the beans — did he actually ask you out?"
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "My nephew nearly spilt the beans about the surprise anniversary dinner over lunch."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Someone spilt the beans about the office move before the manager sent the official email."
+      }
+    ],
+    "synonyms": [
+      "give the game away",
+      "let slip",
+      "blab"
+    ],
+    "etymology": "Often linked to early 20th-century American slang, evoking a jar tipping over and scattering hidden contents everywhere.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A tipped glass jar sending bright coffee beans rolling cheerfully across a table",
+    "wordFamily": "spill (v) · confess (v) · indiscreet (adj)",
+    "polishTrap": "Nie ma nic wspólnego z gotowaniem ani rozsypywaniem fasoli! Oznacza 'wygadać się', 'puścić parę z ust'. W UK spotkasz też formę czasu przeszłego 'spilt the beans'."
+  },
+  {
+    "term": "pull someone's leg",
+    "phoneticUk": "/ˌpʊl ˌsʌm.wʌnz ˈleɡ/",
+    "phoneticUs": "/ˌpʊl ˌsʌm.wʌnz ˈleɡ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To tease someone playfully by telling them something untrue as a joke.",
+    "translationPl": "wkręcać kogoś, robić sobie z kogoś żarty",
+    "nuanceNote": "Friendlier and lighter than 'lie to someone' — central to British dry humour and banter.",
+    "collocations": [
+      "only pulling your leg",
+      "stop pulling my leg",
+      "love pulling someone's leg",
+      "must be pulling my leg"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "You didn't really spot a badger in the high street, did you? You're pulling my leg!"
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Relax, I'm only pulling your leg — the boss actually loved your charts."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "My grandad used to pull our legs by claiming haggis lived on the Yorkshire moors."
+      }
+    ],
+    "synonyms": [
+      "wind someone up",
+      "tease",
+      "have someone on"
+    ],
+    "etymology": "19th-century playful slang, possibly from the prank of gently tripping a friend as they walked past.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A cheeky wink beneath a deadpan face during friendly pub banter",
+    "wordFamily": "tease (v) · wind up (phr v) · banter (n)",
+    "polishTrap": "Dosłowne 'ciągnąć za nogę' brzmi absurdalnie! Idiom oznacza lekkie, życzliwe żartowanie: 'wkręcać kogoś' lub 'robić sobie żarty'."
+  },
+  {
+    "term": "break a leg",
+    "phoneticUk": "/ˌbreɪk ə ˈleɡ/",
+    "phoneticUs": "/ˌbreɪk ə ˈleɡ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "A warm, superstitious way of wishing someone good luck, especially before a stage performance, talk, or exam.",
+    "translationPl": "połamania nóg! (życzenie powodzenia)",
+    "nuanceNote": "More colourful and theatrical than 'good luck', ideal right before a mate walks onto stage or into a presentation.",
+    "collocations": [
+      "tell someone to break a leg",
+      "break a leg tonight",
+      "break a leg on stage",
+      "shout break a leg"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "Break a leg tonight — you've rehearsed that monologue dozens of times and you'll be brilliant."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "She squeezed my arm outside the exam hall and whispered, 'Break a leg!'"
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "The whole team messaged 'break a leg' before I pitched to the charity board."
+      }
+    ],
+    "synonyms": [
+      "good luck",
+      "knock 'em dead",
+      "all the best"
+    ],
+    "etymology": "Early 20th-century theatre superstition: wishing someone 'good luck' directly was thought to jinx the show, so actors wished the opposite.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Warm footlights glowing across velvet stage curtains right before the opening cue",
+    "wordFamily": "good luck (phrase) · jinx (n/v) · superstition (n)",
+    "polishTrap": "Świetny odpowiednik kulturowy: po angielsku życzy się 'break a leg', dokładnie jak polskie 'połamania nóg!'. Pamiętaj jednak, że nigdy nie używa się tego dosłownie ani po prawdziwym wypadku."
+  },
+  {
+    "term": "off the top of my head",
+    "phoneticUk": "/ɒf ðə ˌtɒp əv maɪ ˈhed/",
+    "phoneticUs": "/ɔːf ðə ˌtɑːp əv maɪ ˈhed/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "From memory immediately, without checking notes, figures, or taking time to calculate.",
+    "translationPl": "z głowy, na szybko, tak od ręki",
+    "nuanceNote": "More natural than 'without checking' when hedging an estimate in a meeting or quiz.",
+    "collocations": [
+      "say off the top of my head",
+      "know off the top of my head",
+      "off the top of my head, I'd guess",
+      "can't recall off the top of my head"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Off the top of my head, I'd say the venue holds around eighty guests seated."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I can't give you her exact postcode off the top of my head, but I'll text it shortly."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Off the top of his head, he rattled off five reasons why the railway boom mattered."
+      }
+    ],
+    "synonyms": [
+      "without checking",
+      "offhand",
+      "from memory"
+    ],
+    "etymology": "Early 20th-century imagery of plucking an instant thought right off the surface of one's mind.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Plucking a quick sticky note straight from a floating thought cloud",
+    "wordFamily": "offhand (adv) · ballpark (adj/n) · impromptu (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "the best of both worlds",
+    "phoneticUk": "/ðə ˌbest əv ˈbəʊθ wɜːldz/",
+    "phoneticUs": "/ðə ˌbest əv ˈboʊθ wɜːrldz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "A fortunate situation in which you enjoy the advantages of two different things at the same time.",
+    "translationPl": "złoty środek, połączenie zalet obu rozwiązań",
+    "nuanceNote": "More vivid than 'two advantages together', especially handy when describing hybrid working or living near both city and coast.",
+    "collocations": [
+      "have the best of both worlds",
+      "get the best of both worlds",
+      "offer the best of both worlds",
+      "enjoy the best of both worlds"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Working two days in the office and three at home gives me the best of both worlds."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Living on the edge of Oxford feels like the best of both worlds: quiet fields and fast trains."
+      },
+      {
+        "contextLabel": "Technology",
+        "sentence": "This plug-in hybrid car aims for the best of both worlds on short commutes and long trips."
+      }
+    ],
+    "synonyms": [
+      "the ideal balance",
+      "a win-win setup",
+      "all the advantages"
+    ],
+    "etymology": "Originated in theological writing in the 18th century before evolving into everyday praise for clever compromises.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A bridge linking a calm green meadow directly with a sunlit city square",
+    "wordFamily": "compromise (n/v) · win-win (adj) · balance (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "easier said than done",
+    "phoneticUk": "/ˌiː.zi.ə ˌsed ðən ˈdʌn/",
+    "phoneticUs": "/ˌiː.zi.ər ˌsed ðən ˈdʌn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Much simpler to talk about or suggest than to actually carry out in reality.",
+    "translationPl": "łatwiej powiedzieć, niż zrobić",
+    "nuanceNote": "A gently sceptical reply when someone offers simple advice like 'just ignore them' or 'just stop worrying'.",
+    "collocations": [
+      "that's easier said than done",
+      "find it easier said than done",
+      "often easier said than done",
+      "switching off is easier said than done"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Everyone says 'stop checking work emails on holiday', which is far easier said than done."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Saving a third of your salary sounds sensible, though with current rents it's easier said than done."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Staying calm in a heated family debate is easier said than done, believe me."
+      }
+    ],
+    "synonyms": [
+      "harder in practice",
+      "no easy feat",
+      "tricky to pull off"
+    ],
+    "etymology": "Proverbial contrast recorded in English since the 16th century, echoing classical European wisdom.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A neat paper plan beside a surprisingly steep, rocky hillside trail",
+    "wordFamily": "practical (adj) · daunting (adj) · achievable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "actions speak louder than words",
+    "phoneticUk": "/ˌæk.ʃənz ˌspiːk ˌlaʊ.də ðən ˈwɜːdz/",
+    "phoneticUs": "/ˌæk.ʃənz ˌspiːk ˌlaʊ.dər ðən ˈwɜːrdz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "What a person actually does reveals far more about their true character and intentions than what they promise or say.",
+    "translationPl": "czyny mówią głośniej niż słowa",
+    "nuanceNote": "More impactful than 'do what you promise', useful in debates, leadership essays, and honest friendship advice.",
+    "collocations": [
+      "prove actions speak louder than words",
+      "remember actions speak louder than words",
+      "believe actions speak louder than words",
+      "true that actions speak louder than words"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Relationships",
+        "sentence": "He keeps apologising, yet he never turns up on time — actions speak louder than words."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The firm talks about wellbeing in posters, though flexible hours would prove actions speak louder than words."
+      },
+      {
+        "contextLabel": "Opinion",
+        "sentence": "Voters are tired of grand speeches; when it comes to housing, actions speak louder than words."
+      }
+    ],
+    "synonyms": [
+      "deeds matter more",
+      "walk the walk",
+      "proof lies in behaviour"
+    ],
+    "etymology": "Proverb recorded in 17th-century English and popularised in its modern wording during the 18th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "Steady footprints marching forward while empty speech bubbles fade into mist",
+    "wordFamily": "action (n) · deed (n) · walk the walk (idiom)",
+    "polishTrap": ""
+  },
+  {
+    "term": "don't judge a book by its cover",
+    "phoneticUk": "/ˌdəʊnt ˌdʒʌdʒ ə ˈbʊk baɪ ɪts ˈkʌv.ə/",
+    "phoneticUs": "/ˌdoʊnt ˌdʒʌdʒ ə ˈbʊk baɪ ɪts ˈkʌv.ər/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "You should not form an opinion about someone or something based purely on their outward appearance.",
+    "translationPl": "nie oceniaj książki po okładce",
+    "nuanceNote": "More vivid than 'appearances can be misleading', great in storytelling and speaking exams when describing first impressions.",
+    "collocations": [
+      "never judge a book by its cover",
+      "proof not to judge a book by its cover",
+      "tend to judge a book by its cover",
+      "shows you shouldn't judge a book by its cover"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "The café looked tiny and plain from the street, proving you really shouldn't judge a book by its cover."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Don't judge a book by its cover — my quiet neighbour plays brilliant jazz saxophone."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The second-hand coat looked scruffy on the rail, yet it kept me bone dry all winter — never judge a book by its cover."
+      }
+    ],
+    "synonyms": [
+      "looks can be deceiving",
+      "never go by appearances",
+      "see beneath the surface"
+    ],
+    "etymology": "Mid-20th-century proverb comparing people and places to plain-bound volumes holding rich stories inside.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A worn brown paperback opening to spill warm, vivid golden light",
+    "wordFamily": "judge (v) · appearance (n) · superficial (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "when pigs fly",
+    "phoneticUk": "/wen ˈpɪɡz flaɪ/",
+    "phoneticUs": "/wen ˈpɪɡz flaɪ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Never; said sarcastically about something you believe is completely impossible or ridiculously unlikely.",
+    "translationPl": "jak świnie zaczną latać, nigdy w życiu, prędzej kaktus wyrośnie",
+    "nuanceNote": "More humorous and cheeky than 'that will never happen', ideal for light-hearted disbelief among friends.",
+    "collocations": [
+      "yeah, when pigs fly",
+      "he'll tidy up when pigs fly",
+      "happen when pigs fly",
+      "only when pigs fly"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "My brother says he'll wake up early to jog with me? Yeah, when pigs fly!"
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "A full week of dry, sunny weather during a British bank holiday? When pigs fly."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "The printer will work first time without jamming when pigs fly."
+      }
+    ],
+    "synonyms": [
+      "not in a million years",
+      "never in a month of Sundays",
+      "no chance"
+    ],
+    "etymology": "A classic impossibilia proverb documented in English from the early 17th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A cheerful winged pig gliding far above fluffy clouds in playful disbelief",
+    "wordFamily": "impossible (adj) · wishful thinking (n) · unlikely (adj)",
+    "polishTrap": "Dosłowne znaczenie się zgadza — to jeden z rzadkich zabawnych zbiegów kulturowych z polskim 'prędzej świnie zaczną latać' lub 'prędzej mi kaktus wyrośnie'."
+  },
+  {
+    "term": "add insult to injury",
+    "phoneticUk": "/ˌæd ˈɪn.sʌlt tə ˈɪn.dʒə.ri/",
+    "phoneticUs": "/ˌæd ˈɪn.sʌlt tə ˈɪn.dʒə.ri/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To make an already bad or unfair situation even worse by adding another unpleasant blow or humiliation.",
+    "translationPl": "dolewać oliwy do ognia, dobijać kogoś, na domiar złego",
+    "nuanceNote": "More precise than 'make things worse' when an unfortunate setback is topped by something absurdly annoying.",
+    "collocations": [
+      "to add insult to injury",
+      "merely add insult to injury",
+      "felt like adding insult to injury",
+      "nothing more than adding insult to injury"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "My flight was delayed four hours, and to add insult to injury they lost my suitcase."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Not only did the car fail its MOT, but to add insult to injury it got a parking ticket outside the garage."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Cutting our tea budget right after freezing pay really added insult to injury."
+      }
+    ],
+    "synonyms": [
+      "make matters worse",
+      "rub it in",
+      "compound the problem"
+    ],
+    "etymology": "Comes from a Latin fable by Phaedrus about a bald man who swats a fly on his head, literally injuring himself and adding mockery.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "A second raindrop landing precisely on someone already holding a broken umbrella",
+    "wordFamily": "insult (n/v) · injury (n) · exacerbate (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "hit the sack",
+    "phoneticUk": "/ˌhɪt ðə ˈsæk/",
+    "phoneticUs": "/ˌhɪt ðə ˈsæk/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To go to bed because you are very tired.",
+    "translationPl": "pójść w kimono, położyć się spać",
+    "nuanceNote": "More colourful and casual than 'go to sleep'; equivalent to British 'hit the hay'.",
+    "collocations": [
+      "time to hit the sack",
+      "hit the sack early",
+      "ready to hit the sack",
+      "be about to hit the sack"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "It's been a marathon of a Tuesday, so I'm going to hit the sack before ten."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We have a five o'clock alarm for the ferry, so let's hit the sack straight after supper."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "He yawned halfway through the news and headed upstairs to hit the sack."
+      }
+    ],
+    "synonyms": [
+      "hit the hay",
+      "turn in",
+      "head to bed"
+    ],
+    "etymology": "Early 20th-century slang referring to old mattresses stuffed tightly inside coarse cloth sacks.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Pulling back a plump, soft duvet under a dim bedside lamp",
+    "wordFamily": "hit the hay (idiom) · turn in (phr v) · exhausted (adj)",
+    "polishTrap": "Nie tłumacz dosłownie jako 'uderzyć w worek'! Potoczny polski odpowiednik to po prostu 'pójść spać' albo 'pójść w kimono'."
+  },
+  {
+    "term": "early bird",
+    "phoneticUk": "/ˌɜː.li ˈbɜːd/",
+    "phoneticUs": "/ˌɜːr.li ˈbɜːrd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "A person who naturally wakes up early and feels most energetic in the morning, or someone who acts early to get an advantage.",
+    "translationPl": "ranny ptaszek",
+    "nuanceNote": "More natural and vivid than 'morning person', also used attributively for discounted tickets ('early-bird offer').",
+    "collocations": [
+      "be an early bird",
+      "early-bird tickets",
+      "early-bird discount",
+      "proper early bird"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I've always been an early bird — I get half my reading done before seven."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We grabbed early-bird train tickets to Edinburgh and saved nearly forty quid each."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Booking brunch works brilliantly when half the group are early birds and half like a lie-in."
+      }
+    ],
+    "synonyms": [
+      "morning person",
+      "lark",
+      "early riser"
+    ],
+    "etymology": "Shortened from the 17th-century proverb 'the early bird catches the worm'.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A cheerful robin perched on a misty garden fence as pale sunrise light breaks",
+    "wordFamily": "night owl (idiom) · early riser (n) · dawn (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "night owl",
+    "phoneticUk": "/ˈnaɪt aʊl/",
+    "phoneticUs": "/ˈnaɪt aʊl/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "A person who naturally stays up late and feels most alert or creative in the evening or at night.",
+    "translationPl": "nocny marek, sowa",
+    "nuanceNote": "Perfect natural pairing with 'early bird'; far more idiomatic than 'late-night person'.",
+    "collocations": [
+      "be a night owl",
+      "a real night owl",
+      "fellow night owls",
+      "born a night owl"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "As a night owl, I do my best writing after eleven once the whole street goes quiet."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "Sharing a flat between an early bird and a night owl requires thick curtains and quiet kettles."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "She's a classic night owl, so nine o'clock morning lectures are pure torture for her."
+      }
+    ],
+    "synonyms": [
+      "late sleeper",
+      "creature of the night",
+      "stay-up-late person"
+    ],
+    "etymology": "Named after the nocturnal owl, attested metaphorically for late-rising humans since the 19th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A wide-eyed barn owl keeping calm company beside a softly glowing desk lamp",
+    "wordFamily": "nocturnal (adj) · early bird (idiom) · insomnia (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "couch potato",
+    "phoneticUk": "/ˈkaʊtʃ pəˌteɪ.təʊ/",
+    "phoneticUs": "/ˈkaʊtʃ pəˌteɪ.t̬oʊ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "A person who spends far too much time sitting on the sofa watching television and doing very little exercise.",
+    "translationPl": "kanapowiec, leń przed telewizorem",
+    "nuanceNote": "More humorous and self-deprecating than 'lazy person', often used when joking about a rainy Sunday indoors.",
+    "collocations": [
+      "turn into a couch potato",
+      "be a bit of a couch potato",
+      "total couch potato",
+      "feel like a couch potato"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Between the rain and three new box sets, I turned into a total couch potato last weekend."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Getting a lively spaniel cured him of being a couch potato almost overnight."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Don't be such a couch potato — grab your boots and come down to the park for a kickabout."
+      }
+    ],
+    "synonyms": [
+      "lazybones",
+      "idler",
+      "armchair watcher"
+    ],
+    "etymology": "Coined in late-1970s humour slang comparing inactive TV viewers to plump potatoes resting in soil.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A plump cushion sunk deep into a cosy sofa glowing softly with television light",
+    "wordFamily": "sedentary (adj) · idle (adj) · sofa (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "butter someone up",
+    "phoneticUk": "/ˌbʌt.ə ˌsʌm.wʌn ˈʌp/",
+    "phoneticUs": "/ˌbʌt̬.ər ˌsʌm.wʌn ˈʌp/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To flatter or praise someone excessively in order to persuade them to do you a favour.",
+    "translationPl": "podlizywać się komuś, słodzić komuś",
+    "nuanceNote": "More playful and knowing than 'flatter', suggesting you can spot the hidden motive immediately.",
+    "collocations": [
+      "try to butter someone up",
+      "butter up the boss",
+      "stop buttering me up",
+      "butter your dad up"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "She made her dad a cup of tea and tidied the hall to butter him up before asking to borrow the car."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "He spent ten minutes buttering up the receptionist to get an earlier appointment."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Stop buttering me up with compliments — just tell me what favour you need!"
+      }
+    ],
+    "synonyms": [
+      "flatter",
+      "sweet-talk",
+      "soft-soap"
+    ],
+    "etymology": "19th-century slang comparing smooth flattery to spreading warm butter easily across bread.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A silver knife smoothly spreading thick golden butter over warm toast with a sly smile",
+    "wordFamily": "flatter (v) · flattery (n) · sweet-talk (v)",
+    "polishTrap": "Nie ma nic wspólnego z gotowaniem! 'Butter someone up' oznacza przesadne chwalenie kogoś po to, żeby coś ugrać — czyli 'podlizywać się' lub 'słodzić komuś'."
+  },
+  {
+    "term": "give someone a piece of your mind",
+    "phoneticUk": "/ˌɡɪv ˌsʌm.wʌn ə ˌpiːs əv jɔː ˈmaɪnd/",
+    "phoneticUs": "/ˌɡɪv ˌsʌm.wʌn ə ˌpiːs əv jʊr ˈmaɪnd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To tell someone frankly and angrily what you think of their bad behaviour.",
+    "translationPl": "powiedzieć komuś, co się o tym myśli; wygarnąć komuś",
+    "nuanceNote": "More vivid and forceful than 'complain to someone', promising a direct, unfiltered confrontation.",
+    "collocations": [
+      "give him a piece of my mind",
+      "march over and give them a piece of my mind",
+      "tempted to give someone a piece of my mind",
+      "really give someone a piece of your mind"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "If the builders leave rubble blocking my drive again, I'm going to give them a piece of my mind."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "She marched up to the help desk to give the airline staff a piece of her mind about the missing bag."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "He stayed quiet at the table, though I could tell he wanted to give his cousin a piece of his mind."
+      }
+    ],
+    "synonyms": [
+      "tell someone off",
+      "speak bluntly",
+      "read the riot act"
+    ],
+    "etymology": "Attested in English since the late 16th century, framing sharp honesty as handing over an unfiltered slice of one's thoughts.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "Handing someone a folded note crackling with sharp honesty across a garden fence",
+    "wordFamily": "speak your mind (idiom) · tell off (phr v) · frank (adj)",
+    "polishTrap": "Uwaga: nie myl z 'give someone peace of mind' (zapewnić komuś spokój ducha)! Tutaj jest 'PIECE' (kawałek) — 'wygarnąć komuś prawdę w oczy'."
+  },
+  {
+    "term": "break someone's heart",
+    "phoneticUk": "/ˌbreɪk ˌsʌm.wʌnz ˈhɑːt/",
+    "phoneticUs": "/ˌbreɪk ˌsʌm.wʌnz ˈhɑːrt/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To cause someone deep emotional pain or sadness, especially through rejection, loss, or bitter disappointment.",
+    "translationPl": "złamać komuś serce",
+    "nuanceNote": "More emotionally resonant than 'make someone very sad'; used for romance, family farewells, and even football defeats.",
+    "collocations": [
+      "break her heart",
+      "it broke my heart to see",
+      "nearly break someone's heart",
+      "don't break my heart"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Moving abroad without saying goodbye properly nearly broke his sister's heart."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "It broke my heart seeing the old village library boarded up for good."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "Conceding a goal in the ninety-third minute broke every supporter's heart in the stadium."
+      }
+    ],
+    "synonyms": [
+      "devastate",
+      "leave heartbroken",
+      "shatter someone"
+    ],
+    "etymology": "Poetic English metaphor rooted in ancient European literature, recorded since Old English times.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A delicate red glass ornament catching a faint hairline crack in soft twilight",
+    "wordFamily": "heartbroken (adj) · heartbreak (n) · heartbreaking (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "have butterflies in your stomach",
+    "phoneticUk": "/ˌhæv ˌbʌt.ə.flaɪz ɪn jɔː ˈstʌm.ək/",
+    "phoneticUs": "/ˌhæv ˌbʌt̬.ər.flaɪz ɪn jʊr ˈstʌm.ək/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To feel a fluttering, nervous excitement in your stomach right before something important or daunting.",
+    "translationPl": "mieć motyle w brzuchu, czuć tremę",
+    "nuanceNote": "Captures both anxious nerves and pleasant anticipation — broader than Polish 'motyle w brzuchu', which often leans romantic.",
+    "collocations": [
+      "get butterflies in your stomach",
+      "still have butterflies in my stomach",
+      "give someone butterflies",
+      "butterflies in my stomach before a flight"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Even after ten years of teaching, I still get butterflies in my stomach before a big conference talk."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "Most students sit outside the hall with butterflies in their stomachs waiting for the doors to open."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "She smiled and admitted she still had butterflies in her stomach waiting at the café."
+      }
+    ],
+    "synonyms": [
+      "feel jittery",
+      "get nervous",
+      "feel fluttery"
+    ],
+    "etymology": "Early 20th-century image comparing nervous stomach flutters to delicate wings brushing inside.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Delicate golden butterflies fluttering softly inside a warm glowing glass lantern",
+    "wordFamily": "nerves (n) · jittery (adj) · stage fright (n)",
+    "polishTrap": "Po polsku 'motyle w brzuchu' kojarzą się głównie z zakochaniem. Po angielsku ten idiom oznacza przede wszystkim zwykłą tremę przed egzaminem, lotem albo wystąpieniem!"
+  },
+  {
+    "term": "get on someone's nerves",
+    "phoneticUk": "/ˌɡet ɒn ˌsʌm.wʌnz ˈnɜːvz/",
+    "phoneticUs": "/ˌɡet ɑːn ˌsʌm.wʌnz ˈnɜːrvz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To irritate or annoy someone steadily, often through small repeated habits.",
+    "translationPl": "działać komuś na nerwy",
+    "nuanceNote": "More natural and conversational than 'irritate me constantly', capturing that nagging friction among flatmates or siblings.",
+    "collocations": [
+      "really get on my nerves",
+      "starting to get on someone's nerves",
+      "get on each other's nerves",
+      "know how to get on your nerves"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "By day five of the rainy camping trip, everyone was starting to get on each other's nerves."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "His loud phone calls in the quiet carriage really got on everyone's nerves."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "It gets on my nerves when colleagues reply-all just to say 'thanks'."
+      }
+    ],
+    "synonyms": [
+      "grate on someone",
+      "wind someone up",
+      "rub someone up the wrong way"
+    ],
+    "etymology": "19th-century physiological metaphor equating psychological irritation with taut, jangled nerves.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "Taut violin strings humming restlessly whenever tapped too often",
+    "wordFamily": "nerve (n) · irritating (adj) · grate (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "have second thoughts",
+    "phoneticUk": "/ˌhæv ˌsek.ənd ˈθɔːts/",
+    "phoneticUs": "/ˌhæv ˌsek.ənd ˈθɔːts/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To begin doubting or reconsidering a decision you have already made.",
+    "translationPl": "mieć wątpliwości, wahać się po fakcie, zmienić nastawienie",
+    "nuanceNote": "More nuanced than 'change your mind' — you haven't reversed the decision yet, only grown unsure.",
+    "collocations": [
+      "start having second thoughts",
+      "have second thoughts about moving",
+      "no second thoughts",
+      "suddenly have second thoughts"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "Now that we've seen the steep heating bill estimate, I'm having second thoughts about the conservatory."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "She accepted the relocation offer last week, then began having second thoughts about leaving her family."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "I bought the bright yellow armchair on impulse and had second thoughts before I reached the car park."
+      }
+    ],
+    "synonyms": [
+      "reconsider",
+      "have doubts",
+      "think twice"
+    ],
+    "etymology": "Recorded since the 17th century, echoing the proverb that 'second thoughts are best'.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A traveller pausing halfway down a garden path glancing back at the gate",
+    "wordFamily": "doubt (n/v) · rethink (v) · hesitancy (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "bite off more than you can chew",
+    "phoneticUk": "/ˌbaɪt ɒf ˌmɔː ðən ju kən ˈtʃuː/",
+    "phoneticUs": "/ˌbaɪt ɔːf ˌmɔːr ðən ju kən ˈtʃuː/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To take on a commitment, task, or project that is far too big or demanding for you to handle comfortably.",
+    "translationPl": "porwać się z motyką na słońce, wziąć na siebie za dużo",
+    "nuanceNote": "More vivid and self-aware than 'take too much work', great for admitting you overcommitted before a deadline.",
+    "collocations": [
+      "realise you've bitten off more than you can chew",
+      "tend to bite off more than you can chew",
+      "worry about biting off more than I can chew",
+      "clearly bit off more than he could chew"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "Volunteering to repaint the whole hall before my parents arrived meant I'd bitten off more than I could chew."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "He agreed to lead three launches in one quarter and soon realised he'd bitten off more than he could chew."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Taking German and Mandarin alongside full-time work feels like biting off more than I can chew."
+      }
+    ],
+    "synonyms": [
+      "overcommit",
+      "stretch yourself too thin",
+      "take on too much"
+    ],
+    "etymology": "19th-century dining metaphor, likening unmanageable ambition to cramming down a mouthful too large to swallow.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A tiny fork lifting an impossibly stacked mountain of cake on a small saucer",
+    "wordFamily": "overcommit (v) · overwhelmed (adj) · ambitious (adj)",
+    "polishTrap": "Nie tłumacz dosłownie o gryzieniu i żuciu! Świetnym polskim odpowiednikiem jest 'porwać się z motyką na słońce' albo 'wziąć na siebie za dużo'."
+  },
+  {
+    "term": "wrap your head around",
+    "phoneticUk": "/ˌræp jɔː ˈhed əˌraʊnd/",
+    "phoneticUs": "/ˌræp jʊr ˈhed əˌraʊnd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To succeed in understanding something complex, surprising, or difficult to accept.",
+    "translationPl": "ogarnąć rozumem, pojąć coś trudnego",
+    "nuanceNote": "More natural than 'fully understand' when grappling with surprising news, tax rules, or tricky grammar.",
+    "collocations": [
+      "can't wrap my head around",
+      "try to wrap your head around",
+      "hard to wrap your head around",
+      "finally wrap your head around"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I still can't wrap my head around how quickly my little cousin grew taller than me."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "It took two evenings and plenty of tea to wrap my head around the conditional tense."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Give me a moment to wrap my head around these new council parking rules."
+      }
+    ],
+    "synonyms": [
+      "get your head round",
+      "grasp",
+      "make sense of"
+    ],
+    "etymology": "Late 20th-century metaphor picturing the mind literally embracing a large, slippery idea. British speakers also say 'get your head round'.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "Hands patiently turning a wooden puzzle cube until the pattern finally clicks",
+    "wordFamily": "grasp (v) · comprehend (v) · baffle (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "get the hang of",
+    "phoneticUk": "/ˌɡet ðə ˈhæŋ əv/",
+    "phoneticUs": "/ˌɡet ðə ˈhæŋ əv/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To gradually learn how to do a practical skill, task, or activity properly and smoothly.",
+    "translationPl": "załapać, o co chodzi; nabrać wprawy",
+    "nuanceNote": "More encouraging and realistic than 'learn how to use', ideal when talking about cycling, cooking, or new software.",
+    "collocations": [
+      "finally get the hang of",
+      "start to get the hang of",
+      "quickly get the hang of",
+      "still getting the hang of"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Driving on the left felt terrifying on day one, though I got the hang of it by the weekend."
+      },
+      {
+        "contextLabel": "Technology",
+        "sentence": "Once you spend ten minutes with the keyboard shortcuts, you'll get the hang of the editor."
+      },
+      {
+        "contextLabel": "Hobbies",
+        "sentence": "I'm slowly getting the hang of kneading bread without coating the entire kitchen in flour."
+      }
+    ],
+    "synonyms": [
+      "pick up",
+      "master",
+      "get used to"
+    ],
+    "etymology": "19th-century phrasing using 'hang' in the older dialect sense of 'knack' or 'proper tilt'.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A steady bicycle rolling smoothly down a park lane after the training wheels come off",
+    "wordFamily": "knack (n) · proficient (adj) · pick up (phr v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "twist someone's arm",
+    "phoneticUk": "/ˌtwɪst ˌsʌm.wʌnz ˈɑːm/",
+    "phoneticUs": "/ˌtwɪst ˌsʌm.wʌnz ˈɑːrm/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To persuade someone to do something they were reluctant to do, usually jokingly rather than by force.",
+    "translationPl": "wywrzeć nacisk, przekonać kogoś (żartobliwie: wykręcić rękę)",
+    "nuanceNote": "Almost always light-hearted in British speech — e.g. 'if you twist my arm' when gladly agreeing to another slice of cake.",
+    "collocations": [
+      "if you twist my arm",
+      "didn't need to twist my arm",
+      "try to twist someone's arm",
+      "twist her arm into coming"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Go on, have one more biscuit! Oh well, if you twist my arm..."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "We had to twist Ben's arm a bit to get him to sing karaoke, then he wouldn't drop the mic."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "It didn't take much arm-twisting to persuade the team to hold Friday's chat in the garden."
+      }
+    ],
+    "synonyms": [
+      "coax",
+      "persuade",
+      "talk someone into"
+    ],
+    "etymology": "Playful exaggeration of wrestling compulsion, softened into witty social consent by the early 20th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "A smiling friend playfully steering another toward a lively table with cake and tea",
+    "wordFamily": "arm-twisting (n) · coax (v) · persuade (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "bend the rules",
+    "phoneticUk": "/ˌbend ðə ˈruːlz/",
+    "phoneticUs": "/ˌbend ðə ˈruːlz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To ignore or stretch a minor rule slightly to help someone out or solve a practical situation.",
+    "translationPl": "naginać zasady, przymknąć oko na przepis",
+    "nuanceNote": "More subtle than 'break the rules', implying flexibility for a fair or kind reason rather than outright dishonesty.",
+    "collocations": [
+      "bend the rules slightly",
+      "willing to bend the rules",
+      "refuse to bend the rules",
+      "bend the rules for once"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The librarian kindly bent the rules and let me return the rain-spotted guidebook a day late."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our manager bends the rules on start times whenever there's a rail strike."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "The station guard wouldn't bend the rules about the off-peak ticket, even by four minutes."
+      }
+    ],
+    "synonyms": [
+      "stretch the rules",
+      "make an exception",
+      "be flexible"
+    ],
+    "etymology": "Likens strict regulations to rigid metal rods that can occasionally be flexed slightly without snapping.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A straight wooden ruler curving gently around an obstacle without snapping",
+    "wordFamily": "rule (n) · exception (n) · flexible (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "play it safe",
+    "phoneticUk": "/ˌpleɪ ɪt ˈseɪf/",
+    "phoneticUs": "/ˌpleɪ ɪt ˈseɪf/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To choose the cautious, low-risk option rather than taking a gamble.",
+    "translationPl": "grać bezpiecznie, nie ryzykować",
+    "nuanceNote": "More natural than 'avoid taking any risk' when choosing an umbrella, leaving earlier, or sticking with a familiar meal.",
+    "collocations": [
+      "decide to play it safe",
+      "better to play it safe",
+      "play it safe and bring a coat",
+      "always play it safe"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Weather",
+        "sentence": "The forecast says clear skies, yet I'll play it safe and pack a waterproof jacket anyway."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We decided to play it safe and catch the earlier train so we wouldn't miss the ferry."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Sometimes it pays to take a leap instead of playing it safe in the same role forever."
+      }
+    ],
+    "synonyms": [
+      "err on the side of caution",
+      "avoid risks",
+      "be cautious"
+    ],
+    "etymology": "Originates in card games and sport, referring to making a defensive, low-risk move to protect a lead.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A chess player calmly tucking the king safely behind a neat row of pawns",
+    "wordFamily": "cautious (adj) · risk-averse (adj) · safe bet (idiom)",
+    "polishTrap": ""
+  },
+  {
+    "term": "lose track of time",
+    "phoneticUk": "/ˌluːz ˌtræk əv ˈtaɪm/",
+    "phoneticUs": "/ˌluːz ˌtræk əv ˈtaɪm/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To become so absorbed in what you are doing that you stop noticing how many minutes or hours have passed.",
+    "translationPl": "stracić poczucie czasu",
+    "nuanceNote": "More vivid than 'forget to look at the clock', highlighting deep enjoyment or focus.",
+    "collocations": [
+      "completely lose track of time",
+      "easy to lose track of time",
+      "lose track of time chatting",
+      "apologise for losing track of time"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Sorry I missed your call — we got talking about old holidays and completely lost track of time."
+      },
+      {
+        "contextLabel": "Hobbies",
+        "sentence": "Every time I sit down to sketch in the botanical garden, I lose track of time until closing."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "She lost track of time reading historical letters in the archive and missed the last bus."
+      }
+    ],
+    "synonyms": [
+      "forget the time",
+      "get carried away",
+      "be absorbed"
+    ],
+    "etymology": "Metaphor of losing sight of a moving trail ('track'), established in English since the 19th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A wrist watch slipping quietly out of frame beside an open engrossing novel",
+    "wordFamily": "keep track (idiom) · absorbed (adj) · engrossed (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "take something for granted",
+    "phoneticUk": "/ˌteɪk ˌsʌm.θɪŋ fə ˈɡrɑːn.tɪd/",
+    "phoneticUs": "/ˌteɪk ˌsʌm.θɪŋ fər ˈɡræn.t̬ɪd/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To fail to appreciate something or someone because you are so used to having them there; also to assume something is definitely true.",
+    "translationPl": "brać coś za pewnik, nie doceniać czegoś",
+    "nuanceNote": "More thoughtful and expressive than 'stop saying thank you', ideal for reflective essays and personal conversations.",
+    "collocations": [
+      "take health for granted",
+      "never take someone for granted",
+      "too easy to take for granted",
+      "take it for granted that"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "You only realise how much you take hot running water for granted when the boiler packs up."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Long-term partners can easily start taking each other for granted during hectic months."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Never take it for granted that every small country shop accepts contactless cards."
+      }
+    ],
+    "synonyms": [
+      "underappreciate",
+      "assume as certain",
+      "expect automatically"
+    ],
+    "etymology": "Dates from the 17th century, meaning to accept a gift or truth as already settled and guaranteed.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A warm lantern left burning quietly beside a doorstep while busy people walk right past it",
+    "wordFamily": "appreciate (v) · grateful (adj) · assumption (n)",
+    "polishTrap": "Nie tłumacz dosłownie z użyciem 'granted' jako 'przyznane'. Ten ważny idiom B2 znaczy albo 'nie doceniać (bo zawsze jest)', albo 'zakładać coś za pewnik'."
+  },
+  {
+    "term": "make a scene",
+    "phoneticUk": "/ˌmeɪk ə ˈsiːn/",
+    "phoneticUs": "/ˌmeɪk ə ˈsiːn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To behave loudly, angrily, or dramatically in a public place, embarrassing the people with you.",
+    "translationPl": "zrobić scenę, urządzić awanturę publicznie",
+    "nuanceNote": "Captures the classic British dread of public fuss — far more vivid than 'argue loudly outside'.",
+    "collocations": [
+      "don't make a scene",
+      "threaten to make a scene",
+      "try not to make a scene",
+      "end up making a scene"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Dining",
+        "sentence": "The steak was cold, yet Dad refused to make a scene in front of the whole restaurant."
+      },
+      {
+        "contextLabel": "Parenting",
+        "sentence": "My toddler threatened to make a scene beside the biscuit aisle when I said no."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Please lower your voice — we can sort this out outside without making a scene."
+      }
+    ],
+    "synonyms": [
+      "cause a fuss",
+      "create a commotion",
+      "kick up a stink"
+    ],
+    "etymology": "18th-century theatrical metaphor comparing a loud public row to an overwrought drama on stage.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A sudden dramatic spotlight illuminating an awkward loud argument in a quiet café",
+    "wordFamily": "fuss (n) · commotion (n) · dramatic (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "be all ears",
+    "phoneticUk": "/bi ˌɔːl ˈɪəz/",
+    "phoneticUs": "/bi ˌɔːl ˈɪrz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To be eager and completely ready to listen carefully to what someone is about to say.",
+    "translationPl": "zamienić się w słuch",
+    "nuanceNote": "Much warmer and livelier than 'I am listening', inviting a friend to tell their story properly.",
+    "collocations": [
+      "I'm all ears",
+      "sit back and be all ears",
+      "suddenly be all ears",
+      "tell me everything, I'm all ears"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "You bumped into your old boss at the wedding? Pour the tea — I'm all ears!"
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "If you've got a quicker way to format these invoices, I'm all ears."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "The moment Grandpa began, 'In nineteen sixty-two...', the grandchildren were all ears."
+      }
+    ],
+    "synonyms": [
+      "listen intently",
+      "hang on every word",
+      "give full attention"
+    ],
+    "etymology": "Playful hyperbole established in 19th-century English, imagining a listener becoming nothing but attentive ears.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "Leaning warmly across a café table with full, undivided attention",
+    "wordFamily": "attentive (adj) · lend an ear (idiom) · listen (v)",
+    "polishTrap": "Nie mów dosłownie 'jestem cały uszami' — naturalny polski idiom to 'zamieniam się w słuch'!"
+  },
+  {
+    "term": "pick someone's brain",
+    "phoneticUk": "/ˌpɪk ˌsʌm.wʌnz ˈbreɪn/",
+    "phoneticUs": "/ˌpɪk ˌsʌm.wʌnz ˈbreɪn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To ask someone knowledgeable for advice, tips, or information on a subject they understand well.",
+    "translationPl": "podpytać kogoś, zasięgnąć czyjejś rady lub wiedzy",
+    "nuanceNote": "Respectful and flattering way to ask a colleague or friend for a quick chat — softens 'can I ask you lots of questions?'.",
+    "collocations": [
+      "pick your brain for a minute",
+      "love to pick someone's brain",
+      "can I pick your brain about",
+      "pick her brain over coffee"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Could I pick your brain for five minutes about how you handled the quarterly report?"
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Since you lived in Glasgow, I want to pick your brain on the best neighbourhoods to stay."
+      },
+      {
+        "contextLabel": "Hobbies",
+        "sentence": "She offered to buy our neighbour a pint just to pick his brain about pruning roses."
+      }
+    ],
+    "synonyms": [
+      "consult",
+      "ask for tips",
+      "tap someone's knowledge"
+    ],
+    "etymology": "Attested in the late 19th century, playfully comparing gathering expert insight to carefully picking out the best ideas.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Borrowing a glowing tiny key from an expert's neat mental bookshelf over coffee",
+    "wordFamily": "consult (v) · insight (n) · expertise (n)",
+    "polishTrap": "Nie brzmi to brutalnie ani dosłownie ('wybierać komuś mózg')! To uprzejme, wręcz komplementujące pytanie: 'czy mogę Cię chwilę podpytać jako eksperta?'."
+  },
+  {
+    "term": "turn over a new leaf",
+    "phoneticUk": "/ˌtɜːn ˌəʊ.vər ə ˌnjuː ˈliːf/",
+    "phoneticUs": "/ˌtɜːrn ˌoʊ.vər ə ˌnuː ˈliːf/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To start behaving in a better, healthier, or more responsible way after making a fresh start.",
+    "translationPl": "rozpocząć nowy rozdział, poprawić się, zmienić się na lepsze",
+    "nuanceNote": "More poetic and hopeful than 'change my habits', often heard around New Year or after a wake-up call.",
+    "collocations": [
+      "promise to turn over a new leaf",
+      "finally turn over a new leaf",
+      "decide to turn over a new leaf",
+      "try turning over a new leaf"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "In January he turned over a new leaf, swapping midnight snacks for brisk morning walks."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "After failing her first mock test, Maya turned over a new leaf and revised every evening."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "He's genuinely turned over a new leaf and hasn't cancelled plans at the last minute all year."
+      }
+    ],
+    "synonyms": [
+      "make a fresh start",
+      "mend your ways",
+      "start afresh"
+    ],
+    "etymology": "Refers to turning to a blank new page ('leaf') of a book to write a cleaner story, recorded since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Turning a heavy cream book page to reveal a crisp, empty sheet ready for fresh ink",
+    "wordFamily": "fresh start (n) · reform (v) · resolution (n)",
+    "polishTrap": "Słowo 'leaf' znaczy tu historycznie 'kartka / stronica książki', a nie liść na drzewie! Chodzi więc o 'rozpoczęcie nowego rozdziału'."
+  },
+  {
+    "term": "let your hair down",
+    "phoneticUk": "/ˌlet jɔː ˈheə daʊn/",
+    "phoneticUs": "/ˌlet jʊr ˈher daʊn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To relax completely and enjoy yourself freely without worrying about behaving formally.",
+    "translationPl": "wyluzować się, zaszaleć, odetchnąć pełną piersią",
+    "nuanceNote": "More vivid than 'stop being formal', especially after weeks of strict work or exams.",
+    "collocations": [
+      "finally let your hair down",
+      "chance to let your hair down",
+      "learn to let your hair down",
+      "ready to let our hair down"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "After handing in our final essays, we headed into town to let our hair down properly."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Even the quietest accountants let their hair down once the Christmas ceilidh started."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "A weekend cottage without Wi-Fi is the best place to let your hair down and laugh loudly."
+      }
+    ],
+    "synonyms": [
+      "unwind",
+      "cut loose",
+      "relax properly"
+    ],
+    "etymology": "Dates from the 17th century, when women wore pinned-up hairstyles in public and only loosened them at home to relax.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Untying a neat ribbon after work so warm evening breeze sweeps through freely",
+    "wordFamily": "unwind (v) · carefree (adj) · relax (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "get a taste of your own medicine",
+    "phoneticUk": "/ˌɡet ə ˌteɪst əv jɔːr ˌəʊn ˈmed.ɪ.sən/",
+    "phoneticUs": "/ˌɡet ə ˌteɪst əv jʊr ˌoʊn ˈmed.ə.sən/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To experience the exact same unpleasant treatment that you have been giving to other people.",
+    "translationPl": "poczuć na własnej skórze, dostać za swoje",
+    "nuanceNote": "More colourful and pointed than 'get what you deserve', often delivered with a wry grin when karma strikes.",
+    "collocations": [
+      "give someone a taste of their own medicine",
+      "finally get a taste of his own medicine",
+      "deserve a taste of her own medicine",
+      "how's a taste of your own medicine"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "He's always half an hour late, so waiting in the rain for us gave him a taste of his own medicine."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "When the noisy colleague got seated next to someone humming loudly, she got a taste of her own medicine."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The prankster finally got a taste of his own medicine when we swapped his sugar for salt."
+      }
+    ],
+    "synonyms": [
+      "get what's coming",
+      "have the tables turned",
+      "payback"
+    ],
+    "etymology": "Comes from a classic fable about a dishonest doctor forced to drink the bitter tonic he sold to trusting patients.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A tiny spoonful of bitter tonic sliding neatly back toward the chemist who mixed it",
+    "wordFamily": "karma (n) · poetic justice (n) · ironic (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "burn the candle at both ends",
+    "phoneticUk": "/ˌbɜːn ðə ˌkæn.dəl ət ˌbəʊθ ˈendz/",
+    "phoneticUs": "/ˌbɜːrn ðə ˌkæn.dəl ət ˌboʊθ ˈendz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To exhaust yourself by working late into the night and getting up very early in the morning.",
+    "translationPl": "spalać się na dwóch frontach, żyć na pełnych obrotach bez snu",
+    "nuanceNote": "More evocative than 'work too hard without sleeping', warning someone clearly before burnout sets in.",
+    "collocations": [
+      "stop burning the candle at both ends",
+      "been burning the candle at both ends",
+      "end up exhausted burning the candle at both ends",
+      "can't keep burning the candle at both ends"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "No wonder you caught a cold — you've been burning the candle at both ends all month."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Juggling evening classes with early warehouse shifts meant burning the candle at both ends."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "New parents often burn the candle at both ends without even realising how drained they are."
+      }
+    ],
+    "synonyms": [
+      "overdo it",
+      "wear yourself out",
+      "run yourself ragged"
+    ],
+    "etymology": "17th-century metaphor: lighting a candle at both ends makes it shine brightly for a short while, but wastes the wax twice as fast.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A single tall beeswax candle flickering brightly from both ends as wax melts rapidly",
+    "wordFamily": "burnout (n) · exhausted (adj) · overwork (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "not my cup of tea",
+    "phoneticUk": "/ˌnɒt maɪ ˌkʌp əv ˈtiː/",
+    "phoneticUs": "/ˌnɑːt maɪ ˌkʌp əv ˈtiː/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "Not something that you personally enjoy, like, or feel enthusiastic about.",
+    "translationPl": "nie moja bajka, nie w moim guście",
+    "nuanceNote": "Quintessential polite British understatement — far softer and kinder than 'I hate it' or 'it's boring'.",
+    "collocations": [
+      "just not my cup of tea",
+      "not really my cup of tea",
+      "horror films aren't my cup of tea",
+      "never been my cup of tea"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "The singing was impressive, though opera has never really been my cup of tea."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Crowded nightclubs aren't my cup of tea — I'd much rather sit in a quiet pub garden."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "All-inclusive beach resorts aren't everyone's cup of tea; some prefer muddy hill walks."
+      }
+    ],
+    "synonyms": [
+      "not my thing",
+      "not to my taste",
+      "not up my street"
+    ],
+    "etymology": "Emerged in Britain in the early 20th century, fittingly turning tea into the national benchmark of personal taste.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A delicate porcelain teacup politely pushed aside in favour of a steaming bowl of soup",
+    "wordFamily": "taste (n) · preference (n) · appeal (v)",
+    "polishTrap": "Nie tłumacz dosłownie jako 'nie moja filiżanka herbaty'. Idealny polski odpowiednik to 'nie moja bajka' albo 'to nie mój klimat'."
+  },
+  {
+    "term": "go with the flow",
+    "phoneticUk": "/ˌɡəʊ wɪð ðə ˈfləʊ/",
+    "phoneticUs": "/ˌɡoʊ wɪð ðə ˈfloʊ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To stay relaxed and accept events or plans as they happen instead of trying to control everything.",
+    "translationPl": "płynąć z prądem, brać sprawy takimi, jakie są",
+    "nuanceNote": "More laid-back and positive than 'follow other people' when enjoying a spontaneous day out.",
+    "collocations": [
+      "just go with the flow",
+      "happy to go with the flow",
+      "learn to go with the flow",
+      "go with the flow today"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "We didn't book a rigid timetable for Lisbon; we just wandered around and went with the flow."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Where shall we eat? Honestly, I'm easy — I'll happily go with the flow."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "When the event schedule shifted twice, she stayed cheerful and went with the flow."
+      }
+    ],
+    "synonyms": [
+      "play it by ear",
+      "be flexible",
+      "take things as they come"
+    ],
+    "etymology": "Mid-20th-century nature metaphor comparing easy adaptability to drifting smoothly along a river current.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A wooden leaf-boat drifting calmly along gentle sunlit river ripples",
+    "wordFamily": "adaptable (adj) · easy-going (adj) · flow (n/v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "keep a straight face",
+    "phoneticUk": "/ˌkiːp ə ˌstreɪt ˈfeɪs/",
+    "phoneticUs": "/ˌkiːp ə ˌstreɪt ˈfeɪs/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To manage not to laugh or smile when something is absurdly funny or awkward.",
+    "translationPl": "zachować powagę, nie wybuchnąć śmiechem",
+    "nuanceNote": "Far more natural than 'not laugh with my face', a classic phrase for British deadpan humour.",
+    "collocations": [
+      "struggle to keep a straight face",
+      "couldn't keep a straight face",
+      "somehow keep a straight face",
+      "try to keep a straight face"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "When the cat walked straight across the boss's keyboard on camera, nobody could keep a straight face."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "He delivered that ridiculous story about the seagull while keeping a completely straight face."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "I struggled to keep a straight face as my nephew explained why his sock was in the fridge."
+      }
+    ],
+    "synonyms": [
+      "stay serious",
+      "hold back laughter",
+      "remain deadpan"
+    ],
+    "etymology": "Recorded in 19th-century English, contrasting a level, unmoving mouth with a face creased in laughter.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A calm, serious expression barely hiding twinkling eyes bursting with laughter",
+    "wordFamily": "deadpan (adj/adv) · stifle (v) · giggle (v/n)",
+    "polishTrap": "Nie tłumacz jako 'trzymać prostą twarz'! Naturalny polski odpowiednik to 'zachować powagę' albo 'zachować kamienną twarz'."
+  },
+  {
+    "term": "come rain or shine",
+    "phoneticUk": "/ˌkʌm ˌreɪn ɔː ˈʃaɪn/",
+    "phoneticUs": "/ˌkʌm ˌreɪn ɔːr ˈʃaɪn/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "No matter what happens or whatever the weather is like; reliably and without fail.",
+    "translationPl": "bez względu na pogodę, niezależnie od wszystkiego, choćby nie wiadomo co",
+    "nuanceNote": "More warm and determined than 'in every condition', beloved in Britain for outdoor routines and loyal friendships.",
+    "collocations": [
+      "every morning, come rain or shine",
+      "be there come rain or shine",
+      "happen come rain or shine",
+      "cycle to work come rain or shine"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Our neighbour walks his golden retriever along the canal at six o'clock, come rain or shine."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "The village farmers' market opens every Saturday morning, come rain or shine."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "She swore she'd keep up her lunchtime swims in the outdoor lido, come rain or shine."
+      }
+    ],
+    "synonyms": [
+      "no matter what",
+      "in all weathers",
+      "without fail"
+    ],
+    "etymology": "Traditional weather proverb expressing unshakeable commitment, recorded since the 17th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A cheerful cyclist pedalling steadily across a lane split between drizzle and sunbeams",
+    "wordFamily": "relentless (adj) · dependable (adj) · steadfast (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "off the beaten track",
+    "phoneticUk": "/ˌɒf ðə ˌbiː.tən ˈtræk/",
+    "phoneticUs": "/ˌɔːf ðə ˌbiː.tən ˈtræk/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "Located in a quiet, unusual, or remote place far away from popular tourist crowds.",
+    "translationPl": "z dala od utartych szlaków, na uboczu",
+    "nuanceNote": "Far more evocative than 'far from tourists' when recommending cafés, beaches, or weekend breaks.",
+    "collocations": [
+      "well off the beaten track",
+      "somewhere off the beaten track",
+      "places off the beaten track",
+      "prefer to travel off the beaten track"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "We stayed in a stone cottage well off the beaten track with zero traffic and bright stars."
+      },
+      {
+        "contextLabel": "Dining",
+        "sentence": "It's tucked down an alley off the beaten track, which explains why locals queue out the door."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "If you want beaches off the beaten track in Devon, skip the main bay and walk half a mile east."
+      }
+    ],
+    "synonyms": [
+      "out of the way",
+      "remote",
+      "unspoilt"
+    ],
+    "etymology": "Metaphor of leaving a well-trodden dirt path ('beaten' flat by centuries of footsteps) to explore quieter ground.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A narrow grassy footpath winding quietly away from a busy stone highway",
+    "wordFamily": "secluded (adj) · tucked away (adj) · touristy (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "sleep like a log",
+    "phoneticUk": "/ˌsliːp laɪk ə ˈlɒɡ/",
+    "phoneticUs": "/ˌsliːp laɪk ə ˈlɔːɡ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To sleep deeply and peacefully without waking up once during the night.",
+    "translationPl": "spać jak zabity, spać jak kamień",
+    "nuanceNote": "More vivid and cosy than 'sleep very deeply', ideal after long walks or exhausting travel days.",
+    "collocations": [
+      "slept like a log",
+      "always sleep like a log",
+      "sleep like a log all night",
+      "guaranteed to sleep like a log"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "After spending twelve hours trekking up Scafell Pike, I slept like a log until nine."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "There was a fierce thunderstorm overnight, yet my partner slept like a log right through it."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Once we bought blackout blinds for the bedroom, both kids began sleeping like logs."
+      }
+    ],
+    "synonyms": [
+      "sleep soundly",
+      "sleep like a baby",
+      "be out like a light"
+    ],
+    "etymology": "19th-century simile comparing a motionless, heavy sleeper to a solid cut tree trunk.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A peaceful moss-covered timber resting silently beside a quiet night stream",
+    "wordFamily": "soundly (adv) · deep sleep (n) · dead to the world (idiom)",
+    "polishTrap": "Po polsku nie śpi się 'jak kłoda' (raczej 'jak zabity' albo 'jak kamień' — a 'kłoda' brzmi niezgrabnie!). Angielski używa drewna jako naturalnego obrazu głębokiego snu."
+  },
+  {
+    "term": "bite your tongue",
+    "phoneticUk": "/ˌbaɪt jɔː ˈtʌŋ/",
+    "phoneticUs": "/ˌbaɪt jʊr ˈtʌŋ/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To force yourself not to say something rude, critical, or impatient even though you really want to.",
+    "translationPl": "ugryźć się w język",
+    "nuanceNote": "More expressive than 'stay silent', capturing the visible self-restraint of keeping peace at work or dinner.",
+    "collocations": [
+      "have to bite your tongue",
+      "bite my tongue not to argue",
+      "just bite your tongue",
+      "barely managed to bite my tongue"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Family",
+        "sentence": "I had to bite my tongue when my uncle started lecturing everyone about healthy diets."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "He bit his tongue during the call and saved his feedback for a calm one-to-one afterwards."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Sometimes biting your tongue keeps the evening far more pleasant than winning a silly argument."
+      }
+    ],
+    "synonyms": [
+      "hold back",
+      "keep quiet",
+      "bite your lip"
+    ],
+    "etymology": "Physical metaphor for literally clamping one's tongue to stop sharp words escaping, attested since the 16th century.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A delicate padlock resting politely over an impatient speech bubble at a dinner table",
+    "wordFamily": "restraint (n) · tact (n) · hold your tongue (idiom)",
+    "polishTrap": ""
+  },
+  {
+    "term": "keep your chin up",
+    "phoneticUk": "/ˌkiːp jɔː ˈtʃɪn ʌp/",
+    "phoneticUs": "/ˌkiːp jʊr ˈtʃɪn ʌp/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "IDIOM",
+    "definitionEn": "To stay brave, hopeful, and cheerful during a difficult or disappointing period.",
+    "translationPl": "głowa do góry! nie poddawaj się",
+    "nuanceNote": "Warm, encouraging British phrasing — far more human than 'stay optimistic despite problems'.",
+    "collocations": [
+      "keep your chin up",
+      "tell someone to keep their chin up",
+      "try to keep your chin up",
+      "managed to keep his chin up"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Missing out on one shortlist stings, yet keep your chin up — your interviews are getting stronger."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "Keep your chin up! Things always look a bit brighter once spring arrives."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "The coach reminded the players to keep their chins up after a tough away defeat."
+      }
+    ],
+    "synonyms": [
+      "stay positive",
+      "don't lose heart",
+      "hang in there"
+    ],
+    "etymology": "Early 20th-century British encouragement evoking upright posture as a sign of quiet courage.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Lifting one's face confidently toward a warm clearing sky after passing clouds",
+    "wordFamily": "resilience (n) · resilient (adj) · optimistic (adj)",
+    "polishTrap": "Po polsku mówimy 'głowa do góry!' (cała głowa), podczas gdy w angielskim unosimy sam podbródek: 'keep your chin up'!"
+  },
+  {
+    "term": "put yourself in someone's shoes",
+    "phoneticUk": "/ˌpʊt jɔːˌself ɪn ˌsʌm.wʌnz ˈʃuːz/",
+    "phoneticUs": "/ˌpʊt jʊrˌself ɪn ˌsʌm.wʌnz ˈʃuːz/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "To imagine how you would feel or act if you were in another person's situation.",
+    "translationPl": "postawić się na czyimś miejscu, wejść w czyjeś buty",
+    "nuanceNote": "More vivid and empathetic than 'try to understand them', widely used in advice, essays, and conflict resolution.",
+    "collocations": [
+      "put yourself in her shoes",
+      "try putting yourself in my shoes",
+      "hard to put yourself in their shoes",
+      "if you put yourself in his shoes"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Put yourself in the new starter's shoes — this acronym list looks like another language on day one."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Before snapping back, pause and put yourself in your sister's shoes for a minute."
+      },
+      {
+        "contextLabel": "Opinion",
+        "sentence": "Good journalism helps readers put themselves in the shoes of people far from their own street."
+      }
+    ],
+    "synonyms": [
+      "empathise",
+      "see it from their side",
+      "walk in someone's shoes"
+    ],
+    "etymology": "Evolved from the 19th-century empathy metaphor of literally stepping into another's footwear to feel their road.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Stepping gently across a wooden line into a pair of well-worn boots facing the same horizon",
+    "wordFamily": "empathy (n) · empathetic (adj) · perspective (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "a breath of fresh air",
+    "phoneticUk": "/ə ˌbreθ əv ˌfreʃ ˈeə/",
+    "phoneticUs": "/ə ˌbreθ əv ˌfreʃ ˈer/",
+    "partOfSpeech": "idiom",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "IDIOM",
+    "definitionEn": "A person, idea, or place that is refreshingly different, lively, or pleasant compared with what came before.",
+    "translationPl": "powiew świeżego powietrza, miła odmiana",
+    "nuanceNote": "More expressive and uplifting than 'a nice change', often praising a candid new colleague or inventive film.",
+    "collocations": [
+      "be a breath of fresh air",
+      "feel like a breath of fresh air",
+      "act as a breath of fresh air",
+      "a welcome breath of fresh air"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Our new head of department is a breath of fresh air — straight-talking, funny, and allergic to pointless meetings."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "After so many gloomy thrillers, that bright Scottish comedy felt like a breath of fresh air."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Spending a quiet afternoon in the seaside bookshop was a real breath of fresh air."
+      }
+    ],
+    "synonyms": [
+      "a welcome change",
+      "something refreshing",
+      "a tonic"
+    ],
+    "etymology": "Sensory metaphor from the 19th century comparing pleasant novelty to stepping out of a stuffy room into crisp outdoor air.",
+    "trackIds": [
+      "b1_b2_idioms",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A wide-open sash window letting crisp spring breeze billow sheer white curtains",
+    "wordFamily": "refreshing (adj) · revitalising (adj) · novelty (n)",
+    "polishTrap": ""
+  }
+]

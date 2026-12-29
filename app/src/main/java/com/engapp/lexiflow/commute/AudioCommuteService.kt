@@ -359,7 +359,7 @@ class AudioCommuteService : Service() {
                 )
                 .putString(
                     MediaMetadata.METADATA_KEY_ALBUM,
-                    currentLang.pick("LexiFlow C1–C2 • Tryb Audio", "LexiFlow C1–C2 Audio Commute")
+                    currentLang.pick("LexiFlow • Tryb Audio", "LexiFlow Audio Commute")
                 )
 
             artBitmap?.let { bmp ->
@@ -422,7 +422,7 @@ class AudioCommuteService : Service() {
             val statusLabel = if (state.isPaused) currentLang.pick("Pauza", "Paused") else state.stage.label(currentLang)
             "$statusLabel • ${state.currentIndex + 1}/${state.playlist.size}"
         } else {
-            currentLang.pick("Nauka brytyjskiego C1–C2 bez rąk", "Hands-free British C1–C2 practice")
+            currentLang.pick("Nauka brytyjskiego angielskiego bez rąk", "Hands-free British English practice")
         }
 
         val openAppIntent = PendingIntent.getActivity(
@@ -526,8 +526,8 @@ class AudioCommuteService : Service() {
             NotificationManager.IMPORTANCE_LOW
         ).apply {
             description = currentLang.pick(
-                "Sterowanie odsłuchem brytyjskiego C1–C2 bez rąk",
-                "Hands-free British C1–C2 listening controls"
+                "Sterowanie odsłuchem brytyjskiego angielskiego bez rąk",
+                "Hands-free British English listening controls"
             )
             setShowBadge(false)
         }

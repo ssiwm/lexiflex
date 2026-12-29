@@ -1,0 +1,4706 @@
+[
+  {
+    "term": "syllabus",
+    "phoneticUk": "/ˈsɪl.ə.bəs/",
+    "phoneticUs": "/ˈsɪl.ə.bəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "An outline or official list of the topics, books, and skills that students must study in a specific course or exam.",
+    "translationPl": "sylabus, program kursu (zakres materiału do egzaminu)",
+    "nuanceNote": "More precise than 'course plan' or 'study list' when referring to a single subject or exam specification. Unlike 'curriculum' (which covers a whole school or degree programme), a syllabus usually belongs to one module, teacher, or exam board.",
+    "collocations": [
+      "follow the syllabus",
+      "exam syllabus",
+      "cover the syllabus",
+      "updated syllabus",
+      "on the syllabus"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "Before buying any textbooks, check the module syllabus to see which chapters are actually compulsory."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "Two classic short stories were quietly added to the literature syllabus this autumn."
+      },
+      {
+        "contextLabel": "Classroom",
+        "sentence": "Our tutor raced through the final weeks because we still had three topics left on the syllabus."
+      }
+    ],
+    "synonyms": [
+      "course outline",
+      "study programme",
+      "exam specification"
+    ],
+    "etymology": "From Greek 'sittyba' (a parchment label on a book roll), later reshaped by scholarly Latin into 'syllabus' as a list of contents.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A neat folded parchment map guiding miniature glowing stepping stones across a bright desk library, marking each stop of a study journey.",
+    "wordFamily": "syllabus (n), syllabi / syllabuses (n pl)",
+    "polishTrap": ""
+  },
+  {
+    "term": "curriculum",
+    "phoneticUk": "/kəˈrɪk.jʊ.ləm/",
+    "phoneticUs": "/kəˈrɪk.jə.ləm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "All the subjects and learning experiences offered by a school, college, or university as a whole programme.",
+    "translationPl": "program nauczania (całościowy, szkolny lub uczelniany)",
+    "nuanceNote": "More formal than 'school subjects' when describing education policy or all courses across an institution. Use 'curriculum' for the full educational framework (e.g. the national curriculum) and 'syllabus' for one individual course.",
+    "collocations": [
+      "national curriculum",
+      "school curriculum",
+      "on the curriculum",
+      "broaden the curriculum",
+      "core curriculum"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Education Policy",
+        "sentence": "Parents argued that practical finance lessons should be added to the national curriculum in secondary schools."
+      },
+      {
+        "contextLabel": "University",
+        "sentence": "The engineering department redesigned its curriculum to include more hands-on lab projects from year one."
+      },
+      {
+        "contextLabel": "Discussion",
+        "sentence": "Many teachers worry that coding is squeezing art and drama out of an already crowded curriculum."
+      }
+    ],
+    "synonyms": [
+      "programme of study",
+      "educational framework",
+      "course structure"
+    ],
+    "etymology": "From Latin 'curriculum', literally a 'running course' or racetrack, from 'currere' (to run).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Interlocking brass and ceramic wheels representing different school subjects turning smoothly together inside a sunlit glass atrium.",
+    "wordFamily": "curriculum (n), curricula / curriculums (n pl), curricular (adj), extracurricular (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "term",
+    "phoneticUk": "/tɜːm/",
+    "phoneticUs": "/tɝːm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "One of the main periods (usually three in British schools and universities) into which the academic year is divided; also a specific word or expression.",
+    "translationPl": "semestr, trymestr (okres roku szkolnego); termin, pojęcie",
+    "nuanceNote": "More natural than 'semester' in everyday British English when talking about UK schools and colleges, which normally split the year into autumn, spring, and summer terms. It also means a technical word, as in 'legal term' or 'medical term'.",
+    "collocations": [
+      "autumn term",
+      "half-term holiday",
+      "end of term",
+      "in technical terms",
+      "long-term goal"
+    ],
+    "examples": [
+      {
+        "contextLabel": "School Life",
+        "sentence": "Our eldest finishes the spring term next Friday and is already counting down the days to Easter."
+      },
+      {
+        "contextLabel": "University",
+        "sentence": "During the first term in Leeds, I spent half my evenings joining clubs and figuring out the bus routes."
+      },
+      {
+        "contextLabel": "Academic Writing",
+        "sentence": "In plain terms, the report suggests that smaller classes help quieter pupils participate more often."
+      }
+    ],
+    "synonyms": [
+      "semester",
+      "trimester",
+      "expression"
+    ],
+    "etymology": "From Latin 'terminus' (boundary, limit, end), via Old French 'terme' meaning a fixed period of time.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Three glowing colour-coded glass hourglasses lined along a wooden desk marking autumn, spring, and summer stretches of an academic year.",
+    "wordFamily": "term (n, v), long-term (adj), short-term (adj), terminology (n)",
+    "polishTrap": "Polish false friend: 'termin' in Polish usually means a deadline or appointment date — in English, use 'deadline' or 'appointment' for that! 'Term' means a school period (semestr/trymestr) or a specific concept/expression."
+  },
+  {
+    "term": "module",
+    "phoneticUk": "/ˈmɒd.juːl/",
+    "phoneticUs": "/ˈmɑː.dʒuːl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "A self-contained unit or individual course that forms part of a larger university degree or training programme.",
+    "translationPl": "moduł, przedmiot (część programu studiów)",
+    "nuanceNote": "More natural than 'subject' when speaking about British university courses. At UK universities, students choose compulsory and optional modules each term rather than simply listing subjects.",
+    "collocations": [
+      "optional module",
+      "core module",
+      "take a module",
+      "complete a module",
+      "module leader"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "I picked a photography module alongside my core journalism classes just to keep things creative."
+      },
+      {
+        "contextLabel": "Online Learning",
+        "sentence": "Each training module ends with a short quiz you have to pass before unlocking the next section."
+      },
+      {
+        "contextLabel": "Academic Advice",
+        "sentence": "Students who fail a single module in June can usually resit the assessment over the summer."
+      }
+    ],
+    "synonyms": [
+      "unit",
+      "component",
+      "course unit"
+    ],
+    "etymology": "From Latin 'modulus' (a small measure or standard unit), reflecting how larger degrees are built from smaller parts.",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Translucent coloured building blocks snapping neatly together into an ascending crystalline tower inside a bright studio.",
+    "wordFamily": "module (n), modular (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "coursework",
+    "phoneticUk": "/ˈkɔːs.wɜːk/",
+    "phoneticUs": "/ˈkɔːrs.wɝːk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "Written essays, lab projects, or practical tasks completed during a course that count towards your final mark.",
+    "translationPl": "prace zaliczeniowe, zadania projektowe w trakcie kursu",
+    "nuanceNote": "More natural than 'homeworks' when talking about graded essays and projects completed over a term at British schools or universities. It is always uncountable, just like 'homework'.",
+    "collocations": [
+      "submit coursework",
+      "assessed coursework",
+      "piece of coursework",
+      "coursework marks",
+      "count as coursework"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "Half of our final degree result comes from written exams and the other half from coursework."
+      },
+      {
+        "contextLabel": "Student Chat",
+        "sentence": "I stayed in the library until nine trying to finish a stubborn piece of biology coursework."
+      },
+      {
+        "contextLabel": "School",
+        "sentence": "Pupils who struggle with exam nerves often shine when they can work steadily on coursework instead."
+      }
+    ],
+    "synonyms": [
+      "continuous assessment",
+      "graded assignments",
+      "term work"
+    ],
+    "etymology": "A modern compound of 'course' (from Latin 'cursus', a running path) and 'work' (Old English 'weorc').",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A neat stack of bound notebooks, coloured tabs, and brass clips arranged beside a glowing fountain pen and coffee mug on a sunny study desk.",
+    "wordFamily": "coursework (n uncountable)",
+    "polishTrap": "Uncountable noun trap: Polish learners often translate 'praca zaliczeniowa' as 'a coursework' or 'many courseworks'. Never add 'a' or '-s' — say 'a piece of coursework' or 'some coursework'."
+  },
+  {
+    "term": "essay",
+    "phoneticUk": "/ˈes.eɪ/",
+    "phoneticUs": "/ˈes.eɪ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A structured piece of non-fiction writing on a specific topic, usually presenting an argument, opinion, or analysis.",
+    "translationPl": "esej, rozprawka, wypracowanie",
+    "nuanceNote": "More natural than 'composition' in modern British schools and exams when referring to an opinion or discursive piece (such as the compulsory Part 1 writing task in B2 exams).",
+    "collocations": [
+      "write an essay",
+      "discursive essay",
+      "hand in an essay",
+      "essay plan",
+      "word count of an essay"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exam Prep",
+        "sentence": "Always spend five minutes planning your essay before writing so every paragraph supports one clear point."
+      },
+      {
+        "contextLabel": "University",
+        "sentence": "She turned in a sharp two-thousand-word essay comparing public transport funding in Manchester and Bristol."
+      },
+      {
+        "contextLabel": "Feedback",
+        "sentence": "Your tutor liked your examples, though the essay needs a stronger opening sentence."
+      }
+    ],
+    "synonyms": [
+      "paper",
+      "discursive piece",
+      "composition"
+    ],
+    "etymology": "From French 'essai' (a trial or attempt), tracing back to Latin 'exagium' (a weighing of ideas).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A crisp cream notebook opening to reveal flowing ink ribbons that fold themselves into neatly balanced wooden stairs.",
+    "wordFamily": "essay (n), essayist (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "dissertation",
+    "phoneticUk": "/ˌdɪs.əˈteɪ.ʃən/",
+    "phoneticUs": "/ˌdɪs.ɚˈteɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "A long, researched piece of academic writing required at the end of a bachelor's or master's degree at British universities.",
+    "translationPl": "praca dyplomowa (licencjacka lub magisterska)",
+    "nuanceNote": "More precise than 'long essay' for the major final-year research project in UK higher education. Watch the UK vs US split: in Britain, undergraduates and master's students write a 'dissertation', whereas doctoral researchers usually write a 'thesis'.",
+    "collocations": [
+      "write a dissertation",
+      "dissertation topic",
+      "dissertation supervisor",
+      "submit a dissertation",
+      "final-year dissertation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "He spent his entire final spring interviewing local bakers for his sociology dissertation."
+      },
+      {
+        "contextLabel": "Supervision",
+        "sentence": "My supervisor advised me to narrow my dissertation question before collecting any survey data."
+      },
+      {
+        "contextLabel": "Celebration",
+        "sentence": "Once her bound dissertation was handed in at the faculty office, everyone headed straight to the park."
+      }
+    ],
+    "synonyms": [
+      "degree paper",
+      "research paper",
+      "final-year project"
+    ],
+    "etymology": "From Latin 'dissertatio' (a formal discussion or examination), from 'disserere' (to arrange and discuss).",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A thick linen-bound volume standing triumphantly like a miniature peak at the end of a winding staircase of stacked research notes.",
+    "wordFamily": "dissertation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "grade",
+    "phoneticUk": "/ɡreɪd/",
+    "phoneticUs": "/ɡreɪd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A letter or number (such as A, B, or 7) showing the quality level of a student's work or exam result.",
+    "translationPl": "ocena (szkolna lub egzaminacyjna)",
+    "nuanceNote": "More natural than 'note' when translating Polish 'ocena'. In British English, 'grade' typically describes a letter or level (e.g. a Grade B or Grade 8), while 'mark' refers more often to numerical points (e.g. 18 out of 20).",
+    "collocations": [
+      "top grade",
+      "pass grade",
+      "predicted grade",
+      "final grade",
+      "achieve a high grade"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Results Day",
+        "sentence": "She needed three strong grades to confirm her place at the University of Edinburgh."
+      },
+      {
+        "contextLabel": "Feedback",
+        "sentence": "His teachers raised his predicted grade after seeing how much sharper his mock exam essays had become."
+      },
+      {
+        "contextLabel": "Conversation",
+        "sentence": "Try not to obsess over a single disappointing grade — focus on what you can fix before June."
+      }
+    ],
+    "synonyms": [
+      "mark",
+      "score",
+      "result"
+    ],
+    "etymology": "From Latin 'gradus' (a step, rank, or degree), via French 'grade'.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A polished wooden stair-stepped podium topped with a shining golden star badge bathed in warm afternoon light.",
+    "wordFamily": "grade (n, v), grading (n), upgrade (v), downgrade (v)",
+    "polishTrap": "Classic Polish error: never say 'note' for a school grade ('I got a good note' is wrong in English — 'note' means 'notatka'!). Always use 'grade' or 'mark' for Polish 'ocena'."
+  },
+  {
+    "term": "mark",
+    "phoneticUk": "/mɑːk/",
+    "phoneticUs": "/mɑːrk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A number or percentage awarded for a piece of schoolwork or an exam answer in British English.",
+    "translationPl": "punkt, ocena punktowa (w brytyjskim systemie szkolnym)",
+    "nuanceNote": "More natural than 'point' in British classrooms when counting exam credit ('lose two marks for spelling'). British speakers also use 'mark' as a verb ('mark the essays') where American speakers say 'grade'.",
+    "collocations": [
+      "full marks",
+      "lose marks",
+      "high marks",
+      "pass mark",
+      "pick up extra marks"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exam Strategy",
+        "sentence": "You can easily lose marks in the listening paper if you ignore singular and plural endings."
+      },
+      {
+        "contextLabel": "Classroom",
+        "sentence": "Our chemistry teacher smiled as he handed back the tests — two pupils scored full marks."
+      },
+      {
+        "contextLabel": "Marking",
+        "sentence": "The pass mark for the practical driving theory test is slightly higher than most learners expect."
+      }
+    ],
+    "synonyms": [
+      "score",
+      "grade",
+      "point"
+    ],
+    "etymology": "From Old English 'mearc' (a sign, boundary, or visible token).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A cheerful ceramic ink stamp leaving tiny glowing green ticks across a neatly arranged sheet of pastel paper.",
+    "wordFamily": "mark (n, v), marker (n), marking (n), remark (n, v)",
+    "polishTrap": "Remember the verb collocation: 'get good marks' or 'score high marks' (NEVER 'become good notes' or 'take a mark' — Polish 'dostać dobrą ocenę' translates directly to 'get a good mark/grade')."
+  },
+  {
+    "term": "degree",
+    "phoneticUk": "/dɪˈɡriː/",
+    "phoneticUs": "/dɪˈɡriː/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An academic qualification awarded by a university after completing a course of study, such as a BA, BSc, or MA; also a level or unit of temperature.",
+    "translationPl": "studia wyższe, tytuł/stopień naukowy; stopień (np. temperatury)",
+    "nuanceNote": "More natural than 'diploma' when describing finishing university in English. Saying 'I have a degree in economics' tells listeners you completed a full university programme, whereas 'a diploma' can be shorter or vocational.",
+    "collocations": [
+      "degree in",
+      "university degree",
+      "bachelor's degree",
+      "hold a degree",
+      "to some degree"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "The job advert welcomes applicants with a degree in history, law, or a related subject."
+      },
+      {
+        "contextLabel": "University",
+        "sentence": "He earned a master's degree in architecture while working weekends in a bookshop."
+      },
+      {
+        "contextLabel": "Nuance",
+        "sentence": "I agree with your criticism to some degree, although the budget left us very few choices."
+      }
+    ],
+    "synonyms": [
+      "qualification",
+      "academic title",
+      "university qualification"
+    ],
+    "etymology": "From Old French 'degre' (step, rank), from Latin 'gradus' (step).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A rolled cream scroll tied with a crimson ribbon transforming smoothly into a gleaming brass key above a graduation cap.",
+    "wordFamily": "degree (n)",
+    "polishTrap": "Polish learners often say 'I finished my diploma' or 'I have a diploma in marketing' when they mean a full university degree. In English, use 'degree' for a BA/BSc/MA ('do a degree in...'), and reserve 'diploma' for shorter or specialised certificates."
+  },
+  {
+    "term": "diploma",
+    "phoneticUk": "/dɪˈpləʊ.mə/",
+    "phoneticUs": "/dɪˈploʊ.mə/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An official document or qualification awarded by a college or training institute showing that you have completed a specific course.",
+    "translationPl": "dyplom ukończenia kursu lub szkoły zawodowej/policealnej",
+    "nuanceNote": "More precise than 'degree' when referring to practical, vocational, or postgraduate specialist courses rather than a standard three-year bachelor's programme. In Britain, a 'diploma' is normally one step below or separate from a full university degree.",
+    "collocations": [
+      "postgraduate diploma",
+      "vocational diploma",
+      "award a diploma",
+      "diploma course",
+      "hold a diploma in"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Further Education",
+        "sentence": "After leaving school at eighteen, Tomasz completed a two-year diploma in electrical engineering."
+      },
+      {
+        "contextLabel": "Career Change",
+        "sentence": "She took an evening diploma in graphic design before switching from banking to publishing."
+      },
+      {
+        "contextLabel": "Certificate",
+        "sentence": "His framed counselling diploma hangs neatly beside the window of his home office."
+      }
+    ],
+    "synonyms": [
+      "certificate",
+      "qualification",
+      "credential"
+    ],
+    "etymology": "From Greek 'diploma' (a folded document or official letter of privilege), from 'diploos' (double, folded).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A crisp embossed certificate resting in a warm mahogany frame with a glossy wax seal catching golden morning rays.",
+    "wordFamily": "diploma (n), diplomat (n — separate branch)",
+    "polishTrap": "False friend of scope: in Polish, 'dyplom' automatically suggests a university master's or bachelor's degree. In the UK, a 'diploma' is often a shorter practical or college qualification — for university graduation, say 'degree'."
+  },
+  {
+    "term": "scholarship",
+    "phoneticUk": "/ˈskɒl.ə.ʃɪp/",
+    "phoneticUs": "/ˈskɑː.lɚ.ʃɪp/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A financial award given to a talented student to help pay for their tuition fees or living costs while studying.",
+    "translationPl": "stypendium (naukowe lub sportowe)",
+    "nuanceNote": "More natural than 'free money for university' when describing merit-based funding. Note the subtle split: a 'scholarship' is usually won through talent or academic excellence, while a 'grant' or 'bursary' is often awarded based on financial need.",
+    "collocations": [
+      "win a scholarship",
+      "full scholarship",
+      "apply for a scholarship",
+      "award a scholarship",
+      "scholarship holder"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "Winning a full music scholarship meant she could study cello in London without taking out huge loans."
+      },
+      {
+        "contextLabel": "Application",
+        "sentence": "The scholarship committee asks for two academic references and a short personal statement."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "A local charity launched three new scholarships for first-generation students entering medicine."
+      }
+    ],
+    "synonyms": [
+      "bursary",
+      "fellowship",
+      "study grant"
+    ],
+    "etymology": "From 'scholar' (ultimately Greek 'skhole', leisure spent learning) plus the suffix '-ship' denoting status or support.",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A delicate golden envelope opening over a potted sapling, scattering warm glowing droplets that help the young tree flourish.",
+    "wordFamily": "scholarship (n), scholar (n), scholarly (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "tuition",
+    "phoneticUk": "/tjuːˈɪʃ.ən/",
+    "phoneticUs": "/tuːˈɪʃ.ən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "Teaching or instruction, especially in small groups or one-to-one; also the money charged by a university or college for teaching.",
+    "translationPl": "nauczanie, lekcje indywidualne; czesne (opłata za naukę)",
+    "nuanceNote": "More formal than 'teaching' when speaking about university costs ('tuition fees') or specialist coaching ('private tuition'). It never refers to the building or the school year — strictly to the teaching itself or its fee.",
+    "collocations": [
+      "tuition fees",
+      "private tuition",
+      "one-to-one tuition",
+      "pay for tuition",
+      "free tuition"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Higher Education",
+        "sentence": "Rising tuition fees have pushed more teenagers to compare apprenticeships with traditional degrees."
+      },
+      {
+        "contextLabel": "Music",
+        "sentence": "He pays for weekly guitar tuition to fix habits he picked up teaching himself online."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Critics argue that charging high tuition discourages talented students from poorer backgrounds."
+      }
+    ],
+    "synonyms": [
+      "instruction",
+      "tutoring",
+      "teaching"
+    ],
+    "etymology": "From Latin 'tuitio' (guarding, care, protection), evolving in English from 'guardianship' to 'educational guidance'.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A warm lantern-lit study desk where two wooden chairs sit opposite each other beside a neat brass coin jar.",
+    "wordFamily": "tuition (n uncountable), tutor (n, v), tutorial (n)",
+    "polishTrap": "Uncountable trap: Polish learners sometimes say 'a private tuition' or 'tuitions' when talking about lessons or university fees. Always use 'tuition' without 'a'/'-s', or say 'tuition fees' for the bill."
+  },
+  {
+    "term": "campus",
+    "phoneticUk": "/ˈkæm.pəs/",
+    "phoneticUs": "/ˈkæm.pəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The grounds and buildings of a university, college, or large modern school, often including halls, libraries, and green spaces.",
+    "translationPl": "kampus (teren i budynki uczelni)",
+    "nuanceNote": "More natural than 'university ground' when describing where students live and study together. Notice the preposition: British English says 'on campus' (never 'at the campus' or 'in the campus' for general location).",
+    "collocations": [
+      "on campus",
+      "off campus",
+      "university campus",
+      "campus library",
+      "walk across campus"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Student Life",
+        "sentence": "Living on campus during your first year makes it much easier to meet people and reach morning lectures."
+      },
+      {
+        "contextLabel": "Architecture",
+        "sentence": "The redesigned science campus features solar-powered roofs, cycle lanes, and quiet courtyard gardens."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "After lunch we wandered across campus looking for a sunny bench to compare our seminar notes."
+      }
+    ],
+    "synonyms": [
+      "university grounds",
+      "college site",
+      "academic estate"
+    ],
+    "etymology": "From Latin 'campus' (a flat open field), first used for university grounds in the 18th century.",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Leafy red-brick academic buildings connected by curving sunlit footpaths, bicycle racks, and a peaceful stone bridge over a stream.",
+    "wordFamily": "campus (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "seminar",
+    "phoneticUk": "/ˈsem.ɪ.nɑːr/",
+    "phoneticUs": "/ˈsem.ə.nɑːr/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "A small-group university class or professional workshop where participants discuss readings, ideas, or case studies interactively.",
+    "translationPl": "seminarium, ćwiczenia dyskusyjne (w małej grupie)",
+    "nuanceNote": "More precise than 'small class' when talking about British university teaching or workplace training days. Unlike a large lecture where one speaker talks, a seminar expects everyone around the table to contribute.",
+    "collocations": [
+      "attend a seminar",
+      "lead a seminar",
+      "seminar room",
+      "training seminar",
+      "seminar discussion"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "Our Thursday history seminar only has twelve students, so you really have to read the article beforehand."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "She travelled to Birmingham for a lively one-day seminar on accessible web design."
+      },
+      {
+        "contextLabel": "Campus",
+        "sentence": "The afternoon seminar was moved from room 204 to the glass-walled studio overlooking the lawn."
+      }
+    ],
+    "synonyms": [
+      "workshop",
+      "tutorial",
+      "discussion group"
+    ],
+    "etymology": "From Latin 'seminarium' (a plant nursery or seedbed), from 'semen' (seed) — a place where ideas take root.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A warm sunlit round oak table surrounded by smiling colourful chairs where glowing green shoots sprout from open notebooks.",
+    "wordFamily": "seminar (n)",
+    "polishTrap": "False friend nuance: in Polish, 'seminarium' often evokes a religious seminary (in English: 'theological seminary') or solely a master's thesis group. In British English, a 'seminar' is simply any small interactive university class or professional workshop!"
+  },
+  {
+    "term": "tutor",
+    "phoneticUk": "/ˈtjuː.tər/",
+    "phoneticUs": "/ˈtuː.tɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A private teacher who works with one student or a small group; in UK universities, also an academic who guides small-group tutorials and pastoral matters.",
+    "translationPl": "korepetytor; opiekun akademicki / wykładowca prowadzący ćwiczenia",
+    "nuanceNote": "More natural than 'private teacher' in British English when referring to extra one-to-one help in maths, languages, or exam prep. At UK colleges, a 'personal tutor' is the member of staff you email when you need advice or an extension.",
+    "collocations": [
+      "private tutor",
+      "personal tutor",
+      "hire a tutor",
+      "language tutor",
+      "meet your tutor"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exam Prep",
+        "sentence": "With only two months left before her mocks, Maja found an experienced English tutor near her station."
+      },
+      {
+        "contextLabel": "University",
+        "sentence": "If you are worried about falling behind, drop a quick email to your personal tutor this afternoon."
+      },
+      {
+        "contextLabel": "Speaking",
+        "sentence": "My tutor always stops me politely when I overuse the same connector twice in one answer."
+      }
+    ],
+    "synonyms": [
+      "mentor",
+      "private teacher",
+      "coach"
+    ],
+    "etymology": "From Latin 'tutor' (guardian, watcher, protector), derived from 'tueri' (to watch over).",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm ceramic owl lamp illuminating an open sketchbook beside two pencils and a steaming teacup in a cosy study corner.",
+    "wordFamily": "tutor (n, v), tutorial (n), tutoring (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "examiner",
+    "phoneticUk": "/ɪɡˈzæm.ɪ.nər/",
+    "phoneticUs": "/ɪɡˈzæm.ə.nɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A trained official who sets, marks, or evaluates a student's performance in an exam or practical test.",
+    "translationPl": "egzaminator",
+    "nuanceNote": "More precise than 'tester' or 'judge' for academic, language, and driving assessments. Remember the pronunciation stress falls on the second syllable ('ig-ZAM-in-er'), unlike 'exam' which leans towards the end.",
+    "collocations": [
+      "speaking examiner",
+      "external examiner",
+      "driving examiner",
+      "impress the examiner",
+      "examiner's report"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Speaking Test",
+        "sentence": "The speaking examiner nodded warmly when both candidates kept the discussion natural and interactive."
+      },
+      {
+        "contextLabel": "Writing Tip",
+        "sentence": "Always leave clear paragraph breaks so the examiner can follow your argument at a glance."
+      },
+      {
+        "contextLabel": "Driving Test",
+        "sentence": "My examiner told me I stayed remarkably calm during the surprise emergency stop."
+      }
+    ],
+    "synonyms": [
+      "assessor",
+      "grader",
+      "evaluator"
+    ],
+    "etymology": "From Latin 'examinare' (to weigh carefully on a balance), from 'examen' (the tongue of a weighing scale).",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A friendly brass magnifying glass hovering gently over a balanced scale and neatly ticked clipboard on a bright desk.",
+    "wordFamily": "examine (v), exam (n), examination (n), examiner (n), examinee (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "revision",
+    "phoneticUk": "/rɪˈvɪʒ.ən/",
+    "phoneticUs": "/rɪˈvɪʒ.ən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "In British English, the process of studying material again before an exam; also an updated or corrected version of a text or plan.",
+    "translationPl": "powtórka materiału (do egzaminu); korekta, zmieniona wersja",
+    "nuanceNote": "More natural than 'exam repeating' in British English! Remember it is uncountable when referring to exam preparation ('do some revision', 'revision timetable'), whereas a single updated document is countable ('a third revision').",
+    "collocations": [
+      "do some revision",
+      "revision notes",
+      "revision timetable",
+      "final revision",
+      "exam revision"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exam Season",
+        "sentence": "Pinning a colour-coded revision timetable above her desk helped keep May stress under control."
+      },
+      {
+        "contextLabel": "Study Tip",
+        "sentence": "Short active quizzes make revision far more effective than highlighting an entire textbook in yellow."
+      },
+      {
+        "contextLabel": "Editing",
+        "sentence": "After feedback from two editors, the policy booklet went through one final revision before printing."
+      }
+    ],
+    "synonyms": [
+      "exam prep",
+      "review",
+      "redraft"
+    ],
+    "etymology": "From Latin 'revisio' (a looking back over), from 're-' (again) and 'videre' (to see).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "Bright pastel flashcards stacked neatly beside a glowing mug of tea as soft golden ticks shimmer across a calm study desk.",
+    "wordFamily": "revision (n), revise (v), revised (adj)",
+    "polishTrap": "Classic Polish false friend: 'revision' is NOT 'rewizja/przeszukanie' (use 'search' or 'inspection' for police checks). In UK English, 'revision' means 'powtórka do egzaminu' — and say 'DO revision', never 'make a revision'!"
+  },
+  {
+    "term": "comprehension",
+    "phoneticUk": "/ˌkɒm.prɪˈhen.ʃən/",
+    "phoneticUs": "/ˌkɑːm.prəˈhen.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "The ability to understand spoken or written language fully; also an exam exercise testing that understanding.",
+    "translationPl": "zrozumienie, rozumienie (tekstu lub ze słuchu)",
+    "nuanceNote": "More formal than 'understanding' in language testing and education ('reading comprehension', 'listening comprehension'). In everyday chat, native speakers usually stick to 'understanding', reserving 'comprehension' for deeper mental grasp or exam tasks.",
+    "collocations": [
+      "reading comprehension",
+      "listening comprehension",
+      "beyond comprehension",
+      "lack of comprehension",
+      "check comprehension"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Language Exam",
+        "sentence": "Her reading comprehension is already impressive; she simply needs more confidence speaking aloud."
+      },
+      {
+        "contextLabel": "Classroom",
+        "sentence": "The teacher asked three quick follow-up questions to check everyone's comprehension of the text."
+      },
+      {
+        "contextLabel": "Emotion",
+        "sentence": "How anyone could stay cheerful after a twelve-hour coach delay was completely beyond my comprehension."
+      }
+    ],
+    "synonyms": [
+      "understanding",
+      "grasp",
+      "interpretation"
+    ],
+    "etymology": "From Latin 'comprehendere' (to seize or take hold of completely), combining 'com-' (together) and 'prehendere' (to grasp).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A clear crystal prism gathering tangled misty rays from a book page and projecting them as crisp, vivid rainbow beams.",
+    "wordFamily": "comprehend (v), comprehension (n), comprehensive (adj), comprehensible (adj)",
+    "polishTrap": "Grammar trap: 'comprehension' is uncountable when referring to ability (NEVER say 'he has a good comprehension of grammar' — say 'good comprehension' or 'a good grasp'). Also don't confuse 'comprehensive' (wszechstronny/wyczerpujący) with 'comprehensible' (zrozumiały)!"
+  },
+  {
+    "term": "fluency",
+    "phoneticUk": "/ˈfluː.ən.si/",
+    "phoneticUs": "/ˈfluː.ən.si/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "The ability to speak or write a language smoothly, naturally, and without awkward hesitation.",
+    "translationPl": "płynność (językowa, w mówieniu lub pisaniu)",
+    "nuanceNote": "More precise than 'speaking fast' when describing exam criteria! True fluency means natural rhythm, phrasing, and ease of communication — not rushing through sentences without pausing to breathe.",
+    "collocations": [
+      "build fluency",
+      "natural fluency",
+      "fluency and accuracy",
+      "achieve fluency",
+      "spoken fluency"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exam Feedback",
+        "sentence": "Your speaking fluency jumped noticeably once you stopped translating every sentence from Polish."
+      },
+      {
+        "contextLabel": "Learning Goal",
+        "sentence": "Short daily voice notes are a surprisingly effective way to build fluency between lessons."
+      },
+      {
+        "contextLabel": "Balance",
+        "sentence": "Good language courses balance fluency activities with careful feedback on grammar and precision."
+      }
+    ],
+    "synonyms": [
+      "ease of expression",
+      "flow",
+      "smoothness"
+    ],
+    "etymology": "From Latin 'fluentia' (a flowing), from 'fluere' (to flow like water).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A luminous turquoise ribbon of water flowing smoothly around smooth river stones without breaking into splashes.",
+    "wordFamily": "fluent (adj), fluently (adv), fluency (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "accuracy",
+    "phoneticUk": "/ˈæk.jə.rə.si/",
+    "phoneticUs": "/ˈæk.jɚ.ə.si/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "The quality of being correct, exact, and free from mistakes, whether in facts, data, or language use.",
+    "translationPl": "dokładność, poprawność (językowa lub merytoryczna)",
+    "nuanceNote": "More formal than 'correctness' when evaluating writing, journalism, or scientific measurements. In B2 speaking and writing, examiners look at 'fluency' (flow) and 'accuracy' (correct grammar and vocabulary) as two separate pillars.",
+    "collocations": [
+      "grammatical accuracy",
+      "high degree of accuracy",
+      "improve accuracy",
+      "check the accuracy of",
+      "factual accuracy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Language Study",
+        "sentence": "Reading your draft aloud is a reliable habit for catching small slips in grammatical accuracy."
+      },
+      {
+        "contextLabel": "Research",
+        "sentence": "Before quoting any figure in your report, double-check the accuracy of the original survey."
+      },
+      {
+        "contextLabel": "Sports",
+        "sentence": "She trains her passes for accuracy rather than raw power, rarely giving the ball away."
+      }
+    ],
+    "synonyms": [
+      "precision",
+      "exactness",
+      "correctness"
+    ],
+    "etymology": "From Latin 'accuratus' (done with care), combining 'ad-' (to) and 'cura' (care).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "A gleaming brass compass dart landing dead centre inside a serene concentric wooden target ring.",
+    "wordFamily": "accurate (adj), accurately (adv), accuracy (n), inaccurate (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "pronunciation",
+    "phoneticUk": "/prəˌnʌn.siˈeɪ.ʃən/",
+    "phoneticUs": "/prəˌnʌn.siˈeɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The way in which a word or language is spoken, including individual sounds, stress, and intonation.",
+    "translationPl": "wymowa",
+    "nuanceNote": "More natural than 'accent' when referring to whether individual words and stressed syllables are said clearly. You can have a noticeable Polish accent and still have crystal-clear, B2-level pronunciation!",
+    "collocations": [
+      "clear pronunciation",
+      "check the pronunciation",
+      "pronunciation guide",
+      "British pronunciation",
+      "improve your pronunciation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Speaking",
+        "sentence": "English spelling can be misleading, so always listen to the pronunciation of new words rather than guessing."
+      },
+      {
+        "contextLabel": "Daily Life",
+        "sentence": "Place names like Worcester and Leicester catch out visitors who have never heard the local pronunciation."
+      },
+      {
+        "contextLabel": "Feedback",
+        "sentence": "Her pronunciation of word stress made her presentation much easier for the whole room to follow."
+      }
+    ],
+    "synonyms": [
+      "articulation",
+      "delivery",
+      "spoken form"
+    ],
+    "etymology": "From Latin 'pronuntiare' (to proclaim or utter clearly), from 'pro-' (forth) and 'nuntiare' (to announce).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Luminous acoustic ripples pulsing softly out of a polished vintage microphone into crisp harmonic ribbons.",
+    "wordFamily": "pronounce (v), pronunciation (n — note spelling drops the 'o'!)",
+    "polishTrap": ""
+  },
+  {
+    "term": "idiom",
+    "phoneticUk": "/ˈɪd.i.əm/",
+    "phoneticUs": "/ˈɪd.i.əm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A fixed expression whose meaning cannot easily be guessed from the literal meanings of the individual words inside it.",
+    "translationPl": "idiom, związek frazeologiczny",
+    "nuanceNote": "More precise than 'saying' when the phrase carries a figurative meaning (like 'break the ice' or 'piece of cake'). Save 'proverb' for a full traditional sentence offering life advice.",
+    "collocations": [
+      "common idiom",
+      "use an idiom naturally",
+      "idiom dictionary",
+      "colourful idiom",
+      "English idiom"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Conversation",
+        "sentence": "Using one fitting idiom adds warmth to your speaking test, whereas forcing five in a row sounds rehearsed."
+      },
+      {
+        "contextLabel": "Reading",
+        "sentence": "The novel is packed with breezy coastal idioms that her grandfather used every morning."
+      },
+      {
+        "contextLabel": "Translation",
+        "sentence": "You rarely translate an idiom word for word; instead, look for a phrase with the same emotional punch."
+      }
+    ],
+    "synonyms": [
+      "fixed expression",
+      "figure of speech",
+      "turn of phrase"
+    ],
+    "etymology": "From Greek 'idioma' (a private or peculiar phrasing), from 'idios' (one's own, personal).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Two ordinary ceramic teacup halves floating together and projecting a completely unexpected sparkling bluebird shadow on the wall.",
+    "wordFamily": "idiom (n), idiomatic (adj), idiomatically (adv)",
+    "polishTrap": "Polish learners often mix up 'idiom' (a figurative phrase like 'under the weather'), 'proverb' (a complete traditional piece of advice, 'przysłowie'), and 'slang' (casual group language). Know which is which when explaining language!"
+  },
+  {
+    "term": "proverb",
+    "phoneticUk": "/ˈprɒv.ɜːb/",
+    "phoneticUs": "/ˈprɑː.vɝːb/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A short, traditional saying passed down across generations that gives practical advice or expresses a general truth.",
+    "translationPl": "przysłowie",
+    "nuanceNote": "More precise than 'old quote' for timeless folk wisdom such as 'actions speak louder than words'. Use 'proverb' sparingly in formal B2 essays — examiners prefer your own clear reasoning over clichés.",
+    "collocations": [
+      "old proverb",
+      "traditional proverb",
+      "as the proverb says",
+      "well-known proverb",
+      "quote a proverb"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "Nearly every language shares a proverb reminding listeners that patience beats rushing."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My grandmother's favourite proverb was that empty barrels always make the loudest noise."
+      },
+      {
+        "contextLabel": "Writing Tip",
+        "sentence": "Opening an essay with a dusty proverb rarely impresses examiners; start with a sharp observation instead."
+      }
+    ],
+    "synonyms": [
+      "saying",
+      "adage",
+      "maxim"
+    ],
+    "etymology": "From Latin 'proverbium' (a word put forward publicly), from 'pro-' (forth) and 'verbum' (word).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "Smooth carved oak medallions hung on a sunlit brass branch, each engraved with tiny nature symbols representing old wisdom.",
+    "wordFamily": "proverb (n), proverbial (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "metaphor",
+    "phoneticUk": "/ˈmet.ə.fɔːr/",
+    "phoneticUs": "/ˈmet̬.ə.fɔːr/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic / Literary",
+    "entryType": "WORD",
+    "definitionEn": "A figure of speech that describes one thing directly as if it were something else, without using 'like' or 'as'.",
+    "translationPl": "metafora, przenośnia",
+    "nuanceNote": "More vivid than 'comparison' when explaining figurative writing! Saying 'time is a thief' is a metaphor; adding 'like' ('time creeps like a thief') turns it into a simile.",
+    "collocations": [
+      "extended metaphor",
+      "striking metaphor",
+      "use a metaphor",
+      "mixed metaphor",
+      "powerful metaphor"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Literature",
+        "sentence": "The author uses the storm outside as a quiet metaphor for the tension inside the family kitchen."
+      },
+      {
+        "contextLabel": "Public Speaking",
+        "sentence": "One memorable metaphor about building bridges helped the audience grasp a dry housing policy."
+      },
+      {
+        "contextLabel": "Everyday Speech",
+        "sentence": "When someone calls Monday morning a mountain to climb, they are reaching for an everyday metaphor."
+      }
+    ],
+    "synonyms": [
+      "figure of speech",
+      "image",
+      "trope"
+    ],
+    "etymology": "From Greek 'metaphora' (a carrying across of meaning), from 'meta-' (across) and 'pherein' (to carry).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A miniature violin gently curving into a glowing wooden suspension bridge spanning a starry indoor pond.",
+    "wordFamily": "metaphor (n), metaphorical (adj), metaphorically (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "simile",
+    "phoneticUk": "/ˈsɪm.ɪ.li/",
+    "phoneticUs": "/ˈsɪm.ə.li/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic / Literary",
+    "entryType": "WORD",
+    "definitionEn": "A figure of speech comparing two different things directly using the words 'like' or 'as' (for example, 'as light as a feather').",
+    "translationPl": "porównanie (stylistyczne, z użyciem 'like' lub 'as')",
+    "nuanceNote": "More precise than 'comparison' in English literature and B2 writing reviews. Remember to pronounce the final '-e' as '/li/' ('SIM-uh-lee'), never silent like 'smile'.",
+    "collocations": [
+      "vivid simile",
+      "classic simile",
+      "create a simile",
+      "simple simile",
+      "simile using 'like'"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Writing",
+        "sentence": "Her simile describing the fog as a damp wool blanket instantly set the mood of the opening chapter."
+      },
+      {
+        "contextLabel": "Classroom",
+        "sentence": "Remember the easy test: if the comparison includes 'like' or 'as', you are looking at a simile."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He relies on cheerful similes such as 'busy as a bee' whenever his team falls behind schedule."
+      }
+    ],
+    "synonyms": [
+      "figurative comparison",
+      "likening",
+      "analogy"
+    ],
+    "etymology": "From Latin 'simile' (a similar thing or likeness), neuter form of 'similis' (like).",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A delicate brass mirror placing a floating white cloud on one side and a soft fluffy sheep pillow on the other in warm harmony.",
+    "wordFamily": "simile (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "paragraph",
+    "phoneticUk": "/ˈpær.ə.ɡrɑːf/",
+    "phoneticUs": "/ˈper.ə.ɡræf/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A distinct block of sentences inside a piece of writing that develops one main idea and begins on a new line.",
+    "translationPl": "akapit (blok tekstu poświęcony jednej myśli)",
+    "nuanceNote": "More natural than 'part of text' when structuring essays, emails, or reports. Strong B2 writing gives every paragraph a clear topic sentence and leaves a blank line between blocks.",
+    "collocations": [
+      "opening paragraph",
+      "new paragraph",
+      "concluding paragraph",
+      "body paragraph",
+      "link paragraphs"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exam Writing",
+        "sentence": "Stick to one main argument per paragraph so the reader never loses track of your line of thought."
+      },
+      {
+        "contextLabel": "Editing",
+        "sentence": "That middle paragraph runs for twelve lines; split it in two to make the article easier to scan."
+      },
+      {
+        "contextLabel": "Email",
+        "sentence": "Start a new paragraph before asking about the delivery date so the question stands out clearly."
+      }
+    ],
+    "synonyms": [
+      "passage",
+      "section",
+      "text block"
+    ],
+    "etymology": "From Greek 'paragraphos' (a short stroke written in the margin to mark a shift in topic).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Three tidy pastel-coloured clay tiles arranged vertically like separate garden beds with crisp stone borders between them.",
+    "wordFamily": "paragraph (n, v), paragraphing (n)",
+    "polishTrap": "Classic Polish false friend: 'paragraf' in Polish refers to a legal article in a statute book — in English, use 'section' or 'article' for law! English 'paragraph' ALWAYS means 'akapit' (a section of continuous prose)."
+  },
+  {
+    "term": "draft",
+    "phoneticUk": "/drɑːft/",
+    "phoneticUs": "/dræft/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "An early, unfinished version of a written text, speech, or plan that will be improved before final publication.",
+    "translationPl": "szkic, brudnopis, pierwsza wersja (tekstu lub dokumentu)",
+    "nuanceNote": "More natural than 'first version' when talking about essays, emails, and articles. In British English, a cool breeze coming through a window is spelt 'draught', whereas a rough piece of writing is always spelt 'draft'.",
+    "collocations": [
+      "first draft",
+      "rough draft",
+      "final draft",
+      "write a draft",
+      "edit a draft"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Writing Process",
+        "sentence": "Don't chase perfection in your first draft; get the ideas down, then sharpen the sentences tomorrow."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Could you glance over this draft of the proposal before I send it to the regional manager?"
+      },
+      {
+        "contextLabel": "University",
+        "sentence": "She saved every draft with a date in the filename so she could rescue lines she had cut earlier."
+      }
+    ],
+    "synonyms": [
+      "rough version",
+      "outline",
+      "preliminary copy"
+    ],
+    "etymology": "Related to 'draw' (Old English 'dragan', to pull or sketch out a plan).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A cheerful pencil sketch on translucent tracing paper floating above a crisper, brightly coloured finished drawing.",
+    "wordFamily": "draft (n, v), redraft (v), drafter (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "outline",
+    "phoneticUk": "/ˈaʊt.laɪn/",
+    "phoneticUs": "/ˈaʊt.laɪn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A brief summary or structured plan showing the main points of a text, speech, or project without full details; also the outer edge of a shape.",
+    "translationPl": "plan, zarys, konspekt; kontur",
+    "nuanceNote": "More precise than 'short plan' when mapping out essay sections before writing. It works brilliantly as a verb too: 'The report outlines three realistic ways to cut bus delays.'",
+    "collocations": [
+      "brief outline",
+      "essay outline",
+      "broad outline",
+      "sketch an outline",
+      "in outline"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Essay Planning",
+        "sentence": "Jotting down a quick four-bullet outline saved me from wandering off topic halfway through the exam."
+      },
+      {
+        "contextLabel": "Meetings",
+        "sentence": "He shared a broad outline of the summer festival schedule so volunteers could pick their shifts."
+      },
+      {
+        "contextLabel": "Visual",
+        "sentence": "Through the thick sea mist, we could just make out the dark outline of the harbour lighthouse."
+      }
+    ],
+    "synonyms": [
+      "framework",
+      "summary plan",
+      "sketch"
+    ],
+    "etymology": "A 17th-century compound of 'out' and 'line', first used for the outer contour drawn by artists.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "Crisp white chalk contour lines sketched smoothly across a warm slate board sketching out a simple architectural bridge before construction.",
+    "wordFamily": "outline (n, v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "citation",
+    "phoneticUk": "/saɪˈteɪ.ʃən/",
+    "phoneticUs": "/saɪˈteɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "A formal mention inside a text or list showing the book, article, or author from which a quote or idea was taken.",
+    "translationPl": "przypis bibliograficzny, cytowanie źródła",
+    "nuanceNote": "More precise than 'link' or 'mention' in academic writing. Use 'quotation' for the exact copied words themselves, and 'citation' for the author-and-year tag acknowledging where those words came from.",
+    "collocations": [
+      "in-text citation",
+      "include a citation",
+      "citation style",
+      "accurate citation",
+      "full citation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "University",
+        "sentence": "Every statistic from an outside report needs an accurate citation so markers can verify the claim."
+      },
+      {
+        "contextLabel": "Academic Integrity",
+        "sentence": "Forgetting a citation by accident can look uncomfortably like plagiarism in final-year assessments."
+      },
+      {
+        "contextLabel": "Publishing",
+        "sentence": "The journal asks writers to follow one consistent citation format throughout the entire bibliography."
+      }
+    ],
+    "synonyms": [
+      "reference",
+      "source acknowledgement",
+      "bibliographic note"
+    ],
+    "etymology": "From Latin 'citare' (to summon or call forward as a witness), reflecting how authors call on sources as evidence.",
+    "trackIds": [
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A slender glowing golden bookmark ribbon linking a paragraph on one desk cleanly to an open library volume resting on a shelf above.",
+    "wordFamily": "cite (v), citation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "reference",
+    "phoneticUk": "/ˈref.ər.əns/",
+    "phoneticUs": "/ˈref.ɚ.əns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A note mentioning a source of information; also a letter from a teacher or employer recommending someone's character and ability.",
+    "translationPl": "źródło, odwołanie (w bibliografii); referencje, list polecający",
+    "nuanceNote": "More natural than 'recommendation note' when applying for a university place or a flat in Britain ('provide two references'). In essays, the 'reference list' sits cleanly at the very end.",
+    "collocations": [
+      "list of references",
+      "academic reference",
+      "make reference to",
+      "reference book",
+      "for future reference"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Job Application",
+        "sentence": "Before making a formal offer, the school asked for one character reference and one from a former employer."
+      },
+      {
+        "contextLabel": "Research",
+        "sentence": "Save this tidy diagram for future reference when you revise modal verbs next month."
+      },
+      {
+        "contextLabel": "Essay",
+        "sentence": "Her review included a sharp reference to the original 1970s study that sparked the debate."
+      }
+    ],
+    "synonyms": [
+      "source",
+      "mention",
+      "testimonial"
+    ],
+    "etymology": "From Latin 'referre' (to carry back, direct attention back to), combining 're-' and 'ferre' (to bring).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A tidy wooden card catalogue box with bright brass handles linking neatly back to open hardcover encyclopaedias.",
+    "wordFamily": "refer (v), reference (n), referee (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "source",
+    "phoneticUk": "/sɔːs/",
+    "phoneticUs": "/sɔːrs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person, book, website, or place from which information, energy, or a problem originates.",
+    "translationPl": "źródło (informacji, energii, problemu)",
+    "nuanceNote": "More precise than 'website' or 'place' when judging whether facts are trustworthy ('a reliable source'). Always pair it with 'of' ('a source of confusion'), never 'from'.",
+    "collocations": [
+      "reliable source",
+      "primary source",
+      "source of information",
+      "cite your sources",
+      "renewable energy source"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Critical Thinking",
+        "sentence": "Whenever a headline sounds wildly dramatic, check the original source before sharing it with friends."
+      },
+      {
+        "contextLabel": "History",
+        "sentence": "Letters written by sailors in 1840 serve as a priceless primary source for local historians."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Parking outside the village bakery has been a constant source of polite friction all summer."
+      }
+    ],
+    "synonyms": [
+      "origin",
+      "authority",
+      "starting point"
+    ],
+    "etymology": "From Old French 'sorse' (a rising spring of water), from Latin 'surgere' (to rise).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A sparkling mountain spring bubbling out from smooth moss-covered stones, feeding small clear channels that lead to a sunlit town.",
+    "wordFamily": "source (n, v), resourceful (adj), outsource (v)",
+    "polishTrap": "Watch two classic mistakes: first, do not confuse pronunciation/spelling with 'sauce' (sos — though identical in UK RP '/sɔːs/'!). Second, use 'source OF' (źródło czegoś), never 'source for' when naming the thing produced."
+  },
+  {
+    "term": "analyse",
+    "phoneticUk": "/ˈæn.ə.laɪz/",
+    "phoneticUs": "/ˈæn.ə.laɪz/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Academic",
+    "entryType": "WORD",
+    "definitionEn": "To examine something carefully in detail by breaking it into parts in order to understand or explain it.",
+    "translationPl": "analizować, szczegółowo badać",
+    "nuanceNote": "More precise than 'look closely at' in academic essays and workplace reports. Notice the British spelling '-yse' (American English uses '-yze') and keep the main spoken stress firmly on the first syllable: AN-uh-lyze.",
+    "collocations": [
+      "analyse data",
+      "carefully analyse",
+      "analyse the causes",
+      "analyse a problem",
+      "analyse the results"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Research",
+        "sentence": "It took our small group two afternoons to analyse all three hundred survey responses fairly."
+      },
+      {
+        "contextLabel": "Exam Task",
+        "sentence": "High-scoring essays do more than describe trends — they analyse why those changes happened."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Instead of panicking after a flat match, the coach sat down calmly to analyse the second half."
+      }
+    ],
+    "synonyms": [
+      "examine",
+      "evaluate",
+      "break down"
+    ],
+    "etymology": "From Greek 'analyein' (to unloose or break down into parts), from 'ana-' (up) and 'lyein' (to loosen).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A delicate mechanical pocket watch floating apart cleanly into gleaming brass gears above a magnifying glass bathed in cool blue light.",
+    "wordFamily": "analyse (v), analysis (n), analyses (n pl), analyst (n), analytical (adj)",
+    "polishTrap": "Spelling & pronunciation trap: British English spells it 'analyse' (with '-yse', NOT '-yze' or Polish '-ise'). Also keep the stress on syllable ONE (/ˈæn.ə.laɪz/), NOT on '-ise' like Polish 'analizoWAĆ'!"
+  },
+  {
+    "term": "summarise",
+    "phoneticUk": "/ˈsʌm.ə.raɪz/",
+    "phoneticUs": "/ˈsʌm.ə.raɪz/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "To express the main points of a long text, discussion, or argument briefly in your own words.",
+    "translationPl": "podsumowywać, streszczać",
+    "nuanceNote": "More concise than 'say the short version' in essays, meetings, and reading tasks. Always write '-ise' in British English (American English uses '-ize'). Notice the noun 'summary' works smoothly inside 'in summary'.",
+    "collocations": [
+      "briefly summarise",
+      "summarise the main points",
+      "summarise an article",
+      "to summarise",
+      "summarise findings"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Meeting",
+        "sentence": "Before everyone logged off, Priya paused to summarise the three tasks we had agreed to finish."
+      },
+      {
+        "contextLabel": "Writing",
+        "sentence": "A strong conclusion should summarise your stance cleanly without copying sentences word for word."
+      },
+      {
+        "contextLabel": "Reading Skill",
+        "sentence": "If you can summarise a complex article in two lines, you have genuinely understood it."
+      }
+    ],
+    "synonyms": [
+      "sum up",
+      "outline",
+      "recap"
+    ],
+    "etymology": "From Medieval Latin 'summarium' (a brief abstract or total), rooted in Latin 'summa' (the highest point or total).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A glowing sheaf of scattered colourful paper notes gracefully folding down into a single jewel-bright folded origami diamond.",
+    "wordFamily": "summarise (v), summary (n, adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "emphasise",
+    "phoneticUk": "/ˈem.fə.saɪz/",
+    "phoneticUs": "/ˈem.fə.saɪz/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "To give special importance or extra attention to a fact, idea, or point so that people notice it clearly.",
+    "translationPl": "podkreślać, akcentować, kłaść nacisk na",
+    "nuanceNote": "More formal than 'point out strongly' or 'really say' in essays and presentations. Grammar watch: 'emphasise' takes a direct object with NO preposition ('emphasise the risk', never 'emphasise on the risk'!).",
+    "collocations": [
+      "strongly emphasise",
+      "emphasise the importance of",
+      "emphasise a point",
+      "repeatedly emphasise",
+      "emphasise the need for"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health Advice",
+        "sentence": "Doctors continue to emphasise the benefits of regular walking alongside a balanced diet."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "During the council meeting, residents emphasised how unsafe the unlit footpath feels in winter."
+      },
+      {
+        "contextLabel": "Speaking",
+        "sentence": "Slowing down slightly before a key phrase helps you emphasise what truly matters."
+      }
+    ],
+    "synonyms": [
+      "highlight",
+      "stress",
+      "underline"
+    ],
+    "etymology": "From Greek 'emphasis' (a showing forth or clear display), from 'em-' (in) and 'phainein' (to show).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm golden spotlight beam illuminating one crystal chess piece while all surrounding figures soften into gentle twilight shadow.",
+    "wordFamily": "emphasise (v), emphasis (n), emphatic (adj), emphatically (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "theory",
+    "phoneticUk": "/ˈθɪə.ri/",
+    "phoneticUs": "/ˈθɪr.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A set of well-tested principles explaining how something works; in everyday talk, an idea or guess about why something happened.",
+    "translationPl": "teoria; przypuszczenie (potocznie)",
+    "nuanceNote": "More formal than 'idea' when talking about science, psychology, or economics. Notice the contrast idiom 'in theory ... in practice': something that sounds neat on paper may fail when real people try it.",
+    "collocations": [
+      "in theory",
+      "put forward a theory",
+      "test a theory",
+      "support a theory",
+      "scientific theory"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Contrast",
+        "sentence": "In theory, working four longer days sounds relaxing, though in practice Thursdays leave everyone exhausted."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Fresh fossil evidence forced researchers to update an older theory about how early birds evolved."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My personal theory is that the bus only arrives instantly on days when you leave your umbrella home."
+      }
+    ],
+    "synonyms": [
+      "model",
+      "explanation",
+      "concept"
+    ],
+    "etymology": "From Greek 'theoria' (contemplation, careful viewing), from 'theoros' (spectator or observer).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "chess",
+    "visualMetaphor": "Glowing pastel constellation lines connecting floating wooden planets and brass rings inside a sunlit glass conservatory.",
+    "wordFamily": "theory (n), theoretical (adj), theorist (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "conclusion",
+    "phoneticUk": "/kənˈkluː.ʒən/",
+    "phoneticUs": "/kənˈkluː.ʒən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "The final part of a piece of writing or speech; or a decision reached after thinking carefully about the evidence.",
+    "translationPl": "wniosek, konkluzja; zakończenie (tekstu lub przemowy)",
+    "nuanceNote": "More natural than 'ending' in formal essays and debates. Remember the natural British verb collocations: you 'draw a conclusion' or 'reach a conclusion', never 'make a conclusion'.",
+    "collocations": [
+      "in conclusion",
+      "reach a conclusion",
+      "draw a conclusion",
+      "jump to conclusions",
+      "foregone conclusion"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Essay",
+        "sentence": "In conclusion, expanding cycle lanes benefits both city commuters and small neighbourhood shops."
+      },
+      {
+        "contextLabel": "Judgement",
+        "sentence": "We should hear both sides of the story before jumping to conclusions about who broke the scanner."
+      },
+      {
+        "contextLabel": "Research",
+        "sentence": "After six months of trials, the team reached the reluctant conclusion that the material tore too easily."
+      }
+    ],
+    "synonyms": [
+      "finding",
+      "verdict",
+      "closing section"
+    ],
+    "etymology": "From Latin 'conclusio' (a shutting up or bringing to an end), from 'con-' (together) and 'claudere' (to close).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Several branching golden footpaths across a miniature hilltop garden converging smoothly into a bright sunlit stone pavilion.",
+    "wordFamily": "conclude (v), conclusion (n), conclusive (adj), inconclusive (adj)",
+    "polishTrap": "Collocation trap: Polish 'wyciągać wnioski' or 'robić zakończenie' tempts learners to say 'make a conclusion' or 'on conclusion'. English strictly uses 'draw/reach a conclusion', 'come to a conclusion', and 'in conclusion'."
+  },
+  {
+    "term": "explanation",
+    "phoneticUk": "/ˌek.spləˈneɪ.ʃən/",
+    "phoneticUs": "/ˌek.spləˈneɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A statement or set of reasons that makes something clear, understandable, or easy to follow.",
+    "translationPl": "wyjaśnienie, wytłumaczenie",
+    "nuanceNote": "More natural than 'reason' when referring to the full story that clarifies how or why something happened. Note the spelling drop: the verb is 'explain' (with an 'i'), while the noun is 'explanation' (NO 'i' after 'a'!).",
+    "collocations": [
+      "clear explanation",
+      "logical explanation",
+      "offer an explanation",
+      "simple explanation",
+      "demand an explanation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Teaching",
+        "sentence": "One quick diagram on the whiteboard was worth ten minutes of complicated spoken explanation."
+      },
+      {
+        "contextLabel": "Mystery",
+        "sentence": "There has to be a logical explanation for why the kitchen light keeps clicking on at midnight."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Customers usually stay patient during delays if staff offer an honest explanation early on."
+      }
+    ],
+    "synonyms": [
+      "clarification",
+      "account",
+      "justification"
+    ],
+    "etymology": "From Latin 'explanatio' (a making flat or clear), from 'ex-' (out) and 'planus' (flat, plain).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A misty paper puzzle slowly clearing as a warm amber desk lamp unfolds its hidden diagram neatly across the table.",
+    "wordFamily": "explain (v), explanation (n), explanatory (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "solution",
+    "phoneticUk": "/səˈluː.ʃən/",
+    "phoneticUs": "/səˈluː.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An effective answer or practical way of dealing with a problem, puzzle, or difficult situation.",
+    "translationPl": "rozwiązanie (problemu lub zadania)",
+    "nuanceNote": "More natural than 'fix' in formal essays and B2 discussions. Always pair it with the preposition 'to' ('a solution to the problem'), never 'for the problem' or 'of the problem'.",
+    "collocations": [
+      "solution to a problem",
+      "practical solution",
+      "long-term solution",
+      "find a solution",
+      "ideal solution"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Urban Life",
+        "sentence": "Turning the empty car park into a bike hub offered a neat solution to morning traffic congestion."
+      },
+      {
+        "contextLabel": "Problem-Solving",
+        "sentence": "Rather than blaming each other for the mix-up, let us focus on finding a practical solution."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "Strong B2 essays weigh two possible solutions before explaining which one works best overall."
+      }
+    ],
+    "synonyms": [
+      "answer",
+      "remedy",
+      "resolution"
+    ],
+    "etymology": "From Latin 'solutio' (an untying or loosening), from 'solvere' (to loosen).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A twisted woollen knot smoothly loosening into a single bright golden key resting comfortably in a velvet tray.",
+    "wordFamily": "solve (v), solution (n), soluble (adj), unsolved (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "factor",
+    "phoneticUk": "/ˈfæk.tər/",
+    "phoneticUs": "/ˈfæk.tɚ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "One of several facts, elements, or circumstances that influence a situation or help bring about a result.",
+    "translationPl": "czynnik",
+    "nuanceNote": "More precise than 'thing' or 'reason' when several causes work together at once ('cost was a major factor'). Using 'factor' instead of vague words like 'thing' immediately lifts B1 writing towards B2.",
+    "collocations": [
+      "key factor",
+      "deciding factor",
+      "contributing factor",
+      "factor in",
+      "important factor"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Housing",
+        "sentence": "Walkable shops and quiet streets were the deciding factor when we picked this flat."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Poor sleep is often an overlooked factor behind midday irritability and weak focus."
+      },
+      {
+        "contextLabel": "Essay",
+        "sentence": "Rising living costs are certainly a major factor, yet housing supply plays a role as well."
+      }
+    ],
+    "synonyms": [
+      "element",
+      "influence",
+      "variable"
+    ],
+    "etymology": "From Latin 'factor' (a doer or maker), from 'facere' (to make or do).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Five sleek colourful brass gears spinning smoothly on a board, each one gently turning a large central clock hand.",
+    "wordFamily": "factor (n, v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "purpose",
+    "phoneticUk": "/ˈpɜː.pəs/",
+    "phoneticUs": "/ˈpɝː.pəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The reason for which something is made, done, or exists; the intended aim or goal behind an action.",
+    "translationPl": "cel, przeznaczenie, zamierzenie",
+    "nuanceNote": "More formal than 'reason' when focusing on what something is designed to achieve ('the purpose of the course'). Remember the fixed phrase 'on purpose' (intentionally), which contrasts cleanly with 'by accident'.",
+    "collocations": [
+      "on purpose",
+      "main purpose",
+      "serve a purpose",
+      "for the purpose of",
+      "sense of purpose"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He knocked my mug over by accident, obviously not on purpose, so we laughed it off."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The main purpose of the brief morning catch-up is to spot blockers before midday."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "A good feedback session should give students both clear corrections and a fresh sense of purpose."
+      }
+    ],
+    "synonyms": [
+      "aim",
+      "intention",
+      "function"
+    ],
+    "etymology": "From Old French 'porpos' (intention, plan), rooted in Latin 'proponere' (to set forth).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A cheerful vintage brass compass whose glowing red needle locks confidently onto a warm distant lighthouse on a bright island.",
+    "wordFamily": "purpose (n), purposeful (adj), purposefully (adv)",
+    "polishTrap": "Preposition trap: Polish 'celowo' is 'on purpose' (NEVER 'by purpose' or 'with purpose'!). And 'w celu' takes 'for the purpose of + -ing' or simply 'in order to + verb'."
+  },
+  {
+    "term": "drawback",
+    "phoneticUk": "/ˈdrɔː.bæk/",
+    "phoneticUs": "/ˈdrɑː.bæk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "A negative feature, weakness, or disadvantage that makes something less attractive or effective.",
+    "translationPl": "wada, minus, mankament",
+    "nuanceNote": "More natural than 'bad side' or repeating 'disadvantage' five times in a B2 opinion essay. Examiners love seeing 'drawback' paired with 'benefit' or 'advantage' for smooth lexical variety.",
+    "collocations": [
+      "main drawback",
+      "major drawback",
+      "obvious drawback",
+      "only drawback",
+      "outweigh the drawbacks"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Lifestyle",
+        "sentence": "Working from home saves hours of commuting, though the main drawback is missing casual chats with colleagues."
+      },
+      {
+        "contextLabel": "Review",
+        "sentence": "The tablet has a crisp screen and great battery life; its only drawback is the fragile charging cable."
+      },
+      {
+        "contextLabel": "Essay",
+        "sentence": "Despite these minor drawbacks, the benefits of earlier public library hours clearly outweigh the cost."
+      }
+    ],
+    "synonyms": [
+      "disadvantage",
+      "downside",
+      "shortcoming"
+    ],
+    "etymology": "From the verb phrase 'draw back' (pull backwards), describing something that holds a good plan back.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A sleek wooden see-saw carrying a bright glowing bouquet on one side and a tiny smooth pebble weighing down the other end.",
+    "wordFamily": "drawback (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "alternative",
+    "phoneticUk": "/ɔːlˈtɜː.nə.tɪv/",
+    "phoneticUs": "/ɑːlˈtɝː.nə.tɪv/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "A different option or choice that you can use instead of something else; also used as an adjective meaning offering a different option.",
+    "translationPl": "alternatywa, inne rozwiązanie; alternatywny",
+    "nuanceNote": "More natural than 'other possibility' when weighing choices in debates or essays. Notice the fixed preposition: 'an alternative to something' (never 'alternative for something').",
+    "collocations": [
+      "viable alternative",
+      "alternative to",
+      "explore alternatives",
+      "no alternative",
+      "healthy alternative"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "When coastal storms cancelled the ferry, the overnight sleeper train proved a comfortable alternative."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Supermarkets are testing sturdier paper cartons as a realistic alternative to single-use plastic trays."
+      },
+      {
+        "contextLabel": "Discussion",
+        "sentence": "If you reject this schedule, please put forward a practical alternative we can all discuss."
+      }
+    ],
+    "synonyms": [
+      "option",
+      "substitute",
+      "choice"
+    ],
+    "etymology": "From Latin 'alternus' (one after the other, by turns), from 'alter' (the other of two).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A sunlit wooden signpost in a meadow pointing smoothly down two inviting cobblestone paths bathed in warm afternoon light.",
+    "wordFamily": "alternative (n, adj), alternatively (adv), alternate (v, adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "comparison",
+    "phoneticUk": "/kəmˈpær.ɪ.sən/",
+    "phoneticUs": "/kəmˈper.ɪ.sən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The act of examining two or more things together in order to notice how similar or different they are.",
+    "translationPl": "porównanie, zestawienie",
+    "nuanceNote": "More formal than 'looking at both' when introducing data, towns, or policies. Watch the handy linking phrase 'by comparison' (or 'in comparison with') — it makes B2 photo and chart tasks flow effortlessly.",
+    "collocations": [
+      "by comparison",
+      "in comparison with",
+      "make a comparison",
+      "fair comparison",
+      "beyond comparison"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Speaking Exam",
+        "sentence": "The first photo looks lively and chaotic; by comparison, the harbour scene feels remarkably calm."
+      },
+      {
+        "contextLabel": "Data",
+        "sentence": "A direct comparison between this year and last year is tricky because Easter fell in March."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "In comparison with our tiny old kitchen, the new flat feels positively spacious."
+      }
+    ],
+    "synonyms": [
+      "contrast",
+      "parallel",
+      "evaluation"
+    ],
+    "etymology": "From Latin 'comparatio' (a pairing side by side), from 'com-' (together) and 'par' (equal).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Two vibrant glazed ceramic teapots sitting neatly on opposite velvet pads of an antique brass balance scale.",
+    "wordFamily": "compare (v), comparison (n), comparable (adj), comparative (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "contrast",
+    "phoneticUk": "/ˈkɒn.trɑːst/",
+    "phoneticUs": "/ˈkɑːn.træst/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "A clear, noticeable difference between two people, places, ideas, or periods placed side by side.",
+    "translationPl": "kontrast, wyraźna różnica",
+    "nuanceNote": "More vivid than 'big difference' when highlighting opposite qualities. Pronunciation shift alert: stress the FIRST syllable for the noun ('KON-trahst'), and the SECOND syllable for the verb ('kun-TRAHST').",
+    "collocations": [
+      "in contrast to",
+      "sharp contrast",
+      "by contrast",
+      "stark contrast",
+      "striking contrast"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Essay",
+        "sentence": "The report revealed a sharp contrast between urban broadband speeds and those in rural valleys."
+      },
+      {
+        "contextLabel": "Speaking",
+        "sentence": "By contrast, younger shoppers said they preferred renting clothes for one-off weddings."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "The warm golden stone of Bath forms a striking contrast with the grey drizzle overhead."
+      }
+    ],
+    "synonyms": [
+      "difference",
+      "distinction",
+      "opposition"
+    ],
+    "etymology": "From Latin 'contra' (against) and 'stare' (to stand) — literally, two things standing opposite each other.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A dramatic doorway dividing a calm moonlit snowy courtyard on the left from a vibrant sunlit terracotta terrace on the right.",
+    "wordFamily": "contrast (n, v), contrasting (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "exception",
+    "phoneticUk": "/ɪkˈsep.ʃən/",
+    "phoneticUs": "/ɪkˈsep.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person, case, or thing that does not follow the usual rule, pattern, or general statement.",
+    "translationPl": "wyjątek",
+    "nuanceNote": "More precise than 'special case' when qualifying an opinion so it sounds balanced rather than absolute. Notice the fixed preposition: 'with the exception of', never 'with the exception on'.",
+    "collocations": [
+      "with the exception of",
+      "make an exception",
+      "rare exception",
+      "without exception",
+      "exception to the rule"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Rules",
+        "sentence": "The museum closes at five every day, with the exception of Thursday evenings when admission is free."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "We normally ask for two weeks' notice, though we can make an exception for family emergencies."
+      },
+      {
+        "contextLabel": "Language",
+        "sentence": "Just when you learn a tidy English spelling rule, a stubborn exception pops up to tease you."
+      }
+    ],
+    "synonyms": [
+      "special case",
+      "anomaly",
+      "outlier"
+    ],
+    "etymology": "From Latin 'exceptio' (a taking out), from 'ex-' (out) and 'capere' (to take).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A neat grid of smooth slate-blue ceramic pebbles featuring one cheerful glowing amber pebble shining gently among them.",
+    "wordFamily": "except (prep, conj), exception (n), exceptional (adj), exceptionally (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "principle",
+    "phoneticUk": "/ˈprɪn.sə.pəl/",
+    "phoneticUs": "/ˈprɪn.sə.pəl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A fundamental rule, moral belief, or basic idea that guides behaviour, decisions, or how a system works.",
+    "translationPl": "zasada (moralna lub działania), reguła",
+    "nuanceNote": "More formal than 'main rule' when defending values or scientific ideas. Say 'in principle' when you agree with an idea broadly, even if you still want to work out practical details.",
+    "collocations": [
+      "in principle",
+      "matter of principle",
+      "basic principle",
+      "guiding principle",
+      "against my principles"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Agreement",
+        "sentence": "We agree with the proposal in principle, though we still need to review the summer staffing costs."
+      },
+      {
+        "contextLabel": "Values",
+        "sentence": "Refusing unpaid weekend shifts wasn't about money for Ella — it was a matter of principle."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "The teacher demonstrated the basic principle of buoyancy using a bowl of water and a wooden cork."
+      }
+    ],
+    "synonyms": [
+      "rule",
+      "standard",
+      "fundamental idea"
+    ],
+    "etymology": "From Latin 'principium' (beginning, foundation), tracing back to 'primus' (first) and 'capere' (to take).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A gleaming brass compass resting solidly on a flat foundation block of polished pale marble surrounded by soft warm light.",
+    "wordFamily": "principle (n), principled (adj), unprincipled (adj)",
+    "polishTrap": "Classic spelling & homophone trap: NEVER confuse 'principle' (zasada — ends in '-le' like 'rule'!) with 'principal' (główny / dyrektor szkoły — ends in '-al' like 'pal', your school headteacher)."
+  },
+  {
+    "term": "attitude",
+    "phoneticUk": "/ˈæt.ɪ.tjuːd/",
+    "phoneticUs": "/ˈæt̬.ə.tuːd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The way a person thinks, feels, or behaves towards someone, a topic, or a situation.",
+    "translationPl": "nastawienie, postawa",
+    "nuanceNote": "More natural than 'thinking way' when describing mindset or outlook. Always follow it with 'to' or 'towards' ('a positive attitude towards feedback'), never 'for'.",
+    "collocations": [
+      "attitude towards",
+      "positive attitude",
+      "change your attitude",
+      "relaxed attitude",
+      "public attitude"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Learning",
+        "sentence": "A curious, relaxed attitude towards making mistakes speeds up spoken language progress remarkably."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Public attitudes towards cycling to work have shifted dramatically over the past ten years."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Managers value a calm, solution-focused attitude just as much as technical qualifications."
+      }
+    ],
+    "synonyms": [
+      "outlook",
+      "mindset",
+      "stance"
+    ],
+    "etymology": "From Italian 'attitudine' (posture or fitness), derived from Latin 'aptitudo' (fitness, readiness).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A cheerful ceramic weathervane shaped like a songbird gently turning towards the bright golden morning sun.",
+    "wordFamily": "attitude (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "belief",
+    "phoneticUk": "/bɪˈliːf/",
+    "phoneticUs": "/bɪˈliːf/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A strong feeling or conviction that something is true, right, or exists, even without absolute proof.",
+    "translationPl": "przekonanie, wiara",
+    "nuanceNote": "More precise than 'feeling' when describing deeply held opinions or cultural values. Notice the exact verb-noun spelling shift: 'believe' ends in '-ve', while the noun 'belief' ends in '-f' (plural: 'beliefs', never 'believes'!).",
+    "collocations": [
+      "firm belief",
+      "widespread belief",
+      "popular belief",
+      "contrary to popular belief",
+      "personal beliefs"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Debate",
+        "sentence": "Contrary to popular belief, learning a language later in life is entirely achievable with steady practice."
+      },
+      {
+        "contextLabel": "Values",
+        "sentence": "It is her firm belief that neighbourhood libraries remain vital spaces for every generation."
+      },
+      {
+        "contextLabel": "Respect",
+        "sentence": "Healthy debate lets people challenge ideas sharply while still respecting one another's beliefs."
+      }
+    ],
+    "synonyms": [
+      "conviction",
+      "view",
+      "faith"
+    ],
+    "etymology": "From Old English 'geleafa' (trust, confidence, conviction), linked to the root of 'love' and 'lief' (dear).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm glowing paper lantern floating steadily inside a calm twilight garden courtyard.",
+    "wordFamily": "believe (v), belief (n), believable (adj), unbelievable (adj), believer (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "viewpoint",
+    "phoneticUk": "/ˈvjuː.pɔɪnt/",
+    "phoneticUs": "/ˈvjuː.pɔɪnt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "A particular way of judging or thinking about a topic or issue; also a scenic spot offering a wide view.",
+    "translationPl": "punkt widzenia, stanowisko; punkt widokowy",
+    "nuanceNote": "More natural than 'thinking angle' and less repetitive than writing 'opinion' four times in a B2 essay. Try 'from my viewpoint' or 'from a practical viewpoint' to vary your discourse markers smoothly.",
+    "collocations": [
+      "from my viewpoint",
+      "different viewpoints",
+      "express a viewpoint",
+      "opposing viewpoint",
+      "practical viewpoint"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Debate",
+        "sentence": "A balanced radio discussion invites speakers with genuinely opposing viewpoints rather than echoing one line."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "From a customer's viewpoint, waiting three days for a simple booking confirmation feels far too slow."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We puffed up the narrow cliff path just in time to catch the sunset from the viewpoint."
+      }
+    ],
+    "synonyms": [
+      "perspective",
+      "stance",
+      "point of view"
+    ],
+    "etymology": "A 19th-century compound of 'view' (Old French 'veue', sight) and 'point' (Latin 'punctum', spot).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Three colourful wooden observation decks positioned along different sides of a peaceful sunlit valley showing distinct vistas.",
+    "wordFamily": "viewpoint (n), point of view (n phr)",
+    "polishTrap": ""
+  },
+  {
+    "term": "perspective",
+    "phoneticUk": "/pəˈspek.tɪv/",
+    "phoneticUs": "/pɚˈspek.tɪv/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A way of thinking about something influenced by experience or role; also a sensible view of how important something truly is.",
+    "translationPl": "perspektywa, punkt widzenia; właściwe proporcje",
+    "nuanceNote": "More expressive than 'opinion' when highlighting how someone's background shapes what they notice ('from a parent's perspective'). Also learn the wonderful idiom 'put things into perspective' (see the bigger picture).",
+    "collocations": [
+      "from a different perspective",
+      "put into perspective",
+      "broaden your perspective",
+      "global perspective",
+      "keep things in perspective"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Empathy",
+        "sentence": "Living abroad for a year gives you a completely fresh perspective on habits you took for granted back home."
+      },
+      {
+        "contextLabel": "Advice",
+        "sentence": "Talking to a friend over coffee quickly put my missed deadline back into perspective."
+      },
+      {
+        "contextLabel": "Essay",
+        "sentence": "Examining city noise from both residents' and delivery drivers' perspectives leads to fairer rules."
+      }
+    ],
+    "synonyms": [
+      "outlook",
+      "angle",
+      "standpoint"
+    ],
+    "etymology": "From Latin 'perspectus' (looked through clearly), from 'per-' (through) and 'specere' (to look).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "Nested translucent glass frames lining up along a warm sunlit corridor, subtly changing the colour and depth of a single garden tree.",
+    "wordFamily": "perspective (n)",
+    "polishTrap": "Preposition trap: Polish 'z mojej perspektywy' uses 'FROM my perspective' (NEVER 'in my perspective' or 'on my perspective'!). Also note 'keep something IN perspective' uses 'in'."
+  }
+,
+  {
+    "term": "assumption",
+    "phoneticUk": "/əˈsʌmp.ʃən/",
+    "phoneticUs": "/əˈsʌmp.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Something accepted as true or likely to happen without checking for proof first.",
+    "translationPl": "założenie, przypuszczenie (często bez dowodów)",
+    "nuanceNote": "More precise than 'guess' in critical thinking and essays when exposing hidden beliefs behind an argument ('that rests on a false assumption'). Notice the verb collocation: you 'make an assumption', never 'do an assumption'.",
+    "collocations": [
+      "make an assumption",
+      "false assumption",
+      "challenge an assumption",
+      "on the assumption that",
+      "common assumption"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Debate",
+        "sentence": "Her argument rests on the shaky assumption that every commuter owns a smartphone with unlimited data."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "We booked the larger hall on the assumption that at least eighty guests would reply by Friday."
+      },
+      {
+        "contextLabel": "Advice",
+        "sentence": "Good journalists double-check quiet details instead of making assumptions about who knew what."
+      }
+    ],
+    "synonyms": [
+      "presumption",
+      "supposition",
+      "premise"
+    ],
+    "etymology": "From Latin 'assumptio' (a taking up or adopting), from 'ad-' (to) and 'sumere' (to take).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "Stepping stones appearing faintly through soft lavender morning mist, where one stone turns out to be a gentle floating reflection.",
+    "wordFamily": "assume (v), assumption (n), assuming (conj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "controversy",
+    "phoneticUk": "/ˈkɒn.trə.vɜː.si/",
+    "phoneticUs": "/ˈkɑːn.trə.vɝː.si/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A strong, public disagreement over a sensitive topic that lasts for some time and divides opinion.",
+    "translationPl": "kontrowersja, gorący spór publiczny",
+    "nuanceNote": "More formal than 'big argument' when describing news stories, laws, or artistic disputes. British pronunciation typically stresses the FIRST syllable ('KON-truh-vur-see'), though 'kuhn-TROV-uh-see' is also heard.",
+    "collocations": [
+      "spark controversy",
+      "cause controversy",
+      "surrounded by controversy",
+      "fierce controversy",
+      "avoid controversy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Local News",
+        "sentence": "Plans to close the village library sparked fierce controversy across the entire parish."
+      },
+      {
+        "contextLabel": "Art",
+        "sentence": "The bold glass extension beside the cathedral drew controversy when it opened, though locals love it now."
+      },
+      {
+        "contextLabel": "Writing",
+        "sentence": "B2 essays often explore a mild controversy where sensible people genuinely disagree."
+      }
+    ],
+    "synonyms": [
+      "dispute",
+      "public debate",
+      "furor"
+    ],
+    "etymology": "From Latin 'controversia' (a dispute turned against another), from 'contra' (against) and 'vertere' (to turn).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_media_tech"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "Two brightly lit theatrical spotlights crossing beams above a glowing round wooden town square filled with curious silhouettes.",
+    "wordFamily": "controversy (n), controversial (adj), controversially (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "dilemma",
+    "phoneticUk": "/daɪˈlem.ə/",
+    "phoneticUs": "/dɪˈlem.ə/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "A difficult situation in which you must choose between two or more options, each bringing an unwelcome drawback.",
+    "translationPl": "dylemat, trudny wybór",
+    "nuanceNote": "More precise than 'hard choice' when neither option feels completely ideal ('face a dilemma'). Avoid using 'dilemma' for trivial preferences like tea versus coffee — save it for choices carrying real trade-offs.",
+    "collocations": [
+      "face a dilemma",
+      "moral dilemma",
+      "solve a dilemma",
+      "pose a dilemma",
+      "real dilemma"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Accepting the promotion abroad meant leaving her ageing parents, creating a genuine family dilemma."
+      },
+      {
+        "contextLabel": "Ethics",
+        "sentence": "Self-driving vehicles raise sharp moral dilemmas about how software should react in an emergency."
+      },
+      {
+        "contextLabel": "Student Life",
+        "sentence": "Many graduates face the same dilemma: take a steady job straight away or gamble on another degree."
+      }
+    ],
+    "synonyms": [
+      "predicament",
+      "tough choice",
+      "quandary"
+    ],
+    "etymology": "From Greek 'dilemma' (a double proposition), from 'di-' (two) and 'lemma' (assumption).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A tiny charming fox in a waistcoat pausing thoughtfully where one narrow sunlit rope splits cleanly towards two distant islands.",
+    "wordFamily": "dilemma (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "debate",
+    "phoneticUk": "/dɪˈbeɪt/",
+    "phoneticUs": "/dɪˈbeɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "A structured, serious discussion in which speakers present opposing arguments on an important issue.",
+    "translationPl": "debata, dyskusja argumentacyjna",
+    "nuanceNote": "More formal than 'discussion' when participants clearly take sides and defend positions ('a heated debate over housing'). Notice that as a verb, 'debate' takes no preposition ('debate the issue', not 'debate about the issue').",
+    "collocations": [
+      "public debate",
+      "heated debate",
+      "spark a debate",
+      "open to debate",
+      "take part in a debate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Politics",
+        "sentence": "The television debate focused heavily on railway delays, hospital waiting lists, and energy bills."
+      },
+      {
+        "contextLabel": "Classroom",
+        "sentence": "Our tutor split the class into two teams for a lively Friday debate on banning phones in schools."
+      },
+      {
+        "contextLabel": "Idiom",
+        "sentence": "Whether longer summer holidays actually help children learn remains wide open to debate."
+      }
+    ],
+    "synonyms": [
+      "discussion",
+      "argument",
+      "exchange of views"
+    ],
+    "etymology": "From Old French 'debatre' (to fight or argue), from Latin 'de-' (down) and 'battuere' (to strike).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "Two warm wooden podiums facing each other across a bright circular library table while glowing origami speech birds drift between them.",
+    "wordFamily": "debate (n, v), debatable (adj), debater (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "disagreement",
+    "phoneticUk": "/ˌdɪs.əˈɡriː.mənt/",
+    "phoneticUs": "/ˌdɪs.əˈɡriː.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A situation in which people hold different opinions or fail to agree on a plan, fact, or decision.",
+    "translationPl": "różnica zdań, spór, nieporozumienie",
+    "nuanceNote": "More polite than 'fight' or 'quarrel' when talking about professional or calm academic differences ('a minor disagreement over wording'). Use 'disagreement over/about' the topic, and 'with' the person.",
+    "collocations": [
+      "disagreement over",
+      "minor disagreement",
+      "strong disagreement",
+      "settle a disagreement",
+      "in disagreement with"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "The committee hit a brief disagreement over whether to launch the app in March or May."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "Healthy families know how to resolve a disagreement without letting it sour the whole weekend."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "There is still polite disagreement among nutritionists about the ideal timing of breakfast."
+      }
+    ],
+    "synonyms": [
+      "difference of opinion",
+      "dispute",
+      "conflict"
+    ],
+    "etymology": "Formed from 'dis-' (apart, not) and 'agreement' (from Old French 'agreer', to be pleasing to).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Two wooden directional arrows resting gently at opposite angles on a clean brass stand, lit by soft warm afternoon light.",
+    "wordFamily": "disagree (v), disagreement (n), disagreeable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "progress",
+    "phoneticUk": "/ˈprəʊ.ɡres/",
+    "phoneticUs": "/ˈprɑː.ɡres/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Forward movement towards completing a goal or improving a skill, project, or situation over time.",
+    "translationPl": "postęp, poprawa, zaawansowanie",
+    "nuanceNote": "More natural than 'getting better' in reports and study updates. Grammar reminder: 'progress' is strictly uncountable — always say 'make good progress' (never 'make a progress' or 'do progresses'!).",
+    "collocations": [
+      "make progress",
+      "steady progress",
+      "slow progress",
+      "work in progress",
+      "track your progress"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Study",
+        "sentence": "Recording yourself once a month is the easiest way to hear how much steady progress you have made."
+      },
+      {
+        "contextLabel": "Project",
+        "sentence": "The garden renovation is still a work in progress, though the new patio already looks lovely."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "After knee surgery, even short walks around the block counted as encouraging progress."
+      }
+    ],
+    "synonyms": [
+      "advancement",
+      "improvement",
+      "development"
+    ],
+    "etymology": "From Latin 'progressus' (a walking forward), from 'pro-' (forward) and 'gradi' (to step).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Small glowing terracotta lanterns climbing neatly up a winding hillside trail towards a warm sunrise horizon.",
+    "wordFamily": "progress (n, v), progression (n), progressive (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "trend",
+    "phoneticUk": "/trend/",
+    "phoneticUs": "/trend/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A general direction in which a situation, habit, statistic, or fashion is changing or developing over time.",
+    "translationPl": "trend, tendencja",
+    "nuanceNote": "More precise than 'fashion' when describing charts, demographics, or social patterns ('an upward trend in cycling'). Use 'fashion' strictly for clothes and style, and 'trend' for data as well as culture.",
+    "collocations": [
+      "upward trend",
+      "downward trend",
+      "growing trend",
+      "reverse a trend",
+      "follow a trend"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Data",
+        "sentence": "The chart reveals a steady upward trend in electric bike sales across southern England."
+      },
+      {
+        "contextLabel": "Lifestyle",
+        "sentence": "Repair cafés reflect a welcome trend towards mending everyday items rather than binning them."
+      },
+      {
+        "contextLabel": "Speaking",
+        "sentence": "One clear trend among university leavers is prioritising flexible hours over a grand job title."
+      }
+    ],
+    "synonyms": [
+      "tendency",
+      "pattern",
+      "direction"
+    ],
+    "etymology": "From Old English 'trendan' (to roll, turn, or curve in a direction), later describing the curve of a coastline or line graph.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A sleek luminous brass ribbon sweeping gracefully upward across pastel wooden grid pillars inside a bright airy room.",
+    "wordFamily": "trend (n, v), trendy (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "obstacle",
+    "phoneticUk": "/ˈɒb.stə.kəl/",
+    "phoneticUs": "/ˈɑːb.stə.kəl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Something that blocks progress, slows down a plan, or makes an achievement harder to reach.",
+    "translationPl": "przeszkoda, utrudnienie",
+    "nuanceNote": "More vivid than 'big problem' when talking about barriers standing in the way of a goal ('overcome an obstacle'). Notice the natural preposition: 'an obstacle to progress', never 'for progress'.",
+    "collocations": [
+      "overcome an obstacle",
+      "major obstacle",
+      "obstacle to",
+      "remove an obstacle",
+      "face an obstacle"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Education",
+        "sentence": "Fear of sounding silly in front of classmates is often the biggest obstacle to spoken confidence."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Planning permission turned out to be the final obstacle blocking the new community bakery."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "She treated the rainy headland as just another obstacle rather than an excuse to quit the race."
+      }
+    ],
+    "synonyms": [
+      "barrier",
+      "hurdle",
+      "hindrance"
+    ],
+    "etymology": "From Latin 'obstaculum' (something standing in the way), from 'ob-' (against) and 'stare' (to stand).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A single smooth giant river boulder sitting peacefully across a bright garden stepping-stone path, waiting for a clever detour.",
+    "wordFamily": "obstacle (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "influence",
+    "phoneticUk": "/ˈɪn.flu.əns/",
+    "phoneticUs": "/ˈɪn.flu.əns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The power to affect the way a person thinks, behaves, or develops, or how a situation turns out.",
+    "translationPl": "wpływ, oddziaływanie",
+    "nuanceNote": "More natural than 'effect' when talking about shaping people's character or choices ('a calming influence on the team'). Remember the preposition difference: 'influence ON' (noun), but NO preposition when used as a verb ('influence voters').",
+    "collocations": [
+      "have an influence on",
+      "strong influence",
+      "positive influence",
+      "under the influence",
+      "growing influence"
+    ],
+    "examples": [
+      {
+        "contextLabel": "People",
+        "sentence": "Her retired music teacher remained a quiet, lifelong influence on how she listened to jazz."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Short video clips exert an enormous influence on where teenagers choose to travel each summer."
+      },
+      {
+        "contextLabel": "Grammar Note",
+        "sentence": "Weather can heavily influence attendance at outdoor concerts even when tickets are already sold."
+      }
+    ],
+    "synonyms": [
+      "impact",
+      "sway",
+      "effect"
+    ],
+    "etymology": "From Medieval Latin 'influentia' (a flowing in), originally used in astrology for invisible forces flowing from stars.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A single glass marble dropping softly into a calm turquoise pool, sending crisp golden ripples outward towards floating wooden boats.",
+    "wordFamily": "influence (n, v), influential (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "essential",
+    "phoneticUk": "/ɪˈsen.ʃəl/",
+    "phoneticUs": "/ɪˈsen.ʃəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Completely necessary and impossible to leave out if something is going to work properly.",
+    "translationPl": "niezbędny, kluczowy, konieczny",
+    "nuanceNote": "More natural than 'very necessary' — and remember 'essential' is already an extreme adjective! Say 'absolutely essential' (never 'very essential').",
+    "collocations": [
+      "absolutely essential",
+      "essential for",
+      "essential skill",
+      "play an essential role",
+      "essential reading"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "Waterproof walking boots are essential if you plan to explore the Lake District in October."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Clear paragraphing is essential for turning good ideas into a high-scoring B2 essay."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Honest communication between kitchen and waiting staff is essential during a packed Friday service."
+      }
+    ],
+    "synonyms": [
+      "vital",
+      "indispensable",
+      "crucial"
+    ],
+    "etymology": "From Late Latin 'essentialis' (belonging to the very being or core), from 'esse' (to be).",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "One glowing golden cornerstone brick holding up a crisp miniature stone archway bathed in warm morning light.",
+    "wordFamily": "essence (n), essential (adj, n), essentially (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "crucial",
+    "phoneticUk": "/ˈkruː.ʃəl/",
+    "phoneticUs": "/ˈkruː.ʃəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Extremely important because it will directly decide whether something succeeds or fails.",
+    "translationPl": "kluczowy, decydujący, rozstrzygający",
+    "nuanceNote": "More precise than 'very important' when one specific step or factor decides the final outcome ('a crucial meeting'). Like 'essential', it is ungradable — pair it with 'absolutely', never 'very'.",
+    "collocations": [
+      "crucial role",
+      "crucial factor",
+      "crucial decision",
+      "at a crucial moment",
+      "crucial to success"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sport",
+        "sentence": "The goalkeeper pulled off a crucial save in stoppage time to keep the village team in the cup."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Preparing thoughtful questions to ask the panel can prove crucial during a final-round interview."
+      },
+      {
+        "contextLabel": "Research",
+        "sentence": "Reliable early feedback is crucial if young writers are going to keep improving."
+      }
+    ],
+    "synonyms": [
+      "critical",
+      "decisive",
+      "pivotal"
+    ],
+    "etymology": "From French 'crucial' (shaped like a cross), from Latin 'crux', referring to a decisive crossroads where you pick a path.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "chess",
+    "visualMetaphor": "A glowing carved wooden queen piece poised calmly above the centre square of an illuminated chess board.",
+    "wordFamily": "crucial (adj), crucially (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "significant",
+    "phoneticUk": "/sɪɡˈnɪf.ɪ.kənt/",
+    "phoneticUs": "/sɪɡˈnɪf.ə.kənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Large, noticeable, or meaningful enough to have a real effect or deserve careful attention.",
+    "translationPl": "znaczący, istotny",
+    "nuanceNote": "More formal than 'big' or 'quite important' when discussing trends, differences, or achievements in B2 writing ('a significant rise in cycling'). Its opposite is 'insignificant', not 'unsignificant'.",
+    "collocations": [
+      "significant increase",
+      "significant impact",
+      "significant difference",
+      "statistically significant",
+      "significant amount"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Data",
+        "sentence": "Solar panel installations showed a significant jump after the council simplified the roof permit."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Even switching two short car journeys a week to walking makes a significant difference over a year."
+      },
+      {
+        "contextLabel": "History",
+        "sentence": "The opening of the channel tunnel marked a significant shift in cross-border European travel."
+      }
+    ],
+    "synonyms": [
+      "notable",
+      "considerable",
+      "substantial"
+    ],
+    "etymology": "From Latin 'significans' (having meaning or giving a sign), from 'signum' (sign) and 'facere' (to make).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "One bold glowing turquoise bar rising tall and crisp beside four neat pale pebbles on a warm oak tabletop.",
+    "wordFamily": "significance (n), significant (adj), significantly (adv), insignificant (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "relevant",
+    "phoneticUk": "/ˈrel.ə.vənt/",
+    "phoneticUs": "/ˈrel.ə.vənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Closely connected to the topic, question, or situation being discussed, and therefore useful or appropriate.",
+    "translationPl": "istotny, trafny, na temat, adekwatny",
+    "nuanceNote": "More precise than 'connected' or 'on topic' when assessing essay points or CV experience ('relevant experience'). Always pair with 'to' ('relevant to the question'), and note the opposite is 'irrelevant'.",
+    "collocations": [
+      "relevant to",
+      "relevant experience",
+      "directly relevant",
+      "relevant information",
+      "still relevant"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exams",
+        "sentence": "A shorter answer packed with relevant examples always beats a rambling page full of filler."
+      },
+      {
+        "contextLabel": "Jobs",
+        "sentence": "Include any relevant volunteering on your CV even if it was unpaid weekend work."
+      },
+      {
+        "contextLabel": "Literature",
+        "sentence": "Despite being written a century ago, the play feels surprisingly relevant to modern city life."
+      }
+    ],
+    "synonyms": [
+      "pertinent",
+      "applicable",
+      "related"
+    ],
+    "etymology": "From Medieval Latin 'relevans' (raising up, helpful, bearing on the matter), from 'relevare' (to lift).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "Glowing puzzle pieces floating smoothly together and clicking cleanly into one highlighted illuminated frame on a desk.",
+    "wordFamily": "relevance (n), relevant (adj), irrelevant (adj), irrelevance (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "appropriate",
+    "phoneticUk": "/əˈprəʊ.pri.ət/",
+    "phoneticUs": "/əˈproʊ.pri.ət/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Suitable, respectful, or fitting for a particular situation, audience, or register.",
+    "translationPl": "odpowiedni, stosowny, właściwy",
+    "nuanceNote": "More formal than 'right' or 'OK' when judging tone, clothing, or behaviour ('appropriate register for a formal letter'). Its opposite is 'inappropriate'.",
+    "collocations": [
+      "appropriate for",
+      "appropriate response",
+      "appropriate tone",
+      "socially appropriate",
+      "take appropriate action"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Writing Style",
+        "sentence": "Contractions and emojis are great in texts, though rarely appropriate in an official complaint letter."
+      },
+      {
+        "contextLabel": "Event",
+        "sentence": "Wear something comfortable and weather-appropriate because the ceremony takes place in an open garden."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Staff were trained to choose an appropriate response when handling nervous first-time callers."
+      }
+    ],
+    "synonyms": [
+      "fitting",
+      "suitable",
+      "proper"
+    ],
+    "etymology": "From Latin 'appropriare' (to make one's own or fit closely), from 'ad-' (to) and 'proprius' (proper, own).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A finely crafted curved wooden puzzle bridge slotting effortlessly between two matching terracotta pedestals with soft glowing seams.",
+    "wordFamily": "appropriate (adj, v), appropriately (adv), inappropriate (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "suitable",
+    "phoneticUk": "/ˈsuː.tə.bəl/",
+    "phoneticUs": "/ˈsuː.t̬ə.bəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Right or convenient for a particular purpose, person, age group, or situation.",
+    "translationPl": "odpowiedni, nadający się, pasujący",
+    "nuanceNote": "More natural than 'good for' in everyday British English when matching a tool, venue, or film to its audience ('suitable for beginners'). Its opposite is 'unsuitable'.",
+    "collocations": [
+      "suitable for",
+      "suitable candidate",
+      "suitable venue",
+      "find a suitable time",
+      "not suitable for"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Hobbies",
+        "sentence": "The canal path is completely flat and suitable for both young cyclists and wheelchair users."
+      },
+      {
+        "contextLabel": "Entertainment",
+        "sentence": "That witty animated mystery is clever enough for adults and perfectly suitable for eight-year-olds."
+      },
+      {
+        "contextLabel": "Planning",
+        "sentence": "Let us compare calendars on Monday and pick a suitable afternoon for the team picnic."
+      }
+    ],
+    "synonyms": [
+      "appropriate",
+      "fitting",
+      "well suited"
+    ],
+    "etymology": "From 'suit' (Old French 'suite', a following or matching set), meaning matching well with a need.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A smooth cream porcelain teapot nestling snugly onto its matching saucer shaped like a warm wooden cradle.",
+    "wordFamily": "suit (v, n), suitable (adj), suitably (adv), unsuitable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "experiment",
+    "phoneticUk": "/ɪkˈsper.ɪ.mənt/",
+    "phoneticUs": "/ɪkˈsper.ə.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Academic",
+    "entryType": "WORD",
+    "definitionEn": "A scientific test carried out under controlled conditions to discover something or check a theory; also a creative trial of a new idea.",
+    "translationPl": "eksperyment, doświadczenie naukowe; próba",
+    "nuanceNote": "More natural than 'scientific try' when writing about science lessons, psychology, or policy trials ('a classroom experiment'). Notice the subtle verb shift: 'conduct', 'carry out', or 'do' an experiment — never 'make'!",
+    "collocations": [
+      "carry out an experiment",
+      "conduct an experiment",
+      "lab experiment",
+      "experiment with",
+      "controlled experiment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Science Class",
+        "sentence": "The Year 9 pupils wore safety goggles to carry out a simple experiment with baking soda and vinegar."
+      },
+      {
+        "contextLabel": "Urban Policy",
+        "sentence": "Closing the high street to cars every Sunday began as a summer experiment and became permanent."
+      },
+      {
+        "contextLabel": "Cooking",
+        "sentence": "Swapping half the butter for yoghurt was a kitchen experiment that turned out wonderfully moist."
+      }
+    ],
+    "synonyms": [
+      "trial",
+      "test",
+      "investigation"
+    ],
+    "etymology": "From Latin 'experimentum' (a proof or trial), from 'experiri' (to try or test).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Cheerful glass flasks bubbling gently with glowing turquoise and golden liquid on a clean sunny laboratory bench.",
+    "wordFamily": "experiment (n, v), experimental (adj), experimentation (n)",
+    "polishTrap": "Collocation trap: Polish 'robić eksperyment' tempts learners to say 'make an experiment'. In English, ALWAYS say 'do an experiment', 'conduct an experiment', or 'carry out an experiment' — and pair the verb with 'with' ('experiment with new formats')."
+  },
+  {
+    "term": "precise",
+    "phoneticUk": "/prɪˈsaɪs/",
+    "phoneticUs": "/prɪˈsaɪs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Exact, clear, and careful about every detail, date, word choice, or measurement.",
+    "translationPl": "precyzyjny, dokładny, ścisły",
+    "nuanceNote": "More formal than 'exact' when praising sharp vocabulary or technical measurements ('precise wording'). Try 'to be precise' in speaking to clarify a vague estimate politely.",
+    "collocations": [
+      "to be precise",
+      "precise wording",
+      "precise location",
+      "precise measurements",
+      "precise reason"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Speaking",
+        "sentence": "We waited almost an hour — fifty-five minutes, to be precise — before the ferry doors opened."
+      },
+      {
+        "contextLabel": "Writing",
+        "sentence": "Swapping vague verbs like 'get' and 'do' for precise choices instantly sharpens your essay."
+      },
+      {
+        "contextLabel": "Craft",
+        "sentence": "Joining dovetail wooden corners demands patient, precise measurements before making the first cut."
+      }
+    ],
+    "synonyms": [
+      "exact",
+      "accurate",
+      "specific"
+    ],
+    "etymology": "From Latin 'praecisus' (cut off short, sharply trimmed), from 'prae-' (before) and 'caedere' (to cut).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "Gleaming brass watchmaker's tweezers setting a tiny ruby jewel gently into its exact carved slot inside an open timepiece.",
+    "wordFamily": "precise (adj), precisely (adv), precision (n), imprecise (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "apparent",
+    "phoneticUk": "/əˈpær.ənt/",
+    "phoneticUs": "/əˈper.ənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Easy to see, understand, or notice; OR seeming true on the surface even if the reality might differ.",
+    "translationPl": "oczywisty, wyraźny; pozorny (w zależności od kontekstu)",
+    "nuanceNote": "More formal than 'clear' in analytical sentences ('it quickly became apparent that...'). Context separates its two meanings: after a linking verb ('was apparent'), it usually means 'obvious'; right before a noun ('his apparent calm'), it often hints at 'only seeming'.",
+    "collocations": [
+      "become apparent",
+      "no apparent reason",
+      "apparent contradiction",
+      "apparent calm",
+      "readily apparent"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Realisation",
+        "sentence": "Ten minutes into the presentation, it became apparent that half the room already knew the figures."
+      },
+      {
+        "contextLabel": "Mystery",
+        "sentence": "The ticket machine suddenly restarted for no apparent reason just as the queue grew impatient."
+      },
+      {
+        "contextLabel": "Nuance",
+        "sentence": "Beneath her apparent calm during the viva, her fingers were drumming nervously on her folder."
+      }
+    ],
+    "synonyms": [
+      "obvious",
+      "evident",
+      "seeming"
+    ],
+    "etymology": "From Latin 'apparens' (visible, coming into view), from 'ad-' (to) and 'parere' (to appear).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A morning mist softly parting to reveal a crisp painted wooden sailboat sitting smoothly in clear coastal light.",
+    "wordFamily": "appear (v), apparent (adj), apparently (adv)",
+    "polishTrap": "Double-meaning trap: 'apparent' can mean 'oczywisty/wyraźny' ('it was apparent that he was tired') OR 'pozorny' ('for no apparent reason' / 'her apparent enthusiasm'). Always check its position and context — and 'apparently' usually means 'podobno / najwyraźniej'!"
+  },
+  {
+    "term": "likely",
+    "phoneticUk": "/ˈlaɪ.kli/",
+    "phoneticUs": "/ˈlaɪ.kli/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Having a good chance of happening, being true, or proving successful; probable.",
+    "translationPl": "prawdopodobny, mogący się wydarzyć",
+    "nuanceNote": "More natural than 'probably will' when structuring clean B2 predictions ('fares are likely to rise'). Despite ending in '-ly', 'likely' is primarily an adjective — say 'he is likely to win', never 'he likes to win'!",
+    "collocations": [
+      "be likely to",
+      "most likely",
+      "more than likely",
+      "likely outcome",
+      "highly likely"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Prediction",
+        "sentence": "Housing demand is likely to stay high near fast train lines connecting smaller towns to London."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Bring a light jacket because a brief shower is more than likely along the coast after lunch."
+      },
+      {
+        "contextLabel": "Logic",
+        "sentence": "The most likely explanation is simply that someone accidentally saved the draft in the wrong folder."
+      }
+    ],
+    "synonyms": [
+      "probable",
+      "expected",
+      "plausible"
+    ],
+    "etymology": "From Old Norse 'likligr' (having a similar look or promising appearance), related to English 'like'.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A cheerful glass weather barometer with its golden needle pointing steadily towards bright sunlit clouds ahead.",
+    "wordFamily": "likely (adj, adv), likelihood (n), unlikely (adj)",
+    "polishTrap": "Classic Polish grammar trap: 'likely' has NOTHING to do with the verb 'like' (lubić), and is NOT used like 'probably' inside verb phrases (*he will likely come sounds American/awkward in UK exams). Stick to 'be likely to + infinitive' or 'it is likely that...'."
+  },
+  {
+    "term": "unlikely",
+    "phoneticUk": "/ʌnˈlaɪ.kli/",
+    "phoneticUs": "/ʌnˈlaɪ.kli/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Not probable or expected to happen; also surprising or unexpected in character ('an unlikely hero').",
+    "translationPl": "mało prawdopodobny; nieoczekiwany",
+    "nuanceNote": "More natural than 'not very probable' in everyday British English and B2 speaking tests ('it seems unlikely that...'). Pair it cleanly with 'to' ('unlikely to agree') or 'that' ('unlikely that fares will drop').",
+    "collocations": [
+      "unlikely to happen",
+      "highly unlikely",
+      "seem unlikely",
+      "unlikely hero",
+      "most unlikely"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Planning",
+        "sentence": "Without extra funding, the swimming pool is unlikely to reopen before next spring."
+      },
+      {
+        "contextLabel": "Storytelling",
+        "sentence": "The shy librarian turned out to be the unlikely hero who traced the missing parish records."
+      },
+      {
+        "contextLabel": "Opinion",
+        "sentence": "It seems highly unlikely that printed novels will ever vanish entirely despite e-readers."
+      }
+    ],
+    "synonyms": [
+      "improbable",
+      "doubtful",
+      "unexpected"
+    ],
+    "etymology": "Formed from the negative prefix 'un-' and 'likely' (probable).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A tiny ceramic teacup resting playfully on the leafy tip of a dandelion bending gently in a soft breeze.",
+    "wordFamily": "unlikely (adj), likely (adj, adv), likelihood (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "logical",
+    "phoneticUk": "/ˈlɒdʒ.ɪ.kəl/",
+    "phoneticUs": "/ˈlɑː.dʒɪ.kəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Clear, sensible, and well-ordered according to sound reasoning and facts.",
+    "translationPl": "logiczny, spójny, sensowny",
+    "nuanceNote": "More precise than 'makes sense' when praising an essay structure or step-by-step choice ('the next logical step'). Its opposite is 'illogical' (never 'unlogical'!).",
+    "collocations": [
+      "logical step",
+      "logical conclusion",
+      "logical order",
+      "logical explanation",
+      "perfectly logical"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Writing",
+        "sentence": "Organise your points in a logical order so each paragraph grows naturally out of the previous one."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "After testing the prototype locally, expanding to two neighbouring towns was the logical next step."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "His tone stayed calm and logical even when the audience pressed him with tough questions."
+      }
+    ],
+    "synonyms": [
+      "rational",
+      "coherent",
+      "sensible"
+    ],
+    "etymology": "From Greek 'logikos' (pertaining to reason or speech), from 'logos' (word, reason).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Crisp cream domino tiles standing in a graceful curved line leading smoothly towards a sunlit open door.",
+    "wordFamily": "logic (n), logical (adj), logically (adv), illogical (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "reasonable",
+    "phoneticUk": "/ˈriː.zən.ə.bəl/",
+    "phoneticUs": "/ˈriː.zən.ə.bəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Fair, moderate, and based on good judgement — not extreme, greedy, or overly expensive.",
+    "translationPl": "rozsądny, uczciwy, przystępny (np. cenowo)",
+    "nuanceNote": "More natural than 'fair and not too high' when evaluating prices, requests, or compromises ('a reasonable price', 'a reasonable request'). Remember its negative form is 'unreasonable'.",
+    "collocations": [
+      "reasonable price",
+      "reasonable doubt",
+      "perfectly reasonable",
+      "reasonable request",
+      "reasonable time"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "The bakery sells generous sourdough loaves at a remarkably reasonable price for central Oxford."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Asking employees to finish late once a quarter feels reasonable; expecting it every Friday does not."
+      },
+      {
+        "contextLabel": "Discussion",
+        "sentence": "She made a perfectly reasonable suggestion that we test the new timetable for one month first."
+      }
+    ],
+    "synonyms": [
+      "fair",
+      "sensible",
+      "moderate"
+    ],
+    "etymology": "From Old French 'raisonnable' (endowed with reason), from Latin 'rationabilis' (guided by reason).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Two smooth pastel stones resting in quiet equilibrium on a graceful bronze balance scale bathed in daylight.",
+    "wordFamily": "reason (n, v), reasonable (adj), reasonably (adv), unreasonable (adj)",
+    "polishTrap": "Polish 'rozsądny' splits into several distinct English words! Use 'reasonable' for fair prices/demands/people who listen, 'sensible' for practical smart choices (like wearing boots in rain), and 'sensitive' strictly for 'wrażliwy'!"
+  },
+  {
+    "term": "biased",
+    "phoneticUk": "/ˈbaɪ.əst/",
+    "phoneticUs": "/ˈbaɪ.əst/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Unfairly favouring one person, group, or opinion over others instead of staying balanced and neutral.",
+    "translationPl": "stronniczy, uprzedzony, nieobiektywny",
+    "nuanceNote": "More precise than 'not fair' when critiquing news coverage, surveys, or sports referees ('heavily biased reporting'). Pair it with 'against' or 'towards/in favour of'.",
+    "collocations": [
+      "heavily biased",
+      "biased towards",
+      "biased against",
+      "biased view",
+      "biased sample"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "Readers spotted straight away that the article gave a biased picture by quoting only one side."
+      },
+      {
+        "contextLabel": "Research",
+        "sentence": "Interviewing shoppers solely on weekday mornings creates a biased sample that misses commuters."
+      },
+      {
+        "contextLabel": "Humour",
+        "sentence": "I might be slightly biased, yet my sister's lemon drizzle cake wins every family contest."
+      }
+    ],
+    "synonyms": [
+      "one-sided",
+      "prejudiced",
+      "partial"
+    ],
+    "etymology": "From French 'biais' (a slant or diagonal slope), describing a mind tilted slightly towards one side.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_media_tech"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A polished wooden weighing scale subtly tilted to one side by a hidden glistening copper marble nestled underneath the tray.",
+    "wordFamily": "bias (n, v), biased (adj), unbiased (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "subjective",
+    "phoneticUk": "/səbˈdʒek.tɪv/",
+    "phoneticUs": "/səbˈdʒek.tɪv/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "Based on personal feelings, tastes, or opinions rather than measurable facts that everyone can verify.",
+    "translationPl": "subiektywny, oparty na odczuciach",
+    "nuanceNote": "More formal than 'just your opinion' when distinguishing personal taste from factual evidence ('beauty is subjective'). Remember its direct pair is 'objective' (fact-based and impartial).",
+    "collocations": [
+      "purely subjective",
+      "highly subjective",
+      "subjective judgement",
+      "subjective view",
+      "subjective experience"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Art",
+        "sentence": "Deciding which novel deserves a prize is always subjective, no matter how carefully judges debate."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Clear marking criteria help make performance reviews fairer and less subjective."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Whether a room feels 'cosy' or 'cramped' is largely subjective and depends on how you live."
+      }
+    ],
+    "synonyms": [
+      "personal",
+      "opinion-based",
+      "impressionistic"
+    ],
+    "etymology": "From Late Latin 'subjectivus' (pertaining to the thinking subject or mind), contrasted with the external object.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Three pastel-tinted magnifying lenses showing the same simple white ceramic vase in warm rose, cool blue, and golden amber hues.",
+    "wordFamily": "subjective (adj), subjectively (adv), subjectivity (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "convincing",
+    "phoneticUk": "/kənˈvɪn.sɪŋ/",
+    "phoneticUs": "/kənˈvɪn.sɪŋ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Able to make you believe that an argument, story, or performance is true, reasonable, or genuine.",
+    "translationPl": "przekonujący, wiarygodny",
+    "nuanceNote": "More natural than 'strong to believe' when reviewing essays, speeches, or acting ('a convincing argument', 'a convincing excuse'). Note the opposite is 'unconvincing'.",
+    "collocations": [
+      "convincing argument",
+      "convincing evidence",
+      "sound convincing",
+      "convincing performance",
+      "far from convincing"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Debate",
+        "sentence": "She won the room over by backing her case with calm tone and convincing local data."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "His excuse about forgetting his homework on the bus sounded far from convincing."
+      },
+      {
+        "contextLabel": "Cinema",
+        "sentence": "The young lead gave such a convincing performance that I forgot I was watching a film."
+      }
+    ],
+    "synonyms": [
+      "believable",
+      "compelling",
+      "plausible"
+    ],
+    "etymology": "From Latin 'convincere' (to overcome thoroughly in argument), from 'con-' (completely) and 'vincere' (to conquer).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A crisp illuminated golden beam locking seamlessly into a sturdy crystal latch that opens a bright library door.",
+    "wordFamily": "convince (v), convinced (adj), convincing (adj), unconvincing (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "straightforward",
+    "phoneticUk": "/ˌstreɪtˈfɔː.wəd/",
+    "phoneticUs": "/ˌstreɪtˈfɔːr.wɚd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Easy to understand or complete without confusing steps; also honest and direct in manner.",
+    "translationPl": "prosty, przejrzysty, nieskomplikowany; bezpośredni, szczery",
+    "nuanceNote": "More natural than 'very simple' when praising clear instructions, booking processes, or honest feedback ('a straightforward procedure'). Notice it stresses the second half: 'straight-FOR-ward'.",
+    "collocations": [
+      "straightforward process",
+      "fairly straightforward",
+      "straightforward answer",
+      "straightforward manner",
+      "straightforward task"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "Setting up the new router was surprisingly straightforward once I found the quick-start diagram."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "Part one felt straightforward, though the final reading passage required careful re-reading."
+      },
+      {
+        "contextLabel": "People",
+        "sentence": "Colleagues respect Marta because she gives straightforward, kindly phrased feedback without hinting."
+      }
+    ],
+    "synonyms": [
+      "uncomplicated",
+      "direct",
+      "clear-cut"
+    ],
+    "etymology": "A crisp compound of 'straight' and 'forward', literally meaning going ahead without bends or detours.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A clean pale wooden boardwalk running effortlessly straight across a sunny tranquil meadow to a welcoming cottage door.",
+    "wordFamily": "straightforward (adj), straightforwardly (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "strict",
+    "phoneticUk": "/strɪkt/",
+    "phoneticUs": "/strɪkt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Demanding that rules, standards, or deadlines be followed closely without allowing easy exceptions.",
+    "translationPl": "surowy, rygorystyczny, ścisły",
+    "nuanceNote": "More natural than 'hard' when describing teachers, rules, or diets ('a strict timetable', 'strict vegetarian'). It pairs cleanly with 'about' or 'with' ('strict about punctuality', 'strict with pupils').",
+    "collocations": [
+      "strict rules",
+      "strict deadline",
+      "strict about",
+      "strictly speaking",
+      "strict diet"
+    ],
+    "examples": [
+      {
+        "contextLabel": "School",
+        "sentence": "Mr Patel was strict about neat margins, yet he stayed after school to help anyone who struggled."
+      },
+      {
+        "contextLabel": "Privacy",
+        "sentence": "Clinics follow strict rules about keeping patients' contact details confidential."
+      },
+      {
+        "contextLabel": "Nuance",
+        "sentence": "Strictly speaking, a tomato is a fruit, though you would never toss one into a fruit salad."
+      }
+    ],
+    "synonyms": [
+      "firm",
+      "stringent",
+      "demanding"
+    ],
+    "etymology": "From Latin 'strictus' (drawn tight, closely bound), past participle of 'stringere' (to tighten).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A crisp symmetrical wrought-iron garden gate aligned with ruler-straight stone edging around a neatly trimmed courtyard.",
+    "wordFamily": "strict (adj), strictly (adv), strictness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "lenient",
+    "phoneticUk": "/ˈliː.ni.ənt/",
+    "phoneticUs": "/ˈliː.ni.ənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Less strict or severe than expected when enforcing rules, marking work, or punishing mistakes.",
+    "translationPl": "pobłażliwy, wyrozumiały, łagodny (np. w ocenianiu)",
+    "nuanceNote": "More precise than 'soft' or 'too nice' when discussing teachers, examiners, or judges ('a lenient marker', 'a lenient sentence'). It is the direct opposite of 'strict' or 'harsh'.",
+    "collocations": [
+      "lenient marker",
+      "lenient sentence",
+      "too lenient",
+      "lenient attitude",
+      "lenient with"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Exams",
+        "sentence": "Mock examiners are sometimes more lenient than final markers, so aim comfortably above the pass line."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "Some villagers felt the fine for illegal fly-tipping was far too lenient to stop repeat offenders."
+      },
+      {
+        "contextLabel": "Parenting",
+        "sentence": "Grandparents are famously lenient about bedtime whenever the cousins sleep over."
+      }
+    ],
+    "synonyms": [
+      "forgiving",
+      "merciful",
+      "mild"
+    ],
+    "etymology": "From Latin 'leniens' (soothing or softening), from 'lenis' (gentle, smooth).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "A velvet ribbon loosely tied around a stack of notebooks with a soft smiling brass clasp letting pages breathe gently.",
+    "wordFamily": "lenient (adj), leniently (adv), leniency (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "thorough",
+    "phoneticUk": "/ˈθʌr.ə/",
+    "phoneticUs": "/ˈθɝː.oʊ/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Complete and carried out with great care and attention so that nothing important is missed.",
+    "translationPl": "dokładny, gruntowny, wnikliwy",
+    "nuanceNote": "More natural than 'very careful and complete' when praising checks, research, or spring cleaning ('a thorough review'). Pronunciation check: British English rhymes roughly with 'butter' — 'THU-ruh', NEVER 'through'!",
+    "collocations": [
+      "thorough check",
+      "thorough review",
+      "thorough understanding",
+      "thoroughly enjoy",
+      "thorough investigation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Editing",
+        "sentence": "Give your essay one thorough proofread for verb tenses before hitting the submit button."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "The physio carried out a thorough assessment of her ankle before clearing her to jog again."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Moving out of a rented flat always ends with a thorough weekend scrub of the oven."
+      }
+    ],
+    "synonyms": [
+      "comprehensive",
+      "exhaustive",
+      "meticulous"
+    ],
+    "etymology": "An older variant of 'through' (Old English 'thurh'), expressing going all the way through every detail.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A glowing lantern sweep examining every brass bolt, hinge, and gear of a bright miniature locomotive resting on a workbench.",
+    "wordFamily": "thorough (adj), thoroughly (adv), thoroughness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "concise",
+    "phoneticUk": "/kənˈsaɪs/",
+    "phoneticUs": "/kənˈsaɪs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "Expressing ideas clearly in very few words, cutting unnecessary repetition without losing meaning.",
+    "translationPl": "zwięzły, treściwy, lapidarny",
+    "nuanceNote": "More precise than 'short' when praising good writing or speaking! Something short might feel incomplete, whereas something 'concise' packs maximum clarity into tight phrasing.",
+    "collocations": [
+      "concise summary",
+      "clear and concise",
+      "concise explanation",
+      "concise style",
+      "keep it concise"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Emails",
+        "sentence": "Busy directors appreciate clear, concise emails that state the decision needed in the first two lines."
+      },
+      {
+        "contextLabel": "Exam Tip",
+        "sentence": "Trimming padded phrases makes your writing tighter, clearer, and far more concise."
+      },
+      {
+        "contextLabel": "Books",
+        "sentence": "The pocket field guide offers concise notes on over two hundred British garden birds."
+      }
+    ],
+    "synonyms": [
+      "brief",
+      "compact",
+      "to the point"
+    ],
+    "etymology": "From Latin 'concisus' (cut down neatly), from 'con-' (completely) and 'caedere' (to cut).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Trimming scissors neatly pruning long tangled leafy vines into a single crisp luminous bonsai silhouette.",
+    "wordFamily": "concise (adj), concisely (adv), conciseness (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "brief",
+    "phoneticUk": "/briːf/",
+    "phoneticUs": "/briːf/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Lasting only a short time or using only a few words to communicate something quickly.",
+    "translationPl": "krótki (w czasie lub słowach), zwięzły",
+    "nuanceNote": "More natural than 'short' when referring to conversations, visits, pauses, or summaries ('a brief pause', 'a brief chat'). Learn the crisp essay phrase 'in brief' to introduce a quick wrap-up.",
+    "collocations": [
+      "in brief",
+      "brief visit",
+      "brief summary",
+      "brief pause",
+      "keep it brief"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "We stopped in York for a brief lunch break before catching the afternoon connection north."
+      },
+      {
+        "contextLabel": "Speaking",
+        "sentence": "After a brief pause to gather her thoughts, Nina answered the trickiest panel question calmly."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "In brief, the survey shows customers want simpler returns rather than louder adverts."
+      }
+    ],
+    "synonyms": [
+      "short",
+      "concise",
+      "fleeting"
+    ],
+    "etymology": "From Latin 'brevis' (short in length or duration), via Old French 'bref'.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A tiny gleaming pocket hourglass filled with bright golden sand gliding smoothly through its neck in warm sunlight.",
+    "wordFamily": "brief (adj, n, v), briefly (adv), brevity (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "overall",
+    "phoneticUk": "/ˌəʊ.vərˈɔːl/",
+    "phoneticUs": "/ˌoʊ.vɚˈɑːl/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Taking everything into account; looking at the whole picture rather than individual smaller details.",
+    "translationPl": "ogólnie rzecz biorąc, w sumie, całościowo",
+    "nuanceNote": "More natural than 'in general in the end' when summarising a review, chart, or essay verdict ('Overall, the trip was great value'). It also works before nouns as an adjective ('the overall winner').",
+    "collocations": [
+      "overall, I believe",
+      "overall winner",
+      "overall impression",
+      "overall picture",
+      "overall cost"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Review",
+        "sentence": "Service dipped slightly during the rush, yet overall it was the warmest dinner we had all week."
+      },
+      {
+        "contextLabel": "Essay",
+        "sentence": "Overall, investing in evening adult classes strengthens both local careers and community confidence."
+      },
+      {
+        "contextLabel": "Data",
+        "sentence": "Sales fell in January before rebounding strongly, leaving the overall yearly figure ten per cent higher."
+      }
+    ],
+    "synonyms": [
+      "on the whole",
+      "altogether",
+      "in general"
+    ],
+    "etymology": "A compound of 'over' and 'all', expressing sweeping one's eye across every part together.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A serene wide-angle sunrise vista from a soft wooden hilltop revealing an entire tidy valley town beneath golden clouds.",
+    "wordFamily": "overall (adv, adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "furthermore",
+    "phoneticUk": "/ˌfɜː.ðəˈmɔːr/",
+    "phoneticUs": "/ˌfɝː.ðɚˈmɔːr/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "In addition to what has just been mentioned; used to introduce a fresh, supporting argument in formal writing.",
+    "translationPl": "co więcej, ponadto",
+    "nuanceNote": "More formal than 'also' or 'plus' in B2 essays and official proposals. Put it at the start of a new sentence followed by a comma ('Furthermore, ...'), never in relaxed chat with friends over tea.",
+    "collocations": [
+      "furthermore, the study",
+      "furthermore, it is clear",
+      "furthermore, residents",
+      "add weight — furthermore"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Essay",
+        "sentence": "Cycling reduces rush-hour congestion. Furthermore, it cuts daily travel costs for students and families."
+      },
+      {
+        "contextLabel": "Proposal",
+        "sentence": "The library roof urgently needs insulation; furthermore, the reading room lighting is far too dim."
+      },
+      {
+        "contextLabel": "Report",
+        "sentence": "Local cafés benefit from foot traffic. Furthermore, tourists stay longer when town centres feel walkable."
+      }
+    ],
+    "synonyms": [
+      "moreover",
+      "in addition",
+      "additionally"
+    ],
+    "etymology": "A formal compound of 'further' (more distant ahead) and 'more', expressing stacking one more point on top.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Smooth stepping stones glowing one after another across a calm pond, with each stone adding a warm golden layer ahead.",
+    "wordFamily": "furthermore (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "moreover",
+    "phoneticUk": "/mɔːrˈəʊ.vər/",
+    "phoneticUs": "/mɔːrˈoʊ.vɚ/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "As a further, often stronger point; used in formal essays and speeches to reinforce an earlier claim.",
+    "translationPl": "co więcej, oprócz tego, na dodatek",
+    "nuanceNote": "More formal than 'besides' or 'and also' when piling up convincing evidence in a persuasive paragraph. Reserve it for genuinely formal writing — popping 'moreover' into casual texting sounds hilariously stiff!",
+    "collocations": [
+      "moreover, evidence shows",
+      "moreover, many experts",
+      "moreover, the cost",
+      "stronger point — moreover"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Essay",
+        "sentence": "Shorter menus reduce food waste. Moreover, they allow small kitchens to cook fresher dishes every day."
+      },
+      {
+        "contextLabel": "Report",
+        "sentence": "The tunnel cut journey times by half; moreover, winter delays dropped almost to zero."
+      },
+      {
+        "contextLabel": "Argument",
+        "sentence": "Homework can reinforce lessons. Moreover, it teaches teenagers how to manage independent study time."
+      }
+    ],
+    "synonyms": [
+      "furthermore",
+      "besides",
+      "what is more"
+    ],
+    "etymology": "A blend of 'more' and 'over' (beyond, on top of), literally meaning 'adding even more beyond that'.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Smooth translucent blocks floating calmly into place to crown a glowing sunlit column of ideas.",
+    "wordFamily": "moreover (adv)",
+    "polishTrap": "Punctuation & register trap: Polish learners often stick 'moreover' in the middle of a sentence like 'and' without a semicolon or full stop (*cars pollute, moreover they are expensive). Always start a new sentence or use '; moreover,' followed by a comma — and keep it for formal essays!"
+  },
+  {
+    "term": "nevertheless",
+    "phoneticUk": "/ˌnev.ə.ðəˈles/",
+    "phoneticUs": "/ˌnev.ɚ.ðəˈles/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "In spite of what has just been said; used to introduce a surprising contrast or continuing action.",
+    "translationPl": "niemniej jednak, mimo to",
+    "nuanceNote": "More formal than 'but still' when conceding a difficulty and pressing ahead with your point ('It was risky; nevertheless, they tried'). Notice it is spelt as one single word with no spaces or hyphens.",
+    "collocations": [
+      "nevertheless, it remains",
+      "difficult; nevertheless",
+      "true; nevertheless",
+      "nevertheless manage to"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Essay",
+        "sentence": "Public transport requires substantial funding; nevertheless, the long-term economic returns are clear."
+      },
+      {
+        "contextLabel": "Story",
+        "sentence": "Drizzle soaked the picnic blanket within minutes. Nevertheless, nobody suggested heading home early."
+      },
+      {
+        "contextLabel": "Review",
+        "sentence": "The novel drags a little in chapter four; nevertheless, its sharp dialogue makes it well worth finishing."
+      }
+    ],
+    "synonyms": [
+      "nonetheless",
+      "however",
+      "even so"
+    ],
+    "etymology": "From the phrase 'never the less' (not any less despite that fact), fused into one formal adverb in the 14th century.",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A cheerful bright wooden sailboat gliding smoothly forward through soft rippling grey waves under a glowing lantern.",
+    "wordFamily": "nevertheless (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "although",
+    "phoneticUk": "/ɔːlˈðəʊ/",
+    "phoneticUs": "/ɑːlˈðoʊ/",
+    "partOfSpeech": "conjunction",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "In spite of the fact that; introducing a contrasting clause inside the same sentence.",
+    "translationPl": "chociaż, mimo że, aczkolwiek",
+    "nuanceNote": "More formal than 'though' when placed at the start of an essay sentence ('Although costs rose, sales held steady'). Remember 'although' links two full subject-verb clauses — never follow it directly with a noun alone!",
+    "collocations": [
+      "although it is true",
+      "although I agree",
+      "although we tried",
+      "even although (avoid!)"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Weather",
+        "sentence": "Although the forecast promised sunshine, a brisk breeze swept across the pier all afternoon."
+      },
+      {
+        "contextLabel": "Balance",
+        "sentence": "She accepted the teaching role happily, although the early commute took some getting used to."
+      },
+      {
+        "contextLabel": "Essay",
+        "sentence": "Although online courses offer flexibility, many learners still miss face-to-face classroom energy."
+      }
+    ],
+    "synonyms": [
+      "though",
+      "even though",
+      "while"
+    ],
+    "etymology": "A blend of 'all' (used for emphasis: completely) and 'though' (Old Norse 'tho').",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two sunlit gardens separated by a low stone wall yet warmly joined by a flowering arched trellis overhead.",
+    "wordFamily": "although (conj)",
+    "polishTrap": "Classic Polish transfer mistake: in Polish you can say 'mimo że padało, ALE wyszliśmy'. In English, NEVER combine 'although' and 'but' in the same sentence (*Although it rained, but we went out is wrong!). Pick ONE connector: 'Although it rained, we went out.'"
+  },
+  {
+    "term": "whereas",
+    "phoneticUk": "/weərˈæz/",
+    "phoneticUs": "/werˈæz/",
+    "partOfSpeech": "conjunction",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "In contrast with the fact that; used to compare two clearly different facts or habits side by side.",
+    "translationPl": "podczas gdy, natomiast (do kontrastowania dwóch faktów)",
+    "nuanceNote": "More precise than 'while' when underlining pure contrast with zero sense of time ('Emma loves hiking, whereas Sam prefers galleries'). Use 'whereas' to balance two full clauses cleanly in B2 comparisons.",
+    "collocations": [
+      "whereas in fact",
+      "whereas others",
+      "whereas my brother",
+      "whereas older voters"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Speaking Exam",
+        "sentence": "The first café looks sleek and minimalist, whereas the second feels cosy and cluttered."
+      },
+      {
+        "contextLabel": "Data",
+        "sentence": "Rail journeys grew steadily over the decade, whereas domestic flights dipped slightly."
+      },
+      {
+        "contextLabel": "Habits",
+        "sentence": "He wakes naturally at six, whereas I barely function properly before my second cup of tea."
+      }
+    ],
+    "synonyms": [
+      "while",
+      "by contrast",
+      "on the other hand"
+    ],
+    "etymology": "A compound of 'where' and 'as', originally used in formal documents meaning 'seeing that' before narrowing to contrast.",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A cheerful split canvas lamp casting cool blue moonlight on a snowy cabin on the left and warm amber summer sun on a sailboat on the right.",
+    "wordFamily": "whereas (conj)",
+    "polishTrap": "Two Polish learner errors to avoid: never use 'whereas' for simultaneous time ('*I cooked whereas he watched TV' — use 'while'!), and remember it MUST introduce a full clause with subject + verb (never just a noun!)."
+  },
+  {
+    "term": "despite",
+    "phoneticUk": "/dɪˈspaɪt/",
+    "phoneticUs": "/dɪˈspaɪt/",
+    "partOfSpeech": "preposition",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "Without being stopped or changed by a difficulty or opposing fact; equivalent to 'in spite of'.",
+    "translationPl": "mimo, pomimo (wymaga rzeczownika lub czasownika z -ing)",
+    "nuanceNote": "More concise than 'in spite of' in essays and news writing. Remember it is a preposition, NOT a conjunction: follow it with a noun ('despite the rain'), an '-ing' verb ('despite feeling tired'), or 'the fact that' + clause.",
+    "collocations": [
+      "despite the rain",
+      "despite the fact that",
+      "despite feeling",
+      "despite efforts",
+      "despite everything"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Despite the freezing wind on the seafront, dozens of swimmers dashed bravely into the waves."
+      },
+      {
+        "contextLabel": "Exam Writing",
+        "sentence": "Despite earning less in her first year, Anna loved the variety of her new workshop role."
+      },
+      {
+        "contextLabel": "Formal",
+        "sentence": "The bridge reopened on Monday despite the fact that the repainting finished a day late."
+      }
+    ],
+    "synonyms": [
+      "in spite of",
+      "notwithstanding",
+      "regardless of"
+    ],
+    "etymology": "From Old French 'despit' (scorn or defiance), from Latin 'despectus' (looking down on something).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A cheerful yellow umbrella gently bouncing away swirling silver raindrops over a calm cobblestone street.",
+    "wordFamily": "despite (prep)",
+    "polishTrap": "The #1 B2 exam grammar trap! NEVER write 'despite OF' (*despite of the rain is wrong — 'in spite of' has 'of', 'despite' does NOT!). Also never put a subject+verb straight after 'despite' (*despite it rained) — use 'although' or 'despite the fact that'."
+  },
+  {
+    "term": "unless",
+    "phoneticUk": "/ənˈles/",
+    "phoneticUs": "/ənˈles/",
+    "partOfSpeech": "conjunction",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Except if; used to state the only condition that would prevent something from happening.",
+    "translationPl": "chyba że, jeśli nie",
+    "nuanceNote": "More concise than 'if ... not' in everyday speech and formal warnings ('You will miss the coach unless you leave now'). Just like 'if', use the present simple after 'unless' for future conditions, never 'will'.",
+    "collocations": [
+      "unless you hurry",
+      "unless otherwise stated",
+      "unless things change",
+      "refuse unless",
+      "not ... unless"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Reminder",
+        "sentence": "The tickets disappear quickly unless you book online as soon as sales open on Friday."
+      },
+      {
+        "contextLabel": "Policy",
+        "sentence": "Full refunds apply up to forty-eight hours before departure, unless otherwise stated at checkout."
+      },
+      {
+        "contextLabel": "Advice",
+        "sentence": "You will never know whether you enjoy pottery unless you try one beginner evening class."
+      }
+    ],
+    "synonyms": [
+      "except if",
+      "if not",
+      "barring"
+    ],
+    "etymology": "From the older Middle English phrase 'on lesse (than)' (on a lower or lesser condition than).",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A wooden garden gate glowing with a tiny bright brass latch that only lifts when a single golden key glides forward.",
+    "wordFamily": "unless (conj)",
+    "polishTrap": "Double-negative trap! 'Unless' ALREADY carries the meaning 'if NOT' — NEVER add 'don't/won't' inside its clause (*unless you don't study is WRONG; say 'unless you study'!). Also avoid future 'will' right after 'unless'."
+  },
+  {
+    "term": "therefore",
+    "phoneticUk": "/ˈðeə.fɔːr/",
+    "phoneticUs": "/ˈðer.fɔːr/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B1",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "For that reason; as a logical result of what has just been stated.",
+    "translationPl": "dlatego, z tego powodu, w związku z tym",
+    "nuanceNote": "More formal than 'so' in B2 First essays, reports, and presentations. Punctuate carefully: place it after a full stop or semicolon followed by a comma ('...; therefore, we cancelled the order'), never after a bare comma alone.",
+    "collocations": [
+      "therefore, we recommend",
+      "and therefore",
+      "therefore necessary",
+      "therefore likely"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Essay",
+        "sentence": "Demand for studio flats has soared; therefore, rents across the university quarter have risen sharply."
+      },
+      {
+        "contextLabel": "Logic",
+        "sentence": "All morning trains were diverted via Derby. We therefore arrived forty minutes after the bell."
+      },
+      {
+        "contextLabel": "Recommendation",
+        "sentence": "The wooden steps turn slippery in frost and therefore need proper grip strips before December."
+      }
+    ],
+    "synonyms": [
+      "consequently",
+      "thus",
+      "as a result"
+    ],
+    "etymology": "From Middle English 'therfore' (for that reason), combining 'there' (that) and 'fore' (for).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two smooth illuminated stepping stones linked cleanly by a bright golden arrow sliding effortlessly into place.",
+    "wordFamily": "therefore (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "consequently",
+    "phoneticUk": "/ˈkɒn.sɪ.kwənt.li/",
+    "phoneticUs": "/ˈkɑːn.sə.kwent.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Academic",
+    "entryType": "WORD",
+    "definitionEn": "As a direct result or consequence of the event or fact just described.",
+    "translationPl": "w konsekwencji, wskutek tego, w rezultacie",
+    "nuanceNote": "More formal than 'because of that' when tracing clear cause-and-effect chains in essays or journalism. Like 'therefore' and 'moreover', avoid joining two independent clauses with just a bare comma before 'consequently'.",
+    "collocations": [
+      "consequently, many",
+      "and consequently",
+      "consequently decided",
+      "consequently lost"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "Heavy snow blocked the mountain pass overnight; consequently, the morning school bus never ran."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Suppliers missed three shipments in a row and, consequently, lost the contract to a local workshop."
+      },
+      {
+        "contextLabel": "Essay",
+        "sentence": "Screen time often pushes bedtime later; consequently, pupils arrive at first lesson noticeably tired."
+      }
+    ],
+    "synonyms": [
+      "therefore",
+      "as a result",
+      "accordingly"
+    ],
+    "etymology": "From Latin 'consequens' (following closely behind), from 'con-' (with) and 'sequi' (to follow).",
+    "trackIds": [
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A neat row of vivid wooden dominoes tipping gracefully along a sunlit oak table to ring a cheerful brass bell.",
+    "wordFamily": "consequence (n), consequent (adj), consequently (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "otherwise",
+    "phoneticUk": "/ˈʌð.ə.waɪz/",
+    "phoneticUs": "/ˈʌð.ɚ.waɪz/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Used to say what bad or different result would happen if a suggestion is ignored; also meaning 'in other respects' or 'differently'.",
+    "translationPl": "w przeciwnym razie, bo inaczej; poza tym, inaczej",
+    "nuanceNote": "More natural than 'if not' when giving practical advice ('Leave early; otherwise, you'll hit traffic'). It also acts as a graceful modifier inside reviews ('an otherwise quiet street').",
+    "collocations": [
+      "otherwise you will",
+      "unless otherwise stated",
+      "think otherwise",
+      "an otherwise perfect",
+      "or otherwise"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Advice",
+        "sentence": "Back up your dissertation to cloud storage tonight; otherwise, one spilt mug could ruin a month of work."
+      },
+      {
+        "contextLabel": "Review",
+        "sentence": "One loud table near the door slightly spoiled an otherwise peaceful anniversary dinner."
+      },
+      {
+        "contextLabel": "Formal",
+        "sentence": "Some managers assume longer desk hours boost output, though plenty of research suggests otherwise."
+      }
+    ],
+    "synonyms": [
+      "or else",
+      "if not",
+      "differently"
+    ],
+    "etymology": "From Old English 'other' and 'wise' (manner, way) — literally 'in another way'.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A warm wooden garden path neatly dividing at a lantern post: one bright sunny side and one gently misty fork.",
+    "wordFamily": "otherwise (adv, adj)",
+    "polishTrap": "Polish punctuation & structure trap: 'otherwise' ('w przeciwnym razie') cannot be glued into a comma splice (*Hurry up, otherwise we'll be late looks sloppy in formal writing!). Use a full stop or semicolon: 'Hurry up; otherwise, we'll be late.'"
+  },
+  {
+    "term": "meanwhile",
+    "phoneticUk": "/ˈmiːn.waɪl/",
+    "phoneticUs": "/ˈmiːn.waɪl/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral / Formal",
+    "entryType": "WORD",
+    "definitionEn": "During the same period of time; while something else is happening elsewhere.",
+    "translationPl": "tymczasem, w międzyczasie",
+    "nuanceNote": "More natural than 'at the same time' when shifting cleanly between two parallel storylines, scenes, or arguments. Always start a new sentence with 'Meanwhile,' followed by a comma.",
+    "collocations": [
+      "meanwhile, the",
+      "in the meanwhile",
+      "meanwhile, back at",
+      "meanwhile, critics argue"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I will roast the peppers in the oven; meanwhile, could you chop the herbs and boil the pasta?"
+      },
+      {
+        "contextLabel": "Narrative",
+        "sentence": "The passengers chatted cheerfully on the ferry deck. Meanwhile, dark storm clouds crept over the cliffs."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "House prices stalled in London last autumn. Meanwhile, coastal towns saw brisk weekend demand."
+      }
+    ],
+    "synonyms": [
+      "in the meantime",
+      "at the same time",
+      "simultaneously"
+    ],
+    "etymology": "From Middle English 'mene while' (the intervening space of time).",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Two twin glass hourglasses resting side by side on a sunlit desk, pouring pastel blue and golden sand at the very same pace.",
+    "wordFamily": "meanwhile (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "gradually",
+    "phoneticUk": "/ˈɡrædʒ.u.ə.li/",
+    "phoneticUs": "/ˈɡrædʒ.u.ə.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Slowly, step by step, over a period of time rather than suddenly or all at once.",
+    "translationPl": "stopniowo, powoli, z czasem",
+    "nuanceNote": "More natural than 'slowly bit by bit' when describing trends, habits, or recovery ('gradually improved', 'gradually faded'). Notice its adjective form 'gradual' works effortlessly with nouns like 'gradual decline' or 'gradual shift'.",
+    "collocations": [
+      "gradually improve",
+      "gradually increase",
+      "gradually fade",
+      "gradually get used to",
+      "gradually build"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Learning",
+        "sentence": "Listening to ten minutes of natural British podcasts each morning gradually sharpened my ear for contractions."
+      },
+      {
+        "contextLabel": "Nature",
+        "sentence": "As spring arrived, the morning frost vanished and daylight lingered gradually longer each week."
+      },
+      {
+        "contextLabel": "Data",
+        "sentence": "Card payments gradually replaced cash at village markets over the span of five years."
+      }
+    ],
+    "synonyms": [
+      "steadily",
+      "progressively",
+      "bit by bit"
+    ],
+    "etymology": "From Latin 'gradus' (a step), evoking climbing a gentle staircase one smooth step at a time.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Warm sunrise colours gently shifting across pastel terraced hillside steps from cool lavender dawn to bright morning gold.",
+    "wordFamily": "gradual (adj), gradually (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "initially",
+    "phoneticUk": "/ɪˈnɪʃ.əl.i/",
+    "phoneticUs": "/ɪˈnɪʃ.əl.i/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal / Neutral",
+    "entryType": "WORD",
+    "definitionEn": "At the very beginning of a period, project, or situation, especially before something later changes.",
+    "translationPl": "początkowo, z początku",
+    "nuanceNote": "More formal than 'at first' when narrating changes of plan or unexpected outcomes in essays and reports ('Initially, the app struggled...'). Usually signals that a twist with 'but', 'however', or 'eventually' is coming next!",
+    "collocations": [
+      "initially sceptical",
+      "initially planned",
+      "initially seemed",
+      "initially thought",
+      "initially rejected"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Story",
+        "sentence": "Neighbours were initially sceptical about the cycle lane, yet most now praise how quiet the street feels."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "We initially planned a two-day workshop, though packing the essentials into one lively Friday worked better."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Phrasal verbs felt chaotic initially; grouping them by particle suddenly made them far easier to remember."
+      }
+    ],
+    "synonyms": [
+      "at first",
+      "originally",
+      "in the beginning"
+    ],
+    "etymology": "From Latin 'initialis' (standing at the starting point), from 'initium' (beginning).",
+    "trackIds": [
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A tiny glowing green sprout peeking curiously through soft soil at dawn beside a wooden starting-line marker.",
+    "wordFamily": "initial (adj, n), initially (adv), initiate (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "slightly",
+    "phoneticUk": "/ˈslaɪt.li/",
+    "phoneticUs": "/ˈslaɪt.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To a small degree; a little bit, without causing a dramatic difference.",
+    "translationPl": "nieznacznie, lekko, odrobinę",
+    "nuanceNote": "More natural than 'a tiny bit' in B2 writing, emails, and describing charts ('rose slightly', 'slightly cheaper'). Pair it smoothly with comparatives ('slightly faster') or polite complaints ('slightly disappointed').",
+    "collocations": [
+      "slightly higher",
+      "slightly different",
+      "increase slightly",
+      "slightly worried",
+      "slightly cheaper"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Data",
+        "sentence": "Ticket prices crept slightly higher in April, yet weekend passenger numbers stayed remarkably steady."
+      },
+      {
+        "contextLabel": "Polite Note",
+        "sentence": "I am running slightly behind schedule because of roadworks near the roundabout — see you in ten."
+      },
+      {
+        "contextLabel": "Comparison",
+        "sentence": "This newer laptop is slightly lighter in a backpack while offering two extra hours of battery life."
+      }
+    ],
+    "synonyms": [
+      "a little",
+      "marginally",
+      "modestly"
+    ],
+    "etymology": "From Middle English 'slight' (smooth, small, slender), linked to Old Norse 'slettr' (flat, light).",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A sleek feather landing softly onto one side of a sunlit brass scale, dipping it just a tiny, graceful millimetre lower.",
+    "wordFamily": "slight (adj, n, v), slightly (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "roughly",
+    "phoneticUk": "/ˈrʌf.li/",
+    "phoneticUs": "/ˈrʌf.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Approximately; more or less, without claiming an exact figure (also in a harsh or uneven manner in literal use).",
+    "translationPl": "około, mniej więcej, w przybliżeniu; (dosłownie: szorstko, gwałtownie)",
+    "nuanceNote": "More natural than 'more or less' when estimating numbers, times, or prices in spoken British English ('roughly twenty minutes', 'roughly speaking'). Save 'approximately' for slightly stiffer written reports.",
+    "collocations": [
+      "roughly speaking",
+      "roughly the same",
+      "roughly twenty minutes",
+      "cost roughly",
+      "roughly equal"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Directions",
+        "sentence": "Walk past the clock tower and you should reach the harbour café in roughly ten minutes."
+      },
+      {
+        "contextLabel": "Estimation",
+        "sentence": "Roughly speaking, half the class preferred group debates while the rest liked writing quietly."
+      },
+      {
+        "contextLabel": "Comparison",
+        "sentence": "Repairing the old bicycle cost roughly the same as buying a dusty second-hand frame online."
+      }
+    ],
+    "synonyms": [
+      "approximately",
+      "about",
+      "around"
+    ],
+    "etymology": "From 'rough' (Old English 'ruh', coarse or uneven), metaphorically meaning 'without fine exactness'.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_opinions_debate",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A cheerful sketched chalk circle hovering softly around a neat cluster of wooden coins, showing an easy estimate instead of rigid lines.",
+    "wordFamily": "rough (adj, n), roughly (adv), roughness (n)",
+    "polishTrap": "Frequent confusion for Polish learners: when 'roughly' appears before numbers, times, or 'speaking' ('roughly 40%', 'roughly speaking'), it means 'około / mniej więcej' — NOT 'brutalnie/szorstko'! Only with physical actions ('handled roughly') does it mean harsh force."
+  },
+  {
+    "term": "barely",
+    "phoneticUk": "/ˈbeə.li/",
+    "phoneticUs": "/ˈber.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Only just; by the smallest possible margin, almost not at all.",
+    "translationPl": "ledwo, zaledwie, prawie wcale",
+    "nuanceNote": "More vivid than 'almost not' when stressing how razor-thin a margin was ('barely enough time', 'barely noticed'). Remember 'barely' already carries negative force — never combine it with 'not' or 'can't'!",
+    "collocations": [
+      "barely enough",
+      "barely able to",
+      "barely notice",
+      "barely audible",
+      "barely started"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Time",
+        "sentence": "We sprinted down platform four and barely squeezed onto the train before the whistle blew."
+      },
+      {
+        "contextLabel": "Observation",
+        "sentence": "She had barely opened the novel when sleep finally caught up with her after the long shift."
+      },
+      {
+        "contextLabel": "Quantity",
+        "sentence": "There was barely enough milk left in the carton to splash into two morning mugs of tea."
+      }
+    ],
+    "synonyms": [
+      "hardly",
+      "scarcely",
+      "only just"
+    ],
+    "etymology": "From 'bare' (Old English 'baer', uncovered, stripped down to the minimum) plus '-ly'.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A cheerful vintage brass alarm clock showing one bright millimetre of glowing sand remaining right above an empty glass base.",
+    "wordFamily": "bare (adj, v), barely (adv)",
+    "polishTrap": "Negative polarity trap! 'Barely' already means 'ledwo / prawie nie', so pairing it with 'not' creates a classic double negative (*I couldn't barely hear him is wrong!). Always say 'I could barely hear him' — and note 'barely' leans towards 'only just managed', while 'hardly' leans towards 'almost none'."
+  },
+  {
+    "term": "hardly",
+    "phoneticUk": "/ˈhɑːd.li/",
+    "phoneticUs": "/ˈhɑːrd.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Almost not; to almost no degree, amount, or frequency (never meaning 'with great effort'!).",
+    "translationPl": "prawie wcale, ledwo, z trudem (nigdy: 'ciężko'!)",
+    "nuanceNote": "More natural than 'almost never' in crisp spoken British English ('I hardly ever watch late news', 'I hardly know him'). Remember: if you want to say someone works with great effort, the adverb is 'hard', NOT 'hardly'!",
+    "collocations": [
+      "hardly ever",
+      "hardly anyone",
+      "hardly surprising",
+      "can hardly wait",
+      "hardly know"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Since moving nearer the station, we hardly ever take the car into the city centre."
+      },
+      {
+        "contextLabel": "Reaction",
+        "sentence": "It is hardly surprising the café ran out of croissants by ten on such a sunny bank holiday."
+      },
+      {
+        "contextLabel": "Contrast",
+        "sentence": "He studies hard all week, yet claims he hardly noticed how quickly Friday came round."
+      }
+    ],
+    "synonyms": [
+      "scarcely",
+      "barely",
+      "almost not"
+    ],
+    "etymology": "From Old English 'heardlice' (harshly, severely), shifting over centuries in English from 'with difficulty' to 'scarcely at all'.",
+    "trackIds": [
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A tiny single gleaming dewdrop sitting almost invisibly on the smooth rim of a wide warm ceramic saucer.",
+    "wordFamily": "hardly (adv), hard (adj, adv — separate meaning!)",
+    "polishTrap": "One of the BIGGEST false traps for Polish learners! 'Hardly' does NOT mean 'ciężko' or 'mocno' (that's 'hard': 'work hard', 'rain hard'). 'He hardly works' means the exact opposite — 'on prawie wcale nie pracuje'! Also never pair 'hardly' with 'not' ('I can hardly see', never '*I can't hardly see')."
+  }
+]

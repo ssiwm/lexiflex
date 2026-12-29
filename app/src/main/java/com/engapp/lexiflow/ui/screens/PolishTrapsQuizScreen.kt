@@ -86,7 +86,7 @@ fun PolishTrapsQuizScreen(
     onBack: () -> Unit,
     onOpenWord: (Long) -> Unit
 ) {
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val totalTraps = remember(allEntries) { allEntries.count { it.polishTrap.isNotBlank() } }
     val lang = LocalAppLang.current
     val lc = LexiTheme.colors

@@ -53,6 +53,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -208,6 +210,25 @@ class LexiViewModel(
 
     val tracksWithProgress: StateFlow<List<TrackWithProgress>> = repository.tracksWithProgressFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val activeLevelBand: StateFlow<com.engapp.lexiflow.data.local.LevelBand> = settings
+        .map { it.profile.resolvedLevelBand() }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, com.engapp.lexiflow.data.local.LevelBand.C1_C2)
+
+    val activeEntries: StateFlow<List<VocabEntryEntity>> = combine(
+        allEntries,
+        activeLevelBand
+    ) { entries, band ->
+        entries.filter { band.matchesEntry(it) }.ifEmpty { entries }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val activeTracksWithProgress: StateFlow<List<TrackWithProgress>> = combine(
+        tracksWithProgress,
+        activeLevelBand
+    ) { tracks, band ->
+        tracks.filter { band.matchesTrack(it.track) }.ifEmpty { tracks }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val writingHistory: StateFlow<List<WritingSubmissionEntity>> = repository.writingHistoryFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -644,7 +665,7 @@ class LexiViewModel(
     }
 
     fun generateMoreExamplesForWord(wordId: Long) {
-        _aiEnrichDetailState.value = lang().pick("Generowanie przykładów C1–C2...", "Generating C1–C2 examples...")
+        _aiEnrichDetailState.value = lang().pick("Generowanie przykładów zdań...", "Generating fresh examples...")
         viewModelScope.launch {
             repository.appendAiExamples(wordId)
                 .onSuccess { added ->
@@ -846,7 +867,16 @@ class LexiViewModel(
         _customArtState.value = null
     }
 
-    fun createCustomTrack(title: String, description: String, levelRange: String = "C1–C2") {
+    fun setActiveLevelBand(band: com.engapp.lexiflow.data.local.LevelBand) {
+        viewModelScope.launch {
+            repository.setActiveLevelBand(band)
+            if (!commuteState.value.isPlaying) {
+                commuteManager.loadPlaylist(commuteState.value.config.playlistMode, commuteState.value.config.selectedTrackId)
+            }
+        }
+    }
+
+    fun createCustomTrack(title: String, description: String, levelRange: String = activeLevelBand.value.badge) {
         if (title.isBlank()) return
         viewModelScope.launch { repository.createCustomTrack(title, description, levelRange) }
     }
@@ -1111,9 +1141,16 @@ class LexiViewModel(
         val mission = if (customMissionWords.isNotEmpty()) {
             customMissionWords.distinctBy { it.id }.take(4)
         } else {
+            val scenarioBand = when (scenario.levelBand) {
+                "B1–B2" -> com.engapp.lexiflow.data.local.LevelBand.B1_B2
+                "C1–C2" -> com.engapp.lexiflow.data.local.LevelBand.C1_C2
+                else -> activeLevelBand.value
+            }
+            val scopedAll = allEntries.value.filter { scenarioBand.matchesEntry(it) }.ifEmpty { activeEntries.value.ifEmpty { allEntries.value } }
+            val scopedToLearn = toLearnEntries.value.filter { scenarioBand.matchesEntry(it) }
             RoleplayEngine.pickMissionWords(
-                toLearn = toLearnEntries.value,
-                allEntries = allEntries.value,
+                toLearn = scopedToLearn,
+                allEntries = scopedAll,
                 scenario = scenario,
                 count = 4,
                 seed = (System.currentTimeMillis() % 10_000L).toInt()
@@ -1147,7 +1184,8 @@ class LexiViewModel(
             title = title,
             roleTitle = roleTitle,
             registerBadge = registerBadge,
-            setting = setting
+            setting = setting,
+            levelBand = activeLevelBand.value.badge
         )
         startRoleplaySession(customScenario, missionWords)
     }

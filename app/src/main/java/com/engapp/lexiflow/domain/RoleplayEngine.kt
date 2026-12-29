@@ -16,7 +16,8 @@ data class RoleplayScenario(
     val settingEn: String,
     val openingLineEn: String,
     val followUpPrompts: List<String>,
-    val isCustom: Boolean = false
+    val isCustom: Boolean = false,
+    val levelBand: String = "C1–C2"
 ) {
     fun setting(lang: AppLang): String = lang.pick(settingPl, settingEn)
 }
@@ -113,6 +114,66 @@ object RoleplayEngine {
                 "Legal counsel worries a unilateral clause invites immediate escalation. How do we balance firmness with restraint?",
                 "Very good. Sum up our bottom line for the press briefing without boxing the Minister into a corner."
             )
+        ),
+        RoleplayScenario(
+            id = "b1_b2_london_hotel",
+            title = "London Hotel Check-In",
+            roleTitle = "Hotel Receptionist",
+            registerBadge = "Travel B1–B2",
+            levelBand = "B1–B2",
+            settingPl = "W Twojej rezerwacji w londyńskim hotelu wkradł się błąd — pokój jest za głośny i brakuje śniadania. Uprzejmie wyjaśnij problem i wynegocjuj rozwiązanie.",
+            settingEn = "There is a mix-up with your London hotel booking — the room is noisy and breakfast is missing. Politely explain the issue and arrange a better option.",
+            openingLineEn = "Good afternoon, welcome to the Bloomsbury Gate Hotel. I can see your booking here for three nights—is there anything I can help you with before you head up?",
+            followUpPrompts = listOf(
+                "I'm terribly sorry about that! I can move you to a quieter room on the fourth floor tonight—would you like breakfast included as well?",
+                "That sounds completely fair. Would you prefer a late checkout on Sunday or a voucher for our downstairs café?",
+                "All sorted—here is your new key card. Just let us know at reception if anything else comes up during your stay."
+            )
+        ),
+        RoleplayScenario(
+            id = "b1_b2_team_standup",
+            title = "Team Stand-Up Meeting",
+            roleTitle = "Project Manager",
+            registerBadge = "Workplace B1–B2",
+            levelBand = "B1–B2",
+            settingPl = "Poranny stand-up projektowy: wyjaśnij, co udało się skończyć, co się opóźnia i jakiej pomocy potrzebujesz od zespołu.",
+            settingEn = "Morning project stand-up: share what you finished, explain a small delay, and ask your team for clear support.",
+            openingLineEn = "Morning everyone! Let's do a quick check-in before Friday's launch. How are things looking on your side—are we still on track?",
+            followUpPrompts = listOf(
+                "Thanks for flagging that early. What's the main blocker right now, and who do you need to pair up with today?",
+                "Makes sense. If we move that extra task to Monday, can we still hit the core deadline without rushing quality?",
+                "Great update, really clear. I'll note that on the board—good luck wrapping it up!"
+            )
+        ),
+        RoleplayScenario(
+            id = "b1_b2_job_interview",
+            title = "Mid-Level Job Interview",
+            roleTitle = "Hiring Manager",
+            registerBadge = "Career B2",
+            levelBand = "B1–B2",
+            settingPl = "Rozmowa o pracę na poziomie B2 w międzynarodowej firmie. Opisz swoje mocne strony, przykład wyzwania z poprzedniej pracy i motywację.",
+            settingEn = "B2-level job interview at an international company. Highlight your strengths, describe a past challenge you solved, and explain your motivation.",
+            openingLineEn = "Thanks for joining us today. We really liked your CV—could you briefly tell me about a recent project you're proud of and what role you played?",
+            followUpPrompts = listOf(
+                "That's a strong example. Tell me about a time something didn't go to plan—how did you handle the setback?",
+                "Good approach. How do you usually stay organised when you're juggling several tight deadlines at once?",
+                "Thanks, it's been lovely chatting with you. Do you have one quick question about the team or how we work?"
+            )
+        ),
+        RoleplayScenario(
+            id = "b1_b2_cafe_chat",
+            title = "Weekend Catch-Up at a Café",
+            roleTitle = "British Friend",
+            registerBadge = "Everyday B1–B2",
+            levelBand = "B1–B2",
+            settingPl = "Swobodna kawa ze znajomym z Wielkiej Brytanii po intensywnym miesiącu. Opowiedz o planach, pracy i ulubionym sposobie na odpoczynek.",
+            settingEn = "Relaxed coffee catch-up with a British friend after a busy month. Chat naturally about plans, work, and how you unwind.",
+            openingLineEn = "Grab a seat! I've ordered us two flat whites. Feels like ages since we last caught up—how have you been getting on?",
+            followUpPrompts = listOf(
+                "No way, that sounds hectic! Have you managed to get any proper downtime, or have you been flat out all week?",
+                "I've been meaning to try that too. Are you free next weekend if we organise a proper day out?",
+                "This was just what I needed—let's definitely not leave it so long next time!"
+            )
         )
     )
 
@@ -207,8 +268,8 @@ object RoleplayEngine {
             if (wordCount < 10) {
                 append(
                     lang.pick(
-                        "Warto rozbudować wypowiedź do min. 12–18 słów dla płynności C1–C2.",
-                        "Aim for at least 12–18 words to build C1–C2 fluency."
+                        "Warto rozbudować wypowiedź do min. 12–18 słów dla płynności ${scenario.levelBand}.",
+                        "Aim for at least 12–18 words to build ${scenario.levelBand} fluency."
                     )
                 )
             }
@@ -230,8 +291,8 @@ object RoleplayEngine {
 
         val summary = if (turnNumber >= maxTurns) {
             lang.pick(
-                "Ukończono misję w scenariuszu „${scenario.title}”! Użyto ${allUsedNow.size} / ${missionWords.size} docelowych wyrażeń C1–C2.",
-                "Completed the “${scenario.title}” mission! Used ${allUsedNow.size} / ${missionWords.size} target C1–C2 expressions."
+                "Ukończono misję w scenariuszu „${scenario.title}”! Użyto ${allUsedNow.size} / ${missionWords.size} docelowych wyrażeń ${scenario.levelBand}.",
+                "Completed the “${scenario.title}” mission! Used ${allUsedNow.size} / ${missionWords.size} target ${scenario.levelBand} expressions."
             )
         } else ""
 
@@ -285,13 +346,14 @@ object RoleplayEngine {
         title: String,
         roleTitle: String,
         registerBadge: String,
-        setting: String
+        setting: String,
+        levelBand: String = "B1–C2"
     ): RoleplayScenario {
-        val cleanTitle = title.trim().ifBlank { "Custom C1–C2 Dialogue" }.take(60)
+        val cleanTitle = title.trim().ifBlank { "Custom $levelBand Dialogue" }.take(60)
         val cleanRole = roleTitle.trim().ifBlank { "British Counterpart" }.take(48)
         val cleanRegister = registerBadge.trim().ifBlank { "Executive" }.take(24)
         val cleanSetting = setting.trim().ifBlank {
-            "Professional British English conversation requiring precise C1–C2 vocabulary and diplomacy."
+            "Professional British English conversation requiring clear $levelBand vocabulary and natural phrasing."
         }.take(240)
         return RoleplayScenario(
             id = "custom_${UUID.randomUUID().toString().take(8)}",
@@ -306,7 +368,8 @@ object RoleplayEngine {
                 "Fair point—push back slightly if I play devil's advocate: how would a sceptical stakeholder react?",
                 "Very clear. Give me a crisp, memorable takeaway we can put at the top of the summary note."
             ),
-            isCustom = true
+            isCustom = true,
+            levelBand = levelBand
         )
     }
 }

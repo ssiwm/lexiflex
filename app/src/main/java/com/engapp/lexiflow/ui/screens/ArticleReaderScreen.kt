@@ -130,6 +130,7 @@ fun ArticleReaderScreen(
     onOpenWord: (Long) -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val savedArticles by viewModel.savedArticles.collectAsStateWithLifecycle()
     val audioState by viewModel.articleAudioState.collectAsStateWithLifecycle()
     val fetchState by viewModel.articleFetchState.collectAsStateWithLifecycle()
@@ -379,7 +380,7 @@ fun ArticleReaderScreen(
                                                         shape = RoundedCornerShape(999.dp)
                                                     ) {
                                                         Text(
-                                                            tr("$detectedCount C1–C2", "$detectedCount C1–C2"),
+                                                            tr("$detectedCount słów", "$detectedCount hits"),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = lc.accentPurple,
                                                             fontWeight = FontWeight.Bold,
@@ -439,10 +440,19 @@ fun ArticleReaderScreen(
                         }
                     }
 
+                    val orderedSamples = remember(activeBand) {
+                        ArticleAnalyzer.sampleArticles.sortedByDescending {
+                            when (activeBand) {
+                                com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> it.levelBand == "B1–B2"
+                                com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> it.levelBand == "C1–C2"
+                                com.engapp.lexiflow.data.local.LevelBand.ALL -> true
+                            }
+                        }
+                    }
                     Text(
                         text = tr(
-                            "Biblioteka mikro-artykułów C1–C2 (${ArticleAnalyzer.sampleArticles.size} offline)",
-                            "Offline C1–C2 Reading Library (${ArticleAnalyzer.sampleArticles.size} articles)"
+                            "Biblioteka mikro-artykułów (${ArticleAnalyzer.sampleArticles.size} offline)",
+                            "Offline Reading Library (${ArticleAnalyzer.sampleArticles.size} articles)"
                         ),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
@@ -454,7 +464,7 @@ fun ArticleReaderScreen(
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        ArticleAnalyzer.sampleArticles.forEach { sample ->
+                        orderedSamples.forEach { sample ->
                             Surface(
                                 modifier = Modifier.clickable {
                                     viewModel.stopArticleNarration()
@@ -477,12 +487,22 @@ fun ArticleReaderScreen(
                                         .padding(12.dp),
                                     verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
-                                    Text(
-                                        sample.source.uppercase(),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = lc.accentCyan,
-                                        fontWeight = FontWeight.Bold
-                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            sample.source.uppercase(),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = lc.accentCyan,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        com.engapp.lexiflow.ui.components.CefrBadge(sample.levelBand)
+                                    }
                                     Text(
                                         sample.title,
                                         style = MaterialTheme.typography.bodyMedium,
@@ -596,7 +616,7 @@ fun ArticleReaderScreen(
                                 shape = RoundedCornerShape(12.dp)
                             )
                             GradientPillButton(
-                                text = tr("Analizuj słownictwo C1–C2", "Analyze C1–C2 Vocabulary"),
+                                text = tr("Analizuj słownictwo B1–C2", "Analyze B1–C2 Vocabulary"),
                                 enabled = draftText.trim().length >= 20,
                                 onClick = {
                                     activeText = draftText.trim()
@@ -825,8 +845,8 @@ fun ArticleReaderScreen(
                             ) {
                                 Text(
                                     text = tr(
-                                        "Dotknij podświetlonego słowa C1–C2 (lub dowolnego nieznanego słowa), aby sprawdzić i zapisać z kontekstem.",
-                                        "Tap any highlighted C1–C2 word (or any unknown word) to inspect & save with context."
+                                        "Dotknij podświetlonego słowa B1–C2 (lub dowolnego nieznanego słowa), aby sprawdzić i zapisać z kontekstem.",
+                                        "Tap any highlighted B1–C2 word (or any unknown word) to inspect & save with context."
                                     ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = lc.textMuted

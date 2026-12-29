@@ -98,7 +98,7 @@ fun TriageScreen(
     onPracticeWriting: (Long) -> Unit,
     onOpenArtStudio: () -> Unit
 ) {
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val artStatus by viewModel.customArtState.collectAsStateWithLifecycle()
@@ -106,10 +106,12 @@ fun TriageScreen(
     val isApple = LexiTheme.isApple
     val lang = LocalAppLang.current
 
-    // Deterministic Band 1..10 ordering by frequencyRank
+    // Deterministic Band ordering: B1–B2 first when viewing combined B1–C2, then C1–C2
     val orderedEntries = remember(allEntries) {
         allEntries.sortedWith(
-            compareBy<com.engapp.lexiflow.data.local.VocabEntryEntity> { it.frequencyRank }.thenBy { it.id }
+            compareBy<com.engapp.lexiflow.data.local.VocabEntryEntity> {
+                if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
+            }.thenBy { it.frequencyRank }.thenBy { it.id }
         )
     }
 

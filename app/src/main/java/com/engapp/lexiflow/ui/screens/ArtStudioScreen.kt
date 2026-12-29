@@ -428,7 +428,7 @@ fun ArtStudioScreen(
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(Icons.Default.Terminal, contentDescription = null, tint = lc.accentCyan, modifier = Modifier.size(18.dp))
-                            Text(tr("Wbuduj 1 000 / 1 000 offline do APK", "Bake 1,000 / 1,000 Offline into APK"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
+                            Text(tr("Wbuduj wszystkie grafiki offline do APK", "Bake All Artwork Offline into APK"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
                         }
                         Text(
                             tr(

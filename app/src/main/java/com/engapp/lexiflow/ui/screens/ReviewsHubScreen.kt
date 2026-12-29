@@ -527,7 +527,7 @@ fun ReviewsHubScreen(
                 ) {
                     SmartDeckCard(
                         title = ReviewDeckType.IDIOMS_PHRASALS.title(lang),
-                        subtitle = tr("Powtórka C1–C2", "C1–C2 drill"),
+                        subtitle = tr("Powtórka B1–C2", "B1–C2 drill"),
                         badge = "$idiomsTotal",
                         icon = Icons.Default.Forum,
                         accent = BrandPurple,

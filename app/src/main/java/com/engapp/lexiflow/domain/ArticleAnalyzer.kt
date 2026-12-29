@@ -29,7 +29,8 @@ data class SampleArticle(
     val id: String,
     val source: String,
     val title: String,
-    val body: String
+    val body: String,
+    val levelBand: String = "C1–C2"
 )
 
 object ArticleAnalyzer {
@@ -263,6 +264,84 @@ object ArticleAnalyzer {
                 Still, romantic nostalgia should not gloss over stark urban contradictions. Skyrocketing rents threaten the precarious livelihoods of independent artisans and small publishers who give historic neighbourhoods their authentic texture. Balancing commercial vitality with cultural stewardship remains a formidable civic balancing act.
 
                 Even so, the capital retains an extraordinary knack for reinvention. Somehow, between ancient stone lanes and gleaming glass towers, old literary ghosts and restless newcomers keep striking up unexpected conversations.
+            """.trimIndent()
+        ),
+        SampleArticle(
+            id = "b1_b2_remote_work",
+            source = "Workplace Guide",
+            title = "Making Remote Work Actually Work",
+            levelBand = "B1–B2",
+            body = """
+                Working from home sounds like a piece of cake at first, yet many employees eventually discover that the lack of a clear routine makes it hard to switch off. When your laptop sits on the kitchen table, it is tempting to stay up answering messages long after you meant to call it a day.
+
+                Practical teams agree on simple rules early. They keep meetings brief, confirm priorities in advance, and rely on a shared spreadsheet to keep track of every deadline. Even more importantly, managers give honest feedback instead of letting small misunderstandings turn into a serious argument.
+
+                Once in a blue moon, everyone still needs to meet face to face to rebuild trust and share fresh ideas. With a sensible balance between home focus and office teamwork, hybrid life stops feeling stressful and actually boosts productivity.
+            """.trimIndent()
+        ),
+        SampleArticle(
+            id = "b1_b2_uk_travel",
+            source = "Travel Notes",
+            title = "A Rainy Weekend Across Northern England",
+            levelBand = "B1–B2",
+            body = """
+                When we decided to hit the road on Friday morning, the weather forecast promised nothing better than drizzle and grey skies. Still, our accommodation near the station was convenient, comfortable, and far cheaper than anything in central London. We packed sensibly, brought a spare charger, and set off before rush hour.
+
+                At the station, we had to queue up briefly while passengers collected delayed tickets. Luckily, the staff apologised politely and kept an eye on our luggage while we grabbed coffee from a tiny café around the corner. By lunchtime we had arrived safe and sound at the harbour, ready to explore the narrow streets on foot.
+
+                The highlight was an ordinary-looking pub tucked behind the library, where a friendly chef served generous portions after a long walk. Even with wet shoes, the trip proved that good company matters far more than perfect sunshine.
+            """.trimIndent()
+        ),
+        SampleArticle(
+            id = "b1_b2_digital_balance",
+            source = "Tech & Habits",
+            title = "Taking Back Control of Your Screen Time",
+            levelBand = "B1–B2",
+            body = """
+                Most of us depend on a single device for work, news, banking, and chatting with friends. Unfortunately, constant alerts can easily interrupt your focus and make every evening disappear before you notice. As people say, time flies when you scroll down an endless feed without a clear purpose.
+
+                A few small habits make a dramatic difference. Turn off non-essential notifications by default, back up your photos once a week, and stay alert to phishing messages or any online scam promising instant cash. Keeping strong privacy settings takes five minutes today and saves enormous trouble later.
+
+                Better yet, try to tidy up your home screen and charge your phone outside the bedroom overnight. You will wake up calmer, sleep more deeply, and stop feeling sick and tired of glowing screens before breakfast.
+            """.trimIndent()
+        ),
+        SampleArticle(
+            id = "b1_b2_healthy_habits",
+            source = "Wellbeing Digest",
+            title = "Why Tiny Daily Habits Beat Big Resolutions",
+            levelBand = "B1–B2",
+            body = """
+                Every January, millions promise to transform their lifestyle overnight, only to give up before February arrives. Extreme plans rarely succeed because they ignore how tired we feel after a demanding week. Real change happens little by little through realistic steps you can actually repeat.
+
+                Start with one sensible adjustment at a time. Walk for twenty minutes after lunch, switch off your laptop an hour before bed, and keep healthy snacks nearby if you have a sweet tooth. Whenever you feel slightly under the weather, rest properly instead of pretending endless coffee fixes everything.
+
+                Over several months, consistent effort and patience go hand in hand. Sooner or later, the new routine feels natural rather than painful, and your energy stays steady even during busy periods.
+            """.trimIndent()
+        ),
+        SampleArticle(
+            id = "b1_b2_job_interview",
+            source = "Career Coach",
+            title = "How to Walk Into an Interview Feeling Confident",
+            levelBand = "B1–B2",
+            body = """
+                Even experienced candidates feel slightly nervous before a big interview. Preparation beats guesswork every time: read the job description carefully, research recent company news, and prepare two clear examples showing real evidence of how you solved a tricky issue with a colleague.
+
+                Do not try to learn every answer by heart, because memorised speeches rarely sound genuine. Instead, stay honest about what you know, revise key terms for your field, and ask one thoughtful question about the team's goals for the next quarter. Remember to confirm the address and dress appropriately—casual trainers rarely impress a formal panel.
+
+                Afterwards, jot down a short summary while the details are fresh, and wait politely before sending a brief thank-you note. Even when an offer does not arrive immediately, every conversation sharpens your confidence for the next opportunity.
+            """.trimIndent()
+        ),
+        SampleArticle(
+            id = "b1_b2_british_politeness",
+            source = "Culture & Language",
+            title = "Decoding Polite Phrases in Everyday Britain",
+            levelBand = "B1–B2",
+            body = """
+                Visitors often wonder why British speakers seem to apologise even when someone else bumps into them. In everyday conversation, polite phrases soften direct criticism and help strangers get on well without creating awkward tension. Understanding the subtle tone makes social life much smoother.
+
+                When a colleague says an idea is 'quite interesting', they may actually feel reluctant to disagree openly. Rather than ignoring the hint, it helps to stay sympathetic, ask a calm follow-up question, and clarify what both sides really expect. Honest dialogue and mutual respect matter far more than guessing silently.
+
+                Nobody masters every local expression overnight—and that is completely fine. Listen carefully, borrow natural phrases from everyday chats, and you will soon feel much more comfortable deciding when to keep things formal or relax into casual banter.
             """.trimIndent()
         )
     )

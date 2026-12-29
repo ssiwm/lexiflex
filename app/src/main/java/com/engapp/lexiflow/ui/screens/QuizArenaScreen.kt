@@ -107,6 +107,8 @@ fun QuizArenaScreen(
     onOpenWord: (Long) -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val crossRefs by viewModel.allCrossRefs.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
@@ -120,9 +122,17 @@ fun QuizArenaScreen(
     ) { mutableStateOf<QuizMode?>(null) }
     var sessionSeed by rememberSaveable { mutableIntStateOf((System.currentTimeMillis() % 10_000L).toInt()) }
 
-    val uniqueArtTotal = remember(allEntries) { allEntries.count { it.hasUniqueArt() } }
-    val filteredPool = remember(allEntries, selectedScope, settings.profile.focusTrackIds, crossRefs) {
-        QuizArenaEngine.filterPool(allEntries, selectedScope, settings.profile.focusTrackIds, crossRefs)
+    val uniqueArtTotal = remember(activeEntries) { activeEntries.count { it.hasUniqueArt() } }
+    val trapsCount = remember(activeEntries) { activeEntries.count { it.polishTrap.isNotBlank() } }
+    val idiomsCount = remember(activeEntries) {
+        activeEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM || it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
+    }
+    val scopeSource = when (selectedScope) {
+        QuizScope.B1_ONLY, QuizScope.B2_ONLY, QuizScope.C1_ONLY, QuizScope.C2_ONLY -> allEntries
+        else -> activeEntries.ifEmpty { allEntries }
+    }
+    val filteredPool = remember(scopeSource, selectedScope, settings.profile.focusTrackIds, crossRefs) {
+        QuizArenaEngine.filterPool(scopeSource, selectedScope, settings.profile.focusTrackIds, crossRefs)
     }
 
     // Active quiz session state (survives navigation to missed word detail & config changes)
@@ -561,9 +571,11 @@ fun QuizArenaScreen(
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             ArenaModeCard(
-                                title = QuizMode.SYNONYMS_REGISTER.title(lang),
-                                subtitle = tr("Niuanse C2", "C2 nuance"),
-                                badge = "C2",
+                                title = QuizMode.SYNONYMS_REGISTER.title(lang, activeBand),
+                                subtitle = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) tr("Niuanse B1–B2", "B1–B2 nuance")
+                                else if (activeBand == com.engapp.lexiflow.data.local.LevelBand.ALL) tr("Niuanse B1–C2", "B1–C2 nuance")
+                                else tr("Niuanse C2", "C2 nuance"),
+                                badge = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C2",
                                 record = tr("Rekord: ", "Best: ") + "${settings.bestScoreFor(QuizMode.SYNONYMS_REGISTER.key)}/10",
                                 icon = Icons.Default.Psychology,
                                 accent = Color(0xFF10B981),
@@ -571,9 +583,9 @@ fun QuizArenaScreen(
                                 onClick = { startMode(QuizMode.SYNONYMS_REGISTER) }
                             )
                             ArenaModeCard(
-                                title = QuizMode.CPE_USE_OF_ENGLISH.title(lang),
+                                title = QuizMode.CPE_USE_OF_ENGLISH.title(lang, activeBand),
                                 subtitle = tr("Cloze i kolokacje", "Cloze & collocations"),
-                                badge = "CPE",
+                                badge = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "FCE" else "CPE",
                                 record = tr("Rekord: ", "Best: ") + "${settings.bestScoreFor(QuizMode.CPE_USE_OF_ENGLISH.key)}/10",
                                 icon = Icons.Default.School,
                                 accent = BrandGold,
@@ -625,7 +637,7 @@ fun QuizArenaScreen(
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         Text(
-                                            text = QuizMode.UPGRADE_B2_C2.title(lang),
+                                            text = QuizMode.UPGRADE_B2_C2.title(lang, activeBand),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = lc.textPrimary
@@ -635,7 +647,7 @@ fun QuizArenaScreen(
                                             shape = RoundedCornerShape(999.dp)
                                         ) {
                                             Text(
-                                                text = "C2",
+                                                text = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C2",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = lc.accentPurple,
@@ -644,7 +656,7 @@ fun QuizArenaScreen(
                                         }
                                     }
                                     Text(
-                                        text = QuizMode.UPGRADE_B2_C2.subtitle(lang),
+                                        text = QuizMode.UPGRADE_B2_C2.subtitle(lang, activeBand),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = lc.textSecondary
                                     )
@@ -668,7 +680,7 @@ fun QuizArenaScreen(
                             AppleInsetGroupCard {
                                 AppleChevronRow(
                                     title = tr("Pułapki PL", "Polish Traps"),
-                                    trailingText = "639",
+                                    trailingText = "$trapsCount",
                                     leadingIcon = Icons.Default.Warning,
                                     iconTint = AppleSystemColors.orangeTint(),
                                     onClick = onOpenPolishTraps
@@ -676,7 +688,7 @@ fun QuizArenaScreen(
                                 AppleInsetDivider(startInsetDp = 58)
                                 AppleChevronRow(
                                     title = tr("Idiomy i phrasale", "Idioms & Phrasals"),
-                                    trailingText = "400",
+                                    trailingText = "$idiomsCount",
                                     leadingIcon = Icons.Default.Forum,
                                     iconTint = AppleSystemColors.indigoTint(),
                                     onClick = onOpenIdiomQuiz
@@ -685,14 +697,14 @@ fun QuizArenaScreen(
                         } else {
                             SpecialistQuizRow(
                                 title = tr("Quiz polskich pułapek", "Polish Traps Quiz"),
-                                subtitle = tr("639 typowych błędów Polaków i false friends", "639 common Polish learner traps & false friends"),
+                                subtitle = tr("$trapsCount typowych błędów Polaków i false friends", "$trapsCount common Polish learner traps & false friends"),
                                 icon = Icons.Default.Warning,
                                 accent = Color(0xFFFFB830),
                                 onClick = onOpenPolishTraps
                             )
                             SpecialistQuizRow(
                                 title = tr("Quiz idiomów i phrasali", "Idiom & Phrasal Quiz"),
-                                subtitle = tr("400 idiomów i czasowników frazowych C1–C2", "400 C1–C2 idioms & phrasal verbs"),
+                                subtitle = tr("$idiomsCount idiomów i czasowników frazowych (${activeBand.badge})", "$idiomsCount idioms & phrasal verbs (${activeBand.badge})"),
                                 icon = Icons.Default.Forum,
                                 accent = BrandPurple,
                                 onClick = onOpenIdiomQuiz

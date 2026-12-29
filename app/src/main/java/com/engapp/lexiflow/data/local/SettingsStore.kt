@@ -311,6 +311,7 @@ class SettingsStore(private val context: Context) {
         val PROFILE_AVATAR_ID = stringPreferencesKey("profile_avatar_id")
         val PROFILE_AVATAR_COLOR = stringPreferencesKey("profile_avatar_color")
         val PROFILE_LEVEL_TARGET = stringPreferencesKey("profile_level_target")
+        val PROFILE_LEVEL_BAND = stringPreferencesKey("profile_level_band")
         val PROFILE_LEARNING_GOAL = stringPreferencesKey("profile_learning_goal")
         val PROFILE_FOCUS_TRACKS = stringPreferencesKey("profile_focus_tracks")
         val PROFILE_PREFERRED_MODE = stringPreferencesKey("profile_preferred_mode")
@@ -360,20 +361,26 @@ class SettingsStore(private val context: Context) {
             autoGenerateArt = prefs[Keys.AUTO_GENERATE_ART] ?: false,
             autoSpeakOnSwipe = prefs[Keys.AUTO_SPEAK_ON_SWIPE] ?: false,
             profile = ProfileCatalog.sanitizeProfile(
-                UserProfile(
-                    displayName = prefs[Keys.PROFILE_DISPLAY_NAME].orEmpty(),
-                    avatarId = prefs[Keys.PROFILE_AVATAR_ID] ?: "monogram",
-                    avatarColorKey = prefs[Keys.PROFILE_AVATAR_COLOR] ?: "purple",
-                    levelTarget = prefs[Keys.PROFILE_LEVEL_TARGET] ?: "C1_TO_C2",
-                    learningGoal = prefs[Keys.PROFILE_LEARNING_GOAL] ?: "FLUENCY",
-                    focusTrackIds = prefs[Keys.PROFILE_FOCUS_TRACKS]
-                        .orEmpty()
-                        .split(",")
-                        .map { it.trim() }
-                        .filter { it.isNotBlank() },
-                    preferredPracticeMode = prefs[Keys.PROFILE_PREFERRED_MODE] ?: "ADAPTIVE",
-                    onboardingCompleted = prefs[Keys.PROFILE_ONBOARDING_COMPLETED] ?: false
-                )
+                run {
+                    val rawTarget = prefs[Keys.PROFILE_LEVEL_TARGET] ?: "C1_TO_C2"
+                    val rawBand = prefs[Keys.PROFILE_LEVEL_BAND]
+                        ?: LevelBand.defaultForLevelTarget(rawTarget).key
+                    UserProfile(
+                        displayName = prefs[Keys.PROFILE_DISPLAY_NAME].orEmpty(),
+                        avatarId = prefs[Keys.PROFILE_AVATAR_ID] ?: "monogram",
+                        avatarColorKey = prefs[Keys.PROFILE_AVATAR_COLOR] ?: "purple",
+                        levelTarget = rawTarget,
+                        activeLevelBand = rawBand,
+                        learningGoal = prefs[Keys.PROFILE_LEARNING_GOAL] ?: "FLUENCY",
+                        focusTrackIds = prefs[Keys.PROFILE_FOCUS_TRACKS]
+                            .orEmpty()
+                            .split(",")
+                            .map { it.trim() }
+                            .filter { it.isNotBlank() },
+                        preferredPracticeMode = prefs[Keys.PROFILE_PREFERRED_MODE] ?: "ADAPTIVE",
+                        onboardingCompleted = prefs[Keys.PROFILE_ONBOARDING_COMPLETED] ?: false
+                    )
+                }
             ),
             quizBestScoresJson = prefs[Keys.QUIZ_BEST_SCORES_JSON] ?: "{}",
             totalQuizzesCompleted = prefs[Keys.TOTAL_QUIZZES_COMPLETED] ?: 0,
@@ -579,6 +586,7 @@ class SettingsStore(private val context: Context) {
             prefs[Keys.PROFILE_AVATAR_ID] = cleanProfile.avatarId
             prefs[Keys.PROFILE_AVATAR_COLOR] = cleanProfile.avatarColorKey
             prefs[Keys.PROFILE_LEVEL_TARGET] = cleanProfile.levelTarget
+            prefs[Keys.PROFILE_LEVEL_BAND] = cleanProfile.activeLevelBand
             prefs[Keys.PROFILE_LEARNING_GOAL] = cleanProfile.learningGoal
             prefs[Keys.PROFILE_FOCUS_TRACKS] = cleanProfile.focusTrackIds.joinToString(",")
             prefs[Keys.PROFILE_PREFERRED_MODE] = cleanProfile.preferredPracticeMode

@@ -74,17 +74,18 @@ class LexiRepository(
     val knowledgeStatsFlow: Flow<KnowledgeStats> = combine(
         allEntriesFlow,
         studyLogsFlow,
-        settingsFlow.map { it.dailyPointGoal }.distinctUntilChanged()
-    ) { entries, logs, dailyPointGoal ->
+        settingsFlow.map { it.dailyPointGoal to it.profile.resolvedLevelBand() }.distinctUntilChanged()
+    ) { entries, logs, (dailyPointGoal, activeBand) ->
+        val scopedEntries = entries.filter { activeBand.matchesEntry(it) }.ifEmpty { entries }
         val now = System.currentTimeMillis()
         val todayEpoch = LocalDate.now().toEpochDay()
-        val known = entries.count { it.knowledgeState == KnowledgeState.KNOWN }
-        val toLearn = entries.count { it.knowledgeState == KnowledgeState.TO_LEARN }
-        val unseen = entries.count { it.knowledgeState == KnowledgeState.UNSEEN }
-        val dueNow = entries.count { it.knowledgeState == KnowledgeState.TO_LEARN && it.srsNextReviewAt <= now }
+        val known = scopedEntries.count { it.knowledgeState == KnowledgeState.KNOWN }
+        val toLearn = scopedEntries.count { it.knowledgeState == KnowledgeState.TO_LEARN }
+        val unseen = scopedEntries.count { it.knowledgeState == KnowledgeState.UNSEEN }
+        val dueNow = scopedEntries.count { it.knowledgeState == KnowledgeState.TO_LEARN && it.srsNextReviewAt <= now }
         val todayLog = logs.firstOrNull { it.epochDay == todayEpoch }
         KnowledgeStats(
-            total = entries.size,
+            total = scopedEntries.size,
             known = known,
             toLearn = toLearn,
             unseen = unseen,
@@ -810,7 +811,17 @@ class LexiRepository(
         CsvImportSummary(inserted, skippedExisting, skippedInvalid)
     }
 
-    suspend fun createCustomTrack(title: String, description: String, levelRange: String = "C1–C2"): String {
+    suspend fun setActiveLevelBand(band: com.engapp.lexiflow.data.local.LevelBand) {
+        transformSettings { current ->
+            val clean = ProfileCatalog.sanitizeProfile(
+                current.profile.copy(activeLevelBand = band.key)
+            )
+            current.copy(profile = clean)
+        }
+        onDataMutated()
+    }
+
+    suspend fun createCustomTrack(title: String, description: String, levelRange: String = "B1–C2"): String {
         val id = "custom_${UUID.randomUUID().toString().take(8)}"
         val lang = settingsFlow.first().resolvedLang()
         dao.upsertTrack(

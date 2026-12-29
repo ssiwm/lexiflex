@@ -75,7 +75,11 @@ fun IdiomQuizScreen(
     viewModel: LexiViewModel,
     onBack: () -> Unit
 ) {
-    val items by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
+    val allItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val items = remember(allItems, activeBand) {
+        allItems.filter { activeBand.matchesEntry(it) }.ifEmpty { allItems }
+    }
 
     val roundSeed = androidx.compose.runtime.saveable.rememberSaveable { kotlin.random.Random.nextInt() }
     val questions = remember(items.size, roundSeed) {
@@ -150,7 +154,7 @@ fun IdiomQuizScreen(
             if (questions.isEmpty()) {
                 EmptyStateCard(
                     title = tr("Za mało wyrażeń w bazie", "Not enough expressions yet"),
-                    message = tr("Poczekaj, aż baza słownictwa C1–C2 się załaduje.", "Wait for the C1–C2 dataset to finish loading.")
+                    message = tr("Poczekaj, aż baza słownictwa się załaduje.", "Wait for the vocabulary dataset to finish loading.")
                 )
             } else if (current == null) {
                 EmptyStateCard(

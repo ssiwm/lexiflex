@@ -664,8 +664,8 @@ fun DailyGoalCelebrationOverlay(
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
                     text = tr(
-                        "Ćwicz dalej, aby utrwalić słownictwo C1–C2",
-                        "Keep practicing to strengthen C1–C2 recall"
+                        "Ćwicz dalej, aby utrwalić słownictwo B1–C2",
+                        "Keep practicing to strengthen B1–C2 recall"
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     color = lc.textMuted

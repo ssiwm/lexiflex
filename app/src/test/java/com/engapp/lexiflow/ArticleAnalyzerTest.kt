@@ -102,6 +102,38 @@ class ArticleAnalyzerTest {
     }
 
     @Test
+    fun allSixB1B2OfflineArticlesMatchAtLeastSixRealSeedEntriesEach() {
+        val file = listOf(
+            java.io.File("src/main/assets/seed_b1_b2.json"),
+            java.io.File("app/src/main/assets/seed_b1_b2.json")
+        ).firstOrNull { it.exists() } ?: error("Could not locate seed_b1_b2.json")
+        val seed = com.google.gson.Gson().fromJson(
+            file.readText(Charsets.UTF_8),
+            com.engapp.lexiflow.data.local.SeedFile::class.java
+        )
+        val b12Entries = seed.entries.mapIndexed { idx, e ->
+            VocabEntryEntity(
+                id = (idx + 1).toLong(),
+                term = e.term.trim(),
+                cefrLevel = e.cefrLevel,
+                entryType = e.entryType,
+                definitionEn = e.definitionEn,
+                translationPl = e.translationPl,
+                wordFamily = e.wordFamily
+            )
+        }
+        val b12Articles = ArticleAnalyzer.sampleArticles.filter { it.levelBand == "B1–B2" }
+        assertEquals(6, b12Articles.size)
+        b12Articles.forEach { sample ->
+            val analysis = ArticleAnalyzer.analyzeArticle(sample.body, b12Entries)
+            assertTrue(
+                "B1-B2 article '${sample.id}' matched only ${analysis.uniqueMatchedEntries.size} entries (need >=6)",
+                analysis.uniqueMatchedEntries.size >= 6
+            )
+        }
+    }
+
+    @Test
     fun r2_cachedIndexReflectsLiveKnowledgeStateAndFavoriteChanges() {
         val unseen = com.engapp.lexiflow.data.local.VocabEntryEntity(
             id = 501,

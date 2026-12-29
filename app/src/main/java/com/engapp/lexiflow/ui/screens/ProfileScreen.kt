@@ -60,12 +60,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.engapp.lexiflow.data.local.LevelBand
 import com.engapp.lexiflow.data.local.ProfileCatalog
 import com.engapp.lexiflow.domain.PracticeMode
 import com.engapp.lexiflow.domain.ProgressAnalytics
 import com.engapp.lexiflow.ui.components.AppleSystemColors
 import com.engapp.lexiflow.ui.components.GradientPillButton
 import com.engapp.lexiflow.ui.components.LearningAnalyticsCard
+import com.engapp.lexiflow.ui.components.LevelBandSelector
 import com.engapp.lexiflow.ui.components.ProfileAvatar
 import com.engapp.lexiflow.ui.components.profileAvatarIcon
 import com.engapp.lexiflow.ui.i18n.AppLang
@@ -102,6 +104,7 @@ fun ProfileScreen(
     var draftAvatarId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initProfile.avatarId) }
     var draftAvatarColor by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initProfile.avatarColorKey) }
     var draftLevelTarget by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initProfile.levelTarget) }
+    var draftLevelBand by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initProfile.activeLevelBand) }
     var draftLearningGoal by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initProfile.learningGoal) }
     var draftFocusTrackIds by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initProfile.focusTrackIds.joinToString(",")) }
     var draftPreferredMode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initProfile.preferredPracticeMode) }
@@ -113,6 +116,7 @@ fun ProfileScreen(
                 avatarId = draftAvatarId,
                 avatarColorKey = draftAvatarColor,
                 levelTarget = draftLevelTarget,
+                activeLevelBand = draftLevelBand,
                 learningGoal = draftLearningGoal,
                 focusTrackIds = draftFocusTrackIds.split(",").filter { it.isNotBlank() },
                 preferredPracticeMode = draftPreferredMode,
@@ -130,6 +134,7 @@ fun ProfileScreen(
         draftAvatarId = draftProfile.avatarId
         draftAvatarColor = draftProfile.avatarColorKey
         draftLevelTarget = draftProfile.levelTarget
+        draftLevelBand = draftProfile.activeLevelBand
         draftLearningGoal = draftProfile.learningGoal
         draftFocusTrackIds = draftProfile.focusTrackIds.joinToString(",")
         draftPreferredMode = draftProfile.preferredPracticeMode
@@ -512,9 +517,10 @@ fun ProfileScreen(
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(16.dp))
                                     .clickable {
+                                        val band = draftProfile.resolvedLevelBand()
                                         draftProfile = draftProfile.copy(
                                             learningGoal = goal.key,
-                                            focusTrackIds = goal.suggestedTrackIds
+                                            focusTrackIds = ProfileCatalog.suggestedTrackIdsFor(goal.key, band)
                                         )
                                         savedBanner = false
                                     },
@@ -545,6 +551,10 @@ fun ProfileScreen(
                     }
 
                     if (tracks.isNotEmpty()) {
+                        val sortedTracks = remember(tracks, draftProfile.activeLevelBand, draftProfile.levelTarget) {
+                            val b = draftProfile.resolvedLevelBand()
+                            tracks.sortedByDescending { b.matchesTrack(it.track) }
+                        }
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 text = tr(
@@ -559,7 +569,7 @@ fun ProfileScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                tracks.forEach { twp ->
+                                sortedTracks.forEach { twp ->
                                     val selected = twp.track.id in draftProfile.focusTrackIds
                                     FilterChip(
                                         selected = selected,
@@ -611,7 +621,12 @@ fun ProfileScreen(
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(16.dp))
                                     .clickable {
-                                        draftProfile = draftProfile.copy(levelTarget = lvl.key)
+                                        val newBand = LevelBand.defaultForLevelTarget(lvl.key)
+                                        draftProfile = draftProfile.copy(
+                                            levelTarget = lvl.key,
+                                            activeLevelBand = newBand.key,
+                                            focusTrackIds = ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, newBand)
+                                        )
                                         savedBanner = false
                                     },
                                 colors = CardDefaults.cardColors(
@@ -647,6 +662,20 @@ fun ProfileScreen(
                                 }
                             }
                         }
+                    }
+
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(tr("Aktywny zakres katalogu", "Active catalog level"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
+                        LevelBandSelector(
+                            activeBand = draftProfile.resolvedLevelBand(),
+                            onSelect = { newBand ->
+                                draftProfile = draftProfile.copy(
+                                    activeLevelBand = newBand.key,
+                                    focusTrackIds = ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, newBand)
+                                )
+                                savedBanner = false
+                            }
+                        )
                     }
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

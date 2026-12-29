@@ -14,6 +14,8 @@ enum class DictFilter(val labelPl: String, val labelEn: String) {
     UNIQUE_ART("1:1 3D", "1:1 Art"),
     LEARNING("W nauce", "Learning"),
     KNOWN("Znam", "Known"),
+    B1("B1", "B1"),
+    B2("B2", "B2"),
     C1("C1", "C1"),
     C2("C2", "C2"),
     IDIOMS("Idiomy", "Idioms"),
@@ -52,6 +54,8 @@ object DictionaryFilterEngine {
                 DictFilter.UNIQUE_ART -> e.hasUniqueArt()
                 DictFilter.LEARNING -> e.knowledgeState == KnowledgeState.TO_LEARN
                 DictFilter.KNOWN -> e.knowledgeState == KnowledgeState.KNOWN
+                DictFilter.B1 -> e.cefrLevel.contains("B1", ignoreCase = true)
+                DictFilter.B2 -> e.cefrLevel.contains("B2", ignoreCase = true)
                 DictFilter.C1 -> e.cefrLevel.contains("C1", ignoreCase = true)
                 DictFilter.C2 -> e.cefrLevel.contains("C2", ignoreCase = true)
                 DictFilter.IDIOMS -> e.entryType == EntryType.IDIOM

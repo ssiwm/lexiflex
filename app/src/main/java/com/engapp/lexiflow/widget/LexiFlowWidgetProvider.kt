@@ -185,19 +185,6 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 } catch (_: Throwable) {
                     emptyList()
                 }
-                val now = System.currentTimeMillis()
-                val dueCount = entries.count { it.knowledgeState == KnowledgeState.TO_LEARN && it.srsNextReviewAt <= now }
-                val totalPoints = logs.sumOf { it.pointsEarned }
-
-                val prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                val offset = prefs.getInt(KEY_OFFSET, 0)
-                val word = CommuteSessionManager.pickWidgetWord(
-                    allEntries = entries,
-                    offset = offset,
-                    dayOfYear = LocalDate.now().dayOfYear,
-                    nowMillis = now
-                )
-
                 val settings = try {
                     app.container.settingsStore.settingsFlow.first()
                 } catch (ce: kotlinx.coroutines.CancellationException) {
@@ -205,6 +192,21 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 } catch (_: Throwable) {
                     AppSettings()
                 }
+                val activeBand = settings.profile.resolvedLevelBand()
+                val scopedEntries = entries.filter { activeBand.matchesEntry(it) }.ifEmpty { entries }
+                val now = System.currentTimeMillis()
+                val dueCount = scopedEntries.count { it.knowledgeState == KnowledgeState.TO_LEARN && it.srsNextReviewAt <= now }
+                val totalPoints = logs.sumOf { it.pointsEarned }
+
+                val prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                val offset = prefs.getInt(KEY_OFFSET, 0)
+                val word = CommuteSessionManager.pickWidgetWord(
+                    allEntries = scopedEntries,
+                    offset = offset,
+                    dayOfYear = LocalDate.now().dayOfYear,
+                    nowMillis = now
+                )
+
                 val lang = settings.resolvedLang()
                 val wScale = settings.textScale.coerceIn(1.0f, 1.25f)
                 val isApple = UiStyle.fromKey(settings.uiStyle) == UiStyle.APPLE_GLASS
@@ -348,7 +350,7 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     )
                     views.setOnClickPendingIntent(R.id.widget_content_row, openCardPending)
                 } else {
-                    views.setTextViewText(R.id.widget_term, "LexiFlow C1–C2")
+                    views.setTextViewText(R.id.widget_term, "LexiFlow B1–C2")
                     views.setTextViewText(R.id.widget_phonetic, "")
                     views.setTextViewText(R.id.widget_translation, lang.pick("Otwórz aplikację, aby rozpocząć", "Open app to start learning"))
                     views.setTextViewText(R.id.widget_definition, "")

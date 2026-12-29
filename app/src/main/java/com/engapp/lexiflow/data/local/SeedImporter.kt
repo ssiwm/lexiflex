@@ -71,13 +71,32 @@ class SeedImporter(
     }
 
     private suspend fun syncSeedCatalogUnlocked() {
+        val loadedSeeds = SEED_FILES.mapNotNull { fileName ->
+            runCatching {
+                context.assets.open(fileName).bufferedReader(Charsets.UTF_8).use { reader ->
+                    gson.fromJson(reader, SeedFile::class.java)
+                }
+            }.getOrNull()
+        }
+        if (loadedSeeds.isEmpty()) return
 
-        val seed = context.assets.open("seed_c1_c2.json").bufferedReader(Charsets.UTF_8).use { reader ->
-            gson.fromJson(reader, SeedFile::class.java)
-        } ?: return
+        val allTracks = loadedSeeds
+            .flatMap { it.tracks }
+            .distinctBy { it.id }
+
+        val seenSeedTerms = mutableSetOf<String>()
+        val allSeedEntries = mutableListOf<SeedEntry>()
+        for (seed in loadedSeeds) {
+            for (entry in seed.entries) {
+                val key = entry.term.trim().lowercase()
+                if (key.isNotEmpty() && seenSeedTerms.add(key)) {
+                    allSeedEntries.add(entry)
+                }
+            }
+        }
 
         database.withTransaction {
-            val trackEntities = seed.tracks.map {
+            val trackEntities = allTracks.map {
                 TrackEntity(
                     id = it.id,
                     title = it.title,
@@ -97,7 +116,7 @@ class SeedImporter(
             val toUpdate = mutableListOf<VocabEntryEntity>()
             val now = System.currentTimeMillis()
 
-            for ((index, entry) in seed.entries.withIndex()) {
+            for ((index, entry) in allSeedEntries.withIndex()) {
                 val cleanTerm = entry.term.trim()
                 val key = cleanTerm.lowercase()
                 val existing = existingMap[key]
@@ -142,6 +161,7 @@ class SeedImporter(
                         existing.copy(
                             phoneticUk = entry.phoneticUk.ifBlank { existing.phoneticUk },
                             phoneticUs = entry.phoneticUs.ifBlank { existing.phoneticUs },
+                            cefrLevel = entry.cefrLevel.ifBlank { existing.cefrLevel },
                             registerTag = entry.registerTag.ifBlank { existing.registerTag },
                             definitionEn = entry.definitionEn.ifBlank { existing.definitionEn },
                             translationPl = entry.translationPl.ifBlank { existing.translationPl },
@@ -175,7 +195,7 @@ class SeedImporter(
                 .associate { it.term.trim().lowercase() to it.id }
 
             val crossRefs = mutableListOf<TrackWordCrossRef>()
-            for (entry in seed.entries) {
+            for (entry in allSeedEntries) {
                 val wordId = idByLowerTerm[entry.term.trim().lowercase()] ?: continue
                 entry.trackIds.forEach { tid ->
                     crossRefs.add(TrackWordCrossRef(trackId = tid, wordId = wordId))
@@ -190,8 +210,9 @@ class SeedImporter(
     }
 
     companion object {
-        const val SEED_VERSION = 14
-        const val MIN_EXPECTED_ENTRIES = 990
+        const val SEED_VERSION = 15
+        const val MIN_EXPECTED_ENTRIES = 1980
+        val SEED_FILES = listOf("seed_c1_c2.json", "seed_b1_b2.json")
         private const val KEY_SEED_VERSION = "seed_catalog_version"
     }
 }

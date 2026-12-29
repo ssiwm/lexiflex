@@ -1557,7 +1557,7 @@ fun SettingsScreen(
                                         }
                                         val share = Intent(Intent.ACTION_SEND).apply {
                                             type = "application/json"
-                                            putExtra(Intent.EXTRA_SUBJECT, "LexiFlow C1-C2 Backup")
+                                            putExtra(Intent.EXTRA_SUBJECT, "LexiFlow B1-C2 Backup")
                                             putExtra(Intent.EXTRA_STREAM, uri)
                                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                         }
@@ -1672,7 +1672,7 @@ fun SettingsScreen(
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
                     } ?: 41L
                     Text(
-                        text = "LexiFlow C1–C2  v$verName (build $verCode)",
+                        text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = LexiTheme.colors.accentCyan

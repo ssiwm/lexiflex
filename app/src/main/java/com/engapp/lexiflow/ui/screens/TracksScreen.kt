@@ -60,6 +60,7 @@ import com.engapp.lexiflow.ui.components.AppleLargeHeader
 import com.engapp.lexiflow.ui.components.AppleSubHeader
 import com.engapp.lexiflow.ui.components.AppleSystemColors
 import com.engapp.lexiflow.ui.components.CefrBadge
+import com.engapp.lexiflow.ui.components.LevelBandSelector
 import com.engapp.lexiflow.ui.components.PillTag
 import com.engapp.lexiflow.ui.i18n.LocalAppLang
 import com.engapp.lexiflow.ui.i18n.TrackLocalization
@@ -74,7 +75,8 @@ fun TracksScreen(
     onOpenTrack: (String) -> Unit,
     onOpenSettings: () -> Unit = {}
 ) {
-    val tracks by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
+    val tracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     var showCreateDialog by remember { mutableStateOf(false) }
     val isApple = LexiTheme.isApple
 
@@ -115,11 +117,20 @@ fun TracksScreen(
                 }
             }
             item {
+                LevelBandSelector(
+                    activeBand = activeBand,
+                    onSelect = { band ->
+                        viewModel.feedbackEngine.toggle()
+                        viewModel.setActiveLevelBand(band)
+                    }
+                )
+            }
+            item {
                 if (isApple) {
-                    AppleSubHeader(tr("ŚCIEŻKI C1–C2", "C1–C2 TRACKS"), modifier = Modifier.padding(start = 0.dp, end = 0.dp))
+                    AppleSubHeader(tr("ŚCIEŻKI ${activeBand.badge}", "${activeBand.badge} TRACKS"), modifier = Modifier.padding(start = 0.dp, end = 0.dp))
                 } else {
                     Text(
-                        text = tr("ŚCIEŻKI C1–C2", "CURATED C1–C2 TRACKS"),
+                        text = tr("ŚCIEŻKI ${activeBand.badge}", "CURATED ${activeBand.badge} TRACKS"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold

@@ -166,7 +166,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                             "tracks" -> tr("Ścieżki i listy", "Tracks & Lists")
                             "idioms" -> tr("Idiomy i phrasale", "Idioms & Phrasals")
                             "writing" -> tr("Laboratorium pisania", "Writing Lab")
-                            else -> "LexiFlow C1–C2"
+                            else -> "LexiFlow B1–C2"
                         }
                         Text(text = title, fontWeight = FontWeight.Bold)
                     },

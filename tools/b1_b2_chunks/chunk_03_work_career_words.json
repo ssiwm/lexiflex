@@ -1,0 +1,4730 @@
+[
+  {
+    "term": "colleague",
+    "phoneticUk": "/ˈkɒliːɡ/",
+    "phoneticUs": "/ˈkɑːliːɡ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person that you work with, especially in a profession, business, or office environment.",
+    "translationPl": "kolega z pracy, współpracownik, koleżanka z pracy",
+    "nuanceNote": "More natural than 'workmate' in formal emails and more precise than 'friend' when referring strictly to someone you share a workplace with.",
+    "collocations": [
+      "a close colleague",
+      "consult a colleague",
+      "a former colleague",
+      "support one's colleagues",
+      "colleagues across departments"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workplace",
+        "sentence": "I ran the draft proposal past a senior colleague in Manchester before sending it to the director."
+      },
+      {
+        "contextLabel": "Networking",
+        "sentence": "Several former colleagues from my Leeds office turned up to celebrate the studio's tenth anniversary."
+      },
+      {
+        "contextLabel": "Email",
+        "sentence": "Please copy my colleague Hannah into future updates so she can cover the account while I am away."
+      }
+    ],
+    "synonyms": [
+      "co-worker",
+      "associate",
+      "teammate"
+    ],
+    "etymology": "From French collègue, ultimately from Latin collega meaning someone chosen alongside another for the same office.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two office chairs connected by a glowing stepping bridge over a shared blueprint table",
+    "wordFamily": "colleague (n), collegial (adj), collegiality (n)",
+    "polishTrap": "Polish 'kolega' can mean a social friend, classmate, or mate. In English, 'colleague' strictly means someone you work with — never use it for a childhood friend or neighbour."
+  },
+  {
+    "term": "employer",
+    "phoneticUk": "/ɪmˈplɔɪə/",
+    "phoneticUs": "/ɪmˈplɔɪər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person, company, or organisation that pays people to work for them.",
+    "translationPl": "pracodawca",
+    "nuanceNote": "More formal than 'boss' and more precise than 'company' when emphasising the legal and financial relationship between the organisation and its staff.",
+    "collocations": [
+      "a prospective employer",
+      "a major employer",
+      "an equal-opportunities employer",
+      "employer contributions",
+      "inform your employer"
+    ],
+    "examples": [
+      {
+        "contextLabel": "HR",
+        "sentence": "By law, every employer in the UK must provide a written statement of employment particulars on day one."
+      },
+      {
+        "contextLabel": "Job Search",
+        "sentence": "She asked her previous employer for a reference confirming her role as lead analyst."
+      },
+      {
+        "contextLabel": "Economy",
+        "sentence": "The new logistics hub has quickly become the largest employer in the coastal town."
+      }
+    ],
+    "synonyms": [
+      "hirer",
+      "firm",
+      "proprietor"
+    ],
+    "etymology": "From employ (via Old French employer, 'to engage or use') plus the agent suffix -er.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A protective doorway arch sheltering a row of neatly arranged desks and warm lamps",
+    "wordFamily": "employ (v), employer (n), employee (n), employment (n), unemployment (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "employee",
+    "phoneticUk": "/ɪmˈplɔɪiː/",
+    "phoneticUs": "/ɪmˈplɔɪiː/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Someone who is paid to work regularly for a person, company, or organisation.",
+    "translationPl": "pracownik",
+    "nuanceNote": "More formal than 'worker' and specifically highlights someone on an official payroll rather than a freelance contractor.",
+    "collocations": [
+      "a full-time employee",
+      "employee benefits",
+      "employee engagement",
+      "reward loyal employees",
+      "a permanent employee"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Policy",
+        "sentence": "Every permanent employee receives twenty-five days of paid leave plus UK bank holidays."
+      },
+      {
+        "contextLabel": "Management",
+        "sentence": "The quarterly survey revealed that remote employees felt slightly disconnected from head office."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Over forty employees opted into the cycle-to-work scheme during the first month."
+      }
+    ],
+    "synonyms": [
+      "staff member",
+      "worker",
+      "personnel"
+    ],
+    "etymology": "Borrowed from French employé, the past participle of employer ('someone who is engaged').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A lanyard keycard glowing warmly beside a tidy notebook and steaming mug",
+    "wordFamily": "employ (v), employee (n), employer (n), employment (n), employable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "manager",
+    "phoneticUk": "/ˈmænɪdʒə/",
+    "phoneticUs": "/ˈmænɪdʒər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person responsible for controlling, organising, and guiding a team, department, or business.",
+    "translationPl": "menedżer, kierownik, dyrektor działu",
+    "nuanceNote": "More polite than 'boss' in British offices and more precise than 'leader' when naming someone's formal job title.",
+    "collocations": [
+      "line manager",
+      "project manager",
+      "report to a manager",
+      "regional manager",
+      "hire a manager"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Meetings",
+        "sentence": "I booked a quick catch-up with my line manager to discuss taking on the Edinburgh account."
+      },
+      {
+        "contextLabel": "Customer Service",
+        "sentence": "When the refund stalled, the polite shopper asked to speak to the store manager."
+      },
+      {
+        "contextLabel": "Projects",
+        "sentence": "A skilled project manager spots scheduling bottlenecks weeks before they derail the launch."
+      }
+    ],
+    "synonyms": [
+      "head",
+      "director",
+      "administrator"
+    ],
+    "etymology": "From manage (from Italian maneggiare, 'to handle horses or tools') plus -er.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A brass compass resting on a wooden desk beside organised route maps and pins",
+    "wordFamily": "manage (v), manager (n), managerial (adj), management (n), manageable (adj)",
+    "polishTrap": "Polish learners often translate 'szef' literally as 'boss'. In professional British emails and CVs, 'manager' or 'line manager' sounds far more respectful and natural."
+  },
+  {
+    "term": "client",
+    "phoneticUk": "/ˈklaɪənt/",
+    "phoneticUs": "/ˈklaɪənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person or organisation that uses the professional services or advice of a business such as a law firm, agency, or consultant.",
+    "translationPl": "klient (usług profesjonalnych, firmowy)",
+    "nuanceNote": "More precise than 'customer' when referring to an ongoing professional or business-to-business relationship involving tailored advice or services.",
+    "collocations": [
+      "a key client",
+      "meet a client",
+      "client base",
+      "retain clients",
+      "a prospective client"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Consulting",
+        "sentence": "Our design studio has three long-standing clients in Bristol who commission campaigns every quarter."
+      },
+      {
+        "contextLabel": "Scheduling",
+        "sentence": "We pushed the internal review to Thursday so we could prioritise the morning client presentation."
+      },
+      {
+        "contextLabel": "Growth",
+        "sentence": "Word-of-mouth referrals brought in four new corporate clients over the summer."
+      }
+    ],
+    "synonyms": [
+      "patron",
+      "account",
+      "service user"
+    ],
+    "etymology": "From Latin cliens, originally meaning someone relying on the legal protection and counsel of a patron.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two glowing portfolios meeting across a glass conference table with gentle handshakes in light",
+    "wordFamily": "client (n), clientele (n)",
+    "polishTrap": "Polish uses 'klient' for everyone. In English, a 'client' pays for professional advice or ongoing services (solicitors, architects, agencies), whereas a 'customer' buys goods in a shop or café."
+  },
+  {
+    "term": "customer",
+    "phoneticUk": "/ˈkʌstəmə/",
+    "phoneticUs": "/ˈkʌstəmər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person who buys goods or everyday services from a shop, restaurant, bank, or online store.",
+    "translationPl": "klient (sklepu, restauracji, usług codziennych)",
+    "nuanceNote": "More natural than 'buyer' in retail and hospitality, and more appropriate than 'client' for everyday purchases.",
+    "collocations": [
+      "a loyal customer",
+      "customer service",
+      "a satisfied customer",
+      "serve a customer",
+      "customer feedback"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Retail",
+        "sentence": "The bookshop stayed open twenty minutes late so the last customer could pick up her pre-order."
+      },
+      {
+        "contextLabel": "Support",
+        "sentence": "Our customer service team aims to answer every online enquiry within two working hours."
+      },
+      {
+        "contextLabel": "Feedback",
+        "sentence": "Regular customers praised the clearer checkout layout and faster delivery slots."
+      }
+    ],
+    "synonyms": [
+      "shopper",
+      "buyer",
+      "consumer"
+    ],
+    "etymology": "From custom (in the sense of habitual trade or patronage) plus -er, dating back to Middle English.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm shopfront lantern welcoming smiling figures carrying brown paper parcels",
+    "wordFamily": "custom (n), customer (n), customary (adj), customise (v)",
+    "polishTrap": "Do not swap 'customer' and 'client'. Someone buying coffee or trainers is a 'customer'; someone hiring an accountant or web agency is usually a 'client'."
+  },
+  {
+    "term": "promotion",
+    "phoneticUk": "/prəˈməʊʃən/",
+    "phoneticUs": "/prəˈmoʊʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A move to a more senior, better-paid, or more responsible position within an organisation; also an activity to advertise a product.",
+    "translationPl": "awans (w pracy); promocja (marketingowa)",
+    "nuanceNote": "More concise than 'moving up to a higher job' and the standard British term for career advancement inside a company.",
+    "collocations": [
+      "get a promotion",
+      "earn a promotion",
+      "turn down a promotion",
+      "put someone forward for promotion",
+      "promotion prospects"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "After leading two successful launches in York, Tomas finally earned a promotion to senior editor."
+      },
+      {
+        "contextLabel": "Interviews",
+        "sentence": "During the appraisal she asked honestly about promotion prospects over the next two years."
+      },
+      {
+        "contextLabel": "Celebration",
+        "sentence": "The whole team went out for Thai food on Friday to toast Maya's well-deserved promotion."
+      }
+    ],
+    "synonyms": [
+      "advancement",
+      "upgrade",
+      "elevation"
+    ],
+    "etymology": "From Latin promovere, 'to move forward', combining pro- ('forward') and movere ('to move').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A glowing staircase ascending neatly from one bright office landing to a higher sunlit balcony",
+    "wordFamily": "promote (v), promotion (n), promotional (adj), promoter (n)",
+    "polishTrap": "Polish 'promocja' in shops usually means a price cut — in English call that a 'sale', 'discount', or 'special offer'. In a career context, 'promotion' strictly means 'awans'."
+  },
+  {
+    "term": "retirement",
+    "phoneticUk": "/rɪˈtaɪəmənt/",
+    "phoneticUs": "/rɪˈtaɪərmənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The period of life when someone permanently stops working, usually after reaching a certain age, or the act of leaving work for good.",
+    "translationPl": "emerytura, przejście na emeryturę",
+    "nuanceNote": "More precise than 'pension' when talking about the life stage itself rather than the regular money paid out afterwards.",
+    "collocations": [
+      "early retirement",
+      "retirement age",
+      "save for retirement",
+      "enjoy retirement",
+      "announce one's retirement"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Life Stage",
+        "sentence": "After thirty-eight years of teaching in Sheffield, he took early retirement to restore narrowboats."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Financial advisers urge young workers to start putting aside a small sum for retirement in their twenties."
+      },
+      {
+        "contextLabel": "Office",
+        "sentence": "Everyone signed a giant card and collected donations ahead of Margaret's retirement party."
+      }
+    ],
+    "synonyms": [
+      "withdrawal",
+      "step-down",
+      "pensioned years"
+    ],
+    "etymology": "From retire (French retirer, 'to draw back or withdraw') plus the noun suffix -ment.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "An hourglass turning golden sand into a peaceful garden chair and sailing boat",
+    "wordFamily": "retire (v), retired (adj), retiree (n), retirement (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "shift",
+    "phoneticUk": "/ʃɪft/",
+    "phoneticUs": "/ʃɪft/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A scheduled period of work, especially one where different groups of staff take turns covering day, evening, or night hours.",
+    "translationPl": "zmiana (w pracy)",
+    "nuanceNote": "More natural than 'turn at work' when talking about hospitals, factories, cafés, or call centres operating on rotating schedules.",
+    "collocations": [
+      "the night shift",
+      "work in shifts",
+      "swap a shift",
+      "cover a shift",
+      "an eight-hour shift"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Healthcare",
+        "sentence": "Nurses on the night shift rely on a thorough handover briefing at half past seven sharp."
+      },
+      {
+        "contextLabel": "Retail",
+        "sentence": "Could you possibly swap your Saturday morning shift with me so I can attend my cousin's wedding?"
+      },
+      {
+        "contextLabel": "Logistics",
+        "sentence": "The warehouse operates three overlapping shifts to keep parcels moving around the clock."
+      }
+    ],
+    "synonyms": [
+      "spell",
+      "rota slot",
+      "stint"
+    ],
+    "etymology": "From Old English sciftan meaning to divide, arrange, or change turns.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Three smoothly interlocking clockwork gears marked with sun, dusk, and crescent moon symbols",
+    "wordFamily": "shift (n, v), shift work (n), shiftless (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "salary",
+    "phoneticUk": "/ˈsæləri/",
+    "phoneticUs": "/ˈsæləri/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A fixed, regular amount of money paid by an employer to an employee, usually quoted per year and paid monthly.",
+    "translationPl": "pensja, stałe wynagrodzenie (miesięczne lub roczne)",
+    "nuanceNote": "More precise than 'pay' or 'wage' for fixed professional or office earnings expressed as an annual figure.",
+    "collocations": [
+      "an annual salary",
+      "a competitive salary",
+      "negotiate a salary",
+      "starting salary",
+      "salary review"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Job Ad",
+        "sentence": "The advert lists a starting salary of thirty-two thousand pounds plus an annual performance bonus."
+      },
+      {
+        "contextLabel": "Negotiation",
+        "sentence": "She researched typical London rates before negotiating her salary during the final interview."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Annual salary reviews take place every April following the end of the tax year."
+      }
+    ],
+    "synonyms": [
+      "remuneration",
+      "pay",
+      "earnings"
+    ],
+    "etymology": "From Latin salarium, originally the money given to Roman soldiers to buy salt (sal).",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A crisp golden ledger sheet resting evenly beside a calendar and brass balance scale",
+    "wordFamily": "salary (n), salaried (adj)",
+    "polishTrap": "Classic Polish false friend alert: 'pensja' is 'salary', NEVER 'pension'! In English, a 'pension' is the retirement money paid after you stop working ('emerytura')."
+  },
+  {
+    "term": "wage",
+    "phoneticUk": "/weɪdʒ/",
+    "phoneticUs": "/weɪdʒ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Money paid to a worker based on the number of hours, days, or tasks completed, usually paid weekly or fortnightly.",
+    "translationPl": "stawka godzinowa, dniówka, płaca (zwykle tygodniowa)",
+    "nuanceNote": "More precise than 'money' when referring to hourly or weekly pay, especially in retail, hospitality, or manual trades.",
+    "collocations": [
+      "minimum wage",
+      "a living wage",
+      "an hourly wage",
+      "earn a decent wage",
+      "wage packet"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Policy",
+        "sentence": "The UK national minimum wage rises each spring to help households keep pace with inflation."
+      },
+      {
+        "contextLabel": "Hospitality",
+        "sentence": "Kitchen staff earn an hourly wage plus an equal share of the card tips each Friday."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Because his shifts varied week to week, his total wage changed slightly every fortnight."
+      }
+    ],
+    "synonyms": [
+      "pay",
+      "stipend",
+      "earnings"
+    ],
+    "etymology": "From Anglo-French wage, meaning a pledge or payment for service rendered.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Warm coins gently stacking beside a ticking workshop stopwatch on a wooden counter",
+    "wordFamily": "wage (n), wage earner (n)",
+    "polishTrap": "Do not confuse 'wage' and 'salary'. Use 'wage' for hourly or weekly pay (often plural: 'wages'), and 'salary' for a fixed monthly or annual office income."
+  },
+  {
+    "term": "bonus",
+    "phoneticUk": "/ˈbəʊnəs/",
+    "phoneticUs": "/ˈboʊnəs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An extra sum of money added to an employee's regular pay, usually as a reward for good performance or strong company profits.",
+    "translationPl": "premia, bonus",
+    "nuanceNote": "More natural than 'extra money' when talking about performance-linked or year-end rewards paid by an employer.",
+    "collocations": [
+      "an annual bonus",
+      "a performance-related bonus",
+      "receive a bonus",
+      "a signing bonus",
+      "bonus scheme"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Every department that beat its quarterly target unlocked a five per cent annual bonus."
+      },
+      {
+        "contextLabel": "Contracts",
+        "sentence": "The bonus scheme depends partly on individual appraisal scores and partly on firm-wide revenue."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Being able to walk to the office in ten minutes is an unexpected bonus of the new flat."
+      }
+    ],
+    "synonyms": [
+      "incentive",
+      "reward",
+      "extra payment"
+    ],
+    "etymology": "Adopted directly from Latin bonus meaning 'good', originally used in 18th-century finance for extra dividends.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A sparkling ribbon-wrapped gift parcel perched atop a neatly folded stack of envelopes",
+    "wordFamily": "bonus (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "raise",
+    "phoneticUk": "/reɪz/",
+    "phoneticUs": "/reɪz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An increase in the amount of money someone is paid for their job (note: British English also very commonly says 'pay rise').",
+    "translationPl": "podwyżka (pensji)",
+    "nuanceNote": "More concise than 'getting more money every month' and widely understood internationally, though 'pay rise' sounds even more British.",
+    "collocations": [
+      "ask for a raise",
+      "get a raise",
+      "a well-deserved raise",
+      "turn down a raise",
+      "a modest raise"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Before asking for a raise, compile concrete examples of costs you saved or clients you won."
+      },
+      {
+        "contextLabel": "Negotiation",
+        "sentence": "The board offered a modest raise this year alongside four extra days of paid holiday."
+      },
+      {
+        "contextLabel": "Team",
+        "sentence": "She turned down a rival offer once her current firm matched the raise."
+      }
+    ],
+    "synonyms": [
+      "pay rise",
+      "pay hike",
+      "increment"
+    ],
+    "etymology": "From the verb raise (Old Norse reisa, 'to lift up'), extended in the 19th century to mean an increase in wages.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A brass step-stool lifting a glowing salary envelope slightly higher above a green hill",
+    "wordFamily": "raise (v, n)",
+    "polishTrap": "In British English, people usually say 'pay rise' rather than 'raise' as a noun. As a verb, remember 'raise' needs an object ('raise prices'), whereas 'rise' does not ('prices rose')."
+  },
+  {
+    "term": "budget",
+    "phoneticUk": "/ˈbʌdʒɪt/",
+    "phoneticUs": "/ˈbʌdʒɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A financial plan showing how much money is available and how it will be spent over a particular period or project.",
+    "translationPl": "budżet",
+    "nuanceNote": "More precise than 'money limit' and essential for describing structured spending plans in both offices and households.",
+    "collocations": [
+      "a tight budget",
+      "stick to a budget",
+      "go over budget",
+      "allocate a budget",
+      "within budget"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Projects",
+        "sentence": "Against all expectations, the refurbishment finished a week early and well within budget."
+      },
+      {
+        "contextLabel": "Marketing",
+        "sentence": "Because we are working on a tight budget this autumn, we are focusing on organic social posts."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Department heads submit their draft budgets to the finance team every November."
+      }
+    ],
+    "synonyms": [
+      "spending plan",
+      "allocation",
+      "allowance"
+    ],
+    "etymology": "From Old French bougette ('little leather pouch'), originally describing the Chancellor's satchel holding financial plans.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A neat row of colour-coded glass jars filled with golden coins sitting on a wooden tray",
+    "wordFamily": "budget (n, v, adj), budgetary (adj), budgeting (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "profit",
+    "phoneticUk": "/ˈprɒfɪt/",
+    "phoneticUs": "/ˈprɑːfɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The money a business keeps after subtracting all its operating costs, taxes, and expenses from its total sales.",
+    "translationPl": "zysk",
+    "nuanceNote": "More precise than 'earnings' or 'sales' because it strictly measures what remains after every cost has been paid.",
+    "collocations": [
+      "make a profit",
+      "net profit",
+      "profit margin",
+      "boost profits",
+      "sell at a profit"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Business",
+        "sentence": "The independent bakery turned its first modest profit just eight months after opening on the high street."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Rising energy bills squeezed our net profit even though total sales grew by ten per cent."
+      },
+      {
+        "contextLabel": "Reports",
+        "sentence": "Shareholders welcomed the steady rise in operating profit across the northern branches."
+      }
+    ],
+    "synonyms": [
+      "gain",
+      "return",
+      "surplus"
+    ],
+    "etymology": "From Old French profit, derived from Latin profectus meaning 'progress, advance, or advantage'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A bright green sprout growing out of a tidy ledger box while coins shimmer like raindrops",
+    "wordFamily": "profit (n, v), profitable (adj), profitability (n), non-profit (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "loss",
+    "phoneticUk": "/lɒs/",
+    "phoneticUs": "/lɔːs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The situation where a business spends more money than it earns, or the amount of money lost during a trading period.",
+    "translationPl": "strata (finansowa), deficyt",
+    "nuanceNote": "More formal than 'losing money' when reporting quarterly figures or explaining why a product line was discontinued.",
+    "collocations": [
+      "make a loss",
+      "suffer a loss",
+      "cut one's losses",
+      "a financial loss",
+      "operate at a loss"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Accounting",
+        "sentence": "After operating at a loss for two winters, the café decided to close on Mondays and Tuesdays."
+      },
+      {
+        "contextLabel": "Strategy",
+        "sentence": "Rather than pouring more cash into the stalled app, the founders chose to cut their losses."
+      },
+      {
+        "contextLabel": "Reports",
+        "sentence": "Storm damage and delayed shipments pushed the regional branch into a temporary loss."
+      }
+    ],
+    "synonyms": [
+      "deficit",
+      "shortfall",
+      "setback"
+    ],
+    "etymology": "From Old English los meaning destruction, ruin, or going astray.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A brass balance scale tipping gently downward with a few golden droplets sliding into a shallow bowl",
+    "wordFamily": "lose (v), loss (n), lost (adj), loser (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "discount",
+    "phoneticUk": "/ˈdɪskaʊnt/",
+    "phoneticUs": "/ˈdɪskaʊnt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A reduction taken off the usual price of goods or services, often offered to regular clients, students, or bulk buyers.",
+    "translationPl": "zniżka, rabat, upust",
+    "nuanceNote": "More precise than 'cheaper price' and standard when negotiating trade terms or running seasonal offers.",
+    "collocations": [
+      "offer a discount",
+      "a staff discount",
+      "a bulk discount",
+      "get a discount on",
+      "at a discount"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sales",
+        "sentence": "Print suppliers usually offer a fifteen per cent discount if you order more than five thousand flyers."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "One popular perk of the job is a twenty per cent staff discount at all partner bookshops."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Customers who pay annually rather than monthly receive a modest discount on the subscription."
+      }
+    ],
+    "synonyms": [
+      "reduction",
+      "rebate",
+      "markdown"
+    ],
+    "etymology": "From Old French descompter ('to count off or deduct'), combining des- ('away') and compter ('to count').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A price tag being neatly trimmed by a glowing golden crescent revealing a lighter sparkle underneath",
+    "wordFamily": "discount (n, v), discounted (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "fee",
+    "phoneticUk": "/fiː/",
+    "phoneticUs": "/fiː/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An amount of money charged for a professional service, legal advice, course tuition, or membership.",
+    "translationPl": "opłata (za usługę, czesne, prowizja)",
+    "nuanceNote": "More precise than 'cost' or 'price' when paying specialists, universities, banks, or official licensing bodies.",
+    "collocations": [
+      "tuition fees",
+      "a consultation fee",
+      "a flat fee",
+      "charge a fee",
+      "legal fees"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Contracts",
+        "sentence": "The solicitor quoted a flat fee for reviewing the commercial lease before we signed anything."
+      },
+      {
+        "contextLabel": "Freelance",
+        "sentence": "Remember to agree your daily fee in writing before starting a new consultancy brief."
+      },
+      {
+        "contextLabel": "Banking",
+        "sentence": "Check the small print carefully so you are not surprised by hidden international transfer fees."
+      }
+    ],
+    "synonyms": [
+      "charge",
+      "tariff",
+      "rate"
+    ],
+    "etymology": "From Anglo-French fee, originally referring to a feudal estate and later to payment for services.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A wax-sealed invoice envelope resting beside a fountain pen and neatly stacked brass coins",
+    "wordFamily": "fee (n)",
+    "polishTrap": "Do not confuse 'fee' with 'fine' or 'fare'. A 'fee' pays for a service or tuition, a 'fine' is a penalty ('mandat'), and a 'fare' is the price of a bus, train, or taxi journey."
+  },
+  {
+    "term": "tax",
+    "phoneticUk": "/tæks/",
+    "phoneticUs": "/tæks/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Money that citizens and businesses are legally required to pay to the government to fund public services.",
+    "translationPl": "podatek",
+    "nuanceNote": "More general than 'VAT' or 'duty', covering income tax, corporation tax, and council tax in everyday UK conversations.",
+    "collocations": [
+      "income tax",
+      "the tax year",
+      "pay tax",
+      "tax return",
+      "before tax"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "In the UK, the tax year begins on the sixth of April rather than the first of January."
+      },
+      {
+        "contextLabel": "Freelance",
+        "sentence": "Self-employed designers must file an online tax return and settle their bill before the end of January."
+      },
+      {
+        "contextLabel": "Salaries",
+        "sentence": "Remember that advertised annual salaries are always quoted before tax and National Insurance."
+      }
+    ],
+    "synonyms": [
+      "levy",
+      "duty",
+      "tariff"
+    ],
+    "etymology": "From Latin taxare meaning 'to assess, estimate, or evaluate' via Old French taxer.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "Small streams of golden coins flowing neatly into a sturdy civic dome protecting roads and libraries",
+    "wordFamily": "tax (n, v), taxable (adj), taxation (n), taxpayer (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "quarter",
+    "phoneticUk": "/ˈkwɔːtə/",
+    "phoneticUs": "/ˈkwɔːrtər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Business",
+    "entryType": "WORD",
+    "definitionEn": "A period of three months, especially one of the four divisions of a company's financial year used for reporting results.",
+    "translationPl": "kwartał (np. rozliczeniowy); ćwiartka",
+    "nuanceNote": "More precise than 'three months' in workplace planning, sales forecasts, and board reports.",
+    "collocations": [
+      "first quarter",
+      "financial quarter",
+      "each quarter",
+      "quarter-on-quarter growth",
+      "end of the quarter"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Subscriptions grew by twelve per cent during the final quarter of the financial year."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Our team reviews product priorities at the start of every quarter in Manchester."
+      },
+      {
+        "contextLabel": "Planning",
+        "sentence": "If we finish testing next week, the feature will launch smoothly in the second quarter."
+      }
+    ],
+    "synonyms": [
+      "trimester",
+      "three-month period",
+      "term"
+    ],
+    "etymology": "From Latin quartarius ('a fourth part'), borrowed via Old French quartier.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A crisp circular calendar wheel neatly divided into four glowing seasonal slices on a tidy wooden desk",
+    "wordFamily": "quarter (n/v), quarterly (adj/adv)",
+    "polishTrap": "W biznesie ‘Q1 / first quarter’ to pierwszy kwartał (styczeń–marzec). Nie myl z ‘quarter’ jako ‘dwadzieścia pięć centów’ (US) ani ‘kwadrans’ (‘quarter past/to’)."
+  },
+  {
+    "term": "deadline",
+    "phoneticUk": "/ˈdedlaɪn/",
+    "phoneticUs": "/ˈdedlaɪn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The latest time or date by which a task, document, or project must be finished or submitted.",
+    "translationPl": "termin ostateczny, nieprzekraczalny termin",
+    "nuanceNote": "More natural than 'last date' in workplace English and signals firm accountability for delivering on time.",
+    "collocations": [
+      "meet a deadline",
+      "miss a deadline",
+      "a tight deadline",
+      "extend a deadline",
+      "work to a deadline"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Projects",
+        "sentence": "Despite the tight deadline, the web team managed to publish the accessibility update before Friday noon."
+      },
+      {
+        "contextLabel": "Email",
+        "sentence": "Could we extend the deadline by forty-eight hours so our legal adviser can check the wording?"
+      },
+      {
+        "contextLabel": "Teamwork",
+        "sentence": "Missing a single supplier deadline can push the whole product launch back by a fortnight."
+      }
+    ],
+    "synonyms": [
+      "cut-off",
+      "due date",
+      "time limit"
+    ],
+    "etymology": "Originally a 19th-century line marking a forbidden boundary; adopted by newspapers in the 1920s for the cut-off time to print.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A glowing sand hourglass resting firmly beside a bold crimson flag planted on a calendar square",
+    "wordFamily": "deadline (n)",
+    "polishTrap": "Watch the prepositions and verbs! Say 'meet a deadline' (dotrzymać terminu), 'miss a deadline' (przegapić), and 'by the deadline' — never 'until the deadline' for a single submission point."
+  },
+  {
+    "term": "schedule",
+    "phoneticUk": "/ˈʃedjuːl/",
+    "phoneticUs": "/ˈskedʒuːl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A plan that lists the times and dates when tasks, meetings, trains, or project stages are supposed to happen.",
+    "translationPl": "harmonogram, grafik, plan dnia",
+    "nuanceNote": "More natural than 'time plan' when organising meetings, project phases, or busy working weeks.",
+    "collocations": [
+      "ahead of schedule",
+      "behind schedule",
+      "a hectic schedule",
+      "stick to a schedule",
+      "on schedule"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Projects",
+        "sentence": "Thanks to thorough preparation in January, the office move is running three days ahead of schedule."
+      },
+      {
+        "contextLabel": "Meetings",
+        "sentence": "Let me glance at my schedule and send over two slots that suit everyone in Cardiff."
+      },
+      {
+        "contextLabel": "Stress",
+        "sentence": "Juggling client calls and hiring interviews left her with a hectic schedule all week."
+      }
+    ],
+    "synonyms": [
+      "timetable",
+      "plan",
+      "calendar"
+    ],
+    "etymology": "From Latin schedula ('small strip of paper or note'), borrowed into English through Old French cedule.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A clean floating planner grid dotted with glowing colour pins and a brass pocket clock",
+    "wordFamily": "schedule (n, v), scheduled (adj), reschedule (v), unscheduled (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "target",
+    "phoneticUk": "/ˈtɑːɡɪt/",
+    "phoneticUs": "/ˈtɑːrɡɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A specific, measurable result, number, or goal that a person or organisation aims to achieve within a set timeframe.",
+    "translationPl": "cel (np. sprzedażowy, liczbowy)",
+    "nuanceNote": "More precise than 'aim' when talking about concrete figures like sales quotas, response times, or energy savings.",
+    "collocations": [
+      "meet a target",
+      "set a target",
+      "hit a sales target",
+      "miss a target",
+      "an ambitious target"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sales",
+        "sentence": "The northern sales team hit its annual target a full month before Christmas."
+      },
+      {
+        "contextLabel": "Sustainability",
+        "sentence": "Our firm has set an ambitious target to halve office paper consumption within three years."
+      },
+      {
+        "contextLabel": "Review",
+        "sentence": "If we adjust the pricing slightly, getting back on target by autumn looks realistic."
+      }
+    ],
+    "synonyms": [
+      "goal",
+      "aim",
+      "quota"
+    ],
+    "etymology": "From Old French targette, a diminutive of targe meaning a small round shield used for archery practice.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "A crisp golden archery bullseye floating in sunlit mist with one glowing arrow centred squarely",
+    "wordFamily": "target (n, v), targeted (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "task",
+    "phoneticUk": "/tɑːsk/",
+    "phoneticUs": "/tæsk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A specific piece of work that needs to be done, especially one assigned as part of a job or larger project.",
+    "translationPl": "zadanie (do wykonania)",
+    "nuanceNote": "More precise than 'thing to do' in project tools and delegation emails where clear ownership matters.",
+    "collocations": [
+      "complete a task",
+      "assign a task",
+      "a daunting task",
+      "everyday tasks",
+      "focus on one task"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workflow",
+        "sentence": "Breaking a huge launch into bite-sized tasks stopped the whole team from feeling overwhelmed."
+      },
+      {
+        "contextLabel": "Automation",
+        "sentence": "The new script handles repetitive tasks like sorting invoices so staff can focus on clients."
+      },
+      {
+        "contextLabel": "Planning",
+        "sentence": "She ticked off every morning task before joining the eleven o'clock stand-up."
+      }
+    ],
+    "synonyms": [
+      "job",
+      "duty",
+      "chore"
+    ],
+    "etymology": "From Old Northern French tasque, derived from medieval Latin taxa meaning an imposed piece of work.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A glowing wooden clipboard lined with luminous checkmarks beside neat puzzle pieces snapping home",
+    "wordFamily": "task (n, v), multitask (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "assignment",
+    "phoneticUk": "/əˈsaɪnmənt/",
+    "phoneticUs": "/əˈsaɪnmənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A specific piece of work, project, or posting formally given to someone to complete as part of their job or studies.",
+    "translationPl": "zadanie, zlecenie, przydział (pracy)",
+    "nuanceNote": "More formal than 'task' and often refers to a larger piece of work spanning several days, weeks, or an overseas posting.",
+    "collocations": [
+      "a tough assignment",
+      "complete an assignment",
+      "on assignment",
+      "hand in an assignment",
+      "take on an assignment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "Our photographer is currently on assignment in Glasgow covering the clean-energy summit."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "She accepted a six-month assignment managing the launch of our Dublin branch."
+      },
+      {
+        "contextLabel": "Training",
+        "sentence": "Each workshop participant completes a short practical assignment before receiving the certificate."
+      }
+    ],
+    "synonyms": [
+      "brief",
+      "mission",
+      "project"
+    ],
+    "etymology": "From assign (Latin assignare, 'to mark out or allot') plus the noun suffix -ment.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A ribbon-tied mission folder gliding gracefully onto a sunlit explorer's desk",
+    "wordFamily": "assign (v), assignment (n), assignee (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "feedback",
+    "phoneticUk": "/ˈfiːdbæk/",
+    "phoneticUs": "/ˈfiːdbæk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Helpful comments, opinions, or advice about how well someone did a piece of work or how a product can be improved.",
+    "translationPl": "informacja zwrotna, opinie, uwagi",
+    "nuanceNote": "More constructive than 'criticism' and far more natural in modern workplaces than 'telling what is good and bad'.",
+    "collocations": [
+      "constructive feedback",
+      "give feedback",
+      "act on feedback",
+      "positive feedback",
+      "a piece of feedback"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Appraisal",
+        "sentence": "Thank you for the constructive feedback on my presentation slides — the opening feels much sharper now."
+      },
+      {
+        "contextLabel": "Product",
+        "sentence": "Early beta testers sent detailed feedback highlighting two confusing buttons on the mobile screen."
+      },
+      {
+        "contextLabel": "Management",
+        "sentence": "Good managers offer honest feedback privately rather than waiting six months for the formal review."
+      }
+    ],
+    "synonyms": [
+      "response",
+      "evaluation",
+      "commentary"
+    ],
+    "etymology": "Coined in early 20th-century electronics for returning part of an output signal to adjust the input; adopted by business in the 1950s.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Soft glowing speech ripples looping smoothly back toward a sketchbook and refining a glowing lightbulb",
+    "wordFamily": "feedback (n)",
+    "polishTrap": "Major grammar trap: 'feedback' is UNCOUNTABLE in English! Never say 'a feedback' or 'feedbacks'. Say 'some useful feedback' or 'a piece of feedback'."
+  },
+  {
+    "term": "performance",
+    "phoneticUk": "/pəˈfɔːməns/",
+    "phoneticUs": "/pərˈfɔːrməns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "How well or badly a person, team, company, or machine carries out its work or function.",
+    "translationPl": "wyniki pracy, wydajność, efektywność",
+    "nuanceNote": "More formal than 'how good someone is at their job' and the core term used in appraisals and business reports.",
+    "collocations": [
+      "performance review",
+      "poor performance",
+      "improve performance",
+      "track performance",
+      "strong performance"
+    ],
+    "examples": [
+      {
+        "contextLabel": "HR",
+        "sentence": "Every employee sits down twice a year for a structured performance review with their line manager."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Strong online performance during December more than made up for a quiet autumn on the high street."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "A quick database clean-up boosted the website's loading performance noticeably overnight."
+      }
+    ],
+    "synonyms": [
+      "execution",
+      "output",
+      "results"
+    ],
+    "etymology": "From perform (Old French parfornir, 'to carry out completely') plus -ance.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A polished brass dial showing a glowing needle rising smoothly into a bright emerald zone",
+    "wordFamily": "perform (v), performer (n), performance (n)",
+    "polishTrap": "Polish borrowed 'performans' mostly for experimental stage art. In everyday and workplace English, 'performance' simply means 'wyniki pracy' or 'wydajność' (also a regular theatre show)."
+  },
+  {
+    "term": "department",
+    "phoneticUk": "/dɪˈpɑːtmənt/",
+    "phoneticUs": "/dɪˈpɑːrtmənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "One of the main sections or divisions of a large company, hospital, university, or shop that handles a particular area of work.",
+    "translationPl": "dział, wydział, departament",
+    "nuanceNote": "More precise than 'section' or 'office' when referring to an official functional unit such as Finance, HR, or Marketing.",
+    "collocations": [
+      "head of department",
+      "across departments",
+      "the finance department",
+      "the sales department",
+      "run a department"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Office",
+        "sentence": "All travel receipts need to be signed off by your head of department before Friday's payroll cut-off."
+      },
+      {
+        "contextLabel": "Teamwork",
+        "sentence": "Monthly coffee mornings helped break down barriers between the engineering and customer care departments."
+      },
+      {
+        "contextLabel": "Retail",
+        "sentence": "He transferred from the kitchenware department to home lighting after finishing his apprenticeship."
+      }
+    ],
+    "synonyms": [
+      "division",
+      "unit",
+      "branch"
+    ],
+    "etymology": "From French département, from departir meaning 'to divide or share out'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A cutaway glass building divided into tidy sunlit studios connected by neat glowing staircases",
+    "wordFamily": "department (n), departmental (adj), department store (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "branch",
+    "phoneticUk": "/brɑːntʃ/",
+    "phoneticUs": "/bræntʃ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A local office, shop, or bank that belongs to a larger company or organisation operating in several locations.",
+    "translationPl": "oddział, filia",
+    "nuanceNote": "More natural than 'sub-office' in British English for local banks, estates agents, bookshops, and regional company hubs.",
+    "collocations": [
+      "a local branch",
+      "open a new branch",
+      "branch manager",
+      "a regional branch",
+      "close a branch"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Retail",
+        "sentence": "The bakery recently opened its fourth branch near the train station in Oxford."
+      },
+      {
+        "contextLabel": "Banking",
+        "sentence": "You can deposit foreign cheques at your local branch or through the mobile app."
+      },
+      {
+        "contextLabel": "Expansion",
+        "sentence": "Our regional branch in Newcastle doubled its staffing after winning a major public contract."
+      }
+    ],
+    "synonyms": [
+      "outlet",
+      "affiliate",
+      "local office"
+    ],
+    "etymology": "From Old French branche ('tree limb'), metaphorically extended to offshoots of a family or business.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A sturdy glowing tree trunk spreading bright miniature shopfronts along each outstretched branch",
+    "wordFamily": "branch (n, v), branch out (phrasal v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "teamwork",
+    "phoneticUk": "/ˈtiːmwɜːk/",
+    "phoneticUs": "/ˈtiːmwɜːrk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The combined effort and cooperation of a group of people working smoothly together to reach a shared goal.",
+    "translationPl": "praca zespołowa",
+    "nuanceNote": "More idiomatic than 'working in a group' on CVs, job adverts, and performance reviews.",
+    "collocations": [
+      "effective teamwork",
+      "strong teamwork",
+      "encourage teamwork",
+      "a spirit of teamwork",
+      "rely on teamwork"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Pulling off the charity conference in six weeks came down to calm planning and genuine teamwork."
+      },
+      {
+        "contextLabel": "CV",
+        "sentence": "Job adverts often ask for real examples of teamwork rather than vague claims on a CV."
+      },
+      {
+        "contextLabel": "Sports",
+        "sentence": "Even the fastest rower cannot win without disciplined teamwork across the whole boat."
+      }
+    ],
+    "synonyms": [
+      "cooperation",
+      "joint effort",
+      "synergy"
+    ],
+    "etymology": "A 19th-century compound of team (originally a group of draught animals pulling together) and work.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Five tiny wooden rowers pulling glowing oars in effortless unison across sparkling blue water",
+    "wordFamily": "team (n), teammate (n), teamwork (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "agreement",
+    "phoneticUk": "/əˈɡriːmənt/",
+    "phoneticUs": "/əˈɡriːmənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A formal decision, promise, or written contract accepted by two or more people or organisations; also the state of sharing the same view.",
+    "translationPl": "umowa, porozumienie, zgoda",
+    "nuanceNote": "More formal than 'deal' when describing signed contracts, tenancy terms, or negotiated compromises.",
+    "collocations": [
+      "reach an agreement",
+      "sign an agreement",
+      "by mutual agreement",
+      "a verbal agreement",
+      "honour an agreement"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Negotiation",
+        "sentence": "After three hours of calm discussion, both sides finally reached an agreement on delivery dates."
+      },
+      {
+        "contextLabel": "Legal",
+        "sentence": "Always put major freelance fees in a written agreement rather than relying on a verbal promise."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Her notice period was shortened from two months to four weeks by mutual agreement."
+      }
+    ],
+    "synonyms": [
+      "contract",
+      "accord",
+      "settlement"
+    ],
+    "etymology": "From agree (Old French agreer, 'to please or consent') plus -ment.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "Two ribbons of light tied neatly together over a wax-sealed parchment scroll",
+    "wordFamily": "agree (v), agreement (n), agreeable (adj), disagree (v), disagreement (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "presentation",
+    "phoneticUk": "/ˌprezənˈteɪʃən/",
+    "phoneticUs": "/ˌprezənˈteɪʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A structured talk in which someone shows and explains an idea, project, or set of results to an audience, often using slides.",
+    "translationPl": "prezentacja",
+    "nuanceNote": "More natural than 'speech with slides' in offices and university seminars; pair with 'give' or 'deliver', not 'do' or 'make' in formal contexts.",
+    "collocations": [
+      "give a presentation",
+      "deliver a presentation",
+      "a slide presentation",
+      "prepare a presentation",
+      "a brief presentation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Meetings",
+        "sentence": "Dan delivered a crisp ten-minute presentation on cutting packaging waste across our Midlands warehouses."
+      },
+      {
+        "contextLabel": "Prep",
+        "sentence": "Always keep a PDF backup of your presentation on a USB stick in case the meeting room screen refuses to connect."
+      },
+      {
+        "contextLabel": "Review",
+        "sentence": "Her calm tone and clear visuals turned a dry finance presentation into an engaging discussion."
+      }
+    ],
+    "synonyms": [
+      "talk",
+      "briefing",
+      "pitch"
+    ],
+    "etymology": "From present (Latin praesentare, 'to place before someone') plus -ation.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A cheerful speaker gesturing beside a warm glowing screen illuminated with clean geometric charts",
+    "wordFamily": "present (v, adj, n), presenter (n), presentation (n), presentable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "workshop",
+    "phoneticUk": "/ˈwɜːkʃɒp/",
+    "phoneticUs": "/ˈwɜːrkʃɑːp/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A practical group session where participants learn skills or solve problems together through exercises; also a room for making or repairing things.",
+    "translationPl": "warsztaty (szkoleniowe); warsztat (rzemieślniczy)",
+    "nuanceNote": "More interactive than 'lecture' or 'seminar' because participants actively practise tasks rather than only listening.",
+    "collocations": [
+      "run a workshop",
+      "attend a workshop",
+      "a hands-on workshop",
+      "a training workshop",
+      "facilitate a workshop"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Training",
+        "sentence": "HR organised a hands-on workshop on writing clearer, shorter emails to busy clients."
+      },
+      {
+        "contextLabel": "Design",
+        "sentence": "During Tuesday's creative workshop, the whole team sketched rough ideas on large paper boards."
+      },
+      {
+        "contextLabel": "Craft",
+        "sentence": "The carpenter spends mornings sanding oak tables in his sunlit workshop behind the house."
+      }
+    ],
+    "synonyms": [
+      "training session",
+      "masterclass",
+      "studio"
+    ],
+    "etymology": "Compound of work and shop, originally referring to a craftsman's room and adopted for collaborative training in the 1930s.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A lively round table covered in colourful sticky notes, sketchbooks, and glowing idea bulbs",
+    "wordFamily": "workshop (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "conference",
+    "phoneticUk": "/ˈkɒnfərəns/",
+    "phoneticUs": "/ˈkɑːnfərəns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A large formal event, often lasting one or more days, where professionals gather for talks, panels, and discussions about a shared field.",
+    "translationPl": "konferencja",
+    "nuanceNote": "More formal and larger in scale than 'meeting', typically involving external speakers and participants from many organisations.",
+    "collocations": [
+      "attend a conference",
+      "hold a conference",
+      "a keynote conference",
+      "conference call",
+      "an annual conference"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Events",
+        "sentence": "Three colleagues travelled to Edinburgh for the annual renewable-energy conference."
+      },
+      {
+        "contextLabel": "Networking",
+        "sentence": "The coffee breaks between conference panels are often where the best partnerships begin."
+      },
+      {
+        "contextLabel": "Booking",
+        "sentence": "Early-bird tickets for the spring publishing conference sold out within a fortnight."
+      }
+    ],
+    "synonyms": [
+      "summit",
+      "symposium",
+      "convention"
+    ],
+    "etymology": "From Latin conferre meaning 'to bring together' (ideas, views, or people).",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A warm auditorium glowing beneath arched beams with attentive rows of listeners and a bright stage",
+    "wordFamily": "confer (v), conference (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "database",
+    "phoneticUk": "/ˈdeɪtəbeɪs/",
+    "phoneticUs": "/ˈdeɪtəbeɪs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An organised collection of digital information stored on a computer system so it can be easily searched, updated, and analysed.",
+    "translationPl": "baza danych",
+    "nuanceNote": "More precise than 'list of files' when talking about structured records for customers, stock, or bookings.",
+    "collocations": [
+      "update a database",
+      "a customer database",
+      "search the database",
+      "build a database",
+      "maintain a database"
+    ],
+    "examples": [
+      {
+        "contextLabel": "IT",
+        "sentence": "Customer care reps check the booking database instantly to trace delayed parcels."
+      },
+      {
+        "contextLabel": "Privacy",
+        "sentence": "Under data protection rules, we regularly purge inactive accounts from our mailing database."
+      },
+      {
+        "contextLabel": "Admin",
+        "sentence": "Entering accurate postcodes keeps the supplier database clean and saves hours later."
+      }
+    ],
+    "synonyms": [
+      "repository",
+      "record system",
+      "archive"
+    ],
+    "etymology": "A 1960s computing compound formed from data ('given facts') and base ('supporting foundation').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Towering neatly labelled crystal filing drawers glowing with soft cyan threads of connection",
+    "wordFamily": "database (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "summary",
+    "phoneticUk": "/ˈsʌməri/",
+    "phoneticUs": "/ˈsʌməri/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A short, clear statement giving only the main points or conclusions of a longer report, meeting, or article.",
+    "translationPl": "podsumowanie, streszczenie",
+    "nuanceNote": "More concise than 'short version of everything' and essential for busy executives who read only the opening page of a report.",
+    "collocations": [
+      "an executive summary",
+      "a brief summary",
+      "in summary",
+      "write a summary",
+      "provide a summary"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Reports",
+        "sentence": "Always open a twenty-page proposal with a half-page executive summary covering cost and timeline."
+      },
+      {
+        "contextLabel": "Meetings",
+        "sentence": "Sam emailed a crisp summary of the agreed action points within an hour of the call ending."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "Practising two-sentence summaries helps train your brain to spot essential arguments quickly."
+      }
+    ],
+    "synonyms": [
+      "overview",
+      "synopsis",
+      "recap"
+    ],
+    "etymology": "From Latin summarium ('an abstract or total'), derived from summa meaning 'highest or whole amount'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A thick stack of papers passing through a crystal prism and emerging as three gleaming golden cards",
+    "wordFamily": "summary (n, adj), summarise (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "complaint",
+    "phoneticUk": "/kəmˈpleɪnt/",
+    "phoneticUs": "/kəmˈpleɪnt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A statement expressing dissatisfaction because a product, service, or situation is faulty, unfair, or below standard.",
+    "translationPl": "skarga, reklamacja, zażalenie",
+    "nuanceNote": "More formal than 'saying you are unhappy' and the exact noun used in retail, hospitality, and official procedures.",
+    "collocations": [
+      "make a complaint",
+      "handle a complaint",
+      "a formal complaint",
+      "lodge a complaint",
+      "resolve a complaint"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Customer Service",
+        "sentence": "The hotel resolved the complaint swiftly by upgrading the couple and refunding the noisy first night."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Every formal complaint is logged confidentially and investigated by an independent manager."
+      },
+      {
+        "contextLabel": "Retail",
+        "sentence": "Training staff to listen calmly halves the time it takes to turn a complaint into goodwill."
+      }
+    ],
+    "synonyms": [
+      "grievance",
+      "protest",
+      "objection"
+    ],
+    "etymology": "From Old French complainte, derived from Latin complangere meaning 'to lament or protest loudly'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A neatly stamped envelope flying from an irritated customer into a calm glowing service desk",
+    "wordFamily": "complain (v), complaint (n), complainant (n)",
+    "polishTrap": "Say 'make a complaint' or 'lodge a complaint' — NEVER 'do a complaint'. Also watch the spelling: the noun ends in -t ('complaint'), while the verb ends in -n ('complain')."
+  },
+  {
+    "term": "approve",
+    "phoneticUk": "/əˈpruːv/",
+    "phoneticUs": "/əˈpruːv/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To officially agree to or accept a plan, budget, request, or document; also to think that something or someone is good.",
+    "translationPl": "zatwierdzać, akceptować, aprobować",
+    "nuanceNote": "More formal than 'say yes to' when signing off expenses, holiday dates, designs, or contracts.",
+    "collocations": [
+      "officially approve",
+      "approve a budget",
+      "approve an application",
+      "approve of something",
+      "unanimously approve"
+    ],
+    "examples": [
+      {
+        "contextLabel": "HR",
+        "sentence": "My manager approved my holiday request for late September so I can book the ferry."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "The finance committee must approve any purchase order above two thousand pounds."
+      },
+      {
+        "contextLabel": "Design",
+        "sentence": "Once the client approves the colour proofs, we will send the brochures straight to print."
+      }
+    ],
+    "synonyms": [
+      "authorise",
+      "endorse",
+      "sanction"
+    ],
+    "etymology": "From Old French aprover, derived from Latin approbare meaning 'to judge good or confirm'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A warm emerald wax stamp pressing firmly onto a neat parchment proposal document",
+    "wordFamily": "approve (v), approval (n), approved (adj), disapprove (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "reject",
+    "phoneticUk": "/rɪˈdʒekt/",
+    "phoneticUs": "/rɪˈdʒekt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To refuse to accept, approve, or agree to an offer, proposal, application, or argument.",
+    "translationPl": "odrzucać, odmawiać (przyjęcia)",
+    "nuanceNote": "More direct and formal than 'say no to' in hiring, sales negotiations, and academic peer review.",
+    "collocations": [
+      "reject an offer",
+      "reject a proposal",
+      "reject an application",
+      "flatly reject",
+      "firmly reject"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Hiring",
+        "sentence": "It is always kinder to contact applicants promptly when you decide to reject their application."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "The board rejected the initial buyout offer because it undervalued the company's brand."
+      },
+      {
+        "contextLabel": "Quality",
+        "sentence": "Inspectors rejected the entire crate after spotting damp corners on twelve boxes."
+      }
+    ],
+    "synonyms": [
+      "decline",
+      "refuse",
+      "turn down"
+    ],
+    "etymology": "From Latin reicere ('to throw back'), combining re- ('back') and iacere ('to throw').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "A crisp amber gate barrier gently sliding shut before an unapproved rolled parchment",
+    "wordFamily": "reject (v, n), rejection (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "organise",
+    "phoneticUk": "/ˈɔːɡənaɪz/",
+    "phoneticUs": "/ˈɔːrɡənaɪz/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To plan, arrange, and prepare an event, task, or system carefully so everything works smoothly and efficiently.",
+    "translationPl": "organizować, porządkować",
+    "nuanceNote": "More precise than 'do' or 'sort out' when describing structured planning for conferences, files, or team workflows.",
+    "collocations": [
+      "organise an event",
+      "organise files",
+      "poorly organised",
+      "organise a meeting",
+      "organise one's workload"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Events",
+        "sentence": "Claire volunteered to organise the summer away-day, complete with train tickets and a coastal walk."
+      },
+      {
+        "contextLabel": "Admin",
+        "sentence": "Ten minutes spent organising shared folders on Monday saves everyone hours of hunting later."
+      },
+      {
+        "contextLabel": "Team",
+        "sentence": "Well-organised handovers make covering a colleague's holiday almost effortless."
+      }
+    ],
+    "synonyms": [
+      "arrange",
+      "plan",
+      "structure"
+    ],
+    "etymology": "From medieval Latin organizare ('to furnish with working parts or instruments'), rooted in Greek organon.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Tidy colour-coded wooden blocks gliding smoothly into neat illuminated slots on a craftsman's tray",
+    "wordFamily": "organise (v), organiser (n), organisation (n), organised (adj), disorganised (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "CV",
+    "phoneticUk": "/ˌsiː ˈviː/",
+    "phoneticUs": "/ˌsiː ˈviː/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A concise written summary of your education, work experience, skills, and achievements, sent when applying for a job (short for curriculum vitae).",
+    "translationPl": "CV, życiorys zawodowy",
+    "nuanceNote": "More idiomatic than 'résumé' in British English, where 'CV' is the universal word for a two-page job application summary.",
+    "collocations": [
+      "update one's CV",
+      "submit a CV",
+      "tailor a CV",
+      "screen CVs",
+      "an impressive CV"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Job Search",
+        "sentence": "Tailor the top summary of your CV to echo the specific skills listed in each job advert."
+      },
+      {
+        "contextLabel": "Hiring",
+        "sentence": "Recruiters received nearly ninety CVs within four days of posting the junior designer role."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Remember to update your CV every six months even if you are happy in your current post."
+      }
+    ],
+    "synonyms": [
+      "résumé",
+      "curriculum vitae",
+      "work profile"
+    ],
+    "etymology": "Initialism from Latin curriculum vitae, literally meaning 'the course of one's life'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A crisp cream parchment sheet framed by neat glowing badges representing skills and milestones",
+    "wordFamily": "CV (n), curriculum vitae (n)",
+    "polishTrap": "In the UK always say 'CV', not 'resume' (which is American). Also pluralise simply as 'CVs' — never add an apostrophe ('CV's' is a frequent spelling error)."
+  },
+  {
+    "term": "overtime",
+    "phoneticUk": "/ˈəʊvətaɪm/",
+    "phoneticUs": "/ˈoʊvərtaɪm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Time spent working beyond your normal contracted hours, often paid at a higher rate or compensated with extra time off.",
+    "translationPl": "nadgodziny",
+    "nuanceNote": "More natural than 'extra hours' when discussing contracts, burnout, or boosted weekend pay rates.",
+    "collocations": [
+      "work overtime",
+      "paid overtime",
+      "do overtime",
+      "cut back on overtime",
+      "overtime pay"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work-life",
+        "sentence": "Staff agreed to work overtime during the festive rush in exchange for time off in lieu in January."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Unpaid overtime may look harmless for a week, but over a year it erodes morale and focus."
+      },
+      {
+        "contextLabel": "Logistics",
+        "sentence": "Weekend overtime is paid at time-and-a-half under the warehouse union agreement."
+      }
+    ],
+    "synonyms": [
+      "extra hours",
+      "after-hours work",
+      "time and a half"
+    ],
+    "etymology": "A 19th-century compound of over ('beyond') and time, originally used in factories and sports matches.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A glowing office desk lamp burning warm amber long after the moon rises outside the tall window",
+    "wordFamily": "overtime (n, adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "overheads",
+    "phoneticUk": "/ˈəʊvəhedz/",
+    "phoneticUs": "/ˈoʊvərhedz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Business",
+    "entryType": "WORD",
+    "definitionEn": "Regular ongoing costs of running a business, such as rent, heating, electricity, and insurance, rather than raw materials.",
+    "translationPl": "koszty stałe (prowadzenia firmy), narzut",
+    "nuanceNote": "More precise than 'bills' when describing fixed business expenses that stay steady even during quiet months.",
+    "collocations": [
+      "reduce overheads",
+      "high overheads",
+      "monthly overheads",
+      "keep overheads low",
+      "office overheads"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Moving to a smaller studio helped the bakery halve its monthly overheads before winter."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Online tutors often charge less than language schools because they have minimal overheads."
+      },
+      {
+        "contextLabel": "Strategy",
+        "sentence": "Before hiring extra staff, check how much additional rent and software overheads the team can afford."
+      }
+    ],
+    "synonyms": [
+      "operating costs",
+      "fixed costs",
+      "running expenses"
+    ],
+    "etymology": "From 'over' + 'head', referring to general expenses spread 'above' individual products in nineteenth-century accounting.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A cosy brick shop sitting beneath floating glowing icons of a lightbulb, water drop, and tiny roof key",
+    "wordFamily": "overhead (adj/adv), overheads (pl n)",
+    "polishTrap": "W brytyjskim angielskim mówimy w liczbie mnogiej ‘overheads’ (US częściej ‘overhead’). Nie tłumacz dosłownie jako ‘nad głowami’."
+  },
+  {
+    "term": "strategy",
+    "phoneticUk": "/ˈstrætədʒi/",
+    "phoneticUs": "/ˈstrætədʒi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A carefully thought-out, long-term plan designed to achieve an overall business, career, or personal goal.",
+    "translationPl": "strategia",
+    "nuanceNote": "More precise than 'plan' when talking about big-picture direction over months or years rather than single daily steps.",
+    "collocations": [
+      "a clear strategy",
+      "marketing strategy",
+      "develop a strategy",
+      "long-term strategy",
+      "pricing strategy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Leadership",
+        "sentence": "Our five-year strategy focuses on loyal regional clients rather than chasing rapid overseas growth."
+      },
+      {
+        "contextLabel": "Marketing",
+        "sentence": "Launching short tutorial videos formed the core of the autumn social-media strategy."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Speaking at smaller meet-ups proved a smart strategy for building contacts across the industry."
+      }
+    ],
+    "synonyms": [
+      "master plan",
+      "approach",
+      "roadmap"
+    ],
+    "etymology": "From Greek strategia meaning 'the office or art of a general' (strategos).",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "chess",
+    "visualMetaphor": "Elegant carved chess pieces poised across a glowing map table mapping long illuminated arcs",
+    "wordFamily": "strategy (n), strategic (adj), strategist (n), strategically (adv)",
+    "polishTrap": ""
+  },
+  {
+    "term": "priority",
+    "phoneticUk": "/praɪˈɒrəti/",
+    "phoneticUs": "/praɪˈɔːrəti/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Something that is regarded as more important or urgent than other things and therefore deserves attention first.",
+    "translationPl": "priorytet",
+    "nuanceNote": "More natural than 'most important thing' in busy offices when deciding what to tackle first and what can wait.",
+    "collocations": [
+      "top priority",
+      "set priorities",
+      "a low priority",
+      "take priority over",
+      "a key priority"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Management",
+        "sentence": "Fixing the checkout outage takes top priority over updating the website banner this morning."
+      },
+      {
+        "contextLabel": "Teamwork",
+        "sentence": "Our Monday huddle takes ten minutes and keeps everyone aligned on the week's key priorities."
+      },
+      {
+        "contextLabel": "Policy",
+        "sentence": "Staff wellbeing should never drop to a low priority when deadlines tighten."
+      }
+    ],
+    "synonyms": [
+      "urgency",
+      "first concern",
+      "frontrunner"
+    ],
+    "etymology": "From medieval Latin prioritas, derived from prior meaning 'earlier or former in rank'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "Three glowing lanterns hanging on a wooden post with the highest amber beacon shining brightest",
+    "wordFamily": "prior (adj), priority (n), prioritise (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "estimate",
+    "phoneticUk": "/ˈestɪmeɪt/",
+    "phoneticUs": "/ˈestɪmeɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To roughly calculate or judge the cost, size, duration, or value of something using the information available.",
+    "translationPl": "szacować, wyceniać orientacyjnie",
+    "nuanceNote": "More precise than 'guess' because it implies informed calculation based on past data rather than pure luck.",
+    "collocations": [
+      "roughly estimate",
+      "estimate the cost",
+      "conservatively estimate",
+      "estimate how long",
+      "widely estimated"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Projects",
+        "sentence": "The IT lead estimates that migrating our archive to the cloud will take roughly three weekends."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Always add a ten per cent buffer when you estimate expenses for an unfamiliar overseas trade show."
+      },
+      {
+        "contextLabel": "Construction",
+        "sentence": "Surveyors estimated the roof repairs at nine thousand pounds excluding scaffolding."
+      }
+    ],
+    "synonyms": [
+      "approximate",
+      "gauge",
+      "assess"
+    ],
+    "etymology": "From Latin aestimare meaning 'to determine the value of or appraise'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A wooden architect's ruler hovering thoughtfully beside a glowing glass dome of sparkling numbers",
+    "wordFamily": "estimate (v, n), estimation (n), overestimate (v), underestimate (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "guarantee",
+    "phoneticUk": "/ˌɡærənˈtiː/",
+    "phoneticUs": "/ˌɡærənˈtiː/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To promise with certainty that something will happen, be delivered, or meet a specified quality standard.",
+    "translationPl": "gwarantować, zapewniać",
+    "nuanceNote": "More formal and binding than 'promise' when committing to service quality, delivery windows, or refunds.",
+    "collocations": [
+      "guarantee delivery",
+      "guarantee satisfaction",
+      "cannot guarantee",
+      "guarantee quality",
+      "fully guaranteed"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Logistics",
+        "sentence": "Couriers cannot guarantee next-day delivery to remote Highland postcodes during heavy snow."
+      },
+      {
+        "contextLabel": "Service",
+        "sentence": "Every refurbished laptop is tested thoroughly and guaranteed for twelve months."
+      },
+      {
+        "contextLabel": "Projects",
+        "sentence": "Rushing the testing phase practically guarantees expensive bug fixes right after launch."
+      }
+    ],
+    "synonyms": [
+      "assure",
+      "ensure",
+      "vouch for"
+    ],
+    "etymology": "From Old French garantir ('to protect or warrant'), of Germanic origin related to the word warrant.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A gleaming brass padlock resting gently atop a wrapped parcel stamped with a golden tick",
+    "wordFamily": "guarantee (v, n), guarantor (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "policy",
+    "phoneticUk": "/ˈpɒləsi/",
+    "phoneticUs": "/ˈpɑːləsi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A set of official rules, principles, or guidelines adopted by a company, institution, or government to govern how it acts.",
+    "translationPl": "polityka (firmy), zasady, regulamin",
+    "nuanceNote": "More formal than 'rules' when describing official company standards on privacy, remote work, or returns.",
+    "collocations": [
+      "company policy",
+      "returns policy",
+      "privacy policy",
+      "a strict policy",
+      "implement a policy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "HR",
+        "sentence": "Under the new hybrid-working policy, most teams spend two agreed days together in the office."
+      },
+      {
+        "contextLabel": "Retail",
+        "sentence": "Always check a shop's returns policy before buying sale items online."
+      },
+      {
+        "contextLabel": "Ethics",
+        "sentence": "The firm enforces a strict zero-tolerance policy on bullying and discrimination."
+      }
+    ],
+    "synonyms": [
+      "guideline",
+      "code",
+      "protocol"
+    ],
+    "etymology": "From Old French policie ('government or civil order'), ultimately from Greek politeia meaning 'citizenship'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A neatly bound crimson handbook resting stably on a desk surrounded by glowing tidy rules pins",
+    "wordFamily": "policy (n), policymaker (n)",
+    "polishTrap": "Polish 'polityka' covers both 'politics' (elections, parliament, political parties) and 'policy' (company rules, returns policy, government action plans). Never say 'company politics' when you mean 'company policy'!"
+  },
+  {
+    "term": "revise",
+    "phoneticUk": "/rɪˈvaɪz/",
+    "phoneticUs": "/rɪˈvaɪz/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To carefully review and amend a document, plan, budget, or opinion in order to improve or update it (also in BrE: to study for an exam).",
+    "translationPl": "poprawiać, korygować, aktualizować (dokument, plan); powtarzać do egzaminu",
+    "nuanceNote": "More precise than 'change' because it suggests thoughtful review and adjustment based on new evidence.",
+    "collocations": [
+      "revise a draft",
+      "revise a budget",
+      "revise an estimate",
+      "heavily revised",
+      "revise a timetable"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Editing",
+        "sentence": "After hearing the legal team's notes, we revised the draft contract to clarify cancellation rights."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Rising timber costs forced the builder to revise the original quote upward by eight per cent."
+      },
+      {
+        "contextLabel": "Strategy",
+        "sentence": "We revise our quarterly hiring forecast whenever two major projects start at once."
+      }
+    ],
+    "synonyms": [
+      "amend",
+      "refine",
+      "modify"
+    ],
+    "etymology": "From Latin revisere meaning 'to look back at or examine again', from re- ('again') and videre ('to see').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A delicate fountain pen gracefully reshaping silver pencil lines into glowing golden script",
+    "wordFamily": "revise (v), revision (n), revised (adj)",
+    "polishTrap": "Many Polish learners only know 'revise' from school as 'powtarzać do egzaminu'. In British offices, it almost always means editing, updating, and improving a draft, forecast, or plan."
+  },
+  {
+    "term": "coach",
+    "phoneticUk": "/kəʊtʃ/",
+    "phoneticUs": "/koʊtʃ/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To train, guide, and give practical feedback to someone so they improve a specific skill or confidence at work or in sport.",
+    "translationPl": "trenować, szkolić, prowadzić coaching",
+    "nuanceNote": "More collaborative than 'instruct' because it focuses on asking smart questions and refining real-world practice.",
+    "collocations": [
+      "coach someone through",
+      "coach a team",
+      "executive coaching",
+      "coach junior staff",
+      "coach for an interview"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Leadership",
+        "sentence": "Instead of rewriting her email, the editor coached the junior reporter to cut unnecessary jargon herself."
+      },
+      {
+        "contextLabel": "Interviews",
+        "sentence": "Career advisers coached final-year apprentices through mock competency interviews."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "She volunteers on rainy Tuesday evenings to coach the local under-fourteens hockey side."
+      }
+    ],
+    "synonyms": [
+      "train",
+      "guide",
+      "tutor"
+    ],
+    "etymology": "Named in 19th-century Oxford slang after a horse-drawn carriage (from Hungarian Kocs) that carries a student smoothly through exams.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm lantern guiding a runner smoothly around a sunlit wooden running track",
+    "wordFamily": "coach (v, n), coaching (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "supervisor",
+    "phoneticUk": "/ˈsuːpəvaɪzə/",
+    "phoneticUs": "/ˈsuːpərvaɪzər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person whose role is to oversee day-to-day work, check quality and safety, and support junior staff or students.",
+    "translationPl": "nadzorca, przełożony (bezpośredni), opiekun (np. praktyk)",
+    "nuanceNote": "More precise than 'manager' for someone directly monitoring floor operations, lab work, or an apprentice's daily tasks.",
+    "collocations": [
+      "a shift supervisor",
+      "your immediate supervisor",
+      "site supervisor",
+      "report to a supervisor",
+      "a thesis supervisor"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Operations",
+        "sentence": "The night-shift supervisor checked every loading bay door before signing off the dispatch log."
+      },
+      {
+        "contextLabel": "Retail",
+        "sentence": "When the card terminal froze during the Saturday rush, the cashier called the floor supervisor over."
+      },
+      {
+        "contextLabel": "Training",
+        "sentence": "Each apprentice meets their workplace supervisor weekly to review practical milestones."
+      }
+    ],
+    "synonyms": [
+      "overseer",
+      "foreperson",
+      "line lead"
+    ],
+    "etymology": "From Latin super- ('over') and videre ('to see'), literally meaning someone who watches over work.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A calm watchtower window overlooking neatly organised workshop benches lit in golden light",
+    "wordFamily": "supervise (v), supervisor (n), supervision (n), supervisory (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "apprentice",
+    "phoneticUk": "/əˈprentɪs/",
+    "phoneticUs": "/əˈprentɪs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Someone learning a skilled trade or profession by working alongside experienced staff while completing formal study.",
+    "translationPl": "praktykant zawodowy, uczeń zawodu, stażysta",
+    "nuanceNote": "More precise than 'trainee' in the UK, where degree and trade apprenticeships combine paid employment with college exams.",
+    "collocations": [
+      "take on an apprentice",
+      "a young apprentice",
+      "an engineering apprentice",
+      "apprentice scheme",
+      "train an apprentice"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Trades",
+        "sentence": "The master joiner proudly watched his first apprentice craft a dovetail joint without a single flaw."
+      },
+      {
+        "contextLabel": "Careers",
+        "sentence": "More British school leavers are choosing paid engineering apprentice roles over taking on university debt."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Our software studio recruits two degree apprentices every September from local colleges."
+      }
+    ],
+    "synonyms": [
+      "trainee",
+      "novice",
+      "learner"
+    ],
+    "etymology": "From Old French aprentis, derived from apprendre meaning 'to learn or grasp'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A smiling young craftsperson guided by a master potter shaping glowing clay on a warm wheel",
+    "wordFamily": "apprentice (n, v), apprenticeship (n)",
+    "polishTrap": "Unlike an 'intern' (often a short university placement), a British 'apprentice' usually has a multi-year paid employment contract combining hands-on work with formal qualifications."
+  },
+  {
+    "term": "internship",
+    "phoneticUk": "/ˈɪntɜːnʃɪp/",
+    "phoneticUs": "/ˈɪntɜːrnʃɪp/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A temporary period of practical work experience in a company, usually undertaken by a student or recent graduate.",
+    "translationPl": "staż, praktyka zawodowa",
+    "nuanceNote": "More natural than 'student job' when describing structured summer or semester placements relevant to your degree.",
+    "collocations": [
+      "a paid internship",
+      "complete an internship",
+      "apply for an internship",
+      "a summer internship",
+      "an unpaid internship"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Graduates",
+        "sentence": "Her summer internship at a Bristol publishing house turned into a full-time editorial offer."
+      },
+      {
+        "contextLabel": "Applications",
+        "sentence": "Many UK law firms open applications for winter internships nearly nine months in advance."
+      },
+      {
+        "contextLabel": "Ethics",
+        "sentence": "Campaigners have argued for years that unpaid internships shut out talented working-class graduates."
+      }
+    ],
+    "synonyms": [
+      "placement",
+      "work experience",
+      "traineeship"
+    ],
+    "etymology": "From intern (French interne, originally describing a resident hospital doctor) plus the suffix -ship.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A bright wooden footbridge linking a leafy university library to a glowing modern studio door",
+    "wordFamily": "intern (n, v), internship (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "applicant",
+    "phoneticUk": "/ˈæplɪkənt/",
+    "phoneticUs": "/ˈæplɪkənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "A person who formally requests a job, university place, grant, or official permission in writing.",
+    "translationPl": "kandydat, aplikant, wnioskodawca",
+    "nuanceNote": "More formal than 'person applying' and slightly broader than 'candidate' because it covers grants, visas, and licences too.",
+    "collocations": [
+      "a successful applicant",
+      "shortlist applicants",
+      "eligible applicants",
+      "notify applicants",
+      "prospective applicants"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Hiring",
+        "sentence": "Over sixty applicants submitted portfolios, making the initial screening stage unexpectedly tough."
+      },
+      {
+        "contextLabel": "Admin",
+        "sentence": "Successful applicants will be invited to a forty-minute online interview in early June."
+      },
+      {
+        "contextLabel": "Grants",
+        "sentence": "Applicants for the small-business grant must supply two years of audited accounts."
+      }
+    ],
+    "synonyms": [
+      "candidate",
+      "contender",
+      "petitioner"
+    ],
+    "etymology": "From Latin applicare meaning 'to attach or apply oneself to something'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Neatly sealed application envelopes gliding toward a warm illuminated doorway arch",
+    "wordFamily": "apply (v), applicant (n), application (n), applicable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "mentor",
+    "phoneticUk": "/ˈmentɔː/",
+    "phoneticUs": "/ˈmentɔːr/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An experienced, trusted person who advises, encourages, and shares practical wisdom with someone less experienced over time.",
+    "translationPl": "mentor, doradca, doświadczony opiekun",
+    "nuanceNote": "More personal and long-term than 'trainer' because a mentor guides career judgement rather than teaching a single software tool.",
+    "collocations": [
+      "a career mentor",
+      "find a mentor",
+      "act as a mentor",
+      "a supportive mentor",
+      "mentoring programme"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Meeting her mentor for coffee once a month helped her navigate her first management role with calm."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Every graduate hire is paired with a senior mentor from a different team for the first year."
+      },
+      {
+        "contextLabel": "Growth",
+        "sentence": "He credited an inspiring early mentor with convincing him to apply for the Edinburgh directorship."
+      }
+    ],
+    "synonyms": [
+      "adviser",
+      "guide",
+      "confidant"
+    ],
+    "etymology": "From Mentor, the wise older friend in Homer's Odyssey entrusted with guiding young Telemachus.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Two walkers on a misty hill path with the elder lifting a warm glowing lantern toward the horizon",
+    "wordFamily": "mentor (n, v), mentorship (n), mentoring (n), mentee (n)",
+    "polishTrap": "Do not call any colleague who shows you the photocopier a 'mentor'. In English, 'mentor' implies a structured, trusted, ongoing advisory relationship."
+  },
+  {
+    "term": "freelance",
+    "phoneticUk": "/ˈfriːlɑːns/",
+    "phoneticUs": "/ˈfriːlæns/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Working independently on short-term projects for several different clients rather than being employed permanently by one company.",
+    "translationPl": "niezależny, pracujący jako freelancer, na zlecenie",
+    "nuanceNote": "More natural than 'independent worker' for creative, writing, translation, and consulting roles billed by the day or project.",
+    "collocations": [
+      "a freelance designer",
+      "work freelance",
+      "freelance work",
+      "hire freelance staff",
+      "a freelance journalist"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Careers",
+        "sentence": "After eight years at an agency, Piotr went freelance so he could choose projects closer to home."
+      },
+      {
+        "contextLabel": "Publishing",
+        "sentence": "The magazine relies on a trusted circle of freelance illustrators for its seasonal covers."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Freelance income can dip unexpectedly in August, so keeping a three-month cash buffer helps."
+      }
+    ],
+    "synonyms": [
+      "independent",
+      "contract",
+      "self-employed"
+    ],
+    "etymology": "Popularised by Walter Scott in Ivanhoe (1819) to describe medieval knights selling their spears ('free lances') to any lord.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A cheerful traveller working at a sunny café table with a laptop, sketchbook, and miniature globe",
+    "wordFamily": "freelance (adj, adv, v), freelancer (n)",
+    "polishTrap": "In Polish 'freelancer' is commonly used, so learners sometimes write 'I am a freelance'. In English, use 'freelance' as an adjective/adverb ('a freelance translator', 'work freelance') and 'freelancer' as the noun."
+  },
+  {
+    "term": "supplier",
+    "phoneticUk": "/səˈplaɪə/",
+    "phoneticUs": "/səˈplaɪər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A person or company that provides raw materials, goods, or essential services to another business.",
+    "translationPl": "dostawca, podwykonawca",
+    "nuanceNote": "More precise than 'seller' in manufacturing, hospitality, and procurement when referring to ongoing business-to-business deliveries.",
+    "collocations": [
+      "a reliable supplier",
+      "switch suppliers",
+      "local suppliers",
+      "a key supplier",
+      "supplier contract"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Procurement",
+        "sentence": "We switched packaging suppliers last quarter to source recycled cardboard from a mill in Kent."
+      },
+      {
+        "contextLabel": "Hospitality",
+        "sentence": "The restaurant prides itself on buying cheese and apples from regional farm suppliers."
+      },
+      {
+        "contextLabel": "Risk",
+        "sentence": "Relying on a single overseas supplier left the bike shop exposed when shipping routes slowed."
+      }
+    ],
+    "synonyms": [
+      "vendor",
+      "provider",
+      "distributor"
+    ],
+    "etymology": "From supply (Latin supplere, 'to fill up or complete') plus the agent suffix -er.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A bright wooden delivery van crossing an arched stone bridge carrying neatly wrapped crates",
+    "wordFamily": "supply (v, n), supplier (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "vacancy",
+    "phoneticUk": "/ˈveɪkənsi/",
+    "phoneticUs": "/ˈveɪkənsi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An unfilled job position in a company waiting for someone to be hired; also an empty room available in a hotel.",
+    "translationPl": "wakat, wolne stanowisko; wolny pokój",
+    "nuanceNote": "More formal than 'open job' in HR announcements, job boards, and internal recruitment emails.",
+    "collocations": [
+      "fill a vacancy",
+      "a job vacancy",
+      "advertise a vacancy",
+      "internal vacancy",
+      "have a vacancy"
+    ],
+    "examples": [
+      {
+        "contextLabel": "HR",
+        "sentence": "The HR team posted three new vacancies on the company website on Monday morning."
+      },
+      {
+        "contextLabel": "Internal",
+        "sentence": "We always circulate internal vacancies to current staff before advertising externally."
+      },
+      {
+        "contextLabel": "Hospitality",
+        "sentence": "After the sunny forecast went out, the seaside guesthouse did not have a single vacancy left."
+      }
+    ],
+    "synonyms": [
+      "opening",
+      "position",
+      "post"
+    ],
+    "etymology": "From Latin vacans ('being empty or unoccupied'), the same root behind vacant and vacate.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A sunlit empty desk chair beside a gleaming golden desk lamp waiting for a new occupant",
+    "wordFamily": "vacant (adj), vacancy (n), vacate (v)",
+    "polishTrap": "False friend alert! 'Vacancy' means 'wakat' or 'wolny pokój' — NEVER 'wakacje'. School or summer holidays are 'holidays' (BrE) or 'vacation' (AmE)."
+  },
+  {
+    "term": "shortlist",
+    "phoneticUk": "/ˈʃɔːtlɪst/",
+    "phoneticUs": "/ˈʃɔːrtlɪst/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To select a small final group of the strongest candidates, designs, or proposals for closer consideration or interview.",
+    "translationPl": "umieszczać na krótkiej liście (finalistów/kandydatów)",
+    "nuanceNote": "More concise than 'put on the final list' and widely used across British recruitment, awards, and tender processes.",
+    "collocations": [
+      "be shortlisted for",
+      "shortlist candidates",
+      "draw up a shortlist",
+      "make the shortlist",
+      "shortlist six applicants"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Hiring",
+        "sentence": "From eighty applications, the panel shortlisted five candidates for a practical editing test."
+      },
+      {
+        "contextLabel": "Awards",
+        "sentence": "Our community bookshop was delighted to be shortlisted for Regional Retailer of the Year."
+      },
+      {
+        "contextLabel": "Tenders",
+        "sentence": "Three architectural firms were shortlisted after presenting sustainable designs for the new library."
+      }
+    ],
+    "synonyms": [
+      "select",
+      "screen in",
+      "narrow down"
+    ],
+    "etymology": "Late 19th-century British compound of short and list, originally used in civil-service and academic selection.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A pile of glowing paper stars filtering down through a sleek brass funnel to three shining finalists",
+    "wordFamily": "shortlist (v, n), shortlisted (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "recruitment",
+    "phoneticUk": "/rɪˈkruːtmənt/",
+    "phoneticUs": "/rɪˈkruːtmənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The overall process of finding, attracting, interviewing, and hiring new people to join an organisation.",
+    "translationPl": "rekrutacja, nabór pracowników",
+    "nuanceNote": "More formal than 'hiring' when talking about an entire HR strategy, budget, or specialist agency.",
+    "collocations": [
+      "a recruitment agency",
+      "the recruitment process",
+      "recruitment drive",
+      "internal recruitment",
+      "freeze recruitment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "HR",
+        "sentence": "Slow decision-making during the recruitment process cost us two strong engineering candidates."
+      },
+      {
+        "contextLabel": "Agency",
+        "sentence": "Rather than using a recruitment agency, the charity reached applicants through local newsletters."
+      },
+      {
+        "contextLabel": "Growth",
+        "sentence": "Our spring recruitment drive aims to double the customer support team before peak season."
+      }
+    ],
+    "synonyms": [
+      "hiring",
+      "staffing",
+      "talent acquisition"
+    ],
+    "etymology": "From recruit (French recruter, originally raising fresh soldiers for a regiment) plus -ment.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm beacon drawing glowing miniature paper aeroplanes representing talented profiles toward a welcoming office",
+    "wordFamily": "recruit (v, n), recruiter (n), recruitment (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "probation",
+    "phoneticUk": "/prəˈbeɪʃən/",
+    "phoneticUs": "/prəˈbeɪʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "An initial trial period in a new job during which both employer and employee check that the role is a good match.",
+    "translationPl": "okres próbny (w pracy)",
+    "nuanceNote": "More formal than 'trial weeks' in employment contracts, usually lasting three or six months in the UK.",
+    "collocations": [
+      "on probation",
+      "probation period",
+      "pass probation",
+      "extend probation",
+      "six-month probation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Contracts",
+        "sentence": "Once you pass your six-month probation, your notice period increases from one week to a full month."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Her manager signed off her probation early after seeing how quickly she took ownership of the account."
+      },
+      {
+        "contextLabel": "Onboarding",
+        "sentence": "Clear goals during probation stop new starters from guessing what success looks like."
+      }
+    ],
+    "synonyms": [
+      "trial period",
+      "induction phase",
+      "testing stage"
+    ],
+    "etymology": "From Latin probatio meaning 'a testing, approval, or proof', from probare ('to test').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A calm walkway lined with stepping stones leading gently toward a gleaming permanent oak door",
+    "wordFamily": "probation (n), probationary (adj), probationer (n)",
+    "polishTrap": "Polish learners often recognise 'probation' only from courtroom dramas ('wyrok w zawieszeniu'). In British HR contracts, 'be on probation' completely neutrally means 'być na okresie próbnym'."
+  },
+  {
+    "term": "resign",
+    "phoneticUk": "/rɪˈzaɪn/",
+    "phoneticUs": "/rɪˈzaɪn/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To formally tell your employer that you are leaving your job or giving up an official position.",
+    "translationPl": "złożyć rezygnację, odejść z pracy, ustąpić ze stanowiska",
+    "nuanceNote": "More formal than 'quit' in British business emails, press releases, and resignation letters.",
+    "collocations": [
+      "resign from a post",
+      "resign in protest",
+      "officially resign",
+      "hand in one's resignation",
+      "resign with immediate effect"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "She waited until the new job contract was signed in writing before resigning from her current post."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "The charity's treasurer resigned after disagreeing with the board over fundraising spending."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Even when you resign on good terms, keep your farewell email gracious and brief."
+      }
+    ],
+    "synonyms": [
+      "step down",
+      "leave",
+      "quit"
+    ],
+    "etymology": "From Latin resignare meaning 'to unseal, cancel, or sign back over' (re- + signare).",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A neatly folded cream farewell letter placed gently beside an office lanyard on a sunlit wooden desk",
+    "wordFamily": "resign (v), resignation (n), resigned (adj)",
+    "polishTrap": "Polish 'zrezygnować' works for trips, coffee, and gym memberships. In English, 'resign' is mainly for jobs and official posts — for plans or bookings use 'cancel' or 'pull out'."
+  },
+  {
+    "term": "redundant",
+    "phoneticUk": "/rɪˈdʌndənt/",
+    "phoneticUs": "/rɪˈdʌndənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "In British English, having lost your job because the employer no longer needs that role (due to closure or restructuring), not because of poor conduct.",
+    "translationPl": "zwolniony z powodu redukcji etatów; (także) zbędny",
+    "nuanceNote": "More accurate than 'fired' when a company closes a branch or cuts roles for financial rather than personal reasons.",
+    "collocations": [
+      "be made redundant",
+      "redundancy pay",
+      "voluntary redundancy",
+      "at risk of redundancy",
+      "redundancy notice"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "When the Coventry factory closed, over two hundred workers were made redundant with statutory redundancy pay."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "He opted for voluntary redundancy so he could retrain as a landscape gardener."
+      },
+      {
+        "contextLabel": "Style",
+        "sentence": "Trimming redundant words from your cover letter makes every real achievement stand out twice as sharply."
+      }
+    ],
+    "synonyms": [
+      "laid off",
+      "surplus",
+      "dispensable"
+    ],
+    "etymology": "From Latin redundare meaning 'to overflow or run over', adopted in British employment law in the 1960s.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A worker calmly holding a golden parachute box while stepping away from a closing factory gate",
+    "wordFamily": "redundant (adj), redundancy (n), redundantly (adv)",
+    "polishTrap": "Major British English trap! Polish 'redundantny' only means 'zbędny/nadmiarowy'. In the UK, 'I was made redundant' means 'zwolniono mnie z powodu likwidacji etatu' — completely blameless, unlike 'sacked' or 'fired'."
+  },
+  {
+    "term": "dismissal",
+    "phoneticUk": "/dɪsˈmɪsəl/",
+    "phoneticUs": "/dɪsˈmɪsəl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The official removal of an employee from a job by an employer, typically for misconduct or persistent poor performance.",
+    "translationPl": "zwolnienie z pracy, wydalenie",
+    "nuanceNote": "More formal than 'getting sacked' and standard in legal documents, tribunal rulings, and HR handbooks.",
+    "collocations": [
+      "unfair dismissal",
+      "instant dismissal",
+      "wrongful dismissal",
+      "grounds for dismissal",
+      "face dismissal"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Law",
+        "sentence": "He consulted an employment solicitor after suspecting his abrupt removal amounted to unfair dismissal."
+      },
+      {
+        "contextLabel": "Policy",
+        "sentence": "Sharing confidential client passwords outside the firm is listed as grounds for instant dismissal."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Proper written warnings protect both the worker and the company before any dismissal occurs."
+      }
+    ],
+    "synonyms": [
+      "sacking",
+      "termination",
+      "removal"
+    ],
+    "etymology": "From dismiss (Latin dimittere, 'to send away') plus the noun suffix -al.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "A crisp official parchment folder resting beside a wooden gavel beneath calm cool lighting",
+    "wordFamily": "dismiss (v), dismissal (n), dismissive (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "self-employed",
+    "phoneticUk": "/ˌself ɪmˈplɔɪd/",
+    "phoneticUs": "/ˌself ɪmˈplɔɪd/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Working for yourself as a sole trader, tradesperson, or business owner rather than receiving a regular salary from an employer.",
+    "translationPl": "samozatrudniony, prowadzący własną działalność",
+    "nuanceNote": "More formal and legally precise than 'working for yourself' on tax returns, mortgage forms, and CVs.",
+    "collocations": [
+      "become self-employed",
+      "register as self-employed",
+      "self-employed worker",
+      "self-employed builder",
+      "self-employed status"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Self-employed decorators have to arrange their own sick pay, tools insurance, and pension savings."
+      },
+      {
+        "contextLabel": "Admin",
+        "sentence": "Remember to register as self-employed online well before your first October tax deadline."
+      },
+      {
+        "contextLabel": "Housing",
+        "sentence": "Mortgage lenders usually ask self-employed applicants for at least two full years of certified accounts."
+      }
+    ],
+    "synonyms": [
+      "independent",
+      "sole-trading",
+      "freelance"
+    ],
+    "etymology": "Compound of self and employed, recorded in English from the late 19th century as independent trades grew.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A confident woodworker holding a glowing personal compass beside their own tidy painted shopfront sign",
+    "wordFamily": "self-employed (adj), self-employment (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "fortnight",
+    "phoneticUk": "/ˈfɔːtnaɪt/",
+    "phoneticUs": "/ˈfɔːrtnaɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A period of two consecutive weeks (fourteen days), used constantly in everyday British English.",
+    "translationPl": "dwa tygodnie, czternaście dni",
+    "nuanceNote": "More idiomatic and concise than 'two weeks' in British schedules, payroll notices, and emails.",
+    "collocations": [
+      "in a fortnight",
+      "for a fortnight",
+      "every fortnight",
+      "a fortnight ago",
+      "fortnightly meeting"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Scheduling",
+        "sentence": "Our regional directors meet once a fortnight on Thursday mornings to review branch targets."
+      },
+      {
+        "contextLabel": "Projects",
+        "sentence": "If the timber arrives on Monday, the joiners should finish the new reception desk within a fortnight."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "She booked a fortnight off in September to hike along the Pembrokeshire coast."
+      }
+    ],
+    "synonyms": [
+      "two weeks",
+      "fourteen days",
+      "two-week spell"
+    ],
+    "etymology": "Contracted from Old English feowertyne niht, literally 'fourteen nights', since nights counted full days.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "Two neat calendar weeks gently curled together inside a glowing golden ribbon",
+    "wordFamily": "fortnight (n), fortnightly (adj, adv)",
+    "polishTrap": "Polish has no single word for two weeks, so learners stick rigidly to 'two weeks'. Using 'fortnight' naturally ('in a fortnight's time', 'fortnightly pay') instantly sounds authentically British!"
+  },
+  {
+    "term": "allowance",
+    "phoneticUk": "/əˈlaʊəns/",
+    "phoneticUs": "/əˈlaʊəns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An amount of money, time, or paid holiday officially granted for a particular purpose within a set limit.",
+    "translationPl": "limit, pula (np. dni urlopowych), dodatek finansowy, dieta",
+    "nuanceNote": "More precise than 'permitted amount' for UK holiday entitlements, tax-free earnings, and daily travel budgets.",
+    "collocations": [
+      "holiday allowance",
+      "daily allowance",
+      "tax-free allowance",
+      "travel allowance",
+      "carry over allowance"
+    ],
+    "examples": [
+      {
+        "contextLabel": "HR",
+        "sentence": "Full-time staff enjoy a twenty-eight-day holiday allowance and may carry five unused days into spring."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Every UK resident receives a personal tax-free allowance before income tax starts to apply."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "The firm provides a generous daily meal allowance whenever employees attend conferences abroad."
+      }
+    ],
+    "synonyms": [
+      "entitlement",
+      "allocation",
+      "stipend"
+    ],
+    "etymology": "From allow (Old French alouer, combining Latin 'to praise' and 'to place/assign') plus -ance.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_everyday_life",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A neatly stamped golden ticket booklet displaying tidy sun icons and shining brass coins",
+    "wordFamily": "allow (v), allowance (n), allowable (adj)",
+    "polishTrap": "Do not confuse 'allowance' with 'permission' ('pozwolenie'). 'Allowance' measures a concrete quota or money sum — e.g. 'holiday allowance' (pula urlopu), 'meal allowance' (dieta na wyżywienie)."
+  },
+  {
+    "term": "perk",
+    "phoneticUk": "/pɜːk/",
+    "phoneticUs": "/pɜːrk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "An extra benefit or advantage that comes with a job in addition to your regular salary, such as free lunches or flexible hours.",
+    "translationPl": "dodatkowy benefit, przywilej pracowniczy",
+    "nuanceNote": "More lively and natural than 'extra benefit' when comparing job offers over coffee or in lively recruiter posts.",
+    "collocations": [
+      "job perks",
+      "an added perk",
+      "a great perk",
+      "enjoy the perks",
+      "typical perks"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Jobs",
+        "sentence": "Working from home on Fridays is probably the most appreciated perk at our studio."
+      },
+      {
+        "contextLabel": "Recruiting",
+        "sentence": "Free barista coffee is a nice perk, yet honest pay and humane deadlines matter far more."
+      },
+      {
+        "contextLabel": "Hospitality",
+        "sentence": "One unexpected perk of managing the theatre café was complimentary tickets to dress rehearsals."
+      }
+    ],
+    "synonyms": [
+      "benefit",
+      "fringe benefit",
+      "bonus"
+    ],
+    "etymology": "A 19th-century shortening of perquisite (Latin perquisitum, meaning something acquired in addition to ordinary earnings).",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A cheerful office desk garnished with glowing mini icons: a bike wheel, coffee cup, and train pass",
+    "wordFamily": "perk (n), perquisite (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "payroll",
+    "phoneticUk": "/ˈpeɪrəʊl/",
+    "phoneticUs": "/ˈpeɪroʊl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The list of employees a company pays, the total amount spent on wages and salaries, or the department that runs payments.",
+    "translationPl": "lista płac, dział kadr i płac, fundusz wynagrodzeń",
+    "nuanceNote": "More precise than 'staff list' when talking about regular monthly bank runs, deductions, or company headcount costs.",
+    "collocations": [
+      "on the payroll",
+      "payroll department",
+      "run payroll",
+      "payroll cut-off",
+      "payroll costs"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Any overtime sheets must reach the payroll team by Wednesday afternoon to appear in Friday's pay."
+      },
+      {
+        "contextLabel": "Growth",
+        "sentence": "With forty-five engineers now on the payroll, the start-up outgrew its original co-working loft."
+      },
+      {
+        "contextLabel": "Accounting",
+        "sentence": "Automating our monthly payroll cut calculation errors down to almost zero."
+      }
+    ],
+    "synonyms": [
+      "salary list",
+      "wage bill",
+      "pay register"
+    ],
+    "etymology": "An 18th-century compound of pay and roll (a scrolled list or register of names).",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A glowing brass ledger scroll rolling neatly past orderly golden coins moving into tidy trays",
+    "wordFamily": "payroll (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "invoice",
+    "phoneticUk": "/ˈɪnvɔɪs/",
+    "phoneticUs": "/ˈɪnvɔɪs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An itemised written bill issued by a supplier or freelancer requesting payment for goods delivered or work completed.",
+    "translationPl": "faktura",
+    "nuanceNote": "More formal and exact than 'bill' in business-to-business transactions and freelance accounting.",
+    "collocations": [
+      "issue an invoice",
+      "settle an invoice",
+      "an overdue invoice",
+      "send an invoice",
+      "invoice number"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Freelance",
+        "sentence": "Include a clear invoice number, sort code, and thirty-day payment window so clients pay smoothly."
+      },
+      {
+        "contextLabel": "Accounting",
+        "sentence": "We sent a polite reminder email regarding an overdue invoice from the May workshop."
+      },
+      {
+        "contextLabel": "Admin",
+        "sentence": "Please attach the matching VAT invoice before our finance manager can release the transfer."
+      }
+    ],
+    "synonyms": [
+      "bill",
+      "statement",
+      "account"
+    ],
+    "etymology": "Alteration of 16th-century envois ('things sent'), from French envoyer ('to send').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A crisp numbered cream sheet carrying tiny tidy tick marks sliding politely across a desk",
+    "wordFamily": "invoice (n, v), invoicing (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "quote",
+    "phoneticUk": "/kwəʊt/",
+    "phoneticUs": "/kwoʊt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A formal statement giving the estimated or fixed price a company or tradesperson will charge for a specific piece of work.",
+    "translationPl": "wycena, kosztorys; cytat",
+    "nuanceNote": "More natural than 'price letter' in British business when asking contractors, printers, or insurers how much a job will cost.",
+    "collocations": [
+      "get a quote",
+      "request a quote",
+      "a competitive quote",
+      "provide a quote",
+      "accept a quote"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Procurement",
+        "sentence": "Our policy requires collecting three written quotes before approving any office repair over a grand."
+      },
+      {
+        "contextLabel": "Trades",
+        "sentence": "The electrician visited on Tuesday morning and emailed a clear itemised quote by teatime."
+      },
+      {
+        "contextLabel": "Events",
+        "sentence": "After receiving a far more competitive quote from the Yorkshire caterer, we signed straight away."
+      }
+    ],
+    "synonyms": [
+      "estimate",
+      "quotation",
+      "price offer"
+    ],
+    "etymology": "From Latin quotus meaning 'how much or how many', originally referring to a numbered figure or quoted passage.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Three neat parchment price cards hovering side by side above a glowing builder's blueprint",
+    "wordFamily": "quote (n, v), quotation (n)",
+    "polishTrap": "Do not confuse English 'quote' with Polish 'kwota' (which means 'amount' or 'sum'). In business English, a 'quote' is a price estimate ('wycena'), e.g. 'ask for a quote'."
+  },
+  {
+    "term": "revenue",
+    "phoneticUk": "/ˈrevənjuː/",
+    "phoneticUs": "/ˈrevənuː/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "The total income a business, charity, or government generates from its regular sales or taxes before deducting costs.",
+    "translationPl": "przychód, dochód (przed odliczeniem kosztów)",
+    "nuanceNote": "More formal and exact than 'money made' because it strictly refers to top-line income rather than net profit.",
+    "collocations": [
+      "annual revenue",
+      "generate revenue",
+      "revenue stream",
+      "boost revenue",
+      "tax revenue"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Business",
+        "sentence": "Subscription plans now bring in nearly sixty per cent of the software firm's annual revenue."
+      },
+      {
+        "contextLabel": "Strategy",
+        "sentence": "Adding online baking classes created a reliable second revenue stream during quieter winters."
+      },
+      {
+        "contextLabel": "Reports",
+        "sentence": "Revenue climbed sharply this year, though higher courier fees kept profits flat."
+      }
+    ],
+    "synonyms": [
+      "income",
+      "takings",
+      "receipts"
+    ],
+    "etymology": "From Old French revenu ('something returned'), derived from Latin revenire ('to come back').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Multiple glowing golden brooks flowing cleanly into a wide shimmering stone reservoir",
+    "wordFamily": "revenue (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "turnover",
+    "phoneticUk": "/ˈtɜːnəʊvə/",
+    "phoneticUs": "/ˈtɜːrnoʊvər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "In British English, the total value of sales made by a business in a period; also the rate at which staff leave and are replaced.",
+    "translationPl": "obrót (firmy); rotacja kadr (staff turnover)",
+    "nuanceNote": "More distinctly British than 'gross sales' in financial headlines, company filings, and SME banking interviews.",
+    "collocations": [
+      "annual turnover",
+      "high staff turnover",
+      "increase turnover",
+      "retail turnover",
+      "low turnover"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "The family-run cycle shop achieved an annual turnover of one and a half million pounds last year."
+      },
+      {
+        "contextLabel": "HR",
+        "sentence": "Offering genuine flexible hours dramatically cut staff turnover across the call centre."
+      },
+      {
+        "contextLabel": "Banking",
+        "sentence": "Most business lenders ask new applicants to share projected monthly turnover for twelve months."
+      }
+    ],
+    "synonyms": [
+      "revenue",
+      "sales volume",
+      "churn"
+    ],
+    "etymology": "Compound of turn and over, originally describing the repeated cycle of buying and reselling stock.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A smooth revolving brass waterwheel turning shimmering coins through a glowing sunlit mill",
+    "wordFamily": "turnover (n)",
+    "polishTrap": "In the UK, 'turnover' alone normally means sales revenue ('obrót'), whereas American speakers say 'revenue'. For employees leaving and joining, always specify 'staff turnover' ('rotacja kadr')."
+  },
+  {
+    "term": "reimburse",
+    "phoneticUk": "/ˌriːɪmˈbɜːs/",
+    "phoneticUs": "/ˌriːɪmˈbɜːrs/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To pay back money to someone who has already spent it on work-related costs or accidental expenses on your behalf.",
+    "translationPl": "zwracać (poniesione wydatki, koszty)",
+    "nuanceNote": "More formal and precise than 'pay back' in HR expense policies, insurance letters, and company emails.",
+    "collocations": [
+      "reimburse someone for",
+      "reimburse travel costs",
+      "fully reimburse",
+      "reimburse expenses",
+      "promptly reimburse"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Expenses",
+        "sentence": "The company will reimburse you for all standard-class rail fares once you upload the receipts."
+      },
+      {
+        "contextLabel": "Conferences",
+        "sentence": "Volunteers who cover local printing bills are promptly reimbursed out of the petty-cash fund."
+      },
+      {
+        "contextLabel": "Policies",
+        "sentence": "Unfortunately, the policy does not reimburse private taxi rides taken without prior approval."
+      }
+    ],
+    "synonyms": [
+      "refund",
+      "repay",
+      "cover"
+    ],
+    "etymology": "From re- ('back') and French embourser ('to put into a purse'), literally 'to put money back in someone's purse'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A glowing folded banknote arcing gracefully back into a traveller's open leather wallet",
+    "wordFamily": "reimburse (v), reimbursement (n), reimbursable (adj)",
+    "polishTrap": "Watch the object! Always reimburse a PERSON ('reimburse me for the train ticket'), never the item itself ('reimburse a ticket' is wrong — use 'refund a ticket' or 'reimburse the cost of')."
+  },
+  {
+    "term": "compensate",
+    "phoneticUk": "/ˈkɒmpənseɪt/",
+    "phoneticUs": "/ˈkɑːmpənseɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To pay someone money or provide a benefit to make up for a loss, injury, delay, or extra effort; also to balance out a weakness.",
+    "translationPl": "rekompensować, wypłacać odszkodowanie, wynagradzać",
+    "nuanceNote": "More formal than 'make up for' when addressing cancelled trains, delayed projects, or workplace injuries.",
+    "collocations": [
+      "compensate for",
+      "financially compensate",
+      "compensate victims",
+      "compensate a shortfall",
+      "generously compensate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Service",
+        "sentence": "The courier agreed to compensate the florist for the late delivery that spoiled twenty bouquets."
+      },
+      {
+        "contextLabel": "Teamwork",
+        "sentence": "Her crisp visual design skills compensated brilliantly for our rushed copywriting schedule."
+      },
+      {
+        "contextLabel": "Legal",
+        "sentence": "Rail passengers in Britain can claim cash back to compensate for delays of fifteen minutes or more."
+      }
+    ],
+    "synonyms": [
+      "recompense",
+      "redress",
+      "offset"
+    ],
+    "etymology": "From Latin compensare meaning 'to weigh one thing against another', balancing loss with value.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A tipped brass scale slowly settling perfectly level as a warm amber gemstone lands on the lighter pan",
+    "wordFamily": "compensate (v), compensation (n), compensatory (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "warranty",
+    "phoneticUk": "/ˈwɒrənti/",
+    "phoneticUs": "/ˈwɔːrənti/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A written promise by a manufacturer or seller to repair or replace a faulty product free of charge within a stated period.",
+    "translationPl": "gwarancja (pisemna producenta)",
+    "nuanceNote": "More exact than 'guarantee' for written technical repair coverage on laptops, appliances, and vehicles.",
+    "collocations": [
+      "under warranty",
+      "an extended warranty",
+      "a two-year warranty",
+      "void the warranty",
+      "warranty claim"
+    ],
+    "examples": [
+      {
+        "contextLabel": "IT",
+        "sentence": "Because the studio monitors were still under warranty, the supplier replaced the faulty power board free."
+      },
+      {
+        "contextLabel": "Support",
+        "sentence": "Keep the original proof of purchase safely filed in case you ever need to submit a warranty claim."
+      },
+      {
+        "contextLabel": "Caution",
+        "sentence": "Opening the casing with third-party tools will immediately void the manufacturer's warranty."
+      }
+    ],
+    "synonyms": [
+      "guarantee",
+      "assurance",
+      "coverage"
+    ],
+    "etymology": "From Anglo-French warantie, related to warrant meaning 'a safeguard or official authorisation'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A sleek shield badge hovering beside a glowing laptop and tiny brass repair wrench",
+    "wordFamily": "warranty (n), warrant (v, n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "milestone",
+    "phoneticUk": "/ˈmaɪlstəʊn/",
+    "phoneticUs": "/ˈmaɪlstoʊn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An important stage, checkpoint, or turning point in the progress of a project, business, or career.",
+    "translationPl": "kamień milowy, ważny etap",
+    "nuanceNote": "More vivid than 'important step' in project roadmaps and progress updates when marking major completed phases.",
+    "collocations": [
+      "reach a milestone",
+      "a key milestone",
+      "project milestones",
+      "mark a milestone",
+      "pass a milestone"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Projects",
+        "sentence": "Completing user testing on Friday marks a key milestone ahead of our autumn public beta."
+      },
+      {
+        "contextLabel": "Growth",
+        "sentence": "The small Bristol consultancy celebrated a proud milestone when it signed its fiftieth client."
+      },
+      {
+        "contextLabel": "Planning",
+        "sentence": "Listing clear monthly milestones keeps long software builds from drifting off course."
+      }
+    ],
+    "synonyms": [
+      "landmark",
+      "checkpoint",
+      "turning point"
+    ],
+    "etymology": "Originally a carved roadside stone showing distance in miles; used figuratively for major life or project stages since the 18th century.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A sunlit carved stone marker shining warmly beside a winding path climbing across green rolling hills",
+    "wordFamily": "milestone (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "workload",
+    "phoneticUk": "/ˈwɜːkləʊd/",
+    "phoneticUs": "/ˈwɜːrkloʊd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The total amount of work that a person, team, or machine is expected to complete in a given period.",
+    "translationPl": "obciążenie pracą, ilość obowiązków",
+    "nuanceNote": "More concise than 'amount of work to do' when discussing burnout, delegation, or seasonal peaks with your manager.",
+    "collocations": [
+      "a heavy workload",
+      "manage one's workload",
+      "a manageable workload",
+      "ease the workload",
+      "share the workload"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Wellbeing",
+        "sentence": "Hiring a temporary assistant eased the editors' workload dramatically ahead of book-fair week."
+      },
+      {
+        "contextLabel": "Meetings",
+        "sentence": "If your workload feels unsustainable, flag it early so tasks can be redistributed fairly."
+      },
+      {
+        "contextLabel": "Balance",
+        "sentence": "A clear Monday priority list turns an intimidating workload into something calm and manageable."
+      }
+    ],
+    "synonyms": [
+      "burden",
+      "volume of work",
+      "allocation"
+    ],
+    "etymology": "A 20th-century compound of work and load, capturing the physical sense of how much weight a role carries.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A friendly wooden cart stacked neatly with balanced glowing parcels gliding lightly down a smooth lane",
+    "wordFamily": "workload (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "productivity",
+    "phoneticUk": "/ˌprɒdʌkˈtɪvəti/",
+    "phoneticUs": "/ˌproʊdʌkˈtɪvəti/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The rate at which a person, team, or economy produces useful results or goods compared with the time and effort put in.",
+    "translationPl": "produktywność, wydajność",
+    "nuanceNote": "More precise than 'speed' because it measures genuinely valuable output rather than simply staying busy.",
+    "collocations": [
+      "boost productivity",
+      "low productivity",
+      "measure productivity",
+      "productivity gains",
+      "workplace productivity"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Blocking two meeting-free hours every morning boosted design productivity more than any new app."
+      },
+      {
+        "contextLabel": "Economy",
+        "sentence": "Economists warned that outdated rail links continue to drag down regional productivity."
+      },
+      {
+        "contextLabel": "Remote",
+        "sentence": "Trusting teams to set their own deep-work blocks raised both morale and overall productivity."
+      }
+    ],
+    "synonyms": [
+      "output",
+      "yield",
+      "efficiency"
+    ],
+    "etymology": "From productive (Latin producere, 'to bring forth') plus the abstract noun suffix -ity.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Sleek spinning brass gears effortlessly transforming tiny blue sparks into bright golden finished gems",
+    "wordFamily": "produce (v), product (n), productive (adj), productivity (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "efficiency",
+    "phoneticUk": "/ɪˈfɪʃənsi/",
+    "phoneticUs": "/ɪˈfɪʃənsi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The quality of working cleanly and well without wasting time, money, materials, or energy.",
+    "translationPl": "efektywność, sprawność (bez marnowania zasobów)",
+    "nuanceNote": "More exact than 'good work' because it focuses on minimising waste and friction in processes or machines.",
+    "collocations": [
+      "improve efficiency",
+      "energy efficiency",
+      "greater efficiency",
+      "efficiency savings",
+      "operational efficiency"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Operations",
+        "sentence": "Switching to digital signatures lifted contract efficiency while saving reams of office paper."
+      },
+      {
+        "contextLabel": "Facilities",
+        "sentence": "Upgrading the warehouse lighting doubled energy efficiency within a single winter."
+      },
+      {
+        "contextLabel": "Management",
+        "sentence": "Chasing pure efficiency can backfire if staff no longer have time to listen properly to customers."
+      }
+    ],
+    "synonyms": [
+      "economy",
+      "streamlining",
+      "effectiveness"
+    ],
+    "etymology": "From Latin efficere meaning 'to accomplish or bring about', from ex- and facere ('to make').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A single smooth beam of light gliding effortlessly through aligned mirrors with zero wasted sparks",
+    "wordFamily": "efficient (adj), efficiently (adv), efficiency (n), inefficient (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "handover",
+    "phoneticUk": "/ˈhændəʊvə/",
+    "phoneticUs": "/ˈhændoʊvər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The organised passing of tasks, notes, keys, or responsibilities from one person or shift to the next.",
+    "translationPl": "przekazanie obowiązków (lub zmiany)",
+    "nuanceNote": "More natural than 'giving my work to someone else' in British offices, hospitals, and project closures.",
+    "collocations": [
+      "a smooth handover",
+      "handover notes",
+      "complete a handover",
+      "handover meeting",
+      "detailed handover"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Holiday",
+        "sentence": "Writing crisp handover notes on Friday afternoon guarantees you actually switch off during your holiday."
+      },
+      {
+        "contextLabel": "Healthcare",
+        "sentence": "Ward nurses hold a calm ten-minute handover whenever the morning shift arrives."
+      },
+      {
+        "contextLabel": "Resignation",
+        "sentence": "He spent his final fortnight shadowing his replacement to ensure a seamless handover."
+      }
+    ],
+    "synonyms": [
+      "transfer",
+      "transition",
+      "baton pass"
+    ],
+    "etymology": "Noun formed from the phrasal verb 'hand over', expressing physically passing a baton or key across.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "One bright runner cleanly passing a glowing brass baton and tidy notebook to a smiling teammate",
+    "wordFamily": "hand over (phrasal v), handover (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "headquarters",
+    "phoneticUk": "/ˌhedˈkwɔːtəz/",
+    "phoneticUs": "/ˈhedkwɔːrtərz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The main central office or base from which a company, charity, or organisation directs all its operations.",
+    "translationPl": "siedziba główna, centrala",
+    "nuanceNote": "More formal than 'main office' when describing multinational hubs, flagship campuses, or regional directorates.",
+    "collocations": [
+      "global headquarters",
+      "relocate headquarters",
+      "company headquarters",
+      "based at headquarters",
+      "headquarters in London"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Corporate",
+        "sentence": "Although our manufacturing plant sits in Derby, the company headquarters relocated to Manchester last year."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Regional managers fly in to headquarters twice a year for the strategy forum."
+      },
+      {
+        "contextLabel": "Grammar",
+        "sentence": "The firm's headquarters is surprisingly compact, since most teams work hybrid schedules."
+      }
+    ],
+    "synonyms": [
+      "head office",
+      "HQ",
+      "central base"
+    ],
+    "etymology": "A 17th-century military compound of head ('chief') and quarters ('lodgings'), later adopted by business.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A warm illuminated glass tower linked by delicate glowing threads to smaller satellite cottages around a map",
+    "wordFamily": "headquarters (n, sg/pl), HQ (abbrev)",
+    "polishTrap": ""
+  },
+  {
+    "term": "warehouse",
+    "phoneticUk": "/ˈweəhaʊs/",
+    "phoneticUs": "/ˈwerhaʊs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A large commercial building where goods, raw materials, or online orders are stored before being shipped to shops or customers.",
+    "translationPl": "magazyn, hala magazynowa",
+    "nuanceNote": "More precise than 'storage room' for industrial distribution centres, e-commerce depots, and wholesale stock.",
+    "collocations": [
+      "a distribution warehouse",
+      "warehouse staff",
+      "warehouse space",
+      "stock a warehouse",
+      "from the warehouse"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Logistics",
+        "sentence": "Orders placed before four o'clock leave our Birmingham warehouse on the evening courier van."
+      },
+      {
+        "contextLabel": "Growth",
+        "sentence": "Rapid winter demand forced the book distributor to rent extra warehouse space nearby."
+      },
+      {
+        "contextLabel": "Safety",
+        "sentence": "High-visibility vests are mandatory for everyone entering the working warehouse bays."
+      }
+    ],
+    "synonyms": [
+      "depot",
+      "storehouse",
+      "fulfilment centre"
+    ],
+    "etymology": "From Middle English ware ('goods for sale') and house ('building for shelter').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Neat timber shelving aisles soaring under warm skylights with tiny forklifts moving colour-coded boxes",
+    "wordFamily": "warehouse (n, v), warehousing (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "collaboration",
+    "phoneticUk": "/kəˌlæbəˈreɪʃən/",
+    "phoneticUs": "/kəˌlæbəˈreɪʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The act of working closely together with another person, team, or organisation to produce something shared.",
+    "translationPl": "współpraca, kooperacja",
+    "nuanceNote": "More elevated than 'working together' in proposals and CVs, especially across different disciplines or companies.",
+    "collocations": [
+      "close collaboration",
+      "in collaboration with",
+      "cross-team collaboration",
+      "foster collaboration",
+      "a successful collaboration"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Projects",
+        "sentence": "The interactive museum guide was built in close collaboration with local historians and teachers."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "Open whiteboards and informal tea breaks naturally foster collaboration between junior and senior staff."
+      },
+      {
+        "contextLabel": "Creative",
+        "sentence": "Their collaboration blended Scandinavian typography with warm British botanical illustration."
+      }
+    ],
+    "synonyms": [
+      "cooperation",
+      "partnership",
+      "teamwork"
+    ],
+    "etymology": "From Latin collaborare, combining com- ('together') and laborare ('to work').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "Multiple artists' brushes painting shimmering ribbons together onto one luminous shared canvas",
+    "wordFamily": "collaborate (v), collaboration (n), collaborative (adj), collaborator (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "negotiation",
+    "phoneticUk": "/nɪˌɡəʊʃiˈeɪʃən/",
+    "phoneticUs": "/nɪˌɡoʊʃiˈeɪʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A formal discussion aimed at reaching a mutually acceptable agreement on price, terms, contracts, or disputes.",
+    "translationPl": "negocjacje, pertraktacje",
+    "nuanceNote": "More formal than 'bargaining' in corporate deals, salary talks, and union agreements.",
+    "collocations": [
+      "enter into negotiations",
+      "salary negotiation",
+      "open to negotiation",
+      "tough negotiations",
+      "break down in negotiation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Business",
+        "sentence": "The headline price is fixed, though the delivery timetable remains open to negotiation."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Preparing your market benchmarks calmly turns a nervous salary negotiation into a fair dialogue."
+      },
+      {
+        "contextLabel": "Unions",
+        "sentence": "After six weeks of tough negotiations, management and drivers agreed on a revised shift pattern."
+      }
+    ],
+    "synonyms": [
+      "talks",
+      "bargaining",
+      "discussion"
+    ],
+    "etymology": "From Latin negotium ('business or trade'), formed from neg- ('not') and otium ('leisure').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Two calm figures across a round oak table gently sliding glowing agreement tiles toward the centre",
+    "wordFamily": "negotiate (v), negotiation (n), negotiator (n), negotiable (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "competitor",
+    "phoneticUk": "/kəmˈpetɪtə/",
+    "phoneticUs": "/kəmˈpetɪtər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Another business or person selling similar goods or services in the same market, or taking part in the same contest.",
+    "translationPl": "konkurent, rywal",
+    "nuanceNote": "More precise than 'other company' when analysing pricing, market share, or product differentiation.",
+    "collocations": [
+      "a main competitor",
+      "beat competitors",
+      "undercut a competitor",
+      "closest competitor",
+      "monitor competitors"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Strategy",
+        "sentence": "Instead of racing our main competitor to the lowest price, we invested in faster human support."
+      },
+      {
+        "contextLabel": "Marketing",
+        "sentence": "Scanning what competitors advertise in spring helps spot genuine gaps in the market."
+      },
+      {
+        "contextLabel": "Retail",
+        "sentence": "Even when a slick new competitor opened across the square, the bakery's morning regulars stayed put."
+      }
+    ],
+    "synonyms": [
+      "rival",
+      "contender",
+      "opponent"
+    ],
+    "etymology": "From Latin competere meaning 'to strive together toward the same goal or prize'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "chess",
+    "visualMetaphor": "Two sleek sailing boats tacking gracefully side by side along sparkling wind-rippled water",
+    "wordFamily": "compete (v), competitor (n), competition (n), competitive (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "handout",
+    "phoneticUk": "/ˈhændaʊt/",
+    "phoneticUs": "/ˈhændaʊt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A printed or digital sheet of notes, diagrams, or exercises distributed to people attending a workshop, talk, or class.",
+    "translationPl": "materiały szkoleniowe, ulotka dla uczestników",
+    "nuanceNote": "More natural than 'paper from the teacher' in conferences, workshops, and seminars.",
+    "collocations": [
+      "distribute a handout",
+      "a printed handout",
+      "prepare handouts",
+      "a one-page handout",
+      "download the handout"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Workshops",
+        "sentence": "The trainer handed out a crisp one-page handout summarising five phrasing tips for tricky emails."
+      },
+      {
+        "contextLabel": "Conferences",
+        "sentence": "To save printing, delegates could scan a screen code for the digital handout instead."
+      },
+      {
+        "contextLabel": "Teaching",
+        "sentence": "Leaving space for margin notes turns a dry handout into a genuinely useful reference sheet."
+      }
+    ],
+    "synonyms": [
+      "worksheet",
+      "info sheet",
+      "briefing note"
+    ],
+    "etymology": "Formed from the phrasal verb 'hand out' ('to distribute by hand'); in modern usage it also covers charity aid.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Neat pastel note sheets floating lightly off a warm wooden podium toward attentive seated listeners",
+    "wordFamily": "hand out (phrasal v), handout (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "spreadsheet",
+    "phoneticUk": "/ˈspredʃiːt/",
+    "phoneticUs": "/ˈspredʃiːt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A computer document arranged in rows and columns of cells, used for calculations, budgets, schedules, and tracking data.",
+    "translationPl": "arkusz kalkulacyjny",
+    "nuanceNote": "More generic and professional than naming a specific software brand when sharing financial trackers or project logs.",
+    "collocations": [
+      "build a spreadsheet",
+      "a budget spreadsheet",
+      "update the spreadsheet",
+      "shared spreadsheet",
+      "spreadsheet formula"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Double-check every formula in the budget spreadsheet before presenting the numbers to the board."
+      },
+      {
+        "contextLabel": "Admin",
+        "sentence": "Keeping supplier contacts in one shared spreadsheet prevented three people ordering duplicate banners."
+      },
+      {
+        "contextLabel": "Operations",
+        "sentence": "Our event planner colour-coded the rota spreadsheet so every steward knew when breaks started."
+      }
+    ],
+    "synonyms": [
+      "worksheet",
+      "ledger sheet",
+      "grid"
+    ],
+    "etymology": "Named after a wide 'spread sheet' of lined accounting paper laid flat across a bookkeeper's desk.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_media_tech"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A luminous floating glass grid where neatly arranged coloured cells ripple gently into clean charts",
+    "wordFamily": "spreadsheet (n)",
+    "polishTrap": "Polish speakers often say 'Excel' generically for every file of rows and columns. In natural English, use 'spreadsheet' regardless of which app created it."
+  },
+  {
+    "term": "noticeboard",
+    "phoneticUk": "/ˈnəʊtɪsbɔːd/",
+    "phoneticUs": "/ˈnoʊtɪsbɔːrd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A flat cork or magnetic board mounted on a wall where announcements, rotas, safety rules, or event flyers are pinned.",
+    "translationPl": "tablica ogłoszeń",
+    "nuanceNote": "More authentically British than 'bulletin board' (the standard American equivalent) for offices, schools, and community halls.",
+    "collocations": [
+      "pin on the noticeboard",
+      "staff noticeboard",
+      "check the noticeboard",
+      "digital noticeboard",
+      "office noticeboard"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Office",
+        "sentence": "HR pinned next year's bank-holiday calendar and first-aid contacts on the kitchen noticeboard."
+      },
+      {
+        "contextLabel": "Hospitality",
+        "sentence": "Always glance at the staff noticeboard before clocking in to see if weekend shifts changed."
+      },
+      {
+        "contextLabel": "Community",
+        "sentence": "The village hall noticeboard advertised everything from yoga mornings to a charity bake sale."
+      }
+    ],
+    "synonyms": [
+      "bulletin board",
+      "pinboard",
+      "display board"
+    ],
+    "etymology": "British compound of notice ('written announcement') and board ('flat timber panel').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm framed cork board dotted with bright push-pins, cheerful postcards, and neat rota cards",
+    "wordFamily": "noticeboard (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "stationery",
+    "phoneticUk": "/ˈsteɪʃənəri/",
+    "phoneticUs": "/ˈsteɪʃəneri/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Everyday office and writing supplies such as pens, notebooks, paper, envelopes, folders, and paperclips.",
+    "translationPl": "artykuły biurowe, przybory piśmiennicze",
+    "nuanceNote": "More concise than 'pens, paper, and office things' and always uncountable in British English ('some stationery').",
+    "collocations": [
+      "office stationery",
+      "stationery cupboard",
+      "order stationery",
+      "headed stationery",
+      "stationery shop"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Office",
+        "sentence": "We are completely out of whiteboard markers — could you pop a note in Friday's stationery order?"
+      },
+      {
+        "contextLabel": "Branding",
+        "sentence": "Matching cream business cards and headed stationery give a small studio a cohesive polish."
+      },
+      {
+        "contextLabel": "Retail",
+        "sentence": "The independent stationery shop down the lane sells beautiful fountain pens and sewn notebooks."
+      }
+    ],
+    "synonyms": [
+      "office supplies",
+      "writing materials",
+      "paper goods"
+    ],
+    "etymology": "From stationer, a medieval bookseller occupying a fixed stall ('station') near a university or cathedral.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A tidy sunlit ceramic cup brimming with colourful pens, twine, brass clips, and crisp cream envelopes",
+    "wordFamily": "stationery (n), stationer (n)",
+    "polishTrap": "Classic spelling trap! 'stationEry' (with E) means pens & Envelopes. 'stationAry' (with A) means 'nieruchomy' (like a pArked cAr). It is also uncountable — never say 'stationeries'."
+  },
+  {
+    "term": "query",
+    "phoneticUk": "/ˈkwɪəri/",
+    "phoneticUs": "/ˈkwɪri/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A question, especially a polite request for clarification or check about an invoice, delivery, policy, or decision.",
+    "translationPl": "zapytanie, pytanie (np. do faktury lub zamówienia)",
+    "nuanceNote": "More polished and British than 'question' in customer-service emails, banking support, and billing correspondence.",
+    "collocations": [
+      "a billing query",
+      "deal with a query",
+      "have a query about",
+      "resolve a query",
+      "general queries"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Support",
+        "sentence": "Please email our accounts desk with any queries regarding invoice totals or payment dates."
+      },
+      {
+        "contextLabel": "Customer Service",
+        "sentence": "Sam answered forty-two delivery queries smoothly before lunch without escalating a single call."
+      },
+      {
+        "contextLabel": "Emails",
+        "sentence": "If you have a quick query about Friday's agenda, feel free to drop me a message on chat."
+      }
+    ],
+    "synonyms": [
+      "enquiry",
+      "question",
+      "request"
+    ],
+    "etymology": "From Latin quaere ('ask!'), the imperative form of quaerere meaning 'to seek or inquire'.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A gleaming brass magnifying glass hovering politely over a glowing question-mark note card",
+    "wordFamily": "query (n, v)",
+    "polishTrap": "In Polish IT circles 'query' mostly means a database command ('zapytanie SQL'). In everyday British offices, it simply means a polite question or billing check."
+  },
+  {
+    "term": "delegate",
+    "phoneticUk": "/ˈdelɪɡeɪt/",
+    "phoneticUs": "/ˈdelɪɡeɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To assign a task, decision, or area of responsibility to a colleague or junior team member while remaining accountable for the outcome.",
+    "translationPl": "delegować (zadania, obowiązki)",
+    "nuanceNote": "More precise than 'give work to someone else' because it implies trusting someone with ownership so you can focus on priorities.",
+    "collocations": [
+      "delegate tasks",
+      "delegate authority",
+      "learn to delegate",
+      "delegate effectively",
+      "delegate responsibility"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Leadership",
+        "sentence": "New managers often struggle to delegate routine reporting because they worry it takes longer to explain."
+      },
+      {
+        "contextLabel": "Projects",
+        "sentence": "She wisely delegated venue logistics to her assistant so she could polish the keynote talk."
+      },
+      {
+        "contextLabel": "Teamwork",
+        "sentence": "Effective delegation builds trust and gives junior colleagues room to grow genuinely confident."
+      }
+    ],
+    "synonyms": [
+      "assign",
+      "entrust",
+      "hand over"
+    ],
+    "etymology": "From Latin delegare meaning 'to send away on a mission or entrust' (de- + legare).",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A calm captain passing glowing folded mission maps outward to three eager skilled crewmates",
+    "wordFamily": "delegate (v, n), delegation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "postpone",
+    "phoneticUk": "/pəʊstˈpəʊn/",
+    "phoneticUs": "/poʊstˈpoʊn/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To arrange for a meeting, event, launch, or decision to take place at a later time or date than originally planned.",
+    "translationPl": "przekładać, odraczać (na później)",
+    "nuanceNote": "More formal than 'put off' in press releases, board invitations, and client project notices.",
+    "collocations": [
+      "postpone a meeting",
+      "indefinitely postpone",
+      "postpone launching",
+      "forced to postpone",
+      "postpone until Friday"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Events",
+        "sentence": "Due to rail strikes across the north, we decided to postpone the customer forum until next month."
+      },
+      {
+        "contextLabel": "Projects",
+        "sentence": "Let us avoid postponing the security audit any further — booking it now protects our summer release."
+      },
+      {
+        "contextLabel": "Meetings",
+        "sentence": "Could we postpone discussing the office move until everyone on the committee returns?"
+      }
+    ],
+    "synonyms": [
+      "defer",
+      "delay",
+      "put off"
+    ],
+    "etymology": "From Latin postponere ('to place after'), combining post- ('after') and ponere ('to put').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A gentle hand lifting a golden calendar pin and resting it smoothly two squares further along the week",
+    "wordFamily": "postpone (v), postponement (n), postponed (adj)",
+    "polishTrap": "Grammar trap! Always follow 'postpone' with a noun or an -ing form ('postpone launching', 'postpone the call'), NEVER with 'to + verb' ('postpone to launch' is wrong)."
+  },
+  {
+    "term": "reschedule",
+    "phoneticUk": "/ˌriːˈʃedjuːl/",
+    "phoneticUs": "/ˌriːˈskedʒuːl/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To change the agreed time or date of an appointment, meeting, call, or delivery to a new specific slot.",
+    "translationPl": "zmieniać termin, przekładać (na inną konkretną datę)",
+    "nuanceNote": "More precise than 'postpone' because you usually name a replacement time slot (earlier or later) rather than simply delaying.",
+    "collocations": [
+      "reschedule a meeting",
+      "reschedule an appointment",
+      "reschedule for Tuesday",
+      "need to reschedule",
+      "reschedule a delivery"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Emails",
+        "sentence": "So sorry for the short notice — could we reschedule our catch-up for Thursday at two o'clock?"
+      },
+      {
+        "contextLabel": "Logistics",
+        "sentence": "Customers can reschedule parcel deliveries up to midnight via the tracking link."
+      },
+      {
+        "contextLabel": "Events",
+        "sentence": "Because the speaker caught a nasty cold, the workshop was rescheduled to early May."
+      }
+    ],
+    "synonyms": [
+      "rearrange",
+      "move",
+      "rebook"
+    ],
+    "etymology": "Prefix re- ('again') added to schedule, rising to everyday office popularity in mid-20th-century English.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "Two glowing calendar squares gently swapping places along a curved amber ribbon of time",
+    "wordFamily": "schedule (n, v), reschedule (v)",
+    "polishTrap": ""
+  },
+  {
+    "term": "submit",
+    "phoneticUk": "/səbˈmɪt/",
+    "phoneticUs": "/səbˈmɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To formally send or hand in a document, application, report, or expense claim for official review or approval.",
+    "translationPl": "składać, przesyłać (wniosek, raport, projekt)",
+    "nuanceNote": "More formal than 'send in' on portals, tenders, grant guidelines, and university submission pages.",
+    "collocations": [
+      "submit an application",
+      "submit a report",
+      "submit a claim",
+      "submit on time",
+      "submit online"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Hiring",
+        "sentence": "Please submit your CV and a brief covering letter through the careers portal before five o'clock."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Freelancers should submit monthly invoices by the twenty-eighth to catch the next payment run."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "Double-check that your PDF opens cleanly before clicking submit on the assessment site."
+      }
+    ],
+    "synonyms": [
+      "send in",
+      "hand in",
+      "file"
+    ],
+    "etymology": "From Latin submittere ('to send under or put forth'), combining sub- ('under') and mittere ('to send').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams",
+      "b1_b2_polish_traps"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A crisp parchment document gliding smoothly into a warm glowing brass postbox marked with a tick",
+    "wordFamily": "submit (v), submission (n), submissive (adj)",
+    "polishTrap": "Watch stress and meaning! Stress falls on the second syllable (/səbˈmɪt/). In work/study emails it means 'złożyć/przesłać', not 'poddać się' — and note the doubled 't' in 'submitted'."
+  },
+  {
+    "term": "coordinate",
+    "phoneticUk": "/kəʊˈɔːdɪneɪt/",
+    "phoneticUs": "/koʊˈɔːrdɪneɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To organise the different people, schedules, or activities involved in a complex project so they work smoothly together.",
+    "translationPl": "koordynować, zgrywać w czasie",
+    "nuanceNote": "More exact than 'manage' when aligning separate teams, external venues, or simultaneous tasks rather than supervising staff directly.",
+    "collocations": [
+      "coordinate efforts",
+      "coordinate a launch",
+      "closely coordinate",
+      "coordinate schedules",
+      "coordinate across teams"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Events",
+        "sentence": "Ben coordinated caterers, sound engineers, and volunteer stewards across three busy exhibition halls."
+      },
+      {
+        "contextLabel": "Remote",
+        "sentence": "Coordinating meetings across Warsaw, London, and Toronto calls for generous flexibility."
+      },
+      {
+        "contextLabel": "Logistics",
+        "sentence": "The operations desk coordinates incoming lorries so unloading bays never sit blocked."
+      }
+    ],
+    "synonyms": [
+      "synchronise",
+      "align",
+      "orchestrate"
+    ],
+    "etymology": "From Latin coordinare, combining co- ('together') and ordinare ('to arrange in order').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A friendly conductor gently guiding glowing miniature gears and clocks into harmonious synchronised motion",
+    "wordFamily": "coordinate (v, n), coordinator (n), coordination (n), coordinated (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "authorise",
+    "phoneticUk": "/ˈɔːθəraɪz/",
+    "phoneticUs": "/ˈɔːθəraɪz/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To give official permission, formal approval, or legal power for a payment, purchase, access, or action to proceed.",
+    "translationPl": "autoryzować, upoważniać, oficjalnie zatwierdzać",
+    "nuanceNote": "More formal and legally binding than 'let' or 'okay' in banking, security, and corporate sign-off procedures.",
+    "collocations": [
+      "authorise a payment",
+      "duly authorised",
+      "authorise access",
+      "authorise spending",
+      "authorise someone to act"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Only the finance director can authorise international wire transfers above ten thousand pounds."
+      },
+      {
+        "contextLabel": "Security",
+        "sentence": "IT must authorise every new laptop before it connects to the encrypted company network."
+      },
+      {
+        "contextLabel": "Legal",
+        "sentence": "The letter authorises my solicitor to collect the signed lease on my behalf."
+      }
+    ],
+    "synonyms": [
+      "approve",
+      "empower",
+      "sanction"
+    ],
+    "etymology": "From medieval Latin auctorizare ('to confirm with authority'), rooted in Latin auctor ('maker or originator').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A heavy brass signet ring pressing an authoritative golden crest beside an unlocked vault gate",
+    "wordFamily": "authorise (v), authorisation (n), authority (n), authorised (adj), unauthorised (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "evaluate",
+    "phoneticUk": "/ɪˈvæljueɪt/",
+    "phoneticUs": "/ɪˈvæljueɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To carefully judge the quality, effectiveness, value, or success of something after examining evidence and results.",
+    "translationPl": "oceniać, dokonywać ewaluacji, szacować wartość",
+    "nuanceNote": "More formal and analytical than 'check' or 'judge' in post-project reviews, trials, and academic essays.",
+    "collocations": [
+      "evaluate performance",
+      "carefully evaluate",
+      "evaluate options",
+      "evaluate impact",
+      "evaluate results"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Projects",
+        "sentence": "Six weeks after launch, we met to evaluate whether the simplified onboarding actually lifted retention."
+      },
+      {
+        "contextLabel": "Procurement",
+        "sentence": "A small panel evaluated four software demos on price, security, and ease of everyday use."
+      },
+      {
+        "contextLabel": "Exams",
+        "sentence": "High-scoring essays do not just list facts — they evaluate which factor carried the most weight."
+      }
+    ],
+    "synonyms": [
+      "assess",
+      "appraise",
+      "review"
+    ],
+    "etymology": "From French évaluer, combining ex- ('out') and value ('worth').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A poised magnifying glass revealing delicate golden balance rings inside a crystalline cube",
+    "wordFamily": "evaluate (v), evaluation (n), evaluative (adj)",
+    "polishTrap": ""
+  },
+  {
+    "term": "allocate",
+    "phoneticUk": "/ˈæləkeɪt/",
+    "phoneticUs": "/ˈæləkeɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To officially divide and set aside money, time, space, or staff for a particular purpose, department, or project.",
+    "translationPl": "przydzielać, alokować, przeznaczać (środki, czas)",
+    "nuanceNote": "More precise and formal than 'give' when planning budgets, desk space, or engineering hours intentionally.",
+    "collocations": [
+      "allocate resources",
+      "allocate a budget",
+      "allocate funds",
+      "allocate time",
+      "fairly allocate"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "The charity allocated thirty per cent of this year's donations to rural mobile libraries."
+      },
+      {
+        "contextLabel": "Planning",
+        "sentence": "Remember to allocate at least two spare days for unexpected client edits before final sign-off."
+      },
+      {
+        "contextLabel": "Operations",
+        "sentence": "Parking bays near the loading dock are allocated strictly to vans making morning deliveries."
+      }
+    ],
+    "synonyms": [
+      "assign",
+      "allot",
+      "earmark"
+    ],
+    "etymology": "From medieval Latin allocare ('to place or assign to a slot'), from ad- ('to') and locus ('place').",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A warm luminous pouring spout dividing sparkling golden sand evenly across three labelled glass vessels",
+    "wordFamily": "allocate (v), allocation (n)",
+    "polishTrap": ""
+  },
+  {
+    "term": "implement",
+    "phoneticUk": "/ˈɪmplɪment/",
+    "phoneticUs": "/ˈɪmplɪment/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To put an agreed plan, new system, policy, or decision into actual everyday practice.",
+    "translationPl": "wdrażać, realizować, wprowadzać w życie",
+    "nuanceNote": "More formal and decisive than 'start using' when launching security rules, software platforms, or strategy reforms.",
+    "collocations": [
+      "implement a policy",
+      "implement changes",
+      "successfully implement",
+      "implement a plan",
+      "implement recommendations"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Change",
+        "sentence": "It took two calm training rounds to implement the new booking system across all twelve clinics."
+      },
+      {
+        "contextLabel": "Policy",
+        "sentence": "Management promised to implement the safety committee's key recommendations before winter."
+      },
+      {
+        "contextLabel": "Strategy",
+        "sentence": "Dreaming up a bold strategy is easy; implementing it consistently every Tuesday is the real craft."
+      }
+    ],
+    "synonyms": [
+      "execute",
+      "enact",
+      "put into action"
+    ],
+    "etymology": "From Latin implere ('to fill up or fulfil'), capturing the sense of completing a plan in real action.",
+    "trackIds": [
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A rolled blueprint unscrolling gently and lifting into living, warmly spinning three-dimensional machinery",
+    "wordFamily": "implement (v, n), implementation (n)",
+    "polishTrap": ""
+  }
+]

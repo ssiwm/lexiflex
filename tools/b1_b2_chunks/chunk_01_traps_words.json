@@ -1,0 +1,4702 @@
+[
+  {
+    "term": "actually",
+    "phoneticUk": "/ˈæk.tʃu.ə.li/",
+    "phoneticUs": "/ˈæk.tʃu.ə.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "In fact; used to introduce the truth, correct a misunderstanding, or soften a polite contradiction.",
+    "translationPl": "właściwie, tak naprawdę, w rzeczywistości",
+    "nuanceNote": "More natural than 'in reality' when politely correcting someone or adding a surprising detail in everyday speech.",
+    "collocations": [
+      "actually prefer",
+      "actually quite nice",
+      "not actually true",
+      "actually, I think"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I thought the train left at eight, but it actually departs at ten past."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Actually, I finished the budget slides last night, so we can start early."
+      },
+      {
+        "contextLabel": "Small Talk",
+        "sentence": "She sounds strict on the phone, yet she is actually very warm in person."
+      }
+    ],
+    "synonyms": [
+      "in fact",
+      "really",
+      "as a matter of fact"
+    ],
+    "etymology": "Middle English, from Late Latin actualis ('active, practical').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A magnifying glass revealing the true picture beneath an assumption",
+    "wordFamily": "actual (adj) · actually (adv) · actuality (n)",
+    "polishTrap": "Klasyczny false friend: 'actually' NIE oznacza 'aktualnie' (obecnie)! Po angielsku 'aktualnie' to 'currently' albo 'at the moment'."
+  },
+  {
+    "term": "advice",
+    "phoneticUk": "/ədˈvaɪs/",
+    "phoneticUs": "/ədˈvaɪs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Helpful suggestions or opinions about what someone should do in a particular situation.",
+    "translationPl": "rada, porada, rady",
+    "nuanceNote": "More formal than 'tip'; always uncountable when referring to guidance as a whole.",
+    "collocations": [
+      "give someone advice",
+      "a piece of advice",
+      "take someone's advice",
+      "seek professional advice"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My neighbour gave me some brilliant advice on growing herbs on a shaded balcony."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Before signing the lease, ask a solicitor for independent advice."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "One piece of advice I always repeat is to read the exam question twice."
+      }
+    ],
+    "synonyms": [
+      "guidance",
+      "counsel",
+      "recommendation"
+    ],
+    "etymology": "Old French avis ('opinion'), from Latin ad visum ('according to what is seen').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A steady pocket compass pointing a traveller down the wiser path",
+    "wordFamily": "advice (n) · advise (v) · adviser (n) · advisable (adj)",
+    "polishTrap": "Rzeczownik niepoliczalny! Nie mów 'an advice' ani 'advices'. Powiedz 'some advice' lub 'a piece of advice'. Uważaj też na pisownię: rzeczownik ma -c-, a czasownik 'advise' ma -s- i dźwięk /z/."
+  },
+  {
+    "term": "apologise",
+    "phoneticUk": "/əˈpɒl.ə.dʒaɪz/",
+    "phoneticUs": "/əˈpɑː.lə.dʒaɪz/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To tell someone that you are sorry for doing something wrong or causing inconvenience.",
+    "translationPl": "przepraszać, przeprosić",
+    "nuanceNote": "More formal than 'say sorry', making it the standard choice in workplace emails and customer service.",
+    "collocations": [
+      "apologise for the delay",
+      "apologise sincerely",
+      "apologise to someone",
+      "owe someone an apology"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Email",
+        "sentence": "I would like to apologise for the delay in sending over the revised quote."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Ben apologised straight away for knocking over her mug of tea."
+      },
+      {
+        "contextLabel": "Customer Service",
+        "sentence": "The rail company apologised to passengers affected by the signal failure near York."
+      }
+    ],
+    "synonyms": [
+      "say sorry",
+      "express regret",
+      "make amends"
+    ],
+    "etymology": "Greek apologia ('a speech in defence'), later shifting to 'expression of regret'.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two hands laying a wooden plank to repair a gap between friends",
+    "wordFamily": "apologise (v) · apology (n) · apologetic (adj) · apologetically (adv)",
+    "polishTrap": "Pułapka przyimkowa: mówimy 'apologise TO someone FOR something' (nie 'for someone'!). W brytyjskim angielskim piszemy przez -ise ('apologise'), nie -ize."
+  },
+  {
+    "term": "argument",
+    "phoneticUk": "/ˈɑːɡ.jʊ.mənt/",
+    "phoneticUs": "/ˈɑːrɡ.jʊ.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An angry disagreement between people, or a set of reasons given to support a point of view.",
+    "translationPl": "kłótnia, spór; argument",
+    "nuanceNote": "Wider in meaning than Polish 'argument': in everyday British English it very often means a heated row rather than a calm logical point.",
+    "collocations": [
+      "have an argument",
+      "win an argument",
+      "convincing argument",
+      "heated argument"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "They had a silly argument about whose turn it was to empty the dishwasher."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Hannah put forward a persuasive argument for keeping the local library open on Sundays."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Let us settle the disagreement calmly before it turns into a pointless argument."
+      }
+    ],
+    "synonyms": [
+      "disagreement",
+      "row",
+      "case"
+    ],
+    "etymology": "Latin argumentum ('proof, evidence, ground for reasoning').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "Two speech bubbles clashing like blunt wooden foils across a table",
+    "wordFamily": "argue (v) · argument (n) · argumentative (adj)",
+    "polishTrap": "Częściowy false friend: 'have an argument' to 'pokłócić się', nie 'mieć argument'. Na pojedynczy argument w dyskusji lepiej też powiedzieć 'a point' lub 'a strong argument'."
+  },
+  {
+    "term": "billion",
+    "phoneticUk": "/ˈbɪl.jən/",
+    "phoneticUs": "/ˈbɪl.jən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The number 1,000,000,000 (one thousand million).",
+    "translationPl": "miliard",
+    "nuanceNote": "Essential to master early for reading news, finance, and science figures accurately without being off by a factor of a thousand.",
+    "collocations": [
+      "two billion pounds",
+      "billions of stars",
+      "half a billion",
+      "a multi-billion-pound project"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "The council estimates the new railway line will cost around four billion pounds."
+      },
+      {
+        "contextLabel": "Science",
+        "sentence": "Astronomers estimate there are billions of planets orbiting distant stars."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Global parcel deliveries climbed past a hundred billion last year."
+      }
+    ],
+    "synonyms": [
+      "thousand million",
+      "giga-",
+      "a thousand million units"
+    ],
+    "etymology": "French billion, modelled on million with Latin bi- ('two').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_media_tech"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A towering stack of glowing coins dwarfing a tiny million-sized hill",
+    "wordFamily": "billion (n) · billionaire (n) · billionth (adj)",
+    "polishTrap": "Wielka pułapka liczebnikowa: angielskie 'billion' to polski MILIARD (10⁹), a polski bilion (10¹²) to po angielsku 'trillion'! Pamiętaj też: 'two billion' (bez -s), ale 'billions of'."
+  },
+  {
+    "term": "borrow",
+    "phoneticUk": "/ˈbɒr.əʊ/",
+    "phoneticUs": "/ˈbɑːr.oʊ/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To take and use something that belongs to someone else with permission, planning to return it.",
+    "translationPl": "pożyczać (od kogoś)",
+    "nuanceNote": "More precise than 'take' because it highlights both permission and the promise to return the item.",
+    "collocations": [
+      "borrow money from",
+      "borrow a charger",
+      "borrow a book",
+      "borrow heavily"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Could I borrow your umbrella until the rain stops? I will drop it back tomorrow."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "More young couples are borrowing from their parents to cover a house deposit."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "You can borrow up to six textbooks at a time with your student card."
+      }
+    ],
+    "synonyms": [
+      "take on loan",
+      "hire temporarily",
+      "obtain on credit"
+    ],
+    "etymology": "Old English borgian ('to pledge, take on security').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Reaching out with an open hand to receive a house key tied with a return tag",
+    "wordFamily": "borrow (v) · borrower (n) · borrowing (n)",
+    "polishTrap": "W języku polskim jedno słowo 'pożyczać' działa w obie strony! Po angielsku 'borrow FROM someone' to brać od kogoś (pożyczać sobie), a dawać komuś to 'lend TO someone'."
+  },
+  {
+    "term": "casual",
+    "phoneticUk": "/ˈkæʒ.u.əl/",
+    "phoneticUs": "/ˈkæʒ.u.əl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Relaxed and informal in style, or happening by chance without deep commitment or planning.",
+    "translationPl": "swobodny, nieformalny, codzienny; przypadkowy",
+    "nuanceNote": "More vivid than 'relaxed' for clothing, tone, or habits, and carries a hint of effortless ease rather than sloppiness.",
+    "collocations": [
+      "casual clothes",
+      "casual remark",
+      "casual conversation",
+      "smart casual"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Style",
+        "sentence": "The office dress code is smart casual, so neat trainers and chinos are fine."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "He made a casual remark about moving to Bristol, not realising everyone was listening."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Cafes along the seafront hire casual staff every summer when tourists arrive."
+      }
+    ],
+    "synonyms": [
+      "informal",
+      "relaxed",
+      "offhand"
+    ],
+    "etymology": "Late Latin casualis ('happening by chance'), from casus ('fall, event').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "An unbuttoned linen shirt drifting effortlessly in a warm sea breeze",
+    "wordFamily": "casual (adj) · casually (adv) · casualty (n)",
+    "polishTrap": "Nie myl 'casual' (nieformalny, luźny) z polskim słowem 'kazualny' używanym tylko o modzie — w angielskim oznacza też 'mimochodem' ('casual comment') i 'dorywczy' ('casual job'). Uwaga na wymowę: środkowe 's' brzmi jak polskie 'ż' (/ʒ/)!"
+  },
+  {
+    "term": "character",
+    "phoneticUk": "/ˈkær.ɪk.tər/",
+    "phoneticUs": "/ˈker.ɪk.tər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The qualities that make a person or place distinctive; also a fictional person in a book, play, or film.",
+    "translationPl": "charakter, osobowość; postać (literacka/filmowa)",
+    "nuanceNote": "Broader than 'personality': it also covers moral strength, quirky charm in old buildings, and fictional roles.",
+    "collocations": [
+      "main character",
+      "full of character",
+      "build character",
+      "out of character"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "The detective in that series is such a memorable character that viewers immediately root for her."
+      },
+      {
+        "contextLabel": "Housing",
+        "sentence": "Their Victorian terrace in Leeds may be draughty, yet it is full of character."
+      },
+      {
+        "contextLabel": "People",
+        "sentence": "Walking out of the meeting without saying goodbye was completely out of character for David."
+      }
+    ],
+    "synonyms": [
+      "personality",
+      "nature",
+      "figure"
+    ],
+    "etymology": "Greek kharakter ('engraved mark, distinctive stamp').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_media_tech"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A carved wooden theatre mask beside a unique brass wax stamp",
+    "wordFamily": "character (n) · characterise (v) · characteristic (adj/n)",
+    "polishTrap": "Częsta luka tłumaczeniowa: 'character' to nie tylko 'charakter', ale też 'bohater / postać' w filmie lub książce (nie mów 'hero' na każdą postać!) oraz 'znak' w edytorze tekstu. Zwróć uwagę na twarde /k/ na początku."
+  },
+  {
+    "term": "charge",
+    "phoneticUk": "/tʃɑːdʒ/",
+    "phoneticUs": "/tʃɑːrdʒ/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To ask someone to pay a price for something; also to fill a battery with electricity or formally accuse someone of a crime.",
+    "translationPl": "kasować, pobierać opłatę; ładować (baterię); oskarżać",
+    "nuanceNote": "More natural than 'ask money for' in shops, services, and contracts.",
+    "collocations": [
+      "charge a fee",
+      "charge extra",
+      "charge your phone",
+      "in charge of"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "They charge two pounds for oat milk, which seems steep compared with the cafe next door."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Remember to charge your power bank before we catch the overnight coach."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "Wait until you hear who has been put in charge of the Cardiff office relocation."
+      }
+    ],
+    "synonyms": [
+      "bill",
+      "price",
+      "ask"
+    ],
+    "etymology": "Old French chargier ('to load, burden'), from Late Latin carricare.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A glowing plug filling a glass battery beside a crisp price tag",
+    "wordFamily": "charge (v/n) · charger (n) · free of charge (phr)",
+    "polishTrap": "Pułapka składniowa: mówimy 'charge someone for something' (nie 'take money from someone for'), a w znaczeniu 'szefować' używamy 'be in charge OF', nie 'charge with' (bo 'charge with' oznacza oskarżyć o przestępstwo!)."
+  },
+  {
+    "term": "chef",
+    "phoneticUk": "/ʃef/",
+    "phoneticUs": "/ʃef/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A trained professional cook, especially the head cook in a restaurant or hotel kitchen.",
+    "translationPl": "szef kuchni, profesjonalny kucharz",
+    "nuanceNote": "More precise than 'cook', which can describe anyone preparing meals at home or professionally.",
+    "collocations": [
+      "head chef",
+      "pastry chef",
+      "trained chef",
+      "celebrity chef"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Food",
+        "sentence": "The head chef changes the tasting menu every month to reflect seasonal British produce."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "After training in Lyon, Marek spent five years working as a pastry chef in Bath."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I am a decent home cook, though I would never call myself a chef."
+      }
+    ],
+    "synonyms": [
+      "head cook",
+      "master cook",
+      "culinary professional"
+    ],
+    "etymology": "French chef de cuisine ('head of the kitchen'), from Latin caput ('head').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A crisp white tall hat above a warm, glowing copper frying pan",
+    "wordFamily": "chef (n) · chef's knife (n)",
+    "polishTrap": "Klasyczny false friend! 'Chef' to wyłącznie 'szef kuchni / kucharz', nigdy 'szef' w firmie! Na przełożonego w biurze mówimy 'boss', 'manager' albo 'line manager'."
+  },
+  {
+    "term": "classic",
+    "phoneticUk": "/ˈklæs.ɪk/",
+    "phoneticUs": "/ˈklæs.ɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Judged over time to be of the highest quality, or serving as a typical, timeless example of something.",
+    "translationPl": "klasyczny, ponadczasowy; typowy (np. błąd)",
+    "nuanceNote": "More approving than 'old-fashioned'; suggests lasting elegance or a textbook example of a pattern.",
+    "collocations": [
+      "classic mistake",
+      "classic design",
+      "classic novel",
+      "classic British humour"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Forgetting to attach the PDF before pressing send is a classic Monday-morning mistake."
+      },
+      {
+        "contextLabel": "Style",
+        "sentence": "A well-tailored navy coat is a classic piece that never looks dated."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "They packed sandwiches and headed to the outdoor cinema to watch a classic comedy."
+      }
+    ],
+    "synonyms": [
+      "timeless",
+      "typical",
+      "iconic"
+    ],
+    "etymology": "Latin classicus ('of the highest rank or class').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A timeless stone arch and vinyl record lit by a warm amber beam",
+    "wordFamily": "classic (adj/n) · classical (adj) · classicism (n)",
+    "polishTrap": "Nie myl 'classic' z 'classical'! Na muzykę Mozarta lub architekturę starożytnej Grecji mówimy 'classical music / classical architecture'. 'Classic' znaczy 'ponadczasowy' albo 'typowy' (np. 'classic mistake')."
+  },
+  {
+    "term": "confident",
+    "phoneticUk": "/ˈkɒn.fɪ.dənt/",
+    "phoneticUs": "/ˈkɑːn.fə.dənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling sure about your own abilities, ideas, or the likelihood of something happening.",
+    "translationPl": "pewny siebie, przekonany",
+    "nuanceNote": "More positive than 'arrogant' and more grounded than 'sure' when describing calm self-belief.",
+    "collocations": [
+      "feel confident about",
+      "confident speaker",
+      "quietly confident",
+      "reasonably confident"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "After three rehearsals, Sofia felt far more confident about presenting to the board."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Speaking aloud every morning helps learners become confident in real conversations."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "The coach remained quietly confident that the team would avoid relegation."
+      }
+    ],
+    "synonyms": [
+      "self-assured",
+      "certain",
+      "positive"
+    ],
+    "etymology": "Latin confidere ('to trust completely'), from com- + fidere ('trust').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A calm figure standing tall beneath a clear sunlit golden crest",
+    "wordFamily": "confident (adj) · confidence (n) · confidently (adv) · confide (v)",
+    "polishTrap": "Nie myl 'confident' (pewny siebie) z 'confidential' (poufny, tajny)! Zwróć też uwagę na przyimki: 'confident ABOUT / IN / OF something', a nigdy 'confident to something'."
+  },
+  {
+    "term": "confirm",
+    "phoneticUk": "/kənˈfɜːm/",
+    "phoneticUs": "/kənˈfɜːrm/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To state or show for certain that something is true, booked, or finally decided.",
+    "translationPl": "potwierdzać, potwierdzić",
+    "nuanceNote": "More formal than 'check'; signals official verification rather than merely asking.",
+    "collocations": [
+      "confirm a booking",
+      "confirm receipt",
+      "confirm in writing",
+      "officially confirm"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "Please email the guesthouse to confirm your arrival time before Friday."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Could you confirm whether the figures in column three include VAT?"
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Scientists have confirmed that the rare seabird returned to the Scottish cliffs this spring."
+      }
+    ],
+    "synonyms": [
+      "verify",
+      "validate",
+      "affirm"
+    ],
+    "etymology": "Latin confirmare ('to strengthen, establish firmly').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A crisp green wax seal stamping cleanly onto an envelope",
+    "wordFamily": "confirm (v) · confirmation (n) · confirmed (adj)",
+    "polishTrap": "Pułapka z 'conform': 'confirm' to 'potwierdzać', a 'conform (to)' oznacza 'dostosowywać się do reguł / konformizm'. Uwaga też na wymowę środkowej samogłoski /ɜː/ (jak w 'bird'), bez polskiego 'r' w brytyjskim."
+  },
+  {
+    "term": "control",
+    "phoneticUk": "/kənˈtrəʊl/",
+    "phoneticUs": "/kənˈtroʊl/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To direct, manage, or limit the behaviour, movement, or power of something or someone.",
+    "translationPl": "panować nad, kierować, ograniczać (nie samo 'sprawdzać'!)",
+    "nuanceNote": "Stronger than 'check' or 'monitor'; implies active authority to steer or restrain an outcome.",
+    "collocations": [
+      "control costs",
+      "control your temper",
+      "keep under control",
+      "out of control"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "She took a deep breath to control her nerves before stepping onto the stage."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Buying wholesale ingredients helps the bakery control rising production costs."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "Firefighters worked through the night to bring the heathland blaze under control."
+      }
+    ],
+    "synonyms": [
+      "manage",
+      "regulate",
+      "restrain"
+    ],
+    "etymology": "Anglo-Norman contreroller ('to keep a duplicate register to verify accounts').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "Steady brass levers guiding interlocking clockwork wheels at an even pace",
+    "wordFamily": "control (v/n) · controller (n) · controllable (adj) · uncontrollable (adj)",
+    "polishTrap": "Częsty false friend z polskiego 'kontrolować': w angielskim 'control' znaczy 'mieć władzę / panować nad', a NIE 'sprawdzać bilety czy dokumenty'! Do sprawdzania używaj 'check' albo 'inspect' (np. 'check the tickets')."
+  },
+  {
+    "term": "convenient",
+    "phoneticUk": "/kənˈviː.ni.ənt/",
+    "phoneticUs": "/kənˈviː.ni.ənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Useful, easy, or well suited to your time, location, or practical needs.",
+    "translationPl": "dogodny, praktyczny, poręczny",
+    "nuanceNote": "More precise than 'comfortable' when talking about schedules, transport links, shops, or practical arrangements.",
+    "collocations": [
+      "convenient time",
+      "convenient location",
+      "whenever it is convenient",
+      "extremely convenient"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "The flat is only three minutes from the Tube station, which makes commuting very convenient."
+      },
+      {
+        "contextLabel": "Email",
+        "sentence": "Please let me know what time would be most convenient for a quick video call."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Having a corner shop downstairs is wonderfully convenient when you run out of milk."
+      }
+    ],
+    "synonyms": [
+      "handy",
+      "practical",
+      "well-suited"
+    ],
+    "etymology": "Latin convenire ('to come together, agree, be suitable').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A neat folded map lining up home, station, and café on one easy line",
+    "wordFamily": "convenient (adj) · convenience (n) · conveniently (adv) · inconvenient (adj)",
+    "polishTrap": "Polskie 'wygodny' tłumaczymy na dwa sposoby! Na krzesło, łóżko lub buty mówimy 'comfortable', a na porę dnia, lokalizację czy aplikację mówimy 'convenient'. Nigdy nie mów 'a convenient sofa'!"
+  },
+  {
+    "term": "depend",
+    "phoneticUk": "/dɪˈpend/",
+    "phoneticUs": "/dɪˈpend/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To be decided or influenced by something else, or to rely on someone for help or support.",
+    "translationPl": "zależeć (od), polegać (na)",
+    "nuanceNote": "More natural than 'is decided by' in everyday conversation, especially in the classic reply 'It depends'.",
+    "collocations": [
+      "depend on the weather",
+      "depend heavily on",
+      "it all depends",
+      "depend on someone"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Whether we eat in the garden depends on what the forecast says this afternoon."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Small independent bookshops depend heavily on loyal local readers."
+      },
+      {
+        "contextLabel": "Conversation",
+        "sentence": "Will I join you for coffee? It depends on how fast I finish this report."
+      }
+    ],
+    "synonyms": [
+      "rely on",
+      "hinge on",
+      "rest on"
+    ],
+    "etymology": "Old French dependre, from Latin dependere ('to hang down from').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A brass hanging scale tilting gently according to a single bright weight",
+    "wordFamily": "depend (v) · dependent (adj) · independent (adj) · dependence (n)",
+    "polishTrap": "Klasyczna pułapka przyimkowa! Po angielsku mówimy 'depend ON' (nigdy 'depend from' ani 'depend of', co kusi przez polskie 'zależy od'). Pamiętaj też: 'It depends!' (bez 'from it')."
+  },
+  {
+    "term": "device",
+    "phoneticUk": "/dɪˈvaɪs/",
+    "phoneticUs": "/dɪˈvaɪs/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A piece of equipment or a gadget designed to perform a particular practical job, especially an electronic one.",
+    "translationPl": "urządzenie, przyrząd, sprzęt",
+    "nuanceNote": "More precise than 'machine' or 'thing' when talking about phones, tablets, sensors, or compact tools.",
+    "collocations": [
+      "electronic device",
+      "mobile device",
+      "tracking device",
+      "switch off all devices"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "The app syncs your reading list across every device linked to your account."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Cabin crew reminded passengers to switch mobile devices to flight mode before take-off."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "We installed a clever little device that shuts the heating off when a window is open."
+      }
+    ],
+    "synonyms": [
+      "gadget",
+      "instrument",
+      "appliance"
+    ],
+    "etymology": "Old French devis ('arrangement, invention'), from Latin divisus ('divided, planned').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A sleek pocket gadget with glowing buttons and tidy internal springs",
+    "wordFamily": "device (n) · devise (v)",
+    "polishTrap": "Nie myl z polskim 'dewiza' (hasło, motto — po angielsku 'motto' lub 'foreign currency') ani z czasownikiem 'devise' (/dɪˈvaɪz/, wymyślić plan). Rzeczownik 'device' kończy się bezdźwięcznym dźwiękiem /s/!"
+  },
+  {
+    "term": "direction",
+    "phoneticUk": "/daɪˈrek.ʃən/",
+    "phoneticUs": "/dəˈrek.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The path or course along which someone or something moves; in the plural, instructions for reaching a place.",
+    "translationPl": "kierunek; wskazówki dojazdu (l.mn.)",
+    "nuanceNote": "More practical than 'way' when talking about maps, compass points, or a company's future strategy.",
+    "collocations": [
+      "ask for directions",
+      "step in the right direction",
+      "opposite direction",
+      "sense of direction"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "Our signal vanished in the valleys, so we stopped outside a pub to ask for directions."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Tom has an awful sense of direction and somehow gets lost inside the same supermarket."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Shorter Friday hours are a small step in the right direction for staff wellbeing."
+      }
+    ],
+    "synonyms": [
+      "route",
+      "course",
+      "guidance"
+    ],
+    "etymology": "Latin directio ('making straight'), from dirigere ('to guide straight').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A wooden crossroads signpost pointing down leafy British country lanes",
+    "wordFamily": "direct (v/adj) · direction (n) · director (n) · directly (adv)",
+    "polishTrap": "Nie myl 'direction' z polskim 'dyrekcja' (zarząd firmy)! Po angielsku 'dyrekcja' to 'management' albo 'board of directors'. W liczbie mnogiej 'directions' oznacza 'wskazówki dojazdu' (niepoliczalne 'advice' ≠ policzalne 'directions')."
+  },
+  {
+    "term": "economy",
+    "phoneticUk": "/ɪˈkɒn.ə.mi/",
+    "phoneticUs": "/ɪˈkɑː.nə.mi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The system by which a country or region produces, sells, and uses goods and money; also careful use of resources.",
+    "translationPl": "gospodarka; oszczędność",
+    "nuanceNote": "More precise than 'finance' when talking about jobs, inflation, trade, and national growth.",
+    "collocations": [
+      "global economy",
+      "boost the economy",
+      "growing economy",
+      "economy class"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "Tourism plays a huge part in the local economy of seaside towns across Wales."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Even in economy class, the window seat gave me a glorious view of the Alps."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Buying dry lentils in bulk is a sensible economy when feeding a flat of four students."
+      }
+    ],
+    "synonyms": [
+      "financial system",
+      "thrift",
+      "efficiency"
+    ],
+    "etymology": "Greek oikonomia ('household management'), from oikos ('house') + nomos ('law').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A bustling miniature market village connected by smooth glowing trade tracks",
+    "wordFamily": "economy (n) · economics (n) · economic (adj) · economical (adj)",
+    "polishTrap": "Potrójna pułapka! 'Economy' to 'gospodarka', a nauka / studia to 'economics' (z -s!). Uważaj też na przymiotniki: 'economic' = gospodarczy ('economic crisis'), a 'economical' = oszczędny ('an economical car')."
+  },
+  {
+    "term": "educate",
+    "phoneticUk": "/ˈed.jʊ.keɪt/",
+    "phoneticUs": "/ˈedʒ.ə.keɪt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To teach someone over a period of time, usually at a school, university, or through public information campaigns.",
+    "translationPl": "kształcić, uczyć, edukować",
+    "nuanceNote": "More formal than 'teach', emphasising overall long-term development rather than a single lesson.",
+    "collocations": [
+      "educate the public",
+      "well educated",
+      "educate children",
+      "educate yourself"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Society",
+        "sentence": "The charity works to educate young drivers about the dangers of checking phones at the wheel."
+      },
+      {
+        "contextLabel": "Biography",
+        "sentence": "Both sisters were educated at a comprehensive school just outside Sheffield."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Reading local history blogs is a great way to educate yourself before visiting a new city."
+      }
+    ],
+    "synonyms": [
+      "teach",
+      "instruct",
+      "school"
+    ],
+    "etymology": "Latin educare ('to bring up, rear, train').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_education_exams",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Open illustrated pages sprouting small sunlit green saplings",
+    "wordFamily": "educate (v) · education (n) · educational (adj) · educator (n)",
+    "polishTrap": "Nie myl 'educated' z polskim 'wychowany' (grzeczny)! 'Well-educated' znaczy 'dobrze wykształcony', a 'dobrze wychowany' to 'well-behaved' albo 'well-mannered'. W brytyjskim słychać /ˈed.jʊ.keɪt/."
+  },
+  {
+    "term": "effect",
+    "phoneticUk": "/ɪˈfekt/",
+    "phoneticUs": "/ɪˈfekt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A change or result caused by an action, event, or influence.",
+    "translationPl": "wpływ, skutek, efekt",
+    "nuanceNote": "More precise than 'result' when linking a cause directly to its impact on people or systems.",
+    "collocations": [
+      "have an effect on",
+      "side effect",
+      "positive effect",
+      "take effect"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Poor sleep has an immediate effect on your concentration the next morning."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "The new parking rules come into effect from the first Monday in September."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Adding a pinch of lemon zest had a surprisingly bright effect on the soup."
+      }
+    ],
+    "synonyms": [
+      "impact",
+      "result",
+      "consequence"
+    ],
+    "etymology": "Latin effectus ('accomplishment, outcome'), from efficere ('to bring about').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A smooth pebble creating clean concentric ripples across still pond water",
+    "wordFamily": "effect (n) · effective (adj) · effectively (adv) · affect (v)",
+    "polishTrap": "Klasyczna para myląca: rzeczownik to zwykle 'effect' (z 'e', 'have an effect ON'), a czasownik 'wpływać na' to 'affect' (z 'a', bez przyimka: 'affect someone'). Nie mów 'have an effect for'!"
+  },
+  {
+    "term": "embarrassed",
+    "phoneticUk": "/ɪmˈbær.əst/",
+    "phoneticUs": "/ɪmˈber.əst/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling awkward, shy, or ashamed because of something silly or uncomfortable that happened.",
+    "translationPl": "zawstydzony, zakłopotany, zażenowany",
+    "nuanceNote": "More vivid than 'shy' when reacting to a specific awkward moment rather than describing a lifelong personality.",
+    "collocations": [
+      "feel embarrassed",
+      "deeply embarrassed",
+      "embarrassed silence",
+      "too embarrassed to ask"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I felt terribly embarrassed when I waved enthusiastically at a complete stranger."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Do not be embarrassed to ask someone to explain the acronym during the meeting."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "His cheeks turned bright red and an embarrassed silence fell across the dinner table."
+      }
+    ],
+    "synonyms": [
+      "ashamed",
+      "mortified",
+      "self-conscious"
+    ],
+    "etymology": "French embarrasser ('to obstruct, perplex'), via Spanish embarazar.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A blushing character playfully hiding halfway behind a ceramic teacup",
+    "wordFamily": "embarrass (v) · embarrassed (adj) · embarrassing (adj) · embarrassment (n)",
+    "polishTrap": "Podwójna pułapka! Nie mów 'I am embarrassing' (to znaczy 'jestem żenujący dla innych'), tylko 'I am embarrassed' (czuję się zażenowany). Uważaj też na pisownię: podwójne 'r' i podwójne 's'!"
+  },
+  {
+    "term": "enormous",
+    "phoneticUk": "/ɪˈnɔː.məs/",
+    "phoneticUs": "/ɪˈnɔːr.məs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Extremely large in size, amount, or degree.",
+    "translationPl": "ogromny, olbrzymi",
+    "nuanceNote": "More vivid than 'very big' and lets you avoid stacking 'very' before an adjective that is already strong.",
+    "collocations": [
+      "enormous difference",
+      "enormous pressure",
+      "enormous relief",
+      "enormous amount of"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Replacing those draughty windows made an enormous difference to our winter heating bill."
+      },
+      {
+        "contextLabel": "Feelings",
+        "sentence": "It was an enormous relief to find my passport tucked inside my coat pocket."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "An enormous oak tree dominates the village green and shades the picnic benches."
+      }
+    ],
+    "synonyms": [
+      "huge",
+      "massive",
+      "colossal"
+    ],
+    "etymology": "Latin enormis ('out of rule, irregular, huge'), from e- + norma ('rule').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A colossal glowing hot-air balloon towering over tiny brick cottages",
+    "wordFamily": "enormous (adj) · enormously (adv) · enormity (n)",
+    "polishTrap": "Przymiotnik mocny (extreme adjective)! Nie łącz go z 'very' ('very enormous' to błąd!). Zamiast tego użyj 'absolutely enormous' albo 'truly enormous'. Uważaj też: 'enormity' w formalnym angielskim znaczy częściej 'potworność czynu', nie rozmiar!"
+  },
+  {
+    "term": "equipment",
+    "phoneticUk": "/ɪˈkwɪp.mənt/",
+    "phoneticUs": "/ɪˈkwɪp.mənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The set of tools, machines, or items needed to do a specific job, sport, or activity.",
+    "translationPl": "sprzęt, wyposażenie",
+    "nuanceNote": "More precise than 'tools' when covering everything from cables and helmets to kitchen appliances as one group.",
+    "collocations": [
+      "sports equipment",
+      "office equipment",
+      "a piece of equipment",
+      "safety equipment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Sport",
+        "sentence": "You can hire all your climbing equipment at the reception desk before entering the wall."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The firm supplied every remote worker with ergonomic office equipment."
+      },
+      {
+        "contextLabel": "Safety",
+        "sentence": "No one is allowed onto the building site without proper protective equipment."
+      }
+    ],
+    "synonyms": [
+      "gear",
+      "kit",
+      "apparatus"
+    ],
+    "etymology": "French équipement, from équiper ('to fit out a ship').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A tidy workbench holding helmets, torches, spanners, and neatly coiled cables",
+    "wordFamily": "equip (v) · equipment (n) · equipped (adj)",
+    "polishTrap": "Rzeczownik niepoliczalny! Nigdy nie mów 'an equipment' ani 'equipments'. Gdy chcesz wskazać jedną sztukę, powiedz 'a piece of equipment' albo 'an item of equipment'."
+  },
+  {
+    "term": "expect",
+    "phoneticUk": "/ɪkˈspekt/",
+    "phoneticUs": "/ɪkˈspekt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To think or believe that something will happen, or to require someone to behave in a certain way.",
+    "translationPl": "spodziewać się, oczekiwać",
+    "nuanceNote": "More precise than 'wait for': 'expect' is about what your mind predicts or demands, not passing time at a bus stop.",
+    "collocations": [
+      "expect to arrive",
+      "as expected",
+      "expect too much",
+      "widely expected"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "We expect the plumber to arrive between nine and eleven tomorrow morning."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "Forecasters expect heavy showers across the Midlands later tonight."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "It is unfair to expect new starters to know every internal system in week one."
+      }
+    ],
+    "synonyms": [
+      "anticipate",
+      "assume",
+      "count on"
+    ],
+    "etymology": "Latin exspectare ('to look out for, await').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A traveller glancing calmly at a pocket watch while distant train headlights approach",
+    "wordFamily": "expect (v) · expectation (n) · expected (adj) · unexpected (adj)",
+    "polishTrap": "Nie myl 'expect' z 'wait for' ani 'hope'! 'Wait for' to fizycznie czekać, 'hope' to mieć nadzieję, a 'expect' to logicznie się spodziewać (nawet czegoś złego, np. 'expect delays'). Nie myl też z 'accept'!"
+  },
+  {
+    "term": "experience",
+    "phoneticUk": "/ɪkˈspɪə.ri.əns/",
+    "phoneticUs": "/ɪkˈspɪr.i.əns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Practical knowledge or skill gained over time (uncountable), or a specific event that happens to you (countable).",
+    "translationPl": "doświadczenie (niepol.); przeżycie (pol.)",
+    "nuanceNote": "More expressive than 'event' when emphasising how a situation felt and what it taught you.",
+    "collocations": [
+      "work experience",
+      "hands-on experience",
+      "unforgettable experience",
+      "learn from experience"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "The advert asks for two years of experience in customer support, though training is provided."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Kayaking past the seals off Anglesey was an unforgettable experience."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I know from bitter experience never to paint a ceiling without covering the sofa first."
+      }
+    ],
+    "synonyms": [
+      "background",
+      "practice",
+      "adventure"
+    ],
+    "etymology": "Latin experientia ('trial, proof, practical knowledge').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A worn leather journal filled with pressed leaves, tickets, and tool sketches",
+    "wordFamily": "experience (n/v) · experienced (adj) · inexperienced (adj)",
+    "polishTrap": "Pułapka policzalności! 'Doświadczenie zawodowe' jest NIEPOLICZALNE: mówimy 'a lot of experience' (NIGDY 'many experiences'!). Liczba mnoga 'experiences' oznacza konkretne 'przeżycia życiowe'. Poza tym przyimek to 'experience IN/OF', nie 'in do'."
+  },
+  {
+    "term": "fabric",
+    "phoneticUk": "/ˈfæb.rɪk/",
+    "phoneticUs": "/ˈfæb.rɪk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Woven or knitted cloth used to make clothes, curtains, or furniture coverings; figuratively, the basic structure of society.",
+    "translationPl": "tkanina, materiał",
+    "nuanceNote": "More natural than 'material' in fashion, interiors, and sewing contexts.",
+    "collocations": [
+      "soft fabric",
+      "natural fabrics",
+      "upholstery fabric",
+      "the fabric of society"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "This breathable linen fabric keeps you cool during humid journeys on the Underground."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "We chose a darker woven fabric for the armchairs so coffee spills would not show."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Local sports clubs and libraries help hold together the fabric of a neighbourhood."
+      }
+    ],
+    "synonyms": [
+      "cloth",
+      "textile",
+      "material"
+    ],
+    "etymology": "Latin fabrica ('workshop, skilled craft, structure').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Richly woven indigo and saffron cloth draping softly across a wooden loom",
+    "wordFamily": "fabric (n) · fabricate (v) · fabrication (n)",
+    "polishTrap": "Klasyczny false friend! 'Fabric' NIE znaczy 'fabryka'! Po angielsku fabryka to 'factory', a 'fabric' oznacza 'tkaninę, materiał' (albo w przenośni 'tkankę społeczną')."
+  },
+  {
+    "term": "furniture",
+    "phoneticUk": "/ˈfɜː.nɪ.tʃər/",
+    "phoneticUs": "/ˈfɜːr.nɪ.tʃər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Movable items such as chairs, tables, beds, and wardrobes that make a room comfortable and functional.",
+    "translationPl": "meble",
+    "nuanceNote": "Useful collective term covering every chair, desk, and sofa together without needing to list individual objects.",
+    "collocations": [
+      "second-hand furniture",
+      "flat-pack furniture",
+      "a piece of furniture",
+      "garden furniture"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "We bought most of our bedroom furniture from a charity shop in Norwich."
+      },
+      {
+        "contextLabel": "Moving",
+        "sentence": "The removal van arrived early, so all the furniture was upstairs by lunchtime."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "That oak desk is the heaviest piece of furniture I have ever helped carry."
+      }
+    ],
+    "synonyms": [
+      "furnishings",
+      "household items",
+      "fixtures"
+    ],
+    "etymology": "French fourniture ('supply, equipment'), from fournir ('to furnish').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A miniature cross-section of a cosy flat filled with warm timber chairs and lamps",
+    "wordFamily": "furnish (v) · furniture (n) · furnished (adj) · furnishings (n)",
+    "polishTrap": "Klasyczny rzeczownik niepoliczalny! W polskim mówimy 'meble' w liczbie mnogiej, ale po angielsku NIGDY nie mówimy 'furnitures' ani 'a furniture'! Zawsze: 'the furniture IS', a na jeden mebel: 'a piece of furniture'."
+  },
+  {
+    "term": "generous",
+    "phoneticUk": "/ˈdʒen.ər.əs/",
+    "phoneticUs": "/ˈdʒen.ər.əs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Willing to give freely of money, time, or kindness; also larger or more plentiful than usual.",
+    "translationPl": "hojny, szczodry; obfity",
+    "nuanceNote": "More expressive than 'kind' because it emphasises giving noticeably more than people expect.",
+    "collocations": [
+      "generous portion",
+      "generous donation",
+      "generous with your time",
+      "generous offer"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Food",
+        "sentence": "The pub serves generous portions of fish and chips alongside homemade mushy peas."
+      },
+      {
+        "contextLabel": "People",
+        "sentence": "Our mentor has been remarkably generous with her time throughout the application process."
+      },
+      {
+        "contextLabel": "Community",
+        "sentence": "Thanks to a generous donation from local residents, the youth centre bought new bicycles."
+      }
+    ],
+    "synonyms": [
+      "giving",
+      "open-handed",
+      "plentiful"
+    ],
+    "etymology": "Latin generosus ('of noble birth, magnanimous'), from genus ('lineage').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Two warm hands pouring a brimming teapot into every friend's mug",
+    "wordFamily": "generous (adj) · generosity (n) · generously (adv)",
+    "polishTrap": "Nie myl 'generous' (hojny, szczodry) z 'general' (ogólny)! Często też zapominamy o znaczeniu 'obfity' (np. 'a generous portion' — spora porcja) oraz o wymowie /ˈdʒen.ər.əs/ (miękkie 'dż' na początku)."
+  },
+  {
+    "term": "habit",
+    "phoneticUk": "/ˈhæb.ɪt/",
+    "phoneticUs": "/ˈhæb.ɪt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Something you do regularly and almost automatically, often without thinking about it.",
+    "translationPl": "nawyk, przyzwyczajenie",
+    "nuanceNote": "More precise than 'custom' for personal daily routines; 'custom' usually describes a whole culture or society.",
+    "collocations": [
+      "break a habit",
+      "good habit",
+      "out of habit",
+      "get into the habit of"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I reached for the light switch purely out of habit even though there was a power cut."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Going for a brisk twenty-minute walk after lunch is a habit worth keeping."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Reviewing ten flashcards on the bus helps you get into the habit of daily practice."
+      }
+    ],
+    "synonyms": [
+      "routine",
+      "tendency",
+      "practice"
+    ],
+    "etymology": "Latin habitus ('condition, bearing, accustomed manner').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "Footprints neatly worn into a morning garden path beside a steaming mug",
+    "wordFamily": "habit (n) · habitual (adj) · habitually (adv)",
+    "polishTrap": "Nie myl ze skojarzeniem 'habit zakonny' (to tylko rzadkie dodatkowe znaczenie)! W codziennym angielskim 'habit' to 'nawyk'. Zwróć też uwagę na konstrukcję: 'get into the habit OF doing', z gerundem (-ing)."
+  },
+  {
+    "term": "honest",
+    "phoneticUk": "/ˈɒn.ɪst/",
+    "phoneticUs": "/ˈɑː.nɪst/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Truthful, sincere, and trustworthy; not hiding facts or cheating.",
+    "translationPl": "uczciwy, szczery",
+    "nuanceNote": "More direct than 'nice' when you mean trustworthy and candid, often introducing an opinion with 'to be honest'.",
+    "collocations": [
+      "to be honest",
+      "honest opinion",
+      "honest mistake",
+      "brutally honest"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Conversation",
+        "sentence": "To be honest, I would rather stay in tonight and watch something light."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "It was an honest mistake on the invoice, and the supplier corrected it within the hour."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Good friends give you an honest opinion instead of telling you only what you want to hear."
+      }
+    ],
+    "synonyms": [
+      "truthful",
+      "sincere",
+      "straightforward"
+    ],
+    "etymology": "Latin honestus ('honourable, upright, respectable').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A clear glass pane reflecting a steady lantern flame with zero distortion",
+    "wordFamily": "honest (adj) · honesty (n) · honestly (adv) · dishonest (adj)",
+    "polishTrap": "Pułapka wymowy i przedimka! Litera 'h' jest NIEMA (/ˈɒn.ɪst/)! Dlatego zawsze mówimy 'AN honest person' (nie 'a honest'). Podobnie wymawiamy 'hour' i 'honour'."
+  },
+  {
+    "term": "ignore",
+    "phoneticUk": "/ɪɡˈnɔːr/",
+    "phoneticUs": "/ɪɡˈnɔːr/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To deliberately pay no attention to someone or something even though you notice them.",
+    "translationPl": "celowo lekceważyć, ignorować",
+    "nuanceNote": "Stronger and more deliberate than 'miss' or 'forget': ignoring always implies you knew about it and chose to look away.",
+    "collocations": [
+      "ignore a warning",
+      "ignore advice",
+      "completely ignore",
+      "impossible to ignore"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Driving",
+        "sentence": "Never ignore a glowing warning light on the dashboard before a motorway journey."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "The cat sat right on my keyboard and calmly ignored every attempt to move her."
+      },
+      {
+        "contextLabel": "Workplace",
+        "sentence": "We cannot afford to ignore repeated complaints about slow delivery times."
+      }
+    ],
+    "synonyms": [
+      "disregard",
+      "brush off",
+      "pay no attention to"
+    ],
+    "etymology": "Latin ignorare ('not to know'), later influenced by French ignorer ('to deliberately overlook').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A character calmly turning away while glowing alarm bells ring behind them",
+    "wordFamily": "ignore (v) · ignorant (adj) · ignorance (n)",
+    "polishTrap": "Uwaga na rodzinę wyrazów! 'Ignore' to 'celowo ignorować', ale przymiotnik 'ignorant' NIE znaczy 'ignorujący', lecz 'niewiedzący, niedouczony' ('ignorant of the facts'). Nie myl też 'ignore' z 'don't know'!"
+  },
+  {
+    "term": "journey",
+    "phoneticUk": "/ˈdʒɜː.ni/",
+    "phoneticUs": "/ˈdʒɜːr.ni/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An act of travelling from one place to another, especially by road, rail, or over a fairly long distance.",
+    "translationPl": "podróż, trasa, przejazd",
+    "nuanceNote": "More natural than 'travel' when counting one specific trip from A to B, especially in British English.",
+    "collocations": [
+      "long journey",
+      "train journey",
+      "safe journey",
+      "commute journey"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "The train journey from Edinburgh to Glasgow takes less than an hour and passes rolling hills."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Have a safe journey back to Oxford, and text me once you are indoors."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Switching to hybrid working cut her weekly journey time by nearly five hours."
+      }
+    ],
+    "synonyms": [
+      "trip",
+      "voyage",
+      "commute"
+    ],
+    "etymology": "Old French journée ('a day's travel or work'), from Latin diurnus ('daily').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A winding stone railway viaduct curving through sunlit emerald hills",
+    "wordFamily": "journey (n/v)",
+    "polishTrap": "Nie myl 'journey' (przejazd, podróż z punktu A do B — policzalne!) z 'travel' (podróżowanie w ogóle — zwykle niepoliczalne!). Nie mów 'a nice travel' — powiedz 'a nice journey' albo 'a nice trip'."
+  },
+  {
+    "term": "keen",
+    "phoneticUk": "/kiːn/",
+    "phoneticUs": "/kiːn/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Very enthusiastic or eager about something; also sharp or quick (as in a keen eye or keen interest).",
+    "translationPl": "zapalony, chętny, entuzjastyczny",
+    "nuanceNote": "More idiomatic than 'interested in' or 'like very much', especially in the polite British phrase 'not too keen on'.",
+    "collocations": [
+      "keen on cycling",
+      "keen to learn",
+      "keen eye for detail",
+      "not particularly keen"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Hobbies",
+        "sentence": "Sam is really keen on sea swimming, even when the water is chilly in October."
+      },
+      {
+        "contextLabel": "Politeness",
+        "sentence": "To tell you the truth, I am not particularly keen on driving through central London at rush hour."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "She is keen to take on more responsibility now that the autumn campaign is live."
+      }
+    ],
+    "synonyms": [
+      "enthusiastic",
+      "eager",
+      "fond of"
+    ],
+    "etymology": "Old English cene ('bold, brave, sharp').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A bright-eyed cyclist leaning forward eagerly at a sunlit starting line",
+    "wordFamily": "keen (adj) · keenly (adv) · keenness (n)",
+    "polishTrap": "Pułapka przyimkowa! Z rzeczownikiem lub czasownikiem z -ing mówimy 'keen ON' ('keen on jazz / keen on running'), a z bezokolicznikiem 'keen TO' ('keen to start'). Zwróć też uwagę na długie /iː/, inne niż 'kin' (krewni)."
+  },
+  {
+    "term": "lecture",
+    "phoneticUk": "/ˈlek.tʃər/",
+    "phoneticUs": "/ˈlek.tʃər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A formal educational talk given to a group of students, or a long serious scolding about behaviour.",
+    "translationPl": "wykład (na uczelni); kazanie, reprymenda",
+    "nuanceNote": "More precise than 'lesson' at university level, where large talks are lectures and small group discussions are seminars.",
+    "collocations": [
+      "attend a lecture",
+      "lecture hall",
+      "give a lecture",
+      "a lecture about"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Study",
+        "sentence": "Half the class rushed across campus to reach the nine o'clock economics lecture."
+      },
+      {
+        "contextLabel": "Academic",
+        "sentence": "Dr Patel gave a fascinating lecture on Roman architecture in northern Britain."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "After getting home an hour late, Jack braced himself for a long lecture from his dad."
+      }
+    ],
+    "synonyms": [
+      "talk",
+      "presentation",
+      "address"
+    ],
+    "etymology": "Late Latin lectura ('a reading aloud'), from legere ('to read').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A wooden tiered university hall focused on a speaker under warm skylight",
+    "wordFamily": "lecture (n/v) · lecturer (n) · lecture theatre (n)",
+    "polishTrap": "Klasyczny false friend! 'Lecture' NIE oznacza 'lektury szkolnej'! Polska 'lektura' to 'reading', 'book', albo 'set book / required reading'. 'Lecture' to 'wykład akademicki' lub potocznie 'reprymenda'."
+  },
+  {
+    "term": "lend",
+    "phoneticUk": "/lend/",
+    "phoneticUs": "/lend/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To give something to someone temporarily, expecting them to return it later.",
+    "translationPl": "pożyczać (komuś)",
+    "nuanceNote": "More precise than 'give' because it signals temporary use rather than a permanent gift.",
+    "collocations": [
+      "lend someone a hand",
+      "lend money to",
+      "lend a charger",
+      "lend support"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Could you lend me a five-pound note for the car park machine?"
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "If you are carrying those boxes upstairs, I am happy to lend a hand."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Banks are more cautious about lending to small start-ups during uncertain times."
+      }
+    ],
+    "synonyms": [
+      "loan",
+      "advance",
+      "let someone borrow"
+    ],
+    "etymology": "Old English lænan ('to give temporarily'), related to loan.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Passing a warm folded jumper gently across a wooden garden fence",
+    "wordFamily": "lend (v) · lender (n) · lent (pt/pp)",
+    "polishTrap": "Odwrotność 'borrow'! Gdy Ty DAJESZ coś komuś na chwilę, używasz 'lend TO someone' (albo 'lend someone something'). Nigdy nie mów 'Can you borrow me a pen?' — poprawnie to 'Can you lend me a pen?'!"
+  },
+  {
+    "term": "library",
+    "phoneticUk": "/ˈlaɪ.brə.ri/",
+    "phoneticUs": "/ˈlaɪ.brer.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A building or room containing collections of books, magazines, and digital media that you can read or borrow for free.",
+    "translationPl": "biblioteka",
+    "nuanceNote": "Clear distinction from 'bookshop': a library lets you borrow books and study quietly rather than buy them.",
+    "collocations": [
+      "public library",
+      "library card",
+      "university library",
+      "borrow from the library"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Study",
+        "sentence": "By ten o'clock during exam week, every quiet desk in the library is already taken."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Our local library also lends board games and hosts free Saturday craft sessions."
+      },
+      {
+        "contextLabel": "Culture",
+        "sentence": "My library card gives me free access to audiobooks straight on my phone."
+      }
+    ],
+    "synonyms": [
+      "book collection",
+      "reading room",
+      "archive"
+    ],
+    "etymology": "Latin libraria ('place for books'), from liber ('book').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_education_exams",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "Tall arched oak bookshelves glowing warmly beside green glass reading lamps",
+    "wordFamily": "library (n) · librarian (n)",
+    "polishTrap": "Klasyczny false friend! 'Library' to 'biblioteka', NIE 'księgarnia'! Księgarnia to po angielsku 'bookshop' (UK) lub 'bookstore' (US). Uwaga też na wymowę: w środku jest wyraźne /br/, nie /bə/."
+  },
+  {
+    "term": "loose",
+    "phoneticUk": "/luːs/",
+    "phoneticUs": "/luːs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Not firmly fixed in place, or fitting freely rather than tightly around the body.",
+    "translationPl": "luźny, obluzowany",
+    "nuanceNote": "More precise than 'big' for clothes, screws, teeth, or change rattling around in a pocket.",
+    "collocations": [
+      "loose change",
+      "loose screw",
+      "loose-fitting jacket",
+      "come loose"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Home",
+        "sentence": "A loose floorboard outside the bathroom creaks loudly whenever anyone walks past at night."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "I emptied a handful of loose change from my coat pocket onto the kitchen table."
+      },
+      {
+        "contextLabel": "Style",
+        "sentence": "Wear loose linen trousers on the flight so you stay comfortable for eight hours."
+      }
+    ],
+    "synonyms": [
+      "slack",
+      "baggy",
+      "wobbly"
+    ],
+    "etymology": "Old Norse lauss ('free, unbound, untied').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "A thick braided shoelace hanging relaxed and untied beside a brass eyelet",
+    "wordFamily": "loose (adj) · loosen (v) · loosely (adv) · looseness (n)",
+    "polishTrap": "Jeden z najczęstszych błędów pisowni i wymowy! 'Loose' (dwa 'o', dźwięk /s/ na końcu) to przymiotnik 'luźny'. Nie myl z czasownikiem 'lose' (jedno 'o', dźwięk /z/ na końcu), który znaczy 'zgubić / przegrać'!"
+  },
+  {
+    "term": "luggage",
+    "phoneticUk": "/ˈlʌɡ.ɪdʒ/",
+    "phoneticUs": "/ˈlʌɡ.ɪdʒ/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The suitcases, bags, and holdalls you carry with you when travelling.",
+    "translationPl": "bagaż, walizki",
+    "nuanceNote": "More common than 'baggage' in British English for everyday holiday suitcases and carry-on bags.",
+    "collocations": [
+      "hand luggage",
+      "left luggage",
+      "a piece of luggage",
+      "heavy luggage"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "We stored our luggage at the left-luggage office inside Paddington Station for the afternoon."
+      },
+      {
+        "contextLabel": "Airport",
+        "sentence": "The airline charges extra if your hand luggage is too wide for the overhead locker."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "Packing light means carrying just one piece of luggage on the ferry."
+      }
+    ],
+    "synonyms": [
+      "baggage",
+      "suitcases",
+      "bags"
+    ],
+    "etymology": "From lug ('to drag or pull heavily') + -age.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "Vintage leather suitcases strapped neatly onto a brass station trolley",
+    "wordFamily": "luggage (n) · luggage rack (n)",
+    "polishTrap": "Rzeczownik niepoliczalny! Nie mów 'luggages' ani 'a luggage' — zawsze 'much luggage / some luggage / a piece of luggage'. W UK częściej usłyszysz 'luggage', a na amerykańskich lotniskach 'baggage'."
+  },
+  {
+    "term": "magazine",
+    "phoneticUk": "/ˌmæɡ.əˈziːn/",
+    "phoneticUs": "/ˈmæɡ.ə.ziːn/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A thin book with a paper cover, published weekly or monthly, full of articles, interviews, and photographs.",
+    "translationPl": "czasopismo, magazyn (prasa)",
+    "nuanceNote": "Clear everyday term for glossy periodicals; distinct from a 'journal', which is normally academic or specialist.",
+    "collocations": [
+      "glossy magazine",
+      "magazine subscription",
+      "feature in a magazine",
+      "gardening magazine"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "She always picks up a cycling magazine from the station newsagent before long train trips."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "The weekend magazine included a thoughtful interview with three young British ceramicists."
+      },
+      {
+        "contextLabel": "Home",
+        "sentence": "Stacks of old cooking magazines filled the bottom shelf beside the radiator."
+      }
+    ],
+    "synonyms": [
+      "periodical",
+      "glossy",
+      "publication"
+    ],
+    "etymology": "Arabic makhazin ('storehouses'), via Italian and French for 'storehouse of information'.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_media_tech",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Colourful fanned glossy pages resting beside a ceramic espresso cup",
+    "wordFamily": "magazine (n)",
+    "polishTrap": "Klasyczny false friend! 'Magazine' to 'czasopismo' (lub magazynek w broni), a NIE 'magazyn / hurtownia'! Budynek do składowania towarów to po angielsku 'warehouse'. Akcent pada na ostatnią sylabę w UK: /ˌmæɡ.əˈziːn/."
+  },
+  {
+    "term": "novel",
+    "phoneticUk": "/ˈnɒv.əl/",
+    "phoneticUs": "/ˈnɑː.vəl/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A long printed story about imaginary characters and events, usually written as a full book.",
+    "translationPl": "powieść (nie 'nowela'!)",
+    "nuanceNote": "More precise than 'book' when you want to specify a full-length work of fiction rather than non-fiction or a textbook.",
+    "collocations": [
+      "debut novel",
+      "historical novel",
+      "bestselling novel",
+      "read a novel"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Culture",
+        "sentence": "Her debut novel, set in a rain-soaked harbour town in Devon, won two literary prizes."
+      },
+      {
+        "contextLabel": "Holiday",
+        "sentence": "I packed a gripping crime novel to read on the balcony in Spain."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Comparing a nineteenth-century novel with its film adaptation helps students spot key themes."
+      }
+    ],
+    "synonyms": [
+      "fiction book",
+      "story",
+      "tale"
+    ],
+    "etymology": "Italian novella ('new story, piece of news'), from Latin novellus ('new').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_media_tech",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A thick cloth-bound book opening to reveal a glowing miniature lighthouse",
+    "wordFamily": "novel (n/adj) · novelist (n) · novelty (n)",
+    "polishTrap": "Klasyczny false friend! Angielskie 'novel' to pełna 'powieść', a NIE krótka 'nowela'! Polska nowela / opowiadanie to 'short story' lub 'novella'. Jako przymiotnik 'novel' znaczy też 'nowatorski, niezwykły' ('a novel idea')."
+  },
+  {
+    "term": "ordinary",
+    "phoneticUk": "/ˈɔː.dɪ.nə.ri/",
+    "phoneticUs": "/ˈɔːr.də.ner.i/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Normal, usual, or everyday; not special, unusual, or dramatic.",
+    "translationPl": "zwykły, przeciętny, codzienny",
+    "nuanceNote": "More polite than 'boring' when describing everyday people, clothes, or routines neutrally.",
+    "collocations": [
+      "ordinary people",
+      "out of the ordinary",
+      "ordinary day",
+      "nothing out of the ordinary"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "It looked like an ordinary Tuesday morning until a marching band passed outside the window."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Rising food prices hit ordinary households much harder than wealthier earners."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Did you notice anything out of the ordinary in last week's server logs?"
+      }
+    ],
+    "synonyms": [
+      "everyday",
+      "normal",
+      "typical"
+    ],
+    "etymology": "Latin ordinarius ('regular, orderly, usual'), from ordo ('order').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A neat row of identical warm red-brick houses lining a quiet morning street",
+    "wordFamily": "ordinary (adj) · ordinarily (adv) · extraordinary (adj)",
+    "polishTrap": "Klasyczny false friend! 'Ordinary' NIE znaczy 'ordynarny' (wulgarny, chamski)! Oznacza po prostu 'zwykły, normalny'. Polski 'ordynarny' to po angielsku 'rude', 'crude' albo 'vulgar'."
+  },
+  {
+    "term": "receipt",
+    "phoneticUk": "/rɪˈsiːt/",
+    "phoneticUs": "/rɪˈsiːt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A printed or digital piece of paper confirming that you have paid for goods or received something.",
+    "translationPl": "paragon, pokwitowanie",
+    "nuanceNote": "More precise than 'bill', which is what you are asked to pay before handing over the money.",
+    "collocations": [
+      "keep the receipt",
+      "ask for a receipt",
+      "confirm receipt",
+      "digital receipt"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Hold on to your receipt in case those boots feel too tight when you try them on at home."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Attach a photo of every train receipt to claim your travel expenses this month."
+      },
+      {
+        "contextLabel": "Email",
+        "sentence": "Could you please confirm receipt of the signed contract?"
+      }
+    ],
+    "synonyms": [
+      "slip",
+      "proof of purchase",
+      "acknowledgement"
+    ],
+    "etymology": "Middle English, from Latin recepta ('something received').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A crisp curling white paper slip stamped beside a sleek brass card reader",
+    "wordFamily": "receipt (n) · receive (v) · reception (n)",
+    "polishTrap": "Podwójna pułapka! 'Receipt' to 'paragon / pokwitowanie', NIE 'recepta' (to 'prescription') ani 'przepis' (to 'recipe')! Dodatkowo litera 'p' jest całkowicie NIEMA: wymawiamy /rɪˈsiːt/."
+  },
+  {
+    "term": "recipe",
+    "phoneticUk": "/ˈres.ɪ.pi/",
+    "phoneticUs": "/ˈres.ə.pi/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A set of step-by-step instructions and ingredients for cooking or baking a particular dish.",
+    "translationPl": "przepis kulinarny",
+    "nuanceNote": "More expressive in figurative phrases like 'a recipe for disaster' than a plain warning like 'a bad idea'.",
+    "collocations": [
+      "follow a recipe",
+      "family recipe",
+      "recipe book",
+      "a recipe for disaster"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Food",
+        "sentence": "My grandmother's recipe for lemon drizzle cake uses half the sugar modern blogs suggest."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Travelling with no umbrella and thin trainers in Wales is a recipe for disaster."
+      },
+      {
+        "contextLabel": "Kitchen",
+        "sentence": "If you swap butter for oil in this recipe, let me know how the texture turns out."
+      }
+    ],
+    "synonyms": [
+      "instructions",
+      "method",
+      "formula"
+    ],
+    "etymology": "Latin recipe ('take!'), originally written at the top of medical prescriptions.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "A flour-dusted recipe card surrounded by lemons, cinnamon sticks, and a wooden spoon",
+    "wordFamily": "recipe (n)",
+    "polishTrap": "Nie myl z polską 'receptą' lekarską ani z 'receipt' (paragon)! Recepta od lekarza to 'prescription', a 'recipe' (/ˈres.ɪ.pi/, końcówka wymawiana jak 'pi'!) to 'przepis kulinarny' lub przenośnie 'przepis na sukces/katastrofę'."
+  },
+  {
+    "term": "remember",
+    "phoneticUk": "/rɪˈmem.bər/",
+    "phoneticUs": "/rɪˈmem.bər/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To keep a fact, memory, or task in your mind and bring it back when needed.",
+    "translationPl": "pamiętać, przypomnieć sobie",
+    "nuanceNote": "More accurate than 'remind' when talking about your own memory rather than jogging someone else's.",
+    "collocations": [
+      "remember to lock",
+      "remember visiting",
+      "vividly remember",
+      "if I remember correctly"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Did you remember to put the recycling bin out before the lorry comes at seven?"
+      },
+      {
+        "contextLabel": "Memory",
+        "sentence": "I still vividly remember visiting the castle at dusk during our school trip."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "If I remember correctly, the previous client preferred PDF invoices."
+      }
+    ],
+    "synonyms": [
+      "recall",
+      "recollect",
+      "keep in mind"
+    ],
+    "etymology": "Old French remembrer, from Latin rememorari ('to call to mind again').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A warm lantern lighting up a pinned photograph on a cork memory board",
+    "wordFamily": "remember (v) · remembrance (n) · memorable (adj)",
+    "polishTrap": "Podwójna pułapka! 1) Nie myl z 'remind' (ktoś przypomina TOBIE). 2) Zwróć uwagę na składnię: 'remember TO DO' = pamiętać, żeby coś zrobić (zadanie), a 'remember DOING' = pamiętać, że się to już kiedyś zrobiło (wspomnienie)!"
+  },
+  {
+    "term": "accommodation",
+    "phoneticUk": "/əˌkɒm.əˈdeɪ.ʃən/",
+    "phoneticUs": "/əˌkɑː.məˈdeɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A place to live, work, or stay temporarily, such as a flat, student hall, hotel, or guesthouse.",
+    "translationPl": "zakwaterowanie, nocleg, mieszkanie",
+    "nuanceNote": "More formal than 'hotel' or 'flat', making it the standard word in travel bookings and university guides.",
+    "collocations": [
+      "student accommodation",
+      "book accommodation",
+      "rented accommodation",
+      "self-catering accommodation"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "Prices for seaside accommodation rise steeply once the July school holidays begin."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "First-year undergraduates are usually guaranteed accommodation close to campus."
+      },
+      {
+        "contextLabel": "Housing",
+        "sentence": "Finding affordable rented accommodation within cycling distance of the office took three months."
+      }
+    ],
+    "synonyms": [
+      "lodging",
+      "housing",
+      "board"
+    ],
+    "etymology": "Latin accommodatio ('fitting, adjusting to a purpose').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A cosy row of cottages, guest rooms, and brick student flats under twilight glow",
+    "wordFamily": "accommodate (v) · accommodation (n) · accommodating (adj)",
+    "polishTrap": "Podwójna pułapka! W brytyjskim angielskim 'accommodation' jest NIEPOLICZALNE (nie mówimy 'an accommodation' ani 'accommodations' — mówimy 'some accommodation' / 'a place to stay'). Dodatkowo zapamiętaj pisownię: podwójne 'c' i podwójne 'm'!"
+  },
+  {
+    "term": "dramatic",
+    "phoneticUk": "/drəˈmæt.ɪk/",
+    "phoneticUs": "/drəˈmæt.ɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Very sudden, striking, or noticeably big in change or effect; also linked to theatre or exaggeration.",
+    "translationPl": "gwałtowny, spektakularny, wyrazisty (nie tylko 'dramatyczny'!)",
+    "nuanceNote": "More vivid than 'big' or 'sudden' when describing rapid shifts in graphs, weather, or landscapes.",
+    "collocations": [
+      "dramatic drop",
+      "dramatic change",
+      "dramatic coastline",
+      "dramatic effect"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Charts",
+        "sentence": "The report shows a dramatic drop in paper ticket sales after contactless taps launched."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Cornwall is famous for its dramatic cliffs and sudden Atlantic weather."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "You do not need to be so dramatic about a tiny scratch on the bumper."
+      }
+    ],
+    "synonyms": [
+      "striking",
+      "remarkable",
+      "drastic"
+    ],
+    "etymology": "Greek dramatikos ('pertaining to a stage play or action').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_education_exams",
+      "b1_b2_core"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "Sunlight breaking through stormy indigo clouds over jagged sea cliffs",
+    "wordFamily": "drama (n) · dramatic (adj) · dramatically (adv) · dramatise (v)",
+    "polishTrap": "Częsty false friend! Po polsku 'dramatyczny' brzmi prawie zawsze negatywnie ('tragiczny'). Po angielsku 'dramatic increase / dramatic improvement' to zupełnie pozytywna 'gwałtowna, spektakularna poprawa'!"
+  },
+  {
+    "term": "gossip",
+    "phoneticUk": "/ˈɡɒs.ɪp/",
+    "phoneticUs": "/ˈɡɑː.səp/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "Casual conversation or unconfirmed rumours about other people's private lives.",
+    "translationPl": "plotki, plotkowanie",
+    "nuanceNote": "More playful and chatty than 'rumour', which sounds more serious and can refer to news or finance.",
+    "collocations": [
+      "office gossip",
+      "juicy gossip",
+      "spread gossip",
+      "a bit of gossip"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "I try to stay out of office gossip and focus on my own projects."
+      },
+      {
+        "contextLabel": "Social",
+        "sentence": "They met by the canal to catch up over coffee and share the latest neighbourhood gossip."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Most of that dramatic story turned out to be harmless gossip rather than fact."
+      }
+    ],
+    "synonyms": [
+      "chit-chat",
+      "hearsay",
+      "tittle-tattle"
+    ],
+    "etymology": "Old English godsibb ('godparent'), shifting via 'close friend' to 'chatting friend'.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "Two paper cups linked by a curled string carrying bright whispering sparks",
+    "wordFamily": "gossip (n/v) · gossipy (adj)",
+    "polishTrap": "Rzeczownik NIEPOLICZALNY w znaczeniu treści rozmów! Nie mów 'many gossips' — powiedz 'a lot of gossip' albo 'a piece/bit of gossip'. Uważaj: w liczbie pojedynczej 'a gossip' oznacza konkretną osobę — 'plotkarza/plotkarkę'!"
+  },
+  {
+    "term": "impact",
+    "phoneticUk": "/ˈɪm.pækt/",
+    "phoneticUs": "/ˈɪm.pækt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A powerful or noticeable effect that an event, change, or idea has on someone or something.",
+    "translationPl": "wpływ, oddziaływanie; uderzenie",
+    "nuanceNote": "More vivid than 'effect' when stressing a strong, measurable influence on society, business, or habits.",
+    "collocations": [
+      "major impact on",
+      "environmental impact",
+      "lasting impact",
+      "have an impact"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Swapping short domestic flights for sleeper trains noticeably lowers your environmental impact."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Her mentoring programme had a lasting impact on how new graduates settled into the team."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "It is still too early to measure the full impact of the software update on battery life."
+      }
+    ],
+    "synonyms": [
+      "influence",
+      "effect",
+      "repercussion"
+    ],
+    "etymology": "Latin impactus ('struck against'), from impingere.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A gleaming bronze bell ringing softly as golden sound rings pulse outward",
+    "wordFamily": "impact (n/v) · impactful (adj)",
+    "polishTrap": "Pułapka akcentu i przyimka! Rzeczownik ma akcent na PIERWSZEJ sylabie (/ˈɪm.pækt/), a czasownik na drugiej (/ɪmˈpækt/). Przyimek po rzeczowniku to 'impact ON' ('impact on sales'), a nie 'impact for' czy 'impact to'."
+  },
+  {
+    "term": "interview",
+    "phoneticUk": "/ˈɪn.tə.vjuː/",
+    "phoneticUs": "/ˈɪn.tər.vjuː/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A formal meeting in which someone asks you questions, either for a job or for a newspaper, podcast, or broadcast.",
+    "translationPl": "rozmowa kwalifikacyjna; wywiad",
+    "nuanceNote": "Wider than Polish 'interwencja / wywiad': covers both media Q&As and every job or university admissions conversation.",
+    "collocations": [
+      "job interview",
+      "attend an interview",
+      "interview panel",
+      "give an interview"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Preparing three concise examples of teamwork helped Clara make a great impression at her interview."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "During a candid radio interview, the novelist admitted she rewrites every opening chapter ten times."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Applicants shortlisted for medicine are invited to an online interview in December."
+      }
+    ],
+    "synonyms": [
+      "meeting",
+      "conversation",
+      "Q&A"
+    ],
+    "etymology": "French entrevue ('a meeting face to face'), from entre ('between') + voir ('to see').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_media_tech"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Two armchairs facing each other beneath warm lights beside a notebook and mic",
+    "wordFamily": "interview (n/v) · interviewer (n) · interviewee (n)",
+    "polishTrap": "Częściowy false friend: 'interview' to nie tylko medialny 'wywiad', ale przede wszystkim 'rozmowa o pracę'! Uwaga na przyimki: 'have an interview FOR a job' (nie 'on a job') i 'be AT an interview'."
+  },
+  {
+    "term": "remind",
+    "phoneticUk": "/rɪˈmaɪnd/",
+    "phoneticUs": "/rɪˈmaɪnd/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To help someone remember to do something, or to make someone think of another person, place, or event.",
+    "translationPl": "przypominać (komuś o czymś / kogoś)",
+    "nuanceNote": "More accurate than 'remember' whenever an outside trigger, alarm, or person prompts a memory.",
+    "collocations": [
+      "remind someone to do",
+      "remind someone of",
+      "gentle reminder",
+      "constantly remind"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Please remind me to pick up fresh coriander on the way home from the gym."
+      },
+      {
+        "contextLabel": "Memory",
+        "sentence": "The smell of wet pine needles always reminds me of autumn walks in the Lake District."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Hannah politely reminded the team about the quarterly expenses deadline before Friday."
+      }
+    ],
+    "synonyms": [
+      "prompt",
+      "jog someone's memory",
+      "bring to mind"
+    ],
+    "etymology": "From re- ('again') + mind ('to put in mind').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lantern",
+    "visualMetaphor": "A cheerful yellow sticky note fluttering beside a gently ringing desk bell",
+    "wordFamily": "remind (v) · reminder (n)",
+    "polishTrap": "Nie myl 'remind' z 'remember'! 'Remind someone OF something' znaczy 'przypominać komuś o czymś / kojarzyć się z czymś', a 'remind someone TO do' to przypomnieć o zadaniu. Nigdy nie mów 'It remembers me of Poland'!"
+  },
+  {
+    "term": "sensible",
+    "phoneticUk": "/ˈsen.sə.bəl/",
+    "phoneticUs": "/ˈsen.sə.bəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Based on good judgement and practical thinking rather than emotion or impulse.",
+    "translationPl": "rozsądny, rozważny, praktyczny",
+    "nuanceNote": "More natural than 'intelligent' when praising practical everyday choices like packing a raincoat or saving money.",
+    "collocations": [
+      "sensible decision",
+      "sensible shoes",
+      "sensible approach",
+      "sensible precaution"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Taking sensible waterproof shoes made the muddy cliff path far more enjoyable."
+      },
+      {
+        "contextLabel": "Finance",
+        "sentence": "Building a three-month emergency fund is a sensible step before changing careers."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Testing the new checkout page with a small group first was a very sensible decision."
+      }
+    ],
+    "synonyms": [
+      "practical",
+      "reasonable",
+      "wise"
+    ],
+    "etymology": "Latin sensibilis ('perceptible, endowed with sense'), shifting to 'showing good sense'.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "A neat umbrella, compass, and sturdy boots laid neatly beside a front door",
+    "wordFamily": "sensible (adj) · sensibly (adv) · sense (n)",
+    "polishTrap": "Jeden z najsłynniejszych false friends! 'Sensible' NIE znaczy 'wrażliwy'! Oznacza 'rozsądny, praktyczny'. 'Wrażliwy' po angielsku to 'sensitive'!"
+  },
+  {
+    "term": "sensitive",
+    "phoneticUk": "/ˈsen.sɪ.tɪv/",
+    "phoneticUs": "/ˈsen.sə.tɪv/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Easily hurt or affected emotionally or physically; also showing thoughtful awareness of other people's feelings or handling private data.",
+    "translationPl": "wrażliwy, czuły; drażliwy, poufny",
+    "nuanceNote": "More precise than 'emotional' when describing skin, teeth, microphones, delicate topics, or empathetic people.",
+    "collocations": [
+      "sensitive skin",
+      "sensitive issue",
+      "sensitive to criticism",
+      "sensitive information"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "Because I have sensitive skin, I avoid heavily perfumed laundry detergents."
+      },
+      {
+        "contextLabel": "People",
+        "sentence": "Our manager was wonderfully sensitive when discussing the family emergency with me."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "Never paste sensitive customer passwords into a shared group chat."
+      }
+    ],
+    "synonyms": [
+      "delicate",
+      "empathetic",
+      "tender"
+    ],
+    "etymology": "Medieval Latin sensitivus ('capable of sensing'), from Latin sentire ('to feel').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A delicate glass feather swaying softly in the tiniest golden breeze",
+    "wordFamily": "sensitive (adj) · sensitivity (n) · sensitively (adv) · insensitive (adj)",
+    "polishTrap": "Odwrotność pułapki z 'sensible'! 'Sensitive' NIE znaczy 'sensowny / rozsądny' (to 'sensible'), tylko 'wrażliwy, czuły, drażliwy'. Zwróć też uwagę na przyimek: 'sensitive TO' ('sensitive to light / criticism')."
+  },
+  {
+    "term": "succeed",
+    "phoneticUk": "/səkˈsiːd/",
+    "phoneticUs": "/səkˈsiːd/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To achieve a goal or produce the result you were hoping for; also to follow someone in a job or position.",
+    "translationPl": "odnieść sukces, udać się; zastąpić na stanowisku",
+    "nuanceNote": "More formal than 'manage' or 'do well' when celebrating a major ambition achieved through effort.",
+    "collocations": [
+      "succeed in doing",
+      "succeed in business",
+      "eventually succeed",
+      "determined to succeed"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "After two rejected drafts, Liam finally succeeded in securing funding for his workshop."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Students who practise speaking regularly tend to succeed far faster than silent readers."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "Dr Okafor will succeed Professor Green as head of the department in October."
+      }
+    ],
+    "synonyms": [
+      "triumph",
+      "prosper",
+      "achieve"
+    ],
+    "etymology": "Latin succedere ('to follow after, turn out well'), from sub- + cedere ('go').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "mountain",
+    "visualMetaphor": "A cheerful climber planting a small pennant atop a sunlit rocky summit",
+    "wordFamily": "succeed (v) · success (n) · successful (adj) · successfully (adv)",
+    "polishTrap": "Potrójna pułapka! 1) 'Succeed IN doing' (z przyimkiem IN i -ing, nie 'to do'!). 2) Rzeczownik to 'success', NIE 'succeed'. 3) Pamiętaj o pisowni: podwójne 'c' i podwójne 'e'!"
+  },
+  {
+    "term": "sympathetic",
+    "phoneticUk": "/ˌsɪm.pəˈθet.ɪk/",
+    "phoneticUs": "/ˌsɪm.pəˈθet.ɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B1/B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Showing kindness, understanding, and care toward someone who is upset, worried, or having a difficult time.",
+    "translationPl": "współczujący, pełen zrozumienia (nie 'sympatyczny'!)",
+    "nuanceNote": "More expressive than 'kind' when someone genuinely listens to your troubles without judging you.",
+    "collocations": [
+      "sympathetic listener",
+      "sympathetic towards",
+      "sympathetic tone",
+      "deeply sympathetic"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "My boss was remarkably sympathetic when I explained that my dog needed emergency surgery."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Sometimes all you want after an awful day is a sympathetic listener and a cup of tea."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The helpline staff are trained to respond in a calm, sympathetic manner."
+      }
+    ],
+    "synonyms": [
+      "understanding",
+      "compassionate",
+      "caring"
+    ],
+    "etymology": "Greek sympathetikos ('feeling together'), from syn- ('with') + pathos ('feeling').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "A warm hand resting gently on a friend's shoulder beneath a glowing porch lamp",
+    "wordFamily": "sympathy (n) · sympathetic (adj) · sympathetically (adv) · sympathise (v)",
+    "polishTrap": "Jeden z najsłynniejszych false friends! 'Sympathetic' NIE znaczy 'sympatyczny' (miły)! To znaczy 'współczujący, wyrozumiały'. Na 'sympatycznego' człowieka powiedz 'likeable', 'friendly', 'nice' albo 'warm'."
+  },
+  {
+    "term": "affair",
+    "phoneticUk": "/əˈfeər/",
+    "phoneticUs": "/əˈfer/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A public event, political matter, or personal business; also a secret romantic relationship involving someone married.",
+    "translationPl": "sprawa, kwestia; romans (nie 'afera'!)",
+    "nuanceNote": "More formal than 'thing' or 'matter' in journalism and diplomacy, especially in 'current affairs' or 'foreign affairs'.",
+    "collocations": [
+      "current affairs",
+      "foreign affairs",
+      "private affair",
+      "have an affair"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Media",
+        "sentence": "She listens to a weekly current affairs podcast during her Friday commute to Cambridge."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "How my cousin spends his redundancy payout is strictly his own private affair."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "The novel centres on a politician whose secret affair ruins his election campaign."
+      }
+    ],
+    "synonyms": [
+      "matter",
+      "concern",
+      "business"
+    ],
+    "etymology": "Old French afaire ('something to do'), from à faire.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_media_tech",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "mask",
+    "visualMetaphor": "A sealed diplomatic folder beside two whispered champagne glasses behind velvet curtains",
+    "wordFamily": "affair (n) · affairs (n pl)",
+    "polishTrap": "Częściowy false friend! Polska 'afera' (skandal korupcyjny) to po angielsku 'scandal'. 'Affair' znaczy neutralnie 'sprawa / kwestia' (np. 'foreign affairs') albo 'romans pozamałżeński' ('have an affair')!"
+  },
+  {
+    "term": "claim",
+    "phoneticUk": "/kleɪm/",
+    "phoneticUs": "/kleɪm/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To state that something is true without yet proving it, or to formally ask for money, compensation, or property you believe is yours.",
+    "translationPl": "twierdzić; domagać się, zgłaszać roszczenie",
+    "nuanceNote": "More precise than 'say' in news reports, signalling scepticism because the statement has not yet been verified.",
+    "collocations": [
+      "claim that",
+      "claim compensation",
+      "claim responsibility",
+      "falsely claim"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "The advert claims the serum halves wrinkles in seven days, though no independent trial supports it."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Passengers delayed by more than three hours can claim compensation from the airline."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Remember to claim your train fares before the accounts team closes the month."
+      }
+    ],
+    "synonyms": [
+      "assert",
+      "allege",
+      "demand"
+    ],
+    "etymology": "Latin clamare ('to cry out, call aloud').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "megaphone",
+    "visualMetaphor": "A speaker waving a rolled document with a tiny question mark glowing overhead",
+    "wordFamily": "claim (v/n) · claimant (n) · unclaimed (adj)",
+    "polishTrap": "Nie tłumacz 'claim' po prostu jako 'mówić'! Użycie 'he claims that...' od razu sugeruje dystans (twierdzi, ale może nie mieć racji). W ubezpieczeniach i podróżach 'claim' to 'ubiegać się o odszkodowanie/zwrot'!"
+  },
+  {
+    "term": "commodity",
+    "phoneticUk": "/kəˈmɒd.ə.ti/",
+    "phoneticUs": "/kəˈmɑː.də.ti/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "A raw material or basic product such as coffee, grain, or oil that can be bought and sold in bulk.",
+    "translationPl": "towar, surowiec, artykuł handlowy",
+    "nuanceNote": "More formal than 'product', focusing on tradeable basics or figuratively scarce things like time and trust.",
+    "collocations": [
+      "precious commodity",
+      "commodity prices",
+      "basic commodity",
+      "rare commodity"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "Severe droughts pushed up global commodity prices for cocoa and coffee this spring."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Quiet uninterrupted time feels like a rare commodity when you live on a busy high street."
+      },
+      {
+        "contextLabel": "Business",
+        "sentence": "Clean water should never be treated solely as a tradeable commodity."
+      }
+    ],
+    "synonyms": [
+      "goods",
+      "raw material",
+      "merchandise"
+    ],
+    "etymology": "Latin commoditas ('convenience, suitability, advantage').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Burlap coffee sacks and bright brass grain weights balanced on a trading scale",
+    "wordFamily": "commodity (n) · commodify (v)",
+    "polishTrap": "Klasyczny false friend! 'Commodity' NIE oznacza 'wygody / toalety' (choć brzmi jak polska 'komoda' lub 'komfort'!). Oznacza 'towar / surowiec giełdowy' albo w przenośni 'cenne dobro' (np. 'time is a precious commodity')."
+  },
+  {
+    "term": "compromise",
+    "phoneticUk": "/ˈkɒm.prə.maɪz/",
+    "phoneticUs": "/ˈkɑːm.prə.maɪz/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An agreement in which each side gives up part of what it wants in order to end a disagreement.",
+    "translationPl": "kompromis, ugoda",
+    "nuanceNote": "More constructive than 'deal' when highlighting that both sides met halfway to keep the peace.",
+    "collocations": [
+      "reach a compromise",
+      "sensible compromise",
+      "willing to compromise",
+      "compromise solution"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "After an hour of debate, the team reached a compromise: two days at home and three in the studio."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Choosing a coastal cottage near both families felt like the fairest compromise."
+      },
+      {
+        "contextLabel": "Security",
+        "sentence": "As a verb, using weak passwords can compromise your entire company account."
+      }
+    ],
+    "synonyms": [
+      "middle ground",
+      "settlement",
+      "trade-off"
+    ],
+    "etymology": "Latin compromittere ('to make a mutual promise to abide by a decision').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "bridge",
+    "visualMetaphor": "Two smiling negotiators meeting exactly at the golden midpoint of a stone bridge",
+    "wordFamily": "compromise (n/v) · uncompromising (adj)",
+    "polishTrap": "Częściowa pułapka! Jako rzeczownik to znajomy 'kompromis' ('reach a compromise', NIE 'make a compromise' tak często), ale jako czasownik 'compromise security / reputation' znaczy 'narazić na szwank, skompromitować' (negatywnie!)."
+  },
+  {
+    "term": "conduct",
+    "phoneticUk": "/kənˈdʌkt/",
+    "phoneticUs": "/kənˈdʌkt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "To organise and carry out an activity such as a survey, investigation, or interview; also to lead an orchestra.",
+    "translationPl": "przeprowadzać, prowadzić (np. badanie); dyrygować",
+    "nuanceNote": "More formal than 'do' in academic essays, reports, and business writing ('conduct research').",
+    "collocations": [
+      "conduct research",
+      "conduct a survey",
+      "conduct an interview",
+      "code of conduct"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Academic",
+        "sentence": "Researchers in Manchester conducted a five-year study on urban cycling safety."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Every new employee signs a clear code of conduct during their first week."
+      },
+      {
+        "contextLabel": "Music",
+        "sentence": "She raised her wooden baton calmly to conduct the youth orchestra."
+      }
+    ],
+    "synonyms": [
+      "carry out",
+      "perform",
+      "direct"
+    ],
+    "etymology": "Latin conducere ('to lead together, guide').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_education_exams",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "gears",
+    "visualMetaphor": "A calm conductor guiding a neat miniature symphony of brass instruments and clipboards",
+    "wordFamily": "conduct (v/n) · conductor (n) · misconduct (n)",
+    "polishTrap": "Pułapka akcentu i fałszywych skojarzeń! Czasownik ma akcent na DRUGIEJ sylabie (/kənˈdʌkt/), a rzeczownik 'postępowanie / zachowanie' na PIERWSZEJ (/ˈkɒn.dʌkt/). I uwaga: 'conductor' to 'dyrygent' albo 'konduktor', nie 'przewodnik turystyczny'!"
+  },
+  {
+    "term": "consequence",
+    "phoneticUk": "/ˈkɒn.sɪ.kwəns/",
+    "phoneticUs": "/ˈkɑːn.sə.kwens/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A result or effect of an action or decision, usually an unpleasant or important one.",
+    "translationPl": "konsekwencja, skutek, następstwo",
+    "nuanceNote": "More serious and weighty than 'result', often used when warning someone about long-term fallout.",
+    "collocations": [
+      "face the consequences",
+      "serious consequences",
+      "as a consequence",
+      "unintended consequence"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Ignoring warning signs early on can have expensive consequences later in the project."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "As a consequence of the rail strike, motorways around Birmingham were gridlocked all morning."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "An unintended consequence of banning plastic bags was a sharp rise in wasted heavy tote bags."
+      }
+    ],
+    "synonyms": [
+      "outcome",
+      "repercussion",
+      "result"
+    ],
+    "etymology": "Latin consequentia ('following logically'), from consequi ('to follow closely').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A neat curving line of painted wooden dominoes tipping steadily in sequence",
+    "wordFamily": "consequence (n) · consequent (adj) · consequently (adv) · consequential (adj)",
+    "polishTrap": "Częściowy false friend! Polskie 'konsekwencja' jako cecha charakteru ('wytrwałość, konsekwentne działanie') to po angielsku 'consistency', NIE 'consequence'! 'Consequence' oznacza prawie wyłącznie 'skutek / następstwo'."
+  },
+  {
+    "term": "contract",
+    "phoneticUk": "/ˈkɒn.trækt/",
+    "phoneticUs": "/ˈkɑːn.trækt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A legally binding written agreement between people or organisations; as a verb, to shrink or catch an illness.",
+    "translationPl": "umowa, kontrakt",
+    "nuanceNote": "More formal than 'deal' or 'agreement', signalling a legally binding commitment for jobs, leases, and phone plans.",
+    "collocations": [
+      "sign a contract",
+      "permanent contract",
+      "breach of contract",
+      "renew a contract"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "She read every clause of the employment contract carefully before signing."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Our broadband contract expires in June, so I am comparing cheaper providers."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "Cancelling the venue a week beforehand counted as a serious breach of contract."
+      }
+    ],
+    "synonyms": [
+      "agreement",
+      "pact",
+      "terms"
+    ],
+    "etymology": "Latin contractus ('drawn together, agreement'), from contrahere.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "A fountain pen signing neatly across a cream parchment page with a brass seal",
+    "wordFamily": "contract (n/v) · contractor (n) · contractual (adj)",
+    "polishTrap": "Pułapka akcentu i znaczenia! Rzeczownik ('umowa') ma akcent na PIERWSZEJ sylabie (/ˈkɒn.trækt/), a czasownik ('kurczyć się' albo 'zarazić się chorobą') na DRUGIEJ (/kənˈtrækt/). Ponadto na umowę o pracę w UK częściej mówi się 'contract' niż 'job agreement'."
+  },
+  {
+    "term": "data",
+    "phoneticUk": "/ˈdeɪ.tə/",
+    "phoneticUs": "/ˈdeɪ.tə/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Facts, numbers, or digital information collected for analysis, decision-making, or storage.",
+    "translationPl": "dane (liczbowe, cyfrowe)",
+    "nuanceNote": "More analytical than 'information', especially when pointing to spreadsheets, research statistics, or mobile allowance.",
+    "collocations": [
+      "personal data",
+      "analyse data",
+      "mobile data",
+      "data protection"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Tech",
+        "sentence": "Streaming high-definition video on the train burns through your mobile data surprisingly quickly."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The survey data clearly shows that commuters care most about reliable evening trains."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "Companies must delete personal data once customers close their accounts."
+      }
+    ],
+    "synonyms": [
+      "statistics",
+      "figures",
+      "facts"
+    ],
+    "etymology": "Latin data, plural of datum ('something given').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_media_tech",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "Glowing teal bars and tiny floating dots streaming neatly into a glass cube",
+    "wordFamily": "data (n) · database (n) · dataset (n)",
+    "polishTrap": "Podwójna pułapka! 1) 'Data' NIE oznacza 'daty w kalendarzu' (to 'date'!). 2) W codziennym angielskim 'data' traktujemy jak rzeczownik niepoliczalny ('the data IS clear', bez 'datas'!), choć w formalnych tekstach naukowych spotkasz też liczbę mnogą 'data are'."
+  },
+  {
+    "term": "demand",
+    "phoneticUk": "/dɪˈmɑːnd/",
+    "phoneticUs": "/dɪˈmænd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A strong, firm request or need for something; in economics, how much customers want to buy a good or service.",
+    "translationPl": "popyt, zapotrzebowanie; stanowcze żądanie",
+    "nuanceNote": "Stronger than 'request' or 'need': as a verb or noun it implies urgency, authority, or strong market appetite.",
+    "collocations": [
+      "high demand",
+      "meet demand",
+      "supply and demand",
+      "demand for housing"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Business",
+        "sentence": "Because demand for electric bikes tripled, the shop doubled its autumn order."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The bakery struggled to meet demand during the sunny bank holiday weekend."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Residents made a polite yet firm demand for better street lighting near the park."
+      }
+    ],
+    "synonyms": [
+      "appetite",
+      "requirement",
+      "insistence"
+    ],
+    "etymology": "Old French demander ('to ask'), from Latin demandare ('to entrust, commission').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Crowded miniature buyers leaning eagerly toward a single gleaming shop window",
+    "wordFamily": "demand (n/v) · demanding (adj) · on demand (phr)",
+    "polishTrap": "Nie myl 'demand' z 'dementia' ani z uprzejmym 'ask'! Czasownik 'demand' brzmi stanowczo, czasem wręcz ostro (żądać). W ekonomii to 'popyt' — przyimek po rzeczowniku to 'demand FOR' (nie 'of' czy 'on')!"
+  },
+  {
+    "term": "edition",
+    "phoneticUk": "/ɪˈdɪʃ.ən/",
+    "phoneticUs": "/ɪˈdɪʃ.ən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A particular version or printing of a book, newspaper, product, or broadcast series.",
+    "translationPl": "wydanie, nakład, wersja (nie 'edycja' wydarzenia!)",
+    "nuanceNote": "More accurate than 'version' for printed books, newspapers, and collectible releases.",
+    "collocations": [
+      "first edition",
+      "limited edition",
+      "revised edition",
+      "morning edition"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Books",
+        "sentence": "She found a worn first edition of the poetry collection at a village car boot sale."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "The Sunday edition includes an extra supplement covering architecture and travel."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Make sure you buy the third edition of the grammar book because the exercises changed."
+      }
+    ],
+    "synonyms": [
+      "version",
+      "printing",
+      "issue"
+    ],
+    "etymology": "Latin editio ('bringing forth, publishing'), from edere.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_media_tech",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "quill",
+    "visualMetaphor": "Three hardcover books standing side by side with numbered gold spines",
+    "wordFamily": "edit (v) · edition (n) · editor (n) · editorial (adj/n)",
+    "polishTrap": "Częsty false friend z polskiego 'edycja'! Kiedy mówisz o corocznym festiwalu, konkursie lub serii programu, nie mów 'the 5th edition of the marathon' tak często jak 'the 5th annual marathon' / 'this year's festival'. 'Edition' dotyczy głównie wydań książek, gazet i serii limitowanych."
+  },
+  {
+    "term": "elaborate",
+    "phoneticUk": "/ɪˈlæb.ər.ət/",
+    "phoneticUs": "/ɪˈlæb.ər.ət/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "Very detailed, complicated, and carefully planned; as a verb, to explain something in more detail.",
+    "translationPl": "wyszukany, misterny, rozbudowany; rozwinąć myśl",
+    "nuanceNote": "More vivid than 'complicated' when describing intricate cakes, clever excuses, or richly decorated architecture.",
+    "collocations": [
+      "elaborate plan",
+      "elaborate excuse",
+      "elaborate design",
+      "elaborate on a point"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He invented an elaborate excuse about a runaway swan blocking his driveway."
+      },
+      {
+        "contextLabel": "Art",
+        "sentence": "The cathedral ceiling features elaborate stone carvings completed over forty years."
+      },
+      {
+        "contextLabel": "Meetings",
+        "sentence": "Could you elaborate on that timeline before we approve the budget?"
+      }
+    ],
+    "synonyms": [
+      "intricate",
+      "detailed",
+      "complex"
+    ],
+    "etymology": "Latin elaboratus ('worked out carefully with great effort').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "An ornate golden pocket watch lid revealing swirling delicate filigree gears",
+    "wordFamily": "elaborate (adj/v) · elaborately (adv) · elaboration (n)",
+    "polishTrap": "Pułapka wymowy i przyimka! Przymiotnik kończy się słabym /ət/ ('/ɪˈlæb.ər.ət/'), a czasownik 'elaborate ON something' (rozwinąć wypowiedź) wyraźnym /eɪt/ ('/ɪˈlæb.ə.reɪt/'). Nie myl też z polskim 'elaborat' (długie wypracowanie — to 'long essay / tirade')."
+  },
+  {
+    "term": "eventually",
+    "phoneticUk": "/ɪˈven.tʃu.ə.li/",
+    "phoneticUs": "/ɪˈven.tʃu.ə.li/",
+    "partOfSpeech": "adverb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "In the end, especially after a long time, several delays, or a lot of effort.",
+    "translationPl": "w końcu, ostatecznie (nie 'ewentualnie'!)",
+    "nuanceNote": "More natural than 'in the end' when you want to stress the patience, twists, or delay before the outcome arrived.",
+    "collocations": [
+      "eventually arrive",
+      "eventually agree",
+      "eventually find out",
+      "eventually succeed"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "After circling the town centre twice, we eventually spotted a free parking bay near the bridge."
+      },
+      {
+        "contextLabel": "Career",
+        "sentence": "Six months of sending tailored CVs eventually led to an offer in Leeds."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Don't rush the paint — it will eventually dry to a smooth matte finish."
+      }
+    ],
+    "synonyms": [
+      "ultimately",
+      "finally",
+      "in the end"
+    ],
+    "etymology": "From eventual ('happening as a result'), Latin eventus ('outcome').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A winding forest footpath finally opening onto a bright sunlit harbour",
+    "wordFamily": "eventual (adj) · eventually (adv) · event (n)",
+    "polishTrap": "Absolutny numer jeden wśród polskich false friends! 'Eventually' NIE oznacza 'ewentualnie' (być może, w razie czego)! Polskie 'ewentualnie' to 'possibly', 'perhaps' albo 'alternatively'. 'Eventually' znaczy 'w końcu, ostatecznie'!"
+  },
+  {
+    "term": "evidence",
+    "phoneticUk": "/ˈev.ɪ.dəns/",
+    "phoneticUs": "/ˈev.ə.dəns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Facts, signs, or objects that help prove whether something is true or happened.",
+    "translationPl": "dowody, dowód, materiał dowodowy",
+    "nuanceNote": "More formal than 'proof' in essays and journalism; evidence supports a claim even before it is proven beyond doubt.",
+    "collocations": [
+      "clear evidence",
+      "scientific evidence",
+      "a piece of evidence",
+      "little evidence"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Debate",
+        "sentence": "There is growing evidence that green spaces improve concentration inside city offices."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "Detectives spent weeks examining every piece of evidence collected from the flat."
+      },
+      {
+        "contextLabel": "Academic",
+        "sentence": "Strong essays back up each main claim with specific evidence rather than broad opinions."
+      }
+    ],
+    "synonyms": [
+      "proof",
+      "indication",
+      "signs"
+    ],
+    "etymology": "Latin evidentia ('clearness, visible proof'), from videre ('to see').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A detective's magnifying glass illuminating crisp footprints and a glowing folder",
+    "wordFamily": "evidence (n/v) · evident (adj) · evidently (adv)",
+    "polishTrap": "Dwie pułapki w jednym! 1) 'Evidence' jest NIEPOLICZALNE — nigdy nie mów 'an evidence' ani 'evidences', lecz 'some evidence / a piece of evidence'. 2) Nie myl z polską 'ewidencją' (rejestrem — to 'register / records')!"
+  },
+  {
+    "term": "expense",
+    "phoneticUk": "/ɪkˈspens/",
+    "phoneticUs": "/ɪkˈspens/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The money spent on something, or an ongoing cost required to run a home, trip, or business.",
+    "translationPl": "wydatek, koszt; na koszt (kogoś)",
+    "nuanceNote": "More formal than 'cost' when tracking household budgets, travel claims, or hidden financial burdens.",
+    "collocations": [
+      "living expenses",
+      "at great expense",
+      "claim expenses",
+      "unnecessary expense"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "All meals and rail fares during the Glasgow conference can be claimed as business expenses."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Heating an old stone cottage is our biggest monthly expense from November to March."
+      },
+      {
+        "contextLabel": "Idiom",
+        "sentence": "He joked loudly at my expense, though everyone laughed warmly afterwards."
+      }
+    ],
+    "synonyms": [
+      "cost",
+      "outlay",
+      "expenditure"
+    ],
+    "etymology": "Latin expensa ('money paid out'), from expendere ('to weigh out, pay').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Crisp receipts stacked neatly beside bright brass coins on a desk ledger",
+    "wordFamily": "expense (n) · expensive (adj) · expend (v) · expenditure (n)",
+    "polishTrap": "Nie myl z 'expand' (rozszerzać) ani z 'experience'! Zwróć uwagę na popularne zwroty przyimkowe: 'at the expense OF' (kosztem czegoś / kogoś) oraz 'spare no expense' (nie szczędzić wydatków)."
+  },
+  {
+    "term": "fatal",
+    "phoneticUk": "/ˈfeɪ.təl/",
+    "phoneticUs": "/ˈfeɪ.təl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Causing death, or resulting in complete failure or disaster.",
+    "translationPl": "śmiertelny; zgubny, katastrofalny (nie 'kiepski'!)",
+    "nuanceNote": "Stronger and far more extreme than 'terrible' or 'awful': in British English it literally means deadly or ruinous.",
+    "collocations": [
+      "fatal accident",
+      "fatal flaw",
+      "fatal mistake",
+      "potentially fatal"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "Police appealed for witnesses after a fatal collision on the M1 just after midnight."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Ignoring customer feedback turned out to be a fatal mistake for the launch."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Even a mild nut allergy can prove fatal without quick medical treatment."
+      }
+    ],
+    "synonyms": [
+      "deadly",
+      "lethal",
+      "ruinous"
+    ],
+    "etymology": "Latin fatalis ('ordained by fate, deadly'), from fatum ('fate').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "tightrope",
+    "visualMetaphor": "A single frayed thread snapping above a dramatic dark chasm in moonlight",
+    "wordFamily": "fatal (adj) · fatally (adv) · fatality (n)",
+    "polishTrap": "Klasyczny false friend! W polskim 'fatalny' często znaczy po prostu 'kiepski' ('fatalna pogoda', 'fatalny film'). Po angielsku NIE mów 'fatal weather' ani 'fatal food'! 'Fatal' znaczy 'śmiertelny' lub 'zgubny' — na kiepski film powiedz 'awful / terrible'!"
+  },
+  {
+    "term": "figure",
+    "phoneticUk": "/ˈfɪɡ.ər/",
+    "phoneticUs": "/ˈfɪɡ.jər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A written number or statistic; a person's body shape; a well-known person; or a shape/diagram.",
+    "translationPl": "liczba, dane statystyczne; sylwetka; postać",
+    "nuanceNote": "More natural than 'number' in business reports, news stories, and essays when discussing sales, totals, or percentages.",
+    "collocations": [
+      "sales figures",
+      "official figures",
+      "public figure",
+      "exact figure"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Latest sales figures confirm that weekend orders rose by eighteen per cent in July."
+      },
+      {
+        "contextLabel": "News",
+        "sentence": "She became a widely respected public figure after campaigning for cleaner rivers."
+      },
+      {
+        "contextLabel": "Academic",
+        "sentence": "As shown in Figure 2, energy consumption dips sharply during August."
+      }
+    ],
+    "synonyms": [
+      "statistic",
+      "number",
+      "silhouette"
+    ],
+    "etymology": "Latin figura ('form, shape, outline').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Glowing numerical graphs beside a sculpted clay silhouette on a bright desk",
+    "wordFamily": "figure (n/v) · figurative (adj) · figure out (phr v)",
+    "polishTrap": "Nie kojarz 'figure' wyłącznie z 'figurą' (sylwetką)! W języku biznesu i egzaminów 'figures' to przede wszystkim 'liczby / dane statystyczne' (np. 'unemployment figures'). Uwaga na brytyjską wymowę bez /j/: /ˈfɪɡ.ər/."
+  },
+  {
+    "term": "firm",
+    "phoneticUk": "/fɜːm/",
+    "phoneticUs": "/fɜːrm/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Solid and not soft; or strong, steady, and unlikely to change (such as a belief, grip, or decision).",
+    "translationPl": "stanowczy, zdecydowany; jędrny, twardy (także: firma)",
+    "nuanceNote": "More balanced and positive than 'strict' when praising calm confidence in parenting, leadership, or negotiation.",
+    "collocations": [
+      "firm decision",
+      "firm believer",
+      "firm mattress",
+      "take a firm stand"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Good leadership means staying polite yet firm when deadlines cannot slip."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I slept much better after switching to a firm mattress and cotton pillows."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "She is a firm believer in cycling to work whenever the weather stays dry."
+      }
+    ],
+    "synonyms": [
+      "resolute",
+      "solid",
+      "determined"
+    ],
+    "etymology": "Latin firmus ('strong, stable, steadfast').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A steady oak trunk planted firmly in rocky coastal soil against brisk wind",
+    "wordFamily": "firm (adj/n) · firmly (adv) · firmness (n)",
+    "polishTrap": "Często zapominamy, że 'firm' to nie tylko rzeczownik 'firma / kancelaria' (zwykle prawnicza lub konsultingowa — na dużą korporację częściej mówimy 'company'), ale bardzo częsty przymiotnik 'stanowczy, solidny, twardy' ('firm handshake')."
+  },
+  {
+    "term": "frequent",
+    "phoneticUk": "/ˈfriː.kwənt/",
+    "phoneticUs": "/ˈfriː.kwənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Happening or appearing often, with short gaps between each time.",
+    "translationPl": "częsty, regularny",
+    "nuanceNote": "More concise than 'happening a lot', ideal for transport timetables, emails, and academic prose.",
+    "collocations": [
+      "frequent delays",
+      "frequent visitor",
+      "frequent breaks",
+      "frequent flyer"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Travel",
+        "sentence": "There is a frequent shuttle bus linking the airport terminal with the railway station."
+      },
+      {
+        "contextLabel": "Health",
+        "sentence": "Taking frequent short breaks from the screen noticeably reduces evening headaches."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "He is such a frequent visitor to the bookshop that the owner reserves new mysteries for him."
+      }
+    ],
+    "synonyms": [
+      "regular",
+      "repeated",
+      "common"
+    ],
+    "etymology": "Latin frequens ('crowded, repeated, happening often').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_core",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "Even rhythmic blue pulses rippling regularly across a clean station timetable board",
+    "wordFamily": "frequent (adj/v) · frequently (adv) · frequency (n)",
+    "polishTrap": "False friend na rzeczowniku 'frequency'! Polska 'frekwencja' (obecność w szkole czy na wyborach) to 'attendance' albo 'turnout', NIE 'frequency'! 'Frequency' to 'częstotliwość' (jak często coś się dzieje)."
+  },
+  {
+    "term": "genuine",
+    "phoneticUk": "/ˈdʒen.ju.ɪn/",
+    "phoneticUs": "/ˈdʒen.ju.ɪn/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Real and authentic rather than fake; sincere and honest in feelings or intentions.",
+    "translationPl": "prawdziwy, autentyczny; szczery",
+    "nuanceNote": "More expressive and trustworthy than 'real' for antiques, leather goods, and warm human interest.",
+    "collocations": [
+      "genuine concern",
+      "genuine leather",
+      "genuine smile",
+      "genuine mistake"
+    ],
+    "examples": [
+      {
+        "contextLabel": "People",
+        "sentence": "What stands out about Kate is her genuine curiosity about everyone she meets."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Always check the label carefully if a seller claims a vintage jacket is genuine leather."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "That looked like a genuine mistake rather than deliberate carelessness."
+      }
+    ],
+    "synonyms": [
+      "authentic",
+      "sincere",
+      "real"
+    ],
+    "etymology": "Latin genuinus ('native, natural, authentic'), possibly linked to genu ('knee', acknowledging a child).",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A sunlit diamond beside a glowing warm smile shining without any painted mask",
+    "wordFamily": "genuine (adj) · genuinely (adv) · genuineness (n)",
+    "polishTrap": "Pułapka wymowy! Nie wymawiaj końca jak '-ajn'! W brytyjskim i amerykańskim koniec brzmi miękko /-ɪn/: /ˈdʒen.ju.ɪn/. Nie myl też z 'genius' (geniusz)!"
+  },
+  {
+    "term": "hazard",
+    "phoneticUk": "/ˈhæz.əd/",
+    "phoneticUs": "/ˈhæz.ərd/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Something that poses a danger or risk to health, safety, or property.",
+    "translationPl": "zagrożenie, niebezpieczeństwo (nie 'hazard'!)",
+    "nuanceNote": "More specific and technical than 'danger', standard on road signs, safety notices, and workplace risk reports.",
+    "collocations": [
+      "safety hazard",
+      "health hazard",
+      "fire hazard",
+      "hazard lights"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Safety",
+        "sentence": "Loose trailing cables across a doorway are a serious tripping hazard in any office."
+      },
+      {
+        "contextLabel": "Driving",
+        "sentence": "He switched on the hazard lights as dense fog rolled across the Pennines."
+      },
+      {
+        "contextLabel": "Environment",
+        "sentence": "Old lead paint can become a health hazard if sanded carelessly without a mask."
+      }
+    ],
+    "synonyms": [
+      "danger",
+      "risk",
+      "peril"
+    ],
+    "etymology": "Old French hasard ('a game of dice'), from Arabic az-zahr ('dice').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A bright amber warning triangle illuminating a slick wet cobblestone crossing",
+    "wordFamily": "hazard (n/v) · hazardous (adj)",
+    "polishTrap": "Klasyczny false friend! 'Hazard' NIE oznacza 'gier hazardowych' (kasyna, pokera)! Polski 'hazard' to po angielsku 'gambling'. Angielskie 'hazard' znaczy 'zagrożenie, niebezpieczeństwo' (np. 'fire hazard')."
+  },
+  {
+    "term": "impress",
+    "phoneticUk": "/ɪmˈpres/",
+    "phoneticUs": "/ɪmˈpres/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To make someone admire or respect you because of your skill, quality, or effort.",
+    "translationPl": "robić wrażenie na, imponować",
+    "nuanceNote": "More concise than 'make a good impression on' when you want a crisp active verb.",
+    "collocations": [
+      "deeply impressed",
+      "fail to impress",
+      "impress the judges",
+      "impressed by"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Career",
+        "sentence": "Her calm answers during the technical task clearly impressed the hiring panel."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "We were deeply impressed by how clean and punctual the tram network was in Edinburgh."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "You do not need an expensive bottle of wine to impress friends at Sunday lunch."
+      }
+    ],
+    "synonyms": [
+      "amaze",
+      "win over",
+      "dazzle"
+    ],
+    "etymology": "Latin imprimere ('to press into, stamp a mark upon').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A miniature firework bursting over an amazed audience's sparkling eyes",
+    "wordFamily": "impress (v) · impression (n) · impressive (adj) · impressed (adj)",
+    "polishTrap": "Nie myl 'impressive' (imponujący — opisuje rzecz/pokaz) z 'impressed' (pod wrażeniem — opisuje osobę) ani z polskim słowem 'impreza' (to 'party / event', nie 'impressive'!). Przyimki: 'impressed BY / WITH', nie 'of'."
+  },
+  {
+    "term": "incident",
+    "phoneticUk": "/ˈɪn.sɪ.dənt/",
+    "phoneticUs": "/ˈɪn.sə.dənt/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A specific event, especially one that is unusual, unpleasant, or causes disruption or injury.",
+    "translationPl": "zdarzenie, incydent, zajście",
+    "nuanceNote": "More objective and formal than 'accident' because it also covers arguments, delays, or disruptions where nothing collided.",
+    "collocations": [
+      "isolated incident",
+      "report an incident",
+      "without incident",
+      "serious incident"
+    ],
+    "examples": [
+      {
+        "contextLabel": "News",
+        "sentence": "Train services resumed smoothly after a minor signalling incident outside Crewe."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Thankfully, the ferry crossing back from Calais passed completely without incident."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Security asked witnesses to write down a brief account of the incident while details were fresh."
+      }
+    ],
+    "synonyms": [
+      "occurrence",
+      "episode",
+      "event"
+    ],
+    "etymology": "Latin incidere ('to fall upon, happen'), from in- + cadere ('fall').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_media_tech",
+      "b1_b2_core"
+    ],
+    "visualScene": "radar",
+    "visualMetaphor": "A tiny pulsing pin on a quiet city map highlighting an unexpected disruption",
+    "wordFamily": "incident (n) · incidental (adj) · incidentally (adv)",
+    "polishTrap": "Nie myl 'incident' z 'accident'! 'Accident' to wypadek (często z udziałem pojazdu lub przypadkowym urazem), a 'incident' to szersze 'zdarzenie / zajście' (czasem celowe lub po prostu zakłócenie). Zwróć uwagę na zwrot 'without incident' — bez żadnych przygód!"
+  },
+  {
+    "term": "income",
+    "phoneticUk": "/ˈɪn.kʌm/",
+    "phoneticUs": "/ˈɪn.kʌm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Money earned regularly from work, investments, pensions, or renting out property.",
+    "translationPl": "dochód, przychód, wpływy",
+    "nuanceNote": "Broader and more accurate than 'salary' because it includes freelance fees, rent, interest, and benefits together.",
+    "collocations": [
+      "steady income",
+      "household income",
+      "income tax",
+      "low-income families"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Many freelancers keep savings aside to smooth out months when their income drops."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Higher energy bills swallow a far larger share of household income for pensioners."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Income tax is deducted automatically from employees' monthly payslips in Britain."
+      }
+    ],
+    "synonyms": [
+      "earnings",
+      "revenue",
+      "pay"
+    ],
+    "etymology": "From in + come ('money coming in').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Small copper streams flowing steadily into a clear terracotta household savings jar",
+    "wordFamily": "income (n) · income tax (n)",
+    "polishTrap": "Nie tłumacz wszystkich zarobków jako 'salary' lub 'money'! 'Income' obejmuje CAŁOŚĆ wpływów (np. 'extra income' z wynajmu). Nie myl też z 'outcome' (wynik, rezultat)!"
+  },
+  {
+    "term": "insist",
+    "phoneticUk": "/ɪnˈsɪst/",
+    "phoneticUs": "/ɪnˈsɪst/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To say firmly and repeatedly that something must happen or is definitely true, refusing to accept 'no'.",
+    "translationPl": "nalegać, upierać się",
+    "nuanceNote": "Stronger and more persistent than 'ask' or 'suggest', whether offering generous hospitality or defending a principle.",
+    "collocations": [
+      "insist on paying",
+      "insist on silence",
+      "insist that",
+      "politely insist"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Even though I offered to split the bill, Auntie Ruth insisted on paying for everyone."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The architect insisted on checking the brickwork herself before signing off the phase."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "He insisted that the numbers were accurate, despite three colleagues querying the total."
+      }
+    ],
+    "synonyms": [
+      "demand",
+      "persist",
+      "stand firm"
+    ],
+    "etymology": "Latin insistere ('to stand firmly upon, press closely').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "anchor",
+    "visualMetaphor": "A cheerful boot planted firmly beside a café bill held politely out of reach",
+    "wordFamily": "insist (v) · insistence (n) · insistent (adj)",
+    "polishTrap": "Klasyczna pułapka składniowa! Nigdy nie mów 'insist to pay' ani 'insist on pay'. Poprawna konstrukcja to 'insist ON doing' (gerund -ing!) albo 'insist that someone (should) do'!"
+  },
+  {
+    "term": "inspect",
+    "phoneticUk": "/ɪnˈspekt/",
+    "phoneticUs": "/ɪnˈspekt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To look closely and carefully at something to check its condition, safety, or quality.",
+    "translationPl": "dokładnie sprawdzać, dokonywać przeglądu, oglądać",
+    "nuanceNote": "More thorough and official than 'look at' or 'control', ideal for flat viewings, safety checks, and luggage.",
+    "collocations": [
+      "inspect the property",
+      "closely inspect",
+      "inspect tickets",
+      "regularly inspect"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Housing",
+        "sentence": "Always inspect the bathroom walls for damp before signing a tenancy agreement."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "Border officers may inspect your bag briefly at the Eurostar terminal."
+      },
+      {
+        "contextLabel": "Safety",
+        "sentence": "Engineers inspect the suspension bridge cables every autumn ahead of winter gales."
+      }
+    ],
+    "synonyms": [
+      "examine",
+      "check thoroughly",
+      "scrutinise"
+    ],
+    "etymology": "Latin inspicere ('to look into, examine closely').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A crisp brass inspection torch shining carefully along steel bridge bolts",
+    "wordFamily": "inspect (v) · inspection (n) · inspector (n)",
+    "polishTrap": "Świetny zamiennik dla błędnie używanego 'control'! Gdy Polak chce powiedzieć 'skontrolować bilety / stan techniczny / mieszkanie', po angielsku używa 'inspect' albo 'check', a NIE 'control'!"
+  },
+  {
+    "term": "instance",
+    "phoneticUk": "/ˈɪn.stəns/",
+    "phoneticUs": "/ˈɪn.stəns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Formal",
+    "entryType": "WORD",
+    "definitionEn": "A particular example, case, or occasion of something happening.",
+    "translationPl": "przykład, przypadek, sytuacja",
+    "nuanceNote": "More varied and polished than repeating 'example' in every paragraph of a B2 essay or presentation.",
+    "collocations": [
+      "for instance",
+      "in this instance",
+      "rare instance",
+      "in the first instance"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Writing",
+        "sentence": "Simple swaps cut waste quickly; you could, for instance, bring a reusable flask to lectures."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "In the first instance, please raise IT problems through the online helpdesk portal."
+      },
+      {
+        "contextLabel": "Law",
+        "sentence": "It was a rare instance of both local councils agreeing on the same transport plan."
+      }
+    ],
+    "synonyms": [
+      "example",
+      "case",
+      "illustration"
+    ],
+    "etymology": "Latin instantia ('presence, urgency, example cited').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_education_exams",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "One bright emerald leaf pulled neatly forward from a row of falling leaves",
+    "wordFamily": "instance (n) · instant (adj/n) · instantly (adv)",
+    "polishTrap": "False friend! Polska 'instancja' (np. sąd drugiej instancji) to zwykle 'court of appeal / level of authority'. Angielskie 'instance' znaczy po prostu 'przykład / przypadek', a 'for instance' to elegancki zamiennik dla 'for example'!"
+  },
+  {
+    "term": "insult",
+    "phoneticUk": "/ɪnˈsʌlt/",
+    "phoneticUs": "/ɪnˈsʌlt/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To speak to or treat someone with rude disrespect in a way that hurts or offends them.",
+    "translationPl": "obrażać, znieważać (nie 'insultować' tylko potocznie)",
+    "nuanceNote": "Stronger and sharper than 'offend': offending can be accidental, whereas insulting is usually rude or deliberate.",
+    "collocations": [
+      "insult someone's intelligence",
+      "deliberately insult",
+      "hurl insults",
+      "add insult to injury"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Social",
+        "sentence": "Please do not insult the host's cooking just because you dislike spicy food."
+      },
+      {
+        "contextLabel": "Idiom",
+        "sentence": "After missing the last train, it really added insult to injury when the rain poured down."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Strong debate works best when you challenge the idea instead of insulting the speaker."
+      }
+    ],
+    "synonyms": [
+      "offend",
+      "abuse",
+      "belittle"
+    ],
+    "etymology": "Latin insultare ('to leap upon, mock, scoff at').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "sword",
+    "visualMetaphor": "Sharp dark pebbles bouncing off a smooth wooden conversational shield",
+    "wordFamily": "insult (v/n) · insulting (adj) · insulted (adj)",
+    "polishTrap": "Pułapka akcentu! Czasownik ('obrażać') ma akcent na DRUGIEJ sylabie (/ɪnˈsʌlt/), a rzeczownik ('obelga, zniewaga') na PIERWSZEJ (/ˈɪn.sʌlt/). Pamiętaj też: używamy 'insult' bezpośrednio z dopełnieniem (bez 'to'!)."
+  },
+  {
+    "term": "intend",
+    "phoneticUk": "/ɪnˈtend/",
+    "phoneticUs": "/ɪnˈtend/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To have a clear plan, aim, or purpose in your mind to do something.",
+    "translationPl": "zamierzać, mieć zamiar",
+    "nuanceNote": "More formal and deliberate than 'plan to' or 'be going to' in emails, essays, and polite explanations.",
+    "collocations": [
+      "intend to stay",
+      "fully intend",
+      "intended for",
+      "no pun intended"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "We intend to publish the full sustainability report before the end of October."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I honestly did not intend to stay up past midnight finishing that thriller."
+      },
+      {
+        "contextLabel": "Education",
+        "sentence": "These practice sheets are intended for learners preparing for the B2 speaking exam."
+      }
+    ],
+    "synonyms": [
+      "plan",
+      "mean",
+      "aim"
+    ],
+    "etymology": "Latin intendere ('to stretch out toward, direct one's mind to').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "compass",
+    "visualMetaphor": "A drawn bowstring resting steadily toward a bright target across a calm meadow",
+    "wordFamily": "intend (v) · intention (n) · intentional (adj) · intentionally (adv)",
+    "polishTrap": "Pułapka z 'pretend'! Polacy często mylą 'intend' (zamierzać) z 'pretend' (udawać — które samo w sobie jest false friendem i nie znaczy 'pretendować'!). Po 'intend' mówimy zwykle 'intend TO do' lub 'be intended FOR'."
+  },
+  {
+    "term": "invest",
+    "phoneticUk": "/ɪnˈvest/",
+    "phoneticUs": "/ɪnˈvest/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To put money, time, or effort into something hoping to gain future profit, growth, or improvement.",
+    "translationPl": "inwestować (pieniądze, czas, wysiłek)",
+    "nuanceNote": "More strategic than 'spend' because it suggests a smart long-term return rather than merely using up cash or hours.",
+    "collocations": [
+      "invest in training",
+      "invest heavily",
+      "invest time",
+      "wise investment"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Companies that invest in staff training rarely struggle to keep experienced engineers."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I finally decided to invest in a decent waterproof coat after getting soaked in Cardiff."
+      },
+      {
+        "contextLabel": "Study",
+        "sentence": "Even investing twenty minutes a day in listening pays off within a few months."
+      }
+    ],
+    "synonyms": [
+      "put money into",
+      "commit",
+      "allocate"
+    ],
+    "etymology": "Latin investire ('to clothe, surround with'), later applied to placing capital.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_core"
+    ],
+    "visualScene": "seed",
+    "visualMetaphor": "Golden coins watered gently inside a pot growing into a sturdy money tree",
+    "wordFamily": "invest (v) · investment (n) · investor (n)",
+    "polishTrap": "Pułapka przyimkowa! Po angielsku mówimy 'invest IN something' (nie 'into' tak często i nigdy 'on'!). Zwróć też uwagę na przymiotnik 'invested' — 'emotionally invested' oznacza 'emocjonalnie zaangażowany'."
+  },
+  {
+    "term": "issue",
+    "phoneticUk": "/ˈɪʃ.uː/",
+    "phoneticUs": "/ˈɪʃ.uː/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An important topic or problem people are discussing; also one printed edition of a magazine or newspaper.",
+    "translationPl": "kwestia, problem, temat; numer czasopisma",
+    "nuanceNote": "More precise than 'problem' in business meetings, customer emails, and balanced debate essays.",
+    "collocations": [
+      "address an issue",
+      "pressing issue",
+      "technical issue",
+      "latest issue"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "Our support team spotted a minor technical issue affecting login speeds on older phones."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Affordable childcare remains a pressing issue for working parents across Britain."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Have you seen the photography feature inside this month's issue of the travel magazine?"
+      }
+    ],
+    "synonyms": [
+      "matter",
+      "question",
+      "concern"
+    ],
+    "etymology": "Old French issue ('way out, outcome'), from Latin exire ('to go out').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "knot",
+    "visualMetaphor": "A spotlight landing cleanly on a single tangled ribbon among tidy folders",
+    "wordFamily": "issue (n/v) · re-issue (v)",
+    "polishTrap": "Nie tłumacz każdego 'problem' słowem 'problem' — w mailach i na egzaminie B2 'issue' brzmi o wiele łagodniej i profesjonalniej! Uważaj też na wymowę: 'ss' brzmi jak polskie 'sz' (/ˈɪʃ.uː/), a czasownik 'issue a passport' znaczy 'wydać dokument'."
+  },
+  {
+    "term": "item",
+    "phoneticUk": "/ˈaɪ.təm/",
+    "phoneticUs": "/ˈaɪ.təm/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A single object or unit in a collection, list, shopping basket, or news bulletin.",
+    "translationPl": "przedmiot, pozycja (na liście), sztuka, punkt",
+    "nuanceNote": "More accurate than 'thing' in shops, agendas, and news contexts, and essential for making uncountable nouns countable.",
+    "collocations": [
+      "agenda item",
+      "item of clothing",
+      "item of news",
+      "luxury item"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "The final item on today's agenda is choosing a venue for the winter workshop."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "That self-checkout lane is reserved for baskets with ten items or fewer."
+      },
+      {
+        "contextLabel": "Grammar",
+        "sentence": "Security asked him to remove every metallic item from his coat pockets."
+      }
+    ],
+    "synonyms": [
+      "object",
+      "piece",
+      "entry"
+    ],
+    "etymology": "Latin item ('likewise, also'), originally used to introduce each entry on a list.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "Numbered glowing wooden tokens neatly lined up along a crisp checklist board",
+    "wordFamily": "item (n) · itemise (v)",
+    "polishTrap": "Świetne lekarstwo na rzeczowniki niepoliczalne! Zamiast mówić błędnie 'a furniture' czy 'a clothing', użyj 'an item of furniture / clothing / luggage / news'. Nie ograniczaj też słowa 'item' do skojarzeń z grami komputerowymi ('itemki')!"
+  },
+  {
+    "term": "jealous",
+    "phoneticUk": "/ˈdʒel.əs/",
+    "phoneticUs": "/ˈdʒel.əs/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Feeling unhappy or slightly bitter because someone else has something you wish you had, or fearing a rival in love.",
+    "translationPl": "zazdrosny (w miłości i potocznie o sukces)",
+    "nuanceNote": "More natural than 'envious' in casual British English when playfully praising a friend's holiday or new bike.",
+    "collocations": [
+      "jealous of someone",
+      "wildly jealous",
+      "jealous glance",
+      "make someone jealous"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "I am honestly a tiny bit jealous of your sunny terrace while it is pouring in Leeds."
+      },
+      {
+        "contextLabel": "Relationships",
+        "sentence": "Checking your partner's phone out of jealous suspicion quickly destroys trust."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Instead of feeling jealous of her promotion, he asked what skills helped her stand out."
+      }
+    ],
+    "synonyms": [
+      "envious",
+      "resentful",
+      "covetous"
+    ],
+    "etymology": "Old French jalos, from Greek zelos ('ardour, rivalry, envy').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "A character peeking wistfully over a fence at a glowing green garden party",
+    "wordFamily": "jealous (adj) · jealousy (n) · jealously (adv)",
+    "polishTrap": "Pułapka przyimkowa i wymowy! Zawsze mówimy 'jealous OF someone' (nie 'about'!). Zwróć też uwagę na wymowę /ˈdʒel.əs/ (miękkie 'dż' i krótkie 'e' — identycznie jak w 'jelly', nie 'dżilus'!)."
+  },
+  {
+    "term": "judge",
+    "phoneticUk": "/dʒʌdʒ/",
+    "phoneticUs": "/dʒʌdʒ/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To form an opinion about someone or something carefully, or to decide the winner of a competition or court case.",
+    "translationPl": "oceniać, osądzać; sędziować",
+    "nuanceNote": "More incisive than 'think about' when warning against snap impressions or assessing distance, quality, or character.",
+    "collocations": [
+      "judge by appearances",
+      "hard to judge",
+      "judge a competition",
+      "judging from"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "It is hard to judge how busy the beach will be until we check the weekend forecast."
+      },
+      {
+        "contextLabel": "Proverb",
+        "sentence": "Try not to judge the cafe by its faded awning — the pastries inside are extraordinary."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Judging from the smiling faces leaving the hall, the workshop went down remarkably well."
+      }
+    ],
+    "synonyms": [
+      "assess",
+      "evaluate",
+      "rate"
+    ],
+    "etymology": "Latin judicare ('to decide, pass judgement'), from judex ('judge').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_core"
+    ],
+    "visualScene": "balance",
+    "visualMetaphor": "Brass scales held calmly beneath a crisp wooden courtroom gavel",
+    "wordFamily": "judge (v/n) · judgement (n) · judgemental (adj)",
+    "polishTrap": "Uwaga na różnicę znaczeń i pisowni! 'Judge' to sędzia w sądzie lub konkursie, ale w piłce nożnej sędzia to 'referee' (nie 'judge'!). W brytyjskim angielskim rzeczownik można pisać 'judgement' (z 'e' w środku), a w amerykańskim 'judgment'."
+  },
+  {
+    "term": "lack",
+    "phoneticUk": "/læk/",
+    "phoneticUs": "/læk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "The state of not having enough of something that is needed, or having none at all.",
+    "translationPl": "brak, niedobór",
+    "nuanceNote": "More concise than 'not having enough', especially with 'of' in formal essays and workplace reports.",
+    "collocations": [
+      "lack of sleep",
+      "lack of confidence",
+      "lack of funding",
+      "through lack of"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Health",
+        "sentence": "A steady lack of sleep soon shows up as irritability and slower decision-making."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The community garden stalled not through lack of enthusiasm, but through lack of funding."
+      },
+      {
+        "contextLabel": "Debate",
+        "sentence": "Critics blamed the confusion on a lack of clear communication before the rule change."
+      }
+    ],
+    "synonyms": [
+      "shortage",
+      "absence",
+      "deficiency"
+    ],
+    "etymology": "Middle English lac ('deficiency, fault'), related to Middle Dutch lac.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_opinions_debate",
+      "b1_b2_education_exams"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "An almost empty glass jar marked with crisp measurement ticks in morning light",
+    "wordFamily": "lack (n/v) · lacking (adj)",
+    "polishTrap": "Klasyczna pułapka gramatyczna! RZECZOWNIK 'lack' łączy się z 'OF' ('a lack OF time'), ale CZASOWNIK 'lack' jest PRZECHODNI i NIE ma 'of' ('He lacks confidence' — NIGDY 'He lacks of confidence'!). Nie myl też wymowy z 'luck' (/lʌk/)!"
+  },
+  {
+    "term": "launch",
+    "phoneticUk": "/lɔːntʃ/",
+    "phoneticUs": "/lɔːntʃ/",
+    "partOfSpeech": "verb",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "To start or introduce a new product, campaign, website, or project to the public; also to send a boat or rocket off.",
+    "translationPl": "uruchamiać, wprowadzać na rynek, rozpoczynać (nie 'lunch'!)",
+    "nuanceNote": "More energetic and official than 'start' when unveiling an app, book, business, or public initiative.",
+    "collocations": [
+      "launch a campaign",
+      "launch a product",
+      "launch a website",
+      "product launch"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Work",
+        "sentence": "The charity plans to launch a nationwide winter coat appeal in mid-October."
+      },
+      {
+        "contextLabel": "Tech",
+        "sentence": "They spent six months testing beta builds before launching the app on mobile stores."
+      },
+      {
+        "contextLabel": "Books",
+        "sentence": "An independent bookshop in Bath is hosting an evening reading to launch her biography."
+      }
+    ],
+    "synonyms": [
+      "unveil",
+      "introduce",
+      "roll out"
+    ],
+    "etymology": "Old Northern French lanchier ('to hurl, throw a lance'), from Latin lancea.",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_media_tech"
+    ],
+    "visualScene": "spark",
+    "visualMetaphor": "A cheerful painted paper rocket lifting skyward past fluttering confetti ribbons",
+    "wordFamily": "launch (v/n) · launcher (n)",
+    "polishTrap": "Częsta pomyłka z 'lunch'! 'Lunch' (/lʌntʃ/, krótkie 'a') to posiłek w środku dnia, a 'launch' (/lɔːntʃ/, długie 'o:') to 'wprowadzić produkt / uruchomić kampanię / wystrzelić rakietę'!"
+  },
+  {
+    "term": "legal",
+    "phoneticUk": "/ˈliː.ɡəl/",
+    "phoneticUs": "/ˈliː.ɡəl/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Allowed by the law, or connected with the system of courts, solicitors, and legislation.",
+    "translationPl": "legalny; prawny, prawniczy",
+    "nuanceNote": "Broader than 'lawful': describes both permitted actions and the whole world of contracts, rights, and advice.",
+    "collocations": [
+      "legal advice",
+      "legal requirement",
+      "legal action",
+      "perfectly legal"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Law",
+        "sentence": "Tenants are wise to seek free legal advice before disputing a withheld deposit."
+      },
+      {
+        "contextLabel": "Driving",
+        "sentence": "Wearing a seatbelt is a legal requirement for both front and rear passengers in the UK."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "Our legal team checked the licensing clauses before we published the new template."
+      }
+    ],
+    "synonyms": [
+      "lawful",
+      "permitted",
+      "legitimate"
+    ],
+    "etymology": "Latin legalis ('pertaining to the law'), from lex ('law').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "Crisp leather law books standing firmly beside brass courthouse scales",
+    "wordFamily": "legal (adj) · legally (adv) · legality (n) · illegal (adj)",
+    "polishTrap": "Nie ograniczaj 'legal' tylko do 'legalny' (dozwolony)! 'Legal advice / legal team / legal system' oznacza 'porada PRAWNA / dział PRAWNY / system PRAWNY'. Uważaj też na przeczenie: mówimy 'ILlegal' (nie 'inlegal' ani 'unlegal')!"
+  },
+  {
+    "term": "leisure",
+    "phoneticUk": "/ˈleʒ.ər/",
+    "phoneticUs": "/ˈliː.ʒər/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Free time when you are not working or studying and can relax or pursue hobbies.",
+    "translationPl": "czas wolny, rekreacja, wypoczynek",
+    "nuanceNote": "More formal and compact than 'free time', especially in compound nouns like 'leisure centre' or 'at your leisure'.",
+    "collocations": [
+      "leisure centre",
+      "at your leisure",
+      "leisure activities",
+      "leisure time"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Please read through the brochure at your leisure and call if any questions come up."
+      },
+      {
+        "contextLabel": "Town",
+        "sentence": "The council opened a refurbished leisure centre with a heated pool and climbing wall."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Working four longer days gives many staff more leisure time over a long weekend."
+      }
+    ],
+    "synonyms": [
+      "free time",
+      "recreation",
+      "spare time"
+    ],
+    "etymology": "Old French leisir ('permission, free time'), from Latin licere ('to be allowed').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "wave",
+    "visualMetaphor": "A canvas deckchair facing calm sparkling water beside a paperback book and sunhat",
+    "wordFamily": "leisure (n) · leisurely (adj/adv)",
+    "polishTrap": "Klasyczna pułapka wymowy! W brytyjskim angielskim mówimy /ˈleʒ.ər/ (krótkie 'e' i 'ż' w środku — 'LEŻ-e'), a w amerykańskim /ˈliː.ʒər/ ('LI-żer'). Nie czytaj 'lejżur'! Pamiętaj też, że to rzeczownik niepoliczalny."
+  },
+  {
+    "term": "licence",
+    "phoneticUk": "/ˈlaɪ.səns/",
+    "phoneticUs": "/ˈlaɪ.səns/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "An official printed document or permission that legally allows you to drive, sell something, or practise a trade.",
+    "translationPl": "prawo jazdy, pozwolenie, licencja",
+    "nuanceNote": "More accurate than 'permit' for lifelong official qualifications like a driving licence or broadcasting licence.",
+    "collocations": [
+      "driving licence",
+      "licence plate",
+      "TV licence",
+      "renew a licence"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Driving",
+        "sentence": "Remember to update the address on your driving licence once you move into the new flat."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The small cafe applied for a licence to serve local cider outdoors during summer evenings."
+      },
+      {
+        "contextLabel": "Media",
+        "sentence": "Every software licence in the studio must be renewed before the annual audit."
+      }
+    ],
+    "synonyms": [
+      "permit",
+      "authorisation",
+      "certificate"
+    ],
+    "etymology": "Latin licentia ('freedom, permission'), from licere ('to be allowed').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_work_career"
+    ],
+    "visualScene": "key",
+    "visualMetaphor": "A crisp embossed official card holding a tiny glowing key emblem",
+    "wordFamily": "licence (n UK) · license (v UK / n&v US) · licensed (adj)",
+    "polishTrap": "Brytyjska pułapka pisowni! W UK rzeczownik piszemy przez '-ce' ('driving licence', jak 'advice'), a czasownik przez '-se' ('to license'). W US obie formy pisze się 'license'. Ponadto 'prawo jazdy' to w UK 'driving licence', w US 'driver's license'."
+  },
+  {
+    "term": "lunatic",
+    "phoneticUk": "/ˈluː.nə.tɪk/",
+    "phoneticUs": "/ˈluː.nə.tɪk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "Informally, someone who behaves in a wildly foolish, reckless, or dangerous way (avoid using it about mental illness).",
+    "translationPl": "szaleniec, wariat (nie 'lunatyk'!)",
+    "nuanceNote": "More dramatic and informal than 'reckless driver', typically heard in exasperated everyday speech about dangerous behaviour.",
+    "collocations": [
+      "drive like a lunatic",
+      "utter lunatic",
+      "act like a lunatic",
+      "complete lunatic"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Driving",
+        "sentence": "Some lunatic overtook three lorries on a blind bend in the pouring rain."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Cycling downhill with no helmet or lights makes you look like a complete lunatic."
+      },
+      {
+        "contextLabel": "Conversation",
+        "sentence": "We laughed like lunatics when the tent blew halfway across the field during our camping trip."
+      }
+    ],
+    "synonyms": [
+      "madman",
+      "daredevil",
+      "maniac"
+    ],
+    "etymology": "Late Latin lunaticus ('moonstruck'), from luna ('moon').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A comical spinning bicycle zooming past astonished owls under a huge full moon",
+    "wordFamily": "lunatic (n/adj) · lunacy (n)",
+    "polishTrap": "Klasyczny false friend! 'Lunatic' NIE oznacza polskiego 'lunatyka' (osoby chodzącej we śnie)! Ktoś chodzący przez sen to 'sleepwalker'. 'Lunatic' to potocznie 'wariat, szaleniec' (i unikaj tego słowa w odniesieniu do realnych chorób psychicznych!)."
+  },
+  {
+    "term": "luxury",
+    "phoneticUk": "/ˈlʌk.ʃər.i/",
+    "phoneticUs": "/ˈlʌk.ʃər.i/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Great comfort, beauty, or expensive pleasure that goes far beyond basic needs; also a rare treat.",
+    "translationPl": "luksus, zbytek; przyjemność, rarytas",
+    "nuanceNote": "More evocative than 'comfort', often used affectionately for simple treats like an uninterrupted Sunday morning bath.",
+    "collocations": [
+      "luxury hotel",
+      "live in luxury",
+      "luxury item",
+      "sheer luxury"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "After a frantic fortnight at work, reading in bed until noon felt like sheer luxury."
+      },
+      {
+        "contextLabel": "Travel",
+        "sentence": "The converted barn overlooks the sea and combines rustic charm with modern luxury."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Fresh berries in mid-winter remain a small luxury when household budgets are tight."
+      }
+    ],
+    "synonyms": [
+      "extravagance",
+      "indulgence",
+      "splendour"
+    ],
+    "etymology": "Latin luxuria ('excess, extravagance, lush growth').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_core"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Plush velvet cushions and golden spa candles glowing inside a quiet glass suite",
+    "wordFamily": "luxury (n) · luxurious (adj) · luxuriate (v)",
+    "polishTrap": "Podwójna pułapka wymowy i przymiotnika! Wymawiamy /ˈlʌk.ʃər.i/ ('lak-sze-ri', z 'k' i 'sz'!). Uważaj na różnicę: 'luxury' to rzeczownik (też w 'luxury car'), a przymiotnik to 'luxurious' (/lʌɡˈʒʊə.ri.əs/, 'luksusowy')."
+  },
+  {
+    "term": "pathetic",
+    "phoneticUk": "/pəˈθet.ɪk/",
+    "phoneticUs": "/pəˈθet.ɪk/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Informal",
+    "entryType": "WORD",
+    "definitionEn": "Pitifully weak, disappointing, or inadequate; inspiring pity or mild contempt.",
+    "translationPl": "żałosny, mizerny, marny (nie 'patetyczny'!)",
+    "nuanceNote": "Far sharper and more scathing than 'bad' or 'weak', common in informal British commentary about excuses or poor efforts.",
+    "collocations": [
+      "pathetic excuse",
+      "pathetic attempt",
+      "absolutely pathetic",
+      "pathetic performance"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Everyday",
+        "sentence": "Saying the dog chewed your bus pass was a truly pathetic excuse for being an hour late."
+      },
+      {
+        "contextLabel": "Sport",
+        "sentence": "Fans booed loudly after a pathetic second-half display left the club bottom of the table."
+      },
+      {
+        "contextLabel": "Weather",
+        "sentence": "The shop's pathetic little fan barely moved the warm air on the hottest day of July."
+      }
+    ],
+    "synonyms": [
+      "pitiful",
+      "lamentable",
+      "feeble"
+    ],
+    "etymology": "Greek pathetikos ('sensitive, emotional, arousing pity'), from pathos ('suffering').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_people_mind",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "mist",
+    "visualMetaphor": "A tiny soggy paper umbrella drooping sadly in a dramatic puddle",
+    "wordFamily": "pathetic (adj) · pathetically (adv)",
+    "polishTrap": "Wielki false friend! 'Pathetic' NIE oznacza polskiego 'patetyczny' (uroczysty, podniosły)! Polski 'patetyczny' to 'solemn', 'pompous' albo 'grandiose'. Angielskie 'pathetic' to zdecydowanie negatywne 'żałosny, mizerny'!"
+  },
+  {
+    "term": "pension",
+    "phoneticUk": "/ˈpen.ʃən/",
+    "phoneticUs": "/ˈpen.ʃən/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A regular income paid to someone after they retire from working, funded by the state or an employer scheme.",
+    "translationPl": "emerytura (nie 'pensja' ani 'pensjonat'!)",
+    "nuanceNote": "Essential everyday UK finance word; distinct from 'salary' (paid while employed) and 'redundancy pay'.",
+    "collocations": [
+      "state pension",
+      "workplace pension",
+      "pension scheme",
+      "draw a pension"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Finance",
+        "sentence": "Most British employers automatically enrol new staff into a workplace pension scheme."
+      },
+      {
+        "contextLabel": "Society",
+        "sentence": "Relying solely on the state pension rarely covers rising rent and heating costs."
+      },
+      {
+        "contextLabel": "Family",
+        "sentence": "After forty years as a midwife, my aunt finally started drawing her pension last April."
+      }
+    ],
+    "synonyms": [
+      "retirement fund",
+      "annuity",
+      "superannuation"
+    ],
+    "etymology": "Latin pensio ('regular payment'), from pendere ('to weigh, pay').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_everyday_life"
+    ],
+    "visualScene": "hourglass",
+    "visualMetaphor": "A serene retired couple sipping tea beside a neat golden oak savings chest",
+    "wordFamily": "pension (n) · pensioner (n)",
+    "polishTrap": "Klasyczny false friend! 'Pension' to 'EMERYTURA', a NIE polska 'pensja' (wypłata za pracę to 'salary' lub 'wages') ani 'pensjonat' (to 'guesthouse' albo 'B&B')! 'Pensioner' to 'emeryt/emerytka'."
+  },
+  {
+    "term": "plastic",
+    "phoneticUk": "/ˈplæs.tɪk/",
+    "phoneticUs": "/ˈplæs.tɪk/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A light, mouldable synthetic material widely used in packaging and products; as an adjective, artificial or insincere.",
+    "translationPl": "tworzywo sztuczne, plastik; sztuczny, fałszywy",
+    "nuanceNote": "More vivid as an adjective than 'fake' when describing forced smiles or soulless chain interiors.",
+    "collocations": [
+      "single-use plastic",
+      "plastic waste",
+      "plastic smile",
+      "pay by plastic"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Environment",
+        "sentence": "Switching to refillable glass jars cut our weekly single-use plastic waste in half."
+      },
+      {
+        "contextLabel": "People",
+        "sentence": "Everyone noticed his plastic smile during the awkward awards ceremony."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Very few commuters carry cash nowadays — almost everyone pays by plastic or phone."
+      }
+    ],
+    "synonyms": [
+      "synthetic",
+      "artificial",
+      "polymer"
+    ],
+    "etymology": "Greek plastikos ('able to be moulded'), from plassein ('to shape').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "prism",
+    "visualMetaphor": "Translucent moulded bottles beside a bright smiling glass mannequin mask",
+    "wordFamily": "plastic (n/adj) · plasticity (n)",
+    "polishTrap": "Częściowy false friend i pułapka policzalności! Jako materiał 'plastic' jest niepoliczalne ('made of plastic', nie 'a plastic'). Uważaj też na znaczenie przenośne: 'plastic smile' (sztuczny uśmiech), a nie myl z 'plastyczny' (o sztuce — to 'fine arts / visual arts')!"
+  },
+  {
+    "term": "preservative",
+    "phoneticUk": "/prɪˈzɜː.və.tɪv/",
+    "phoneticUs": "/prɪˈzɜːr.və.tɪv/",
+    "partOfSpeech": "noun",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "A natural or artificial substance added to food, wood, or paint to prevent decay and keep it fresh longer.",
+    "translationPl": "środek konserwujący, konserwant (nie 'prezerwatywa'!)",
+    "nuanceNote": "Clear technical everyday term found on nearly every supermarket label and DIY tin.",
+    "collocations": [
+      "artificial preservatives",
+      "free from preservatives",
+      "wood preservative",
+      "without preservatives"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Food",
+        "sentence": "Real sourdough bread contains only flour, water, and salt, with no artificial preservatives."
+      },
+      {
+        "contextLabel": "DIY",
+        "sentence": "Brush two coats of wood preservative onto the garden fence before the winter rain sets in."
+      },
+      {
+        "contextLabel": "Shopping",
+        "sentence": "Because the fresh soup contains no preservatives, it needs eating within three days."
+      }
+    ],
+    "synonyms": [
+      "additive",
+      "stabiliser",
+      "protectant"
+    ],
+    "etymology": "Latin praeservare ('to guard beforehand, keep safe').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_everyday_life",
+      "b1_b2_people_mind"
+    ],
+    "visualScene": "shield",
+    "visualMetaphor": "A sparkling glass jam jar wrapped in a gentle golden protective aura",
+    "wordFamily": "preserve (v) · preservation (n) · preservative (n/adj)",
+    "polishTrap": "Jeden z najbardziej pamiętnych false friends! 'Preservative' to 'konserwant' (w jedzeniu lub drewnie), a NIE 'prezerwatywa'! Po angielsku prezerwatywa to 'condom'."
+  },
+  {
+    "term": "transparent",
+    "phoneticUk": "/trænˈspær.ənt/",
+    "phoneticUs": "/trænˈsper.ənt/",
+    "partOfSpeech": "adjective",
+    "cefrLevel": "B2",
+    "registerTag": "Neutral",
+    "entryType": "WORD",
+    "definitionEn": "Clear enough to see straight through; figuratively, open, honest, and easy to inspect without hidden rules or fees.",
+    "translationPl": "przezroczysty; przejrzysty, jawny, otwarty",
+    "nuanceNote": "More formal and reassuring than 'honest' when praising fair pricing, company decisions, or public institutions.",
+    "collocations": [
+      "transparent pricing",
+      "transparent process",
+      "fully transparent",
+      "transparent excuse"
+    ],
+    "examples": [
+      {
+        "contextLabel": "Business",
+        "sentence": "Customers trust brands that offer transparent pricing with zero surprise fees at checkout."
+      },
+      {
+        "contextLabel": "Work",
+        "sentence": "The hiring manager promised a transparent selection process with clear feedback for everyone."
+      },
+      {
+        "contextLabel": "Everyday",
+        "sentence": "His claim about a sudden dentist appointment was a painfully transparent excuse to skip running."
+      }
+    ],
+    "synonyms": [
+      "see-through",
+      "open",
+      "crystal clear"
+    ],
+    "etymology": "Latin trans- ('through') + parere ('to appear, be visible').",
+    "trackIds": [
+      "b1_b2_polish_traps",
+      "b1_b2_work_career",
+      "b1_b2_opinions_debate"
+    ],
+    "visualScene": "lens",
+    "visualMetaphor": "A spotless crystal glass cabinet showing every brass gear clearly inside",
+    "wordFamily": "transparent (adj) · transparently (adv) · transparency (n)",
+    "polishTrap": "Nie myl 'transparent' z polskim rzeczownikiem 'transparent' (baner niesiony na demonstracji — po angielsku to 'banner' albo 'placard')! Angielskie 'transparent' to wyłącznie przymiotnik: 'przezroczysty' lub 'przejrzysty, jawny'."
+  }
+]

@@ -142,4 +142,19 @@ class RoleplayEngineTest {
         val used = RoleplayEngine.detectUsedTargets("He seemed surprisingly blasé about the verdict.", listOf(blase))
         assertEquals(listOf("blasé"), used)
     }
+
+    @Test
+    fun b1B2ScenariosExistAndUseMatchingLevelBandSummary() {
+        val b12 = RoleplayEngine.scenarios.filter { it.levelBand == "B1–B2" }
+        assertEquals(4, b12.size)
+        val res = RoleplayEngine.offlinePartnerTurn(
+            scenario = b12.first(),
+            missionWords = entries.take(3),
+            alreadyUsedTerms = emptySet(),
+            userMessage = "Could we move to a quieter room tonight please?",
+            turnNumber = 4,
+            maxTurns = 4
+        )
+        assertTrue("Summary should mention B1–B2: ${res.sessionSummaryPl}", res.sessionSummaryPl.contains("B1–B2"))
+    }
 }

@@ -1,5 +1,6 @@
 package com.engapp.lexiflow.domain
 
+import com.engapp.lexiflow.data.local.LevelBand
 import com.engapp.lexiflow.data.local.TrackWordCrossRef
 import com.engapp.lexiflow.data.local.VocabEntryEntity
 import com.engapp.lexiflow.data.local.examples
@@ -28,12 +29,47 @@ enum class QuizMode(
 
     fun title(lang: AppLang): String = lang.pick(title, titleEn)
     fun subtitle(lang: AppLang): String = lang.pick(subtitlePl, subtitleEn)
+
+    fun title(lang: AppLang, band: LevelBand): String = when (this) {
+        UPGRADE_B2_C2 -> when (band) {
+            LevelBand.B1_B2 -> lang.pick("Upgrade A2 → B2", "Upgrade A2 → B2")
+            LevelBand.ALL -> lang.pick("Upgrade A2 → C2", "Upgrade A2 → C2")
+            LevelBand.C1_C2 -> title(lang)
+        }
+        CPE_USE_OF_ENGLISH -> when (band) {
+            LevelBand.B1_B2 -> lang.pick("Mini-test B2", "B2 Mini-Test")
+            LevelBand.ALL -> lang.pick("Mini-test B2–C2", "B2–C2 Mini-Test")
+            LevelBand.C1_C2 -> title(lang)
+        }
+        else -> title(lang)
+    }
+
+    fun subtitle(lang: AppLang, band: LevelBand): String = when (this) {
+        UPGRADE_B2_C2 -> when (band) {
+            LevelBand.B1_B2 -> lang.pick("Podnieś proste zdanie A2 na naturalne B1–B2", "Elevate plain A2 wording to natural B1–B2")
+            LevelBand.ALL -> lang.pick("Podnieś proste wyrażenie na wyższy poziom B2–C2", "Elevate plain phrasing to stronger B2–C2")
+            LevelBand.C1_C2 -> subtitle(lang)
+        }
+        CPE_USE_OF_ENGLISH -> when (band) {
+            LevelBand.B1_B2 -> lang.pick("Luki Cloze i naturalne kolokacje B1–B2", "Cloze gaps & natural B1–B2 collocations")
+            LevelBand.ALL -> lang.pick("Luki Cloze i naturalne kolokacje B1–C2", "Cloze gaps & natural B1–C2 collocations")
+            LevelBand.C1_C2 -> subtitle(lang)
+        }
+        SYNONYMS_REGISTER -> when (band) {
+            LevelBand.B1_B2 -> lang.pick("Naturalne synonimy B1–B2 i rejestr", "Natural B1–B2 synonyms & register")
+            LevelBand.ALL -> lang.pick("Precyzyjne synonimy B1–C2 i rejestr", "Precise B1–C2 synonyms & register")
+            LevelBand.C1_C2 -> subtitle(lang)
+        }
+        else -> subtitle(lang)
+    }
 }
 
 enum class QuizScope(val key: String, val label: String, val labelEn: String = label) {
     ALL("ALL", "Wszystkie", "All"),
     TO_LEARN("TO_LEARN", "W nauce", "Learning"),
     PRIORITY_TRACKS("PRIORITY_TRACKS", "Priorytety", "Priority"),
+    B1_ONLY("B1_ONLY", "Poziom B1", "Level B1"),
+    B2_ONLY("B2_ONLY", "Poziom B2", "Level B2"),
     C1_ONLY("C1_ONLY", "Poziom C1", "Level C1"),
     C2_ONLY("C2_ONLY", "Poziom C2", "Level C2"),
     UNIQUE_ART("UNIQUE_ART", "Unikalne 3D", "Unique 3D");
@@ -87,6 +123,8 @@ object QuizArenaEngine {
                     allEntries.filter { it.id in wordIds }
                 }
             }
+            QuizScope.B1_ONLY -> allEntries.filter { it.cefrLevel.contains("B1", ignoreCase = true) }
+            QuizScope.B2_ONLY -> allEntries.filter { it.cefrLevel.contains("B2", ignoreCase = true) }
             QuizScope.C1_ONLY -> allEntries.filter { it.cefrLevel.contains("C1", ignoreCase = true) }
             QuizScope.C2_ONLY -> allEntries.filter { it.cefrLevel.contains("C2", ignoreCase = true) }
             QuizScope.UNIQUE_ART -> allEntries.filter { it.hasUniqueArt() }
@@ -653,9 +691,15 @@ object QuizArenaEngine {
             )
         }
 
+        val upgradeBadge = if (entry.cefrLevel.contains("B", ignoreCase = true)) {
+            "A2 → ${entry.cefrLevel} • ${entry.registerTag}"
+        } else {
+            "B2 → ${entry.cefrLevel.ifBlank { "C2" }} • ${entry.registerTag}"
+        }
+
         return ArenaMcqQuestion(
             entry = entry,
-            badge = "B2 → C2 • ${entry.registerTag}",
+            badge = upgradeBadge,
             promptTitle = promptTitle,
             promptSubtitle = subtitle,
             showImage = false,

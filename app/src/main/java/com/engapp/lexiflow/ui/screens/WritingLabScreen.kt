@@ -347,8 +347,8 @@ fun WritingLabScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             tr(
-                                "Napisz dowolne zdanie, opinię lub akapit na poziomie C1–C2. Egzaminator AI oceni gramatykę, naturalność i rejestr, a potem zaproponuje wersję native C2.",
-                                "Write any C1–C2 sentence, opinion, or short paragraph. The AI examiner will evaluate grammar, naturalness, and register, then propose a native C2 upgrade."
+                                "Napisz dowolne zdanie, opinię lub akapit. Egzaminator AI oceni gramatykę, naturalność i rejestr, a potem zaproponuje bardziej naturalną wersję.",
+                                "Write any sentence, opinion, or short paragraph. The AI examiner will evaluate grammar, naturalness, and register, then propose a polished rewrite."
                             ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -366,7 +366,7 @@ fun WritingLabScreen(
                 modifier = Modifier.fillMaxWidth(),
                 label = {
                     Text(
-                        if (freeMode) tr("Twój tekst C1–C2", "Your C1–C2 text")
+                        if (freeMode) tr("Twój tekst po angielsku", "Your English text")
                         else tr("Napisz zdanie używając „${targetWord?.term.orEmpty()}”", "Write a sentence using \"${targetWord?.term.orEmpty()}\"")
                     )
                 },

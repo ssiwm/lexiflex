@@ -1,6 +1,6 @@
-# Google Play Store Listing — LexiFlow C1–C2 (PL / EN)
+# Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow C1–C2** (`com.engapp.lexiflow`, **v1.41.0 / build 41**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.42.0 / build 42**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -9,12 +9,12 @@
 | --- | --- | --- | --- | --- |
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
-| `en-GB` | Full Description | **3,631** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.41.0`) | **454** | 500 | OK |
+| `en-GB` | Full Description | **3,703** | 4,000 | OK |
+| `en-GB` | Release Notes (`v1.42.0`) | **468** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
-| `pl-PL` | Pełny opis | **3,541** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.41.0`) | **467** | 500 | OK |
+| `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
+| `pl-PL` | Informacje o wersji (`v1.42.0`) | **474** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.41.0` (`versionCode = 41`) |
+| **Version** | `1.42.0` (`versionCode = 42`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -41,27 +41,27 @@
 
 ### App Name (limit: 30 chars)
 ```text
-LexiFlow C1–C2
+LexiFlow B1–C2
 ```
 
 ### Short Description (limit: 80 chars)
 ```text
-Offline C1–C2 British English: 1,000 terms, SRS, Audio Commute & Shadowing.
+Offline B1–C2 British English: 2,000 terms, SRS, Audio Commute & Shadowing.
 ```
 
 ### Full Description (limit: 4000 chars)
 ```text
-Master advanced British English without ads, accounts, or subscriptions. LexiFlow C1–C2 is an offline-first vocabulary and fluency studio built for learners pushing from solid C1 into confident C2 expression.
+Master British English from B1 to C2 without ads, accounts, or subscriptions. LexiFlow B1–C2 is an offline-first vocabulary and fluency studio with separate B1–B2 (1,000 entries) and C1–C2 (1,000 entries) packs you can switch anytime.
 
-Curated C1–C2 Library (1,000 Entries + 785 Artworks)
-Explore 1,000 carefully crafted entries focused on real register, precision, and nuance—not basic textbook lists. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across British editorial style, business & economics, formal essays, and everyday dialogue. Ships with 761 bespoke entry illustrations plus 24 thematic scene backgrounds (785 bundled WebP artworks) stored directly inside the app for instant offline visual recall.
+Curated B1–C2 Library (2,000 Entries + 785 Artworks)
+Explore 2,000 carefully crafted entries across 20 themed tracks—1,000 B1–B2 essentials and 1,000 C1–C2 precision terms. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across everyday life, travel, workplace, academic style, and British dialogue. Ships with 761 bespoke entry illustrations plus 24 thematic scene backgrounds (785 bundled WebP artworks) stored directly inside the app for instant offline visual recall.
 
 Smart Spaced Repetition & Active Recall
 - Adaptive SRS review queue tailored to your knowledge state (Unseen, To Learn, Known).
-- Swipe triage decks, themed learning tracks, and custom user tracks.
+- Swipe triage decks, level switcher (B1–B2, C1–C2, All B1–C2), themed tracks, and custom lists.
 - Idioms explorer & Idiom Quiz to turn passive recognition into active command.
-- Polish Traps Quiz designed specifically to fix subtle false friends and L1 interference.
-- Quiz Arena with personal best tracking and optional SRS sync.
+- Polish Traps Quiz designed specifically to fix false friends and L1 interference at B1–C2.
+- Quiz Arena with A2→B2 and B2→C2 Upgrade modes, personal bests, and optional SRS sync.
 
 Hands-Free Audio Commute
 Turn commutes and walks into focused British English listening sessions. Audio Commute runs cleanly in the background with lock-screen MediaSession controls (Play, Pause, Next, Previous, Known, Hard) and supports authentic UK pronunciation audio (cached locally after lookup) or your device's en-GB neural voice.
@@ -92,13 +92,12 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.41.0 (build 41)` (limit: 500 chars)
+### Release Notes — `v1.42.0 (build 42)` (limit: 500 chars)
 ```text
-• Play Store polish release (v1.41.0, build 41).
-• Synced adaptive launcher & 512px Play Store icon to full-bleed Silk Gradient Neon Crimson.
-• Cleaned remaining brand/editorial labels and updated TalkBack & inset handling in Quick Lookup.
-• Refined WCAG AA contrast on quiz and SRS summary chips.
-• 1,000 curated C1–C2 entries, 761 bespoke entry illustrations + 24 scene backgrounds (785 WebP artworks), Audio Commute, Shadowing, and bilingual PL/EN UI.
+• Added full B1–B2 pack: 1,000 new curated entries (600 words, 200 idioms, 200 phrasal verbs) across 10 new tracks — 2,000 unique B1–C2 entries total!
+• Instant 3-way level switcher (B1–B2 | C1–C2 | All B1–C2) across Today, Tracks, Triage, Quizzes, Audio Commute & Widget.
+• New A2→B2 Upgrade mode, 6 offline B1–B2 micro-articles, 4 B1–B2 British roleplay scenarios, and level-aware AI coaching.
+• Dictionary gains B1 & B2 filter chips; zero database migration needed.
 ```
 
 ---
@@ -107,27 +106,27 @@ Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionar
 
 ### Nazwa aplikacji (limit: 30 znaków)
 ```text
-LexiFlow C1–C2
+LexiFlow B1–C2
 ```
 
 ### Krótki opis (limit: 80 znaków)
 ```text
-Angielski C1–C2 offline: 1000 haseł, SRS, Audio Commute i Shadowing.
+Angielski B1–C2 offline: 2000 haseł, SRS, Audio Commute i Shadowing.
 ```
 
 ### Pełny opis (limit: 4000 znaków)
 ```text
-Opanuj zaawansowany brytyjski angielski bez reklam, kont i subskrypcji. LexiFlow C1–C2 to działające offline studio słownictwa i płynności dla osób rozwijających język z poziomu C1 do pewnego C2.
+Opanuj brytyjski angielski od B1 do C2 bez reklam, kont i subskrypcji. LexiFlow B1–C2 to działające offline studio słownictwa i płynności z dwoma osobnymi pakietami: B1–B2 (1000 haseł) i C1–C2 (1000 haseł), które możesz przełączać jednym kliknięciem.
 
-Wyselekcjonowana baza C1–C2 (1000 haseł + 785 grafik)
-Poznaj 1000 starannie opracowanych wyrażeń skupionych na rejestrze, precyzji i niuansach znaczeniowych. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), precyzyjną definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od brytyjskiego stylu prasowego, przez biznes i ekonomię, po formalne eseje i naturalne dialogi. Aplikacja zawiera 761 autorskich ilustracji haseł oraz 24 tła tematyczne (łącznie 785 wbudowanych grafik WebP) do natychmiastowej nauki wizualnej offline.
+Wyselekcjonowana baza B1–C2 (2000 haseł + 785 grafik)
+Poznaj 2000 starannie opracowanych wyrażeń w 20 ścieżkach tematycznych — 1000 esencjonalnych haseł B1–B2 i 1000 precyzyjnych wyrażeń C1–C2. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od codziennych rozmów, podróży i pracy po formalne eseje i dialogi. Aplikacja zawiera 761 autorskich ilustracji haseł oraz 24 tła tematyczne (łącznie 785 wbudowanych grafik WebP) do nauki offline.
 
 Inteligentne powtórki SRS i aktywne utrwalanie
 - Adaptacyjna kolejka powtórek dopasowana do Twojego etapu (Nieznane, Do nauki, Znam).
-- Talia szybkiej segregacji (swipe), tematyczne ścieżki nauki oraz własne zestawy.
+- Talia szybkiej segregacji (swipe), przełącznik poziomów (B1–B2, C1–C2, B1–C2) i własne listy.
 - Moduł idiomów i Quiz idiomów przekształcający wiedzę bierną w aktywną.
-- Quiz „Polskie pułapki” stworzony specjalnie pod fałszywych przyjaciół i kalki językowe.
-- Arena Quizów z rekordami wyników i opcjonalną synchronizacją z kolejką SRS.
+- Quiz „Polskie pułapki” stworzony specjalnie pod fałszywych przyjaciół i kalki językowe B1–C2.
+- Arena Quizów z trybami Upgrade A2→B2 i B2→C2, rekordami oraz opcjonalną synchronizacją z SRS.
 
 Tryb Audio Commute (nauka bez rąk)
 Zamień dojazdy i spacery w skuteczny odsłuch brytyjskiego angielskiego. Audio Commute działa w tle ze sterowaniem z ekranu blokady (Graj, Pauza, Następne, Poprzednie, Znam, Trudne) i korzysta z nagrań wymowy UK (zapisywanych lokalnie po pobraniu) lub systemowego głosu en-GB.
@@ -158,11 +157,10 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.41.0 (build 41)` (limit: 500 znaków)
+### Informacje o wersji — `v1.42.0 (build 42)` (limit: 500 znaków)
 ```text
-• Dopracowane wydanie do Google Play (v1.41.0, build 41).
-• Zsynchronizowano adaptacyjną ikonę i ikonę Sklepu Play 512px do stylu Silk Gradient Neon Crimson bez podwójnej ramki.
-• Uporządkowano etykiety redakcyjne oraz obsługę TalkBack i insetów w Szybkim podglądzie.
-• Poprawiono kontrast WCAG AA na chipach podsumowań quizu i SRS.
-• 1000 haseł C1–C2, 761 autorskich ilustracji haseł + 24 tła tematyczne (785 grafik WebP), Audio Commute, Shadowing i interfejs PL/EN.
+• Dodano pełny pakiet B1–B2: 1000 nowych haseł (600 słów, 200 idiomów, 200 czasowników frazowych) w 10 nowych ścieżkach — łącznie 2000 unikalnych haseł B1–C2!
+• Szybki przełącznik poziomu (B1–B2 | C1–C2 | B1–C2) na ekranie głównym, w Ścieżkach, Mapie wiedzy, Quizach, Audio Commute i widżecie.
+• Nowy tryb Upgrade A2→B2, 6 mikro-artykułów B1–B2 offline, 4 scenariusze Roleplay B1–B2 i coaching AI dopasowany do poziomu.
+• Filtry B1 i B2 w Słowniku; bez migracji bazy danych.
 ```
