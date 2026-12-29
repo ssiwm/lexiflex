@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow C1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow C1–C2** (`com.engapp.lexiflow`, **v1.40.0 / build 40**).  
+> Ready-to-paste metadata for **LexiFlow C1–C2** (`com.engapp.lexiflow`, **v1.41.0 / build 41**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -9,12 +9,12 @@
 | --- | --- | --- | --- | --- |
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
-| `en-GB` | Full Description | **3,587** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.40.0`) | **421** | 500 | OK |
+| `en-GB` | Full Description | **3,631** | 4,000 | OK |
+| `en-GB` | Release Notes (`v1.41.0`) | **454** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
-| `pl-PL` | Pełny opis | **3,497** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.40.0`) | **444** | 500 | OK |
+| `pl-PL` | Pełny opis | **3,541** | 4,000 | OK |
+| `pl-PL` | Informacje o wersji (`v1.41.0`) | **467** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.40.0` (`versionCode = 40`) |
+| **Version** | `1.41.0` (`versionCode = 41`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -53,8 +53,8 @@ Offline C1–C2 British English: 1,000 terms, SRS, Audio Commute & Shadowing.
 ```text
 Master advanced British English without ads, accounts, or subscriptions. LexiFlow C1–C2 is an offline-first vocabulary and fluency studio built for learners pushing from solid C1 into confident C2 expression.
 
-Curated C1–C2 Library (1,000 Entries + 785 Illustrations)
-Explore 1,000 carefully crafted entries focused on real register, precision, and nuance—not basic textbook lists. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across British editorial style, business & economics, formal essays, and everyday dialogue. Over 785 entries ship with bespoke bundled illustrations stored directly inside the app for instant offline visual recall.
+Curated C1–C2 Library (1,000 Entries + 785 Artworks)
+Explore 1,000 carefully crafted entries focused on real register, precision, and nuance—not basic textbook lists. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across British editorial style, business & economics, formal essays, and everyday dialogue. Ships with 761 bespoke entry illustrations plus 24 thematic scene backgrounds (785 bundled WebP artworks) stored directly inside the app for instant offline visual recall.
 
 Smart Spaced Repetition & Active Recall
 - Adaptive SRS review queue tailored to your knowledge state (Unseen, To Learn, Known).
@@ -92,13 +92,13 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.40.0 (build 40)` (limit: 500 chars)
+### Release Notes — `v1.41.0 (build 41)` (limit: 500 chars)
 ```text
-• Play Store release preparation (v1.40.0, build 40).
-• Added direct Privacy Policy link and local-first BYOK disclaimer in Settings.
-• Refined theme and editorial style labels (Glass Minimal, Neon Pulse).
-• Hardened R8/ProGuard release rules for backup, dictionary, widget, reminder, and audio services.
-• Includes 1,000 curated C1–C2 entries, 785 bundled illustrations, Audio Commute, Shadowing, and bilingual PL/EN UI.
+• Play Store polish release (v1.41.0, build 41).
+• Synced adaptive launcher & 512px Play Store icon to full-bleed Silk Gradient Neon Crimson.
+• Cleaned remaining brand/editorial labels and updated TalkBack & inset handling in Quick Lookup.
+• Refined WCAG AA contrast on quiz and SRS summary chips.
+• 1,000 curated C1–C2 entries, 761 bespoke entry illustrations + 24 scene backgrounds (785 WebP artworks), Audio Commute, Shadowing, and bilingual PL/EN UI.
 ```
 
 ---
@@ -119,8 +119,8 @@ Angielski C1–C2 offline: 1000 haseł, SRS, Audio Commute i Shadowing.
 ```text
 Opanuj zaawansowany brytyjski angielski bez reklam, kont i subskrypcji. LexiFlow C1–C2 to działające offline studio słownictwa i płynności dla osób rozwijających język z poziomu C1 do pewnego C2.
 
-Wyselekcjonowana baza C1–C2 (1000 haseł + 785 ilustracji)
-Poznaj 1000 starannie opracowanych wyrażeń skupionych na rejestrze, precyzji i niuansach znaczeniowych. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), precyzyjną definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od brytyjskiego stylu prasowego, przez biznes i ekonomię, po formalne eseje i naturalne dialogi. Ponad 785 haseł ma autorskie ilustracje wbudowane w aplikację dla natychmiastowej nauki wizualnej offline.
+Wyselekcjonowana baza C1–C2 (1000 haseł + 785 grafik)
+Poznaj 1000 starannie opracowanych wyrażeń skupionych na rejestrze, precyzji i niuansach znaczeniowych. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), precyzyjną definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od brytyjskiego stylu prasowego, przez biznes i ekonomię, po formalne eseje i naturalne dialogi. Aplikacja zawiera 761 autorskich ilustracji haseł oraz 24 tła tematyczne (łącznie 785 wbudowanych grafik WebP) do natychmiastowej nauki wizualnej offline.
 
 Inteligentne powtórki SRS i aktywne utrwalanie
 - Adaptacyjna kolejka powtórek dopasowana do Twojego etapu (Nieznane, Do nauki, Znam).
@@ -158,11 +158,11 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.40.0 (build 40)` (limit: 500 znaków)
+### Informacje o wersji — `v1.41.0 (build 41)` (limit: 500 znaków)
 ```text
-• Przygotowanie wydania do Google Play (v1.40.0, build 40).
-• Dodano bezpośredni link do Polityki prywatności i informację o lokalnych danych/BYOK w Ustawieniach.
-• Uporządkowano nazwy stylów i etykiet redakcyjnych (Glass Minimal, Neon Pulse).
-• Wzmocniono reguły R8/ProGuard dla kopii zapasowych, słownika, widżetu, przypomnień i audio.
-• 1000 haseł C1–C2, 785 wbudowanych ilustracji, Audio Commute, Shadowing oraz dwujęzyczny interfejs PL/EN.
+• Dopracowane wydanie do Google Play (v1.41.0, build 41).
+• Zsynchronizowano adaptacyjną ikonę i ikonę Sklepu Play 512px do stylu Silk Gradient Neon Crimson bez podwójnej ramki.
+• Uporządkowano etykiety redakcyjne oraz obsługę TalkBack i insetów w Szybkim podglądzie.
+• Poprawiono kontrast WCAG AA na chipach podsumowań quizu i SRS.
+• 1000 haseł C1–C2, 761 autorskich ilustracji haseł + 24 tła tematyczne (785 grafik WebP), Audio Commute, Shadowing i interfejs PL/EN.
 ```

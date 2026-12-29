@@ -15,10 +15,12 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -248,42 +250,49 @@ class BritishAudioPlayer(
         try {
             val request = Request.Builder().url(url).get().build()
             val call = httpClient.newCall(request)
-            val resp = awaitCall(call)
-            resp.use { r ->
-                if (!r.isSuccessful) return@withContext null
-                val contentType = r.header("Content-Type").orEmpty().lowercase()
-                if (contentType.startsWith("text/") ||
-                    contentType.contains("html") ||
-                    contentType.contains("json") ||
-                    contentType.contains("xml")
-                ) {
-                    return@withContext null
-                }
-                val bytes = r.body?.byteStream()?.use { stream ->
-                    val out = java.io.ByteArrayOutputStream()
-                    val buf = ByteArray(8192)
-                    var total = 0
-                    val maxBytes = 5_000_000
-                    while (total < maxBytes) {
-                        if (!coroutineContext.isActive) return@withContext null
-                        val read = stream.read(buf, 0, minOf(buf.size, maxBytes - total))
-                        if (read <= 0) break
-                        out.write(buf, 0, read)
-                        total += read
+            val cancelHandle = currentCoroutineContext().job.invokeOnCompletion { cause ->
+                if (cause != null) runCatching { call.cancel() }
+            }
+            try {
+                val resp = awaitCall(call)
+                resp.use { r ->
+                    if (!r.isSuccessful) return@withContext null
+                    val contentType = r.header("Content-Type").orEmpty().lowercase()
+                    if (contentType.startsWith("text/") ||
+                        contentType.contains("html") ||
+                        contentType.contains("json") ||
+                        contentType.contains("xml")
+                    ) {
+                        return@withContext null
                     }
-                    out.toByteArray()
-                } ?: return@withContext null
-                if (bytes.size < 1_024 || looksLikeHtmlBytes(bytes)) return@withContext null
-                val tmp = File(cacheDir, "$key.${System.nanoTime()}.tmp")
-                try {
-                    tmp.writeBytes(bytes)
-                    if (!tmp.renameTo(cached)) {
-                        tmp.copyTo(cached, overwrite = true)
+                    val bytes = r.body?.byteStream()?.use { stream ->
+                        val out = java.io.ByteArrayOutputStream()
+                        val buf = ByteArray(8192)
+                        var total = 0
+                        val maxBytes = 5_000_000
+                        while (total < maxBytes) {
+                            currentCoroutineContext().ensureActive()
+                            val read = stream.read(buf, 0, minOf(buf.size, maxBytes - total))
+                            if (read <= 0) break
+                            out.write(buf, 0, read)
+                            total += read
+                        }
+                        out.toByteArray()
+                    } ?: return@withContext null
+                    if (bytes.size < 1_024 || looksLikeHtmlBytes(bytes)) return@withContext null
+                    val tmp = File(cacheDir, "$key.${System.nanoTime()}.tmp")
+                    try {
+                        tmp.writeBytes(bytes)
+                        if (!tmp.renameTo(cached)) {
+                            tmp.copyTo(cached, overwrite = true)
+                        }
+                    } finally {
+                        runCatching { if (tmp.exists()) tmp.delete() }
                     }
-                } finally {
-                    runCatching { if (tmp.exists()) tmp.delete() }
+                    cached
                 }
-                cached
+            } finally {
+                cancelHandle.dispose()
             }
         } catch (ce: CancellationException) {
             throw ce
@@ -374,9 +383,13 @@ class BritishAudioPlayer(
         if (stopSeq.get() != expectedStopSeq) return@withContext PlayOutcome.SUPERSEDED
         val token = playbackToken.incrementAndGet()
         var createdPlayer: MediaPlayer? = null
+        var prepared = false
+        var registered = false
         try {
             requestTransientAudioFocus(token)
-            val player = MediaPlayer().apply {
+            val player = MediaPlayer()
+            createdPlayer = player
+            player.apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -417,7 +430,7 @@ class BritishAudioPlayer(
                 }
                 prepare()
             }
-            createdPlayer = player
+            prepared = true
             val superseded: MediaPlayer?
             val oldDeferred: CompletableDeferred<Unit>?
             val shouldStart: Boolean
@@ -433,6 +446,7 @@ class BritishAudioPlayer(
                     activePlayer = player
                     activePlayerToken = token
                     activeDeferred = null
+                    registered = true
                     shouldStart = true
                 }
             }
@@ -442,14 +456,17 @@ class BritishAudioPlayer(
             }
             oldDeferred?.complete(Unit)
             if (!shouldStart) {
+                createdPlayer = null
                 abandonTransientAudioFocus(token)
                 return@withContext PlayOutcome.SUPERSEDED
             }
+            var ownsRelease = false
             val startedSafely = synchronized(playerLock) {
                 if (activePlayer !== player || activePlayerToken != token || stopSeq.get() != expectedStopSeq) {
                     if (activePlayer === player && activePlayerToken == token) {
                         activePlayer = null
                         activePlayerToken = 0L
+                        ownsRelease = true
                     }
                     false
                 } else {
@@ -466,34 +483,50 @@ class BritishAudioPlayer(
                 }
             }
             if (!startedSafely) {
-                runCatching { player.release() }
+                if (ownsRelease) {
+                    runCatching { player.release() }
+                }
                 abandonTransientAudioFocus(token)
                 return@withContext PlayOutcome.SUPERSEDED
             }
             PlayOutcome.PLAYED
         } catch (ce: CancellationException) {
-            synchronized(playerLock) {
-                if (activePlayer === createdPlayer) {
+            val ownsRelease = synchronized(playerLock) {
+                if (!registered) {
+                    true
+                } else if (activePlayer === createdPlayer && activePlayerToken == token) {
                     activePlayer = null
                     activePlayerToken = 0L
+                    true
+                } else {
+                    false
                 }
             }
-            runCatching { createdPlayer?.release() }
+            if (ownsRelease) {
+                runCatching { createdPlayer?.release() }
+            }
             abandonTransientAudioFocus(token)
             throw ce
         } catch (_: Throwable) {
-            synchronized(playerLock) {
-                if (activePlayer === createdPlayer) {
+            val ownsRelease = synchronized(playerLock) {
+                if (!registered) {
+                    true
+                } else if (activePlayer === createdPlayer && activePlayerToken == token) {
                     activePlayer = null
                     activePlayerToken = 0L
+                    true
+                } else {
+                    false
                 }
             }
-            runCatching { createdPlayer?.release() }
+            if (ownsRelease) {
+                runCatching { createdPlayer?.release() }
+            }
             abandonTransientAudioFocus(token)
             if (playbackToken.get() != token) {
                 PlayOutcome.SUPERSEDED
             } else {
-                if (createdPlayer == null) {
+                if (!prepared) {
                     runCatching { file.delete() }
                 }
                 PlayOutcome.FAILED
@@ -517,11 +550,15 @@ class BritishAudioPlayer(
                     return@withContext PlayOutcome.SUPERSEDED
                 }
                 var createdPlayer: MediaPlayer? = null
+                var prepared = false
+                var registered = false
                 try {
                     if (manageAudioFocus) {
                         requestTransientAudioFocus(token)
                     }
-                    val player = MediaPlayer().apply {
+                    val player = MediaPlayer()
+                    createdPlayer = player
+                    player.apply {
                         setAudioAttributes(
                             AudioAttributes.Builder()
                                 .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -568,7 +605,7 @@ class BritishAudioPlayer(
                         }
                         prepare()
                     }
-                    createdPlayer = player
+                    prepared = true
                     val superseded: MediaPlayer?
                     val oldDeferred: CompletableDeferred<Unit>?
                     val shouldStart: Boolean
@@ -584,6 +621,7 @@ class BritishAudioPlayer(
                             activePlayer = player
                             activePlayerToken = token
                             activeDeferred = done
+                            registered = true
                             shouldStart = true
                         }
                     }
@@ -593,12 +631,20 @@ class BritishAudioPlayer(
                     }
                     oldDeferred?.complete(Unit)
                     if (!shouldStart) {
+                        createdPlayer = null
                         if (manageAudioFocus) abandonTransientAudioFocus(token)
                         done.complete(Unit)
                         return@withContext PlayOutcome.SUPERSEDED
                     }
+                    var ownsRelease = false
                     val startedSafely = synchronized(playerLock) {
                         if (activePlayer !== player || activePlayerToken != token || stopSeq.get() != expectedStopSeq) {
+                            if (activePlayer === player && activePlayerToken == token) {
+                                activePlayer = null
+                                activePlayerToken = 0L
+                                activeDeferred = null
+                                ownsRelease = true
+                            }
                             false
                         } else {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && speed != 1.0f) {
@@ -614,38 +660,55 @@ class BritishAudioPlayer(
                         }
                     }
                     if (!startedSafely) {
+                        if (ownsRelease) {
+                            runCatching { player.release() }
+                        }
                         if (manageAudioFocus) abandonTransientAudioFocus(token)
                         done.complete(Unit)
                         return@withContext PlayOutcome.SUPERSEDED
                     }
                     PlayOutcome.PLAYED
                 } catch (ce: CancellationException) {
-                    synchronized(playerLock) {
-                        if (activePlayer === createdPlayer) {
+                    val ownsRelease = synchronized(playerLock) {
+                        if (!registered) {
+                            true
+                        } else if (activePlayer === createdPlayer && activePlayerToken == token) {
                             activePlayer = null
                             activePlayerToken = 0L
                             activeDeferred = null
+                            true
+                        } else {
+                            false
                         }
                     }
-                    runCatching { createdPlayer?.release() }
+                    if (ownsRelease) {
+                        runCatching { createdPlayer?.release() }
+                    }
                     if (manageAudioFocus) abandonTransientAudioFocus(token)
                     done.complete(Unit)
                     throw ce
                 } catch (_: Throwable) {
-                    synchronized(playerLock) {
-                        if (activePlayer === createdPlayer) {
+                    val ownsRelease = synchronized(playerLock) {
+                        if (!registered) {
+                            true
+                        } else if (activePlayer === createdPlayer && activePlayerToken == token) {
                             activePlayer = null
                             activePlayerToken = 0L
                             activeDeferred = null
+                            true
+                        } else {
+                            false
                         }
                     }
-                    runCatching { createdPlayer?.release() }
+                    if (ownsRelease) {
+                        runCatching { createdPlayer?.release() }
+                    }
                     if (manageAudioFocus) abandonTransientAudioFocus(token)
                     done.complete(Unit)
                     if (playbackToken.get() != token) {
                         PlayOutcome.SUPERSEDED
                     } else {
-                        if (createdPlayer == null) {
+                        if (!prepared) {
                             runCatching { file.delete() }
                         }
                         PlayOutcome.FAILED

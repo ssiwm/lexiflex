@@ -18,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.Call
@@ -50,28 +51,41 @@ class AiService(
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private suspend fun OkHttpClient.awaitCall(request: Request): Response {
+    private suspend fun <T> OkHttpClient.executeCancellable(
+        request: Request,
+        block: suspend (Response) -> T
+    ): T {
         val call = newCall(request)
-        return suspendCancellableCoroutine { cont ->
-            val ref = AtomicReference<Response?>(null)
-            cont.invokeOnCancellation {
-                runCatching { call.cancel() }
-                ref.getAndSet(null)?.let { runCatching { it.close() } }
-            }
-            call.enqueue(object : Callback {
-                override fun onFailure(call: Call, e: IOException) {
-                    if (cont.isActive) cont.resumeWithException(e)
+        val cancelHandle = currentCoroutineContext().job.invokeOnCompletion { cause ->
+            if (cause != null) runCatching { call.cancel() }
+        }
+        return try {
+            val response = suspendCancellableCoroutine<Response> { cont ->
+                val ref = AtomicReference<Response?>(null)
+                cont.invokeOnCancellation {
+                    runCatching { call.cancel() }
+                    ref.getAndSet(null)?.let { runCatching { it.close() } }
                 }
-
-                override fun onResponse(call: Call, response: Response) {
-                    ref.set(response)
-                    if (cont.isActive) {
-                        cont.resume(response) { _, res, _ -> runCatching { res.close() } }
-                    } else {
-                        ref.getAndSet(null)?.let { runCatching { it.close() } }
+                call.enqueue(object : Callback {
+                    override fun onFailure(call: Call, e: IOException) {
+                        if (cont.isActive) cont.resumeWithException(e)
                     }
-                }
-            })
+
+                    override fun onResponse(call: Call, response: Response) {
+                        ref.set(response)
+                        if (cont.isActive) {
+                            cont.resume(response) { _, res, _ -> runCatching { res.close() } }
+                        } else {
+                            ref.getAndSet(null)?.let { runCatching { it.close() } }
+                        }
+                    }
+                })
+            }
+            response.use { resp ->
+                block(resp)
+            }
+        } finally {
+            cancelHandle.dispose()
         }
     }
 
@@ -359,7 +373,7 @@ class AiService(
             if (imagePrompt.contains("no text", ignoreCase = true)) imagePrompt else "$imagePrompt, $suffix"
         } else {
             buildString {
-                append("Stylized 3D animated storybook illustration, Pixar/DreamWorks movie quality render, ")
+                append("Stylized 3D animated storybook illustration, stylized 3D animated film quality render, ")
                 append("visually depicting the English concept \"$term\" ($definition). ")
                 if (metaphor.isNotBlank()) append("Visual scene cue: $metaphor. ")
                 append("Warm volumetric lighting, expressive characters or objects, vibrant colors, crisp depth of field, square 1:1 composition, strictly NO text, NO letters, NO words, NO logos.")
@@ -426,7 +440,7 @@ class AiService(
             .post(payload.toString().toRequestBody(jsonMediaType))
             .build()
 
-        httpClient.awaitCall(req).use { resp ->
+        return httpClient.executeCancellable(req) { resp ->
             val body = readCappedText(resp.body?.byteStream(), MAX_IMAGE_JSON_BYTES)
             if (!resp.isSuccessful) error("Gemini Flash Image HTTP ${resp.code}: ${extractErrorMessage(body, apiKey)}")
             val root = runCatching { JsonParser.parseString(body) }.getOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
@@ -440,7 +454,7 @@ class AiService(
             }?.asJsonObject?.get("inlineData")?.takeIf { it.isJsonObject }?.asJsonObject
                 ?.getStringOrNull("data")
                 ?: error("No image inlineData returned by Gemini Flash Image.")
-            return Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
+            Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
         }
     }
 
@@ -457,7 +471,7 @@ class AiService(
             .post(payload.toString().toRequestBody(jsonMediaType))
             .build()
 
-        httpClient.awaitCall(req).use { resp ->
+        return httpClient.executeCancellable(req) { resp ->
             val body = readCappedText(resp.body?.byteStream(), MAX_IMAGE_JSON_BYTES)
             if (!resp.isSuccessful) error("OpenAI Images HTTP ${resp.code}: ${extractErrorMessage(body, apiKey)}")
             val root = runCatching { JsonParser.parseString(body) }.getOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
@@ -467,7 +481,7 @@ class AiService(
                 ?: error("No image data returned.")
             val b64 = dataObj.getStringOrNull("b64_json")
             if (!b64.isNullOrBlank()) {
-                return Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
+                return@executeCancellable Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
             }
             val url = dataObj.getStringOrNull("url")
                 ?: error("Missing image URL/base64.")
@@ -475,9 +489,9 @@ class AiService(
                 error("Unsafe or private image download URL.")
             }
             val safeImgClient = httpClient.newBuilder().dns(ArticleWebFetcher.validatingDns).build()
-            safeImgClient.awaitCall(Request.Builder().url(url).get().build()).use { imgResp ->
+            safeImgClient.executeCancellable(Request.Builder().url(url).get().build()) { imgResp ->
                 if (!imgResp.isSuccessful) error("Image download failed: HTTP ${imgResp.code}")
-                return readCappedBytes(imgResp.body?.byteStream(), MAX_IMAGE_BYTES)
+                readCappedBytes(imgResp.body?.byteStream(), MAX_IMAGE_BYTES)
                     ?: error("Empty image body.")
             }
         }
@@ -499,7 +513,7 @@ class AiService(
             .post(payload.toString().toRequestBody(jsonMediaType))
             .build()
 
-        httpClient.awaitCall(req).use { resp ->
+        return httpClient.executeCancellable(req) { resp ->
             val body = readCappedText(resp.body?.byteStream(), MAX_IMAGE_JSON_BYTES)
             if (!resp.isSuccessful) error("Gemini Imagen HTTP ${resp.code}: ${extractErrorMessage(body, apiKey)}")
             val root = runCatching { JsonParser.parseString(body) }.getOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
@@ -508,7 +522,7 @@ class AiService(
                 ?.firstOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
                 ?.getStringOrNull("bytesBase64Encoded")
                 ?: error("No Imagen prediction returned.")
-            return Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
+            Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
         }
     }
 
@@ -551,7 +565,7 @@ class AiService(
             .post(payload.toString().toRequestBody(jsonMediaType))
             .build()
 
-        httpClient.awaitCall(request).use { response ->
+        return httpClient.executeCancellable(request) { response ->
             val body = readCappedText(response.body?.byteStream(), MAX_TEXT_RESPONSE_BYTES)
             if (!response.isSuccessful) error("HTTP ${response.code}: ${extractErrorMessage(body, apiKey)}")
             val root = runCatching { JsonParser.parseString(body) }.getOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
@@ -567,7 +581,7 @@ class AiService(
                     ?.asJsonPrimitive?.let { it.isBoolean && it.asBoolean } == true
                 if (isThought) null else obj.getStringOrNull("text")
             }.orEmpty()
-            return nonThoughtParts.joinToString("\n").takeIf { it.isNotBlank() }
+            nonThoughtParts.joinToString("\n").takeIf { it.isNotBlank() }
                 ?: error("Empty Gemini response.")
         }
     }
@@ -593,12 +607,12 @@ class AiService(
             .post(payload.toString().toRequestBody(jsonMediaType))
             .build()
 
-        httpClient.awaitCall(request).use { response ->
+        return httpClient.executeCancellable(request) { response ->
             val body = readCappedText(response.body?.byteStream(), MAX_TEXT_RESPONSE_BYTES)
             if (!response.isSuccessful) error("HTTP ${response.code}: ${extractErrorMessage(body, apiKey)}")
             val root = runCatching { JsonParser.parseString(body) }.getOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
                 ?: error("Malformed Claude response.")
-            return root.get("content")?.takeIf { it.isJsonArray }?.asJsonArray
+            root.get("content")?.takeIf { it.isJsonArray }?.asJsonArray
                 ?.firstOrNull { el ->
                     el.isJsonObject && el.asJsonObject.getStringOrNull("type") != "thinking" &&
                         !el.asJsonObject.getStringOrNull("text").isNullOrBlank()
@@ -649,12 +663,12 @@ class AiService(
             .build()
 
         val safeClient = httpClient.newBuilder().dns(ArticleWebFetcher.validatingDns).build()
-        safeClient.awaitCall(request).use { response ->
+        return safeClient.executeCancellable(request) { response ->
             val body = readCappedText(response.body?.byteStream(), MAX_TEXT_RESPONSE_BYTES)
             if (!response.isSuccessful) error("HTTP ${response.code}: ${extractErrorMessage(body, apiKey)}")
             val root = runCatching { JsonParser.parseString(body) }.getOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
                 ?: error("Malformed OpenAI-compatible response.")
-            return root.get("choices")?.takeIf { it.isJsonArray }?.asJsonArray
+            root.get("choices")?.takeIf { it.isJsonArray }?.asJsonArray
                 ?.firstOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
                 ?.get("message")?.takeIf { it.isJsonObject }?.asJsonObject
                 ?.getStringOrNull("content")
@@ -684,18 +698,19 @@ class AiService(
         return runCatching { el.asString }.getOrNull()
     }
 
-    private fun readCappedText(stream: InputStream?, maxBytes: Int): String {
+    private suspend fun readCappedText(stream: InputStream?, maxBytes: Int): String {
         val bytes = readCappedBytes(stream, maxBytes) ?: return ""
         return String(bytes, StandardCharsets.UTF_8)
     }
 
-    private fun readCappedBytes(stream: InputStream?, maxBytes: Int): ByteArray? {
+    private suspend fun readCappedBytes(stream: InputStream?, maxBytes: Int): ByteArray? {
         if (stream == null) return null
         stream.use { input ->
             val out = ByteArrayOutputStream()
             val buf = ByteArray(8192)
             var total = 0
             while (total < maxBytes) {
+                currentCoroutineContext().ensureActive()
                 val read = input.read(buf, 0, minOf(buf.size, maxBytes - total))
                 if (read <= 0) break
                 out.write(buf, 0, read)

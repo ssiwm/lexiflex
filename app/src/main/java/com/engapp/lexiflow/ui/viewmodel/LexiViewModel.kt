@@ -296,6 +296,7 @@ class LexiViewModel(
     private var batchArtJob: kotlinx.coroutines.Job? = null
     private var speakJob: kotlinx.coroutines.Job? = null
     private var articleFetchJob: kotlinx.coroutines.Job? = null
+    private var testAiJob: kotlinx.coroutines.Job? = null
     private val autoArtTriggered = mutableSetOf<Long>()
 
     fun observeEntryById(wordId: Long): Flow<VocabEntryEntity?> = repository.observeEntryById(wordId)
@@ -512,6 +513,8 @@ class LexiViewModel(
     }
 
     fun clearArticleFetchState() {
+        articleFetchJob?.cancel()
+        articleFetchJob = null
         _articleFetchState.value = ArticleFetchUiState()
     }
 
@@ -695,7 +698,7 @@ class LexiViewModel(
     }
 
     fun generateCustom3dArt(wordId: Long) {
-        _customArtState.value = lang().pick("Generowanie grafiki 3D...", "Generating 3D Pixar-style art...")
+        _customArtState.value = lang().pick("Generowanie grafiki 3D...", "Generating 3D stylized art...")
         viewModelScope.launch {
             repository.generateCustom3dIllustration(wordId, customArtDir)
                 .onSuccess {
@@ -1013,8 +1016,9 @@ class LexiViewModel(
     }
 
     fun testAiConnection(candidate: AppSettings) {
+        testAiJob?.cancel()
         _settingsTestState.value = SettingsTestState(isTesting = true)
-        viewModelScope.launch {
+        testAiJob = viewModelScope.launch {
             repository.testAiConnection(candidate)
                 .onSuccess { msg ->
                     _settingsTestState.value = SettingsTestState(isTesting = false, message = msg, isError = false)
@@ -1030,6 +1034,8 @@ class LexiViewModel(
     }
 
     fun clearSettingsTest() {
+        testAiJob?.cancel()
+        testAiJob = null
         _settingsTestState.value = SettingsTestState()
     }
 

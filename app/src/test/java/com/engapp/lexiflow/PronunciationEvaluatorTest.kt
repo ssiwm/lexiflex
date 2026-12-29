@@ -199,4 +199,16 @@ class PronunciationEvaluatorTest {
         val ban = PronunciationEvaluator.evaluate("ban", listOf("banner"), targetTerm = "ban")
         assertFalse("'banner' must not match 'ban'", ban.matchedTargetTerm)
     }
+
+    @Test
+    fun r7_additionalUkUsPairsMatchExactly() {
+        val spilt = PronunciationEvaluator.evaluate("cry over spilt milk", listOf("cry over spilled milk"))
+        assertEquals(100, spilt.scorePercent)
+
+        val pairs = PronunciationEvaluator.evaluate(
+            "savoury furore panellist panellists recognisable equaliser archaeological",
+            listOf("savory furor panelist panelists recognizable equalizer archeological")
+        )
+        assertEquals(100, pairs.scorePercent)
+    }
 }

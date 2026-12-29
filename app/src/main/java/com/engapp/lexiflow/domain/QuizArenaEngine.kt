@@ -447,11 +447,16 @@ object QuizArenaEngine {
         if (candLow == termLow || candLow.contains(termLow) || termLow.contains(candLow)) return null
         if (candLow in catalogTerms) return null
         // Reject inflected/plural Greek/Latin variants sharing a >=5-char stem prefix (e.g. oxymoron -> oxymora)
-        if (!termLow.contains(' ') && !candLow.contains(' ') && termLow.length >= 6 && candLow.length >= 6) {
-            val prefixLen = minOf(termLow.length, candLow.length, 5)
-            if (termLow.substring(0, prefixLen) == candLow.substring(0, prefixLen)) return null
-        }
+        if (sharesFiveCharStem(termLow, candLow)) return null
         return candidate
+    }
+
+    private fun sharesFiveCharStem(termLow: String, candLow: String): Boolean {
+        if (termLow.contains(' ') || candLow.contains(' ') || termLow.length < 6 || candLow.length < 6) {
+            return false
+        }
+        val prefixLen = minOf(termLow.length, candLow.length, 5)
+        return termLow.substring(0, prefixLen) == candLow.substring(0, prefixLen)
     }
 
     private fun wholeTermRegex(term: String): Regex =
@@ -473,7 +478,10 @@ object QuizArenaEngine {
         val termLow = entry.term.trim().lowercase()
         val validSyns = entry.synonyms()
             .map { it.trim() }
-            .filter { it.isNotBlank() && !it.lowercase().contains(termLow) && !termLow.contains(it.lowercase()) }
+            .filter {
+                val low = it.lowercase()
+                it.isNotBlank() && !low.contains(termLow) && !termLow.contains(low) && !sharesFiveCharStem(termLow, low)
+            }
         return validSyns.filter { it.lowercase() !in catalogTerms }.minByOrNull { it.length }
             ?: validSyns.minByOrNull { it.length }
     }
@@ -522,7 +530,14 @@ object QuizArenaEngine {
                     val middle = sentence.substring((r0.last + 1).coerceAtMost(sentence.length), r1.first.coerceAtLeast(r0.last + 1)).trim()
                     val tail = sentence.substring((r1.last + 1).coerceAtMost(sentence.length))
                     val prefix = sentence.substring(0, r0.first.coerceIn(0, sentence.length))
-                    val canReorder = simpleB2 != null && !simpleB2.contains(' ') && !middle.endsWith("ly", ignoreCase = true)
+                    val nonObjectMiddles = setOf(
+                        "right", "straight", "round", "around", "back", "well", "fast", "hard",
+                        "down", "up", "out", "in", "off", "on", "through", "away", "over"
+                    )
+                    val canReorder = simpleB2 != null &&
+                        !simpleB2.contains(' ') &&
+                        !middle.endsWith("ly", ignoreCase = true) &&
+                        middle.lowercase() !in nonObjectMiddles
                     when {
                         middle.isNotEmpty() && middle.length <= 36 && canReorder ->
                             "$prefix$placeholderToken $middle$tail"
@@ -533,6 +548,35 @@ object QuizArenaEngine {
                             val end = (r1.last + 1).coerceIn(start, sentence.length)
                             sentence.substring(0, start) + placeholderToken + sentence.substring(end)
                         }
+                    }
+                } else if (entry.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM && sorted.size >= 2) {
+                    val tightClusters = mutableListOf<IntRange>()
+                    for (r in sorted) {
+                        val prev = tightClusters.lastOrNull()
+                        if (prev != null && r.first - prev.last <= 2) {
+                            tightClusters[tightClusters.lastIndex] = prev.first..maxOf(prev.last, r.last)
+                        } else {
+                            tightClusters.add(r)
+                        }
+                    }
+                    val nonObjectGap = setOf(
+                        "a", "an", "the", "my", "your", "his", "her", "its", "our", "their", "one's", "someone's"
+                    )
+                    val c0 = tightClusters.firstOrNull()
+                    val c1 = tightClusters.getOrNull(1)
+                    val middle = if (tightClusters.size == 2 && c0 != null && c1 != null && c1.first - c0.last in 3..45) {
+                        sentence.substring((c0.last + 1).coerceAtMost(sentence.length), c1.first.coerceAtLeast(c0.last + 1)).trim()
+                    } else ""
+                    if (c0 != null && c1 != null && middle.isNotEmpty() && middle.lowercase().replace('’', '\'') !in nonObjectGap) {
+                        val prefix = sentence.substring(0, c0.first.coerceIn(0, sentence.length))
+                        val tail = sentence.substring((c1.last + 1).coerceAtMost(sentence.length))
+                        "${prefix}________ $middle ________$tail"
+                    } else {
+                        val first = sorted.first()
+                        val last = sorted.filter { it.first - first.last <= 48 }.maxByOrNull { it.last } ?: first
+                        val start = first.first.coerceIn(0, sentence.length)
+                        val end = (last.last + 1).coerceIn(start, sentence.length)
+                        sentence.substring(0, start) + placeholderToken + sentence.substring(end)
                     }
                 } else {
                     val first = sorted.first()

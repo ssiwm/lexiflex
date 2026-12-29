@@ -13,32 +13,31 @@
     @com.google.gson.annotations.SerializedName <fields>;
 }
 
-# --- Room Database, Entities, Seed Catalog & Local Backup DTOs ---
-# Covers:
-#   - LexiFlowDatabase (+ KSP-generated LexiFlowDatabase_Impl), LexiFlowDao
-#   - SeedFile, SeedTrack, SeedEntry, ExampleSentence
-#   - VocabEntryEntity, SavedArticleEntity, RoleplayHistoryEntity, TrackEntity,
-#     TrackWordCrossRef, WritingSubmissionEntity, StudyLogEntity
-#   - TrackWithProgress, KnowledgeStats, UserProfile, AppSettings, AiProvider
-#   - BackupPayload (v4 + legacy v1-v3), BackupSettingsSnapshot,
-#     WordProgressSnapshot, TrackMembershipSnapshot
--keep class com.engapp.lexiflow.data.local.** { *; }
--keepclassmembers class com.engapp.lexiflow.data.** { *; }
+# --- Seed JSON Catalog & Gson-Serialized DTOs ---
+-keep class com.engapp.lexiflow.data.local.SeedFile { *; }
+-keep class com.engapp.lexiflow.data.local.SeedTrack { *; }
+-keep class com.engapp.lexiflow.data.local.SeedEntry { *; }
+-keep class com.engapp.lexiflow.data.local.ExampleSentence { *; }
+
+# --- Room Database & Entities ---
+-keep class com.engapp.lexiflow.data.local.VocabEntryEntity { *; }
+-keep class com.engapp.lexiflow.data.local.TrackEntity { *; }
+-keep class com.engapp.lexiflow.data.local.TrackWordCrossRef { *; }
+-keep class com.engapp.lexiflow.data.local.WritingSubmissionEntity { *; }
+-keep class com.engapp.lexiflow.data.local.StudyLogEntity { *; }
+-keep class com.engapp.lexiflow.data.local.SavedArticleEntity { *; }
+-keep class com.engapp.lexiflow.data.local.RoleplayHistoryEntity { *; }
 -keep class * extends androidx.room.RoomDatabase { *; }
 
-# --- Remote DTOs (AiResponseParser, AiService, FreeDictionaryClient) ---
-# Covers: WritingEvaluation, AiWordEnrichment, DictionaryLookupResult
--keep class com.engapp.lexiflow.data.remote.** { *; }
+# --- Backup & Profile DTOs (Gson) ---
+-keep class com.engapp.lexiflow.data.local.UserProfile { *; }
+-keep class com.engapp.lexiflow.data.local.BackupPayload { *; }
+-keep class com.engapp.lexiflow.data.local.BackupSettingsSnapshot { *; }
+-keep class com.engapp.lexiflow.data.local.WordProgressSnapshot { *; }
+-keep class com.engapp.lexiflow.data.local.TrackMembershipSnapshot { *; }
 
 # --- Domain Models Serialized via Gson or Restored via Enum.valueOf ---
 -keep class com.engapp.lexiflow.domain.RoleplayMessage { *; }
--keep class com.engapp.lexiflow.domain.RoleplayScenario { *; }
--keep class com.engapp.lexiflow.domain.RoleplayTurnResult { *; }
--keep class com.engapp.lexiflow.domain.SrsState { *; }
--keep class com.engapp.lexiflow.commute.CommuteConfig { *; }
--keepclassmembers class com.engapp.lexiflow.domain.** {
-    @com.google.gson.annotations.SerializedName <fields>;
-}
 -keep enum com.engapp.lexiflow.data.local.AiProvider { *; }
 -keep enum com.engapp.lexiflow.domain.QuizMode { *; }
 -keepclassmembers enum * {
@@ -46,16 +45,8 @@
     public static ** valueOf(java.lang.String);
 }
 
-# --- Android Manifest Entry Points & WorkManager Reflective Constructors ---
--keep public class com.engapp.lexiflow.LexiFlowApp { *; }
--keep public class com.engapp.lexiflow.MainActivity { *; }
--keep public class com.engapp.lexiflow.QuickLookupActivity { *; }
--keep public class com.engapp.lexiflow.commute.AudioCommuteService { *; }
--keep public class com.engapp.lexiflow.widget.LexiFlowWidgetProvider { *; }
--keep public class com.engapp.lexiflow.widget.WidgetActionReceiver { *; }
--keep public class com.engapp.lexiflow.reminder.DailyReminderWorker {
-    public <init>(android.content.Context, androidx.work.WorkerParameters);
-}
+# --- WorkManager Reflective Constructors ---
+# (AGP/AAPT2 automatically retains manifest entry point classes and default constructors.)
 -keep class * extends androidx.work.ListenableWorker {
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }

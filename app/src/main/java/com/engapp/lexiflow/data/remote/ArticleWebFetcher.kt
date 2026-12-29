@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.Call
@@ -44,8 +45,8 @@ class ArticleWebFetcher(
         .build()
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private suspend fun OkHttpClient.awaitCall(request: Request): Response {
-        val call = newCall(request)
+    private suspend fun Call.awaitResponse(): Response {
+        val call = this
         return suspendCancellableCoroutine { cont ->
             val ref = AtomicReference<Response?>(null)
             cont.invokeOnCancellation {
@@ -105,68 +106,76 @@ class ArticleWebFetcher(
                     .get()
                     .build()
 
-                val nextUrl: String? = httpClient.awaitCall(req).use { resp ->
-                    if (resp.code in 300..399) {
-                        val location = resp.header("Location")?.trim().orEmpty()
-                        if (location.isBlank() || redirects >= MAX_REDIRECTS) {
+                val call = httpClient.newCall(req)
+                val cancelHandle = currentCoroutineContext().job.invokeOnCompletion { cause ->
+                    if (cause != null) runCatching { call.cancel() }
+                }
+                val nextUrl: String? = try {
+                    call.awaitResponse().use { resp ->
+                        if (resp.code in 300..399) {
+                            val location = resp.header("Location")?.trim().orEmpty()
+                            if (location.isBlank() || redirects >= MAX_REDIRECTS) {
+                                error(
+                                    lang.pick(
+                                        "Zbyt wiele przekierowań podczas ładowania artykułu. Wklej tekst ręcznie.",
+                                        "Too many redirects while loading article. Try pasting the text directly."
+                                    )
+                                )
+                            }
+                            val resolved = runCatching { URI(currentUrl).resolve(location).toString() }.getOrNull()
+                                ?: error(
+                                    lang.pick(
+                                        "Nieprawidłowe przekierowanie z adresu artykułu.",
+                                        "Invalid redirect URL from article host."
+                                    )
+                                )
+                            return@use resolved
+                        }
+
+                        if (!resp.isSuccessful) {
                             error(
                                 lang.pick(
-                                    "Zbyt wiele przekierowań podczas ładowania artykułu. Wklej tekst ręcznie.",
-                                    "Too many redirects while loading article. Try pasting the text directly."
+                                    "Błąd HTTP ${resp.code} podczas ładowania artykułu. Wklej tekst ręcznie.",
+                                    "HTTP ${resp.code} while loading article. Try pasting the text directly."
                                 )
                             )
                         }
-                        val resolved = runCatching { URI(currentUrl).resolve(location).toString() }.getOrNull()
-                            ?: error(
+
+                        val contentType = resp.header("Content-Type").orEmpty()
+                        if (contentType.isNotBlank() && !isReadableContentType(contentType)) {
+                            error(
                                 lang.pick(
-                                    "Nieprawidłowe przekierowanie z adresu artykułu.",
-                                    "Invalid redirect URL from article host."
+                                    "Nieobsługiwany typ treści ($contentType). Wklej tekst artykułu ręcznie.",
+                                    "Unsupported content type ($contentType). Copy & paste the article text instead."
                                 )
                             )
-                        return@use resolved
-                    }
+                        }
 
-                    if (!resp.isSuccessful) {
-                        error(
-                            lang.pick(
-                                "Błąd HTTP ${resp.code} podczas ładowania artykułu. Wklej tekst ręcznie.",
-                                "HTTP ${resp.code} while loading article. Try pasting the text directly."
+                        val bytes = resp.body?.byteStream()?.use { stream ->
+                            readCapped(stream, MAX_HTML_BYTES)
+                        } ?: error(lang.pick("Pusta odpowiedź z podanego adresu URL.", "Empty response from URL."))
+
+                        val charset = detectCharset(contentType, bytes)
+                        val html = String(bytes, charset)
+                        val (title, body) = if (contentType.contains("text/plain", ignoreCase = true)) {
+                            "" to html.replace("\r\n", "\n").trim().take(MAX_BODY_CHARS)
+                        } else {
+                            extractReadableTextFromHtml(html)
+                        }
+                        if (body.length < 40) {
+                            error(
+                                lang.pick(
+                                    "Nie udało się wyciągnąć treści artykułu (strona może wymagać JS lub logowania). Wklej tekst ręcznie.",
+                                    "Could not extract article text (site may require JS or login). Copy & paste the article text instead."
+                                )
                             )
+                        }
+                        return@withContext Result.success(
+                            FetchedArticle(title = title, body = body, sourceUrl = currentUrl)
                         )
                     }
-
-                    val contentType = resp.header("Content-Type").orEmpty()
-                    if (contentType.isNotBlank() && !isReadableContentType(contentType)) {
-                        error(
-                            lang.pick(
-                                "Nieobsługiwany typ treści ($contentType). Wklej tekst artykułu ręcznie.",
-                                "Unsupported content type ($contentType). Copy & paste the article text instead."
-                            )
-                        )
-                    }
-
-                    val bytes = resp.body?.byteStream()?.use { stream ->
-                        readCapped(stream, MAX_HTML_BYTES)
-                    } ?: error(lang.pick("Pusta odpowiedź z podanego adresu URL.", "Empty response from URL."))
-
-                    val charset = detectCharset(contentType, bytes)
-                    val html = String(bytes, charset)
-                    val (title, body) = if (contentType.contains("text/plain", ignoreCase = true)) {
-                        "" to html.replace("\r\n", "\n").trim().take(MAX_BODY_CHARS)
-                    } else {
-                        extractReadableTextFromHtml(html)
-                    }
-                    if (body.length < 40) {
-                        error(
-                            lang.pick(
-                                "Nie udało się wyciągnąć treści artykułu (strona może wymagać JS lub logowania). Wklej tekst ręcznie.",
-                                "Could not extract article text (site may require JS or login). Copy & paste the article text instead."
-                            )
-                        )
-                    }
-                    return@withContext Result.success(
-                        FetchedArticle(title = title, body = body, sourceUrl = currentUrl)
-                    )
+                } finally {
+                    cancelHandle.dispose()
                 }
 
                 if (nextUrl != null) {
@@ -191,11 +200,12 @@ class ArticleWebFetcher(
         }
     }
 
-    private fun readCapped(stream: java.io.InputStream, maxBytes: Int): ByteArray {
+    private suspend fun readCapped(stream: java.io.InputStream, maxBytes: Int): ByteArray {
         val out = java.io.ByteArrayOutputStream()
         val buf = ByteArray(8192)
         var total = 0
         while (total < maxBytes) {
+            currentCoroutineContext().ensureActive()
             val read = stream.read(buf, 0, minOf(buf.size, maxBytes - total))
             if (read <= 0) break
             out.write(buf, 0, read)
@@ -215,7 +225,15 @@ class ArticleWebFetcher(
         private val RAW_TEXT_STRIP_TAGS = setOf("script", "style")
         private val BLOCK_BREAK_TAGS = setOf(
             "div", "br", "p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "blockquote",
-            "article", "section", "main", "td", "th", "figcaption", "dd", "pre"
+            "article", "section", "main", "td", "th", "figcaption", "dd", "pre",
+            "ul", "ol", "body", "html"
+        )
+        private val FLUSH_ON_OPEN_TAGS = setOf(
+            "h1", "h2", "h3", "h4", "h5", "h6", "div", "section", "article", "ul", "ol",
+            "header", "footer", "nav", "aside"
+        )
+        private val FLUSH_ON_CLOSE_TAGS = setOf(
+            "div", "article", "section", "main", "body", "html", "li", "blockquote"
         )
         private val INLINE_TAGS = setOf(
             "a", "em", "strong", "b", "i", "span", "sup", "sub", "small", "code", "mark", "abbr", "u", "s", "time", "cite", "q"
@@ -442,6 +460,7 @@ class ArticleWebFetcher(
             var inParagraph = false
             val lastGt = html.lastIndexOf('>')
             var unclosedTagMisses = 0
+            var truncatedMidTag = false
 
             var i = 0
             while (i < len) {
@@ -474,7 +493,12 @@ class ArticleWebFetcher(
                         break
                     }
                     val nextCh = if (i + 1 < len) html[i + 1] else ' '
-                    if (i >= lastGt || (!nextCh.isLetter() && nextCh != '/' && nextCh != '!' && nextCh != '?')) {
+                    val looksLikeTagStart = nextCh.isLetter() || nextCh == '/' || nextCh == '!' || nextCh == '?'
+                    if (i >= lastGt && looksLikeTagStart) {
+                        truncatedMidTag = true
+                        break
+                    }
+                    if (!looksLikeTagStart) {
                         if (skipTag == null) {
                             if (inTitle && titleBuf.length < 300) titleBuf.append(ch)
                             else if (!inTitle) {
@@ -570,7 +594,7 @@ class ArticleWebFetcher(
                                     }
                                 } else if (tagName in BLOCK_BREAK_TAGS) {
                                     if (inParagraph) {
-                                        if (isClosing && tagName in setOf("div", "article", "section", "main", "body", "html", "li", "blockquote")) {
+                                        if ((isClosing && tagName in FLUSH_ON_CLOSE_TAGS) || (!isClosing && tagName in FLUSH_ON_OPEN_TAGS)) {
                                             val cleanP = normalizeExtractedText(paraBuf.toString())
                                             if (cleanP.length >= 35) paragraphs.add(cleanP)
                                             paraBuf.setLength(0)
@@ -606,7 +630,7 @@ class ArticleWebFetcher(
             }
 
             // Flush final HTML5 optional-closing <p> when EOF was reached cleanly (not truncated mid-tag)
-            if (skipTag == null && inParagraph && unclosedTagMisses == 0 && paraBuf.isNotEmpty()) {
+            if (!truncatedMidTag && skipTag == null && inParagraph && unclosedTagMisses == 0 && paraBuf.isNotEmpty()) {
                 val cleanP = normalizeExtractedText(paraBuf.toString())
                 if (cleanP.length >= 35) paragraphs.add(cleanP)
                 paraBuf.setLength(0)

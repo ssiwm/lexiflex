@@ -242,4 +242,20 @@ class CsvVocabCodecTest {
         assertEquals("cogent", rs[0].term)
         assertEquals("przekonujący", rs[0].translationPl)
     }
+
+    @Test
+    fun r7_leadingTabQuotedTsvAndTabPaddedUnquotedCsv() {
+        assertEquals('\t', CsvVocabCodec.detectDelimiter("\t\"foo\"\ta, b, c"))
+        assertEquals(',', CsvVocabCodec.detectDelimiter("Term,\tTranslation,\tDefinition"))
+        assertEquals(';', CsvVocabCodec.detectDelimiter("Term;\tTranslation;\tDefinition"))
+        assertEquals('\t', CsvVocabCodec.detectDelimiter("ubiquitous\twszechobecny, powszechny"))
+
+        val padded = "Term,\tTranslation,\tPhonetic,\tDefinition\ncogent,\tprzekonujący,\t/ˈkəʊ.dʒənt/,\tClear argument"
+        val parsed = CsvVocabCodec.parseCsvOrTsv(padded)
+        assertEquals(1, parsed.size)
+        assertEquals("cogent", parsed[0].term)
+        assertEquals("przekonujący", parsed[0].translationPl)
+        assertEquals("/ˈkəʊ.dʒənt/", parsed[0].phoneticUk)
+        assertEquals("Clear argument", parsed[0].definitionEn)
+    }
 }

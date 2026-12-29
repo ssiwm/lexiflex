@@ -212,4 +212,23 @@ class ArticleWebFetcherTest {
         val (_, body5) = ArticleWebFetcher.extractReadableTextFromHtml(html5)
         assertTrue("Final HTML5 optional-closing <p> must be preserved: $body5", body5.contains("Third final optional-closing paragraph"))
     }
+
+    @Test
+    fun r7_truncatedMidTagDoesNotFlushAndBlockOpenFlushesParagraph() {
+        val truncated = "<p>First opening paragraph with enough words for readable extraction.</p>" +
+            "<p>Second opening paragraph with enough words for readable extraction.</p>" +
+            "<p>Third paragraph truncated mid tag with enough words <a href=\"https://example.com"
+        val (_, truncBody) = ArticleWebFetcher.extractReadableTextFromHtml(truncated)
+        assertFalse("Truncated tag attribute must never leak: $truncBody", truncBody.contains("href"))
+        assertFalse("Truncated mid-tag paragraph must not flush: $truncBody", truncBody.contains("Third paragraph truncated"))
+        assertTrue(truncBody.contains("First opening paragraph"))
+        assertTrue(truncBody.contains("Second opening paragraph"))
+
+        val blockOpen = "<p>First paragraph without close before div with enough characters." +
+            "<div>Second block paragraph inside div with enough characters.</div>"
+        val (_, blockBody) = ArticleWebFetcher.extractReadableTextFromHtml(blockOpen)
+        assertTrue("Expected two separate paragraphs separated on open div: $blockBody", blockBody.contains("\n\n"))
+        assertTrue(blockBody.contains("First paragraph without close"))
+        assertTrue(blockBody.contains("Second block paragraph inside div"))
+    }
 }

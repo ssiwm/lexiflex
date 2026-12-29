@@ -1,7 +1,7 @@
 # Google Play Console Compliance & Launch Checklist — LexiFlow C1–C2
 
 **App:** LexiFlow C1–C2 (`com.engapp.lexiflow`)  
-**Release:** `v1.40.0` (`versionCode = 40`, `minSdk = 26`, `targetSdk = 36`)  
+**Release:** `v1.41.0` (`versionCode = 41`, `minSdk = 26`, `targetSdk = 36`)  
 **Privacy Policy URL:** `https://ssiwm.github.io/lexiflex/privacy-policy.html`  
 **Support / Issues URL:** `https://github.com/ssiwm/lexiflex/issues`  
 **Support Email (replace before submission):** `[YOUR_SUPPORT_EMAIL]`
@@ -72,7 +72,7 @@ Record your device screen (portrait, no audio secrets/API keys visible) and uplo
 Navigate to **Play Console → App content → AI-generated content** (if prompted):
 - **Does the app contain or generate AI content?** **Optional / User-initiated (BYOK only).**
 - **Copy-paste explanation:**
-  > All bundled curriculum content (1,000 C1–C2 entries and 785 illustrations) is static and pre-packaged offline. Optional AI features (Writing Lab feedback, Roleplay coaching, dictionary enrichment, extra example sentences, and Art Studio illustrations) work **only** when the user manually configures their own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint). LexiFlow does not provide shared/free AI endpoints, does not generate unmoderated public feeds, and does not allow users to publish AI output to other users. All outputs remain private and local on the user's device. Users can report any app issues via `https://github.com/ssiwm/lexiflex/issues`.
+  > All bundled curriculum content (1,000 C1–C2 entries, 761 bespoke entry illustrations, and 24 thematic scene backgrounds = 785 bundled WebP artworks) is static and pre-packaged offline. Optional AI features (Writing Lab feedback, Roleplay coaching, dictionary enrichment, extra example sentences, and Art Studio illustrations) work **only** when the user manually configures their own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint). LexiFlow does not provide shared/free AI endpoints, does not generate unmoderated public feeds, and does not allow users to publish AI output to other users. All outputs remain private and local on the user's device. Users can report any app issues via `https://github.com/ssiwm/lexiflex/issues`.
 
 ---
 
@@ -161,7 +161,7 @@ For personal Google Play developer accounts created after **November 13, 2023**:
 
 ## 10. Internal Testing → Pre-Launch Report Checklist
 
-Before promoting `v1.40.0 (build 40)` beyond Internal Testing:
+Before promoting `v1.41.0 (build 41)` beyond Internal Testing:
 - [ ] Privacy Policy live at `https://ssiwm.github.io/lexiflex/privacy-policy.html` (EN & PL).
 - [ ] `[YOUR_SUPPORT_EMAIL]` replaced with a real monitored email in Play Console.
 - [ ] Store listing PL & EN pasted and double-checked (`<= 30 / <= 80 / <= 4000 / <= 500` chars).
@@ -174,7 +174,7 @@ Before promoting `v1.40.0 (build 40)` beyond Internal Testing:
   - [ ] No unintended permissions or cleartext HTTP warnings.
   - [ ] `AudioCommuteService` starts, shows notification, and stops cleanly on Android 14–16.
   - [ ] `RECORD_AUDIO` denial path handled gracefully without crash.
-  - [ ] Fresh install seeds all 1,000 C1–C2 entries and 785 illustrations properly.
+  - [ ] Fresh install seeds all 1,000 C1–C2 entries and 761 bespoke entry illustrations + 24 scene backgrounds (785 bundled WebP artworks) properly.
   - [ ] Settings → Privacy Policy link opens the browser without crash.
   - [ ] R8 release build preserves JSON backup export/import, widget updates, reminders, and dictionary lookup.
 - [ ] Data Safety, Foreground Service (`mediaPlayback` + demo video), Content Rating (IARC), Target Audience (13+), Ads (No), and App Access forms submitted and marked green.

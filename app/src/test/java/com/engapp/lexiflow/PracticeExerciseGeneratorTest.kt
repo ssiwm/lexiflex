@@ -139,4 +139,54 @@ class PracticeExerciseGeneratorTest {
         assertNotNull(q)
         assertEquals(4, q!!.options.size)
     }
+
+    @Test
+    fun r7_nonSeparableIdiomsMaskAsSingleBlankAndActiveRecallStripsArticlesAndPlaceholders() {
+        val idioms = listOf(
+            VocabEntryEntity(
+                id = 51,
+                term = "turn a blind eye",
+                entryType = EntryType.IDIOM,
+                definitionEn = "Pretend not to notice.",
+                translationPl = "przymykać oko",
+                examplesJson = encodeExamples(listOf(ExampleSentence("BBC", "Managers often turn a blind eye to minor breaches.")))
+            ),
+            VocabEntryEntity(
+                id = 52,
+                term = "put one's foot down",
+                entryType = EntryType.IDIOM,
+                definitionEn = "Be firm.",
+                translationPl = "postawić na swoim",
+                examplesJson = encodeExamples(listOf(ExampleSentence("BBC", "She had to put her foot down about deadlines.")))
+            ),
+            VocabEntryEntity(
+                id = 53,
+                term = "by the skin of one's teeth",
+                entryType = EntryType.IDIOM,
+                definitionEn = "Barely.",
+                translationPl = "o włos",
+                examplesJson = encodeExamples(listOf(ExampleSentence("BBC", "They passed by the skin of their teeth.")))
+            ),
+            VocabEntryEntity(
+                id = 54,
+                term = "burn one's bridges",
+                entryType = EntryType.IDIOM,
+                definitionEn = "Destroy options.",
+                translationPl = "spalić za sobą mosty",
+                examplesJson = encodeExamples(listOf(ExampleSentence("BBC", "Never burn your bridges unnecessarily.")))
+            )
+        )
+        idioms.forEach { entry ->
+            val prompt = PracticeExerciseGenerator.buildActiveRecallPrompt(entry, seed = 0)
+            assertNotNull("Expected masked sentence for ${entry.term}", prompt.maskedSentence)
+            val blanks = Regex("________").findAll(prompt.maskedSentence!!).count()
+            assertEquals("Expected single blank for ${entry.term}: ${prompt.maskedSentence}", 1, blanks)
+        }
+        assertEquals("turn a blind eye", PracticeExerciseGenerator.buildActiveRecallPrompt(idioms[0], seed = 0).surfaceForm)
+
+        assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("glass ceiling", "a glass ceiling", "glass ceiling"))
+        assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("black swans", "a black swan", "black swans"))
+        assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("storm in a teacup", "a storm in a teacup", "storm in a teacup"))
+        assertFalse(PracticeExerciseGenerator.checkActiveRecallAnswer("force", "force through", "force"))
+    }
 }

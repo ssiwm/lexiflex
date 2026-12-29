@@ -561,7 +561,7 @@ object BackupCodec {
             existing.examples()
         }
         val tiedRepsInterval = snap.srsRepetitions == existing.srsRepetitions && snap.srsIntervalDays == existing.srsIntervalDays
-        val adoptIncomingSrs = existing.knowledgeState == KnowledgeState.UNSEEN ||
+        val adoptIncomingSrs = (existing.knowledgeState == KnowledgeState.UNSEEN && safeState != KnowledgeState.UNSEEN) ||
             snap.srsRepetitions > existing.srsRepetitions ||
             (snap.srsRepetitions == existing.srsRepetitions && snap.srsIntervalDays > existing.srsIntervalDays) ||
             (tiedRepsInterval && (snap.srsLapses > existing.srsLapses ||

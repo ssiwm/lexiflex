@@ -44,6 +44,9 @@ object ArticleAnalyzer {
         java.text.Normalizer.normalize(input, java.text.Normalizer.Form.NFD)
             .replace(diacriticsRegex, "")
     private val leadingArticleRegex = Regex("^(a|an|the|to)\\s+", RegexOption.IGNORE_CASE)
+    private val contractionStems = setOf(
+        "you", "we", "she", "he", "who", "they", "it", "i", "that", "there", "here", "what", "one"
+    )
 
     internal val irregularVerbForms: Map<String, List<String>> = mapOf(
         "burn" to listOf("burnt", "burned", "burns", "burning"),
@@ -449,17 +452,23 @@ object ArticleAnalyzer {
                             .containsMatchIn(beforeDot) &&
                             e < text.length && text[e].isWhitespace() &&
                             Regex("^\\s+[a-z]").containsMatchIn(text.substring(e))
+                        val isFollowedByLower = e < text.length && text[e].isWhitespace() &&
+                            e + 1 < text.length && text[e + 1].isLowerCase()
+                        val isFollowedByCapWord = e < text.length && text[e].isWhitespace() &&
+                            e + 1 < text.length && text[e + 1].isUpperCase() &&
+                            (e + 2 >= text.length || text[e + 2] != '.')
                         val isInitialSeq = e >= 2 && text[e - 2].isUpperCase() &&
                             (e - 2 == 0 || text[e - 3] in " .([") &&
-                            (e < text.length && text[e].isWhitespace() && e + 1 < text.length && text[e + 1].isLowerCase() ||
-                                (e >= 3 && text[e - 3] == '.'))
+                            (isFollowedByLower || (e >= 3 && text[e - 3] == '.' && !isFollowedByCapWord))
                         val isSpacedInitial = e >= 2 && text[e - 2].isUpperCase() && (e - 2 == 0 || text[e - 3] in " .([") &&
-                            (e < text.length && text[e].isUpperCase())
+                            e < text.length && text[e].isWhitespace() &&
+                            e + 1 < text.length && text[e + 1].isUpperCase() &&
+                            e + 2 < text.length && text[e + 2] == '.'
                         if (isAlwaysAbbrev || isTrailingEndAbbrev || isInitialSeq || isSpacedInitial) {
                             continue
                         }
                     }
-                    while (e < text.length && text[e] in "\"'”’)") {
+                    while (e < text.length && text[e] in "\"'”’)]") {
                         e++
                     }
                     break
@@ -523,8 +532,9 @@ object ArticleAnalyzer {
             }
             val word = m.value
             val lowWord = word.lowercase().replace('’', '\'')
+            val contractionStem = lowWord.substringBefore("'")
             val isCommonContraction = Regex("^[a-z]+(?:n't|'re|'ve|'ll|'d|'m|'s)$").matches(lowWord) &&
-                (lowWord.substringBefore("'") in commonStopwords || lowWord == "one's" || lowWord.endsWith("n't"))
+                (contractionStem in commonStopwords || contractionStem in contractionStems || lowWord == "one's" || lowWord.endsWith("n't"))
             val pureAlpha = word.replace(Regex("[^\\p{L}]"), "")
             val isTappable = pureAlpha.length >= 4 && lowWord !in commonStopwords && !isCommonContraction
             out.add(
@@ -581,7 +591,7 @@ object ArticleAnalyzer {
             "none", "n/a", "noun", "verb", "adj", "adv", "adjective", "adverb",
             "idiom", "phrase", "occasionally", "rare", "formal", "informal", "literal",
             "true", "false", "cause", "line", "type", "binding", "promise", "acute", "probation",
-            "protect", "restore", "appeal", "constitutional"
+            "protect", "restore", "appeal", "constitutional", "treat", "object"
         )
         // Inflected, irregular & wordFamily forms get secondary priority
         for (entry in entries) {

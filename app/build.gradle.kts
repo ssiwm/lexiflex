@@ -20,8 +20,8 @@ android {
         applicationId = "com.engapp.lexiflow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 40
-        versionName = "1.40.0"
+        versionCode = 41
+        versionName = "1.41.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -44,11 +44,43 @@ android {
         val candidate = File(path)
         if (candidate.isAbsolute) candidate else rootProject.file(path)
     }
+    val hasAnySigningEnvVar = listOf(
+        "LEXIFLOW_KEYSTORE_PATH",
+        "LEXIFLOW_KEYSTORE_PASSWORD",
+        "LEXIFLOW_KEY_ALIAS",
+        "LEXIFLOW_KEY_PASSWORD"
+    ).any { System.getenv(it)?.trim()?.isNotEmpty() == true }
+    val hasPartialOrConfiguredSigning = keystorePropertiesFile.isFile || hasAnySigningEnvVar
     val hasReleaseSigning = releaseStoreFile != null &&
         releaseStoreFile.isFile &&
         releaseStorePassword != null &&
         releaseKeyAlias != null &&
         releaseKeyPassword != null
+    val allowDebugReleaseSigning = providers.gradleProperty("allowDebugReleaseSigning")
+        .orNull?.equals("true", ignoreCase = true) == true
+    val isBundleReleaseRequested = gradle.startParameter.taskNames.any {
+        it.substringAfterLast(':').equals("bundleRelease", ignoreCase = true)
+    }
+
+    if (hasPartialOrConfiguredSigning && !hasReleaseSigning) {
+        val missing = buildList {
+            if (releaseStoreFilePath == null) add("storeFile / LEXIFLOW_KEYSTORE_PATH")
+            else if (releaseStoreFile == null || !releaseStoreFile.isFile) add("existing keystore file at '$releaseStoreFile'")
+            if (releaseStorePassword == null) add("storePassword / LEXIFLOW_KEYSTORE_PASSWORD")
+            if (releaseKeyAlias == null) add("keyAlias / LEXIFLOW_KEY_ALIAS")
+            if (releaseKeyPassword == null) add("keyPassword / LEXIFLOW_KEY_PASSWORD")
+        }.joinToString(", ")
+        throw GradleException(
+            "LexiFlow release signing configuration is incomplete or invalid (missing: $missing). " +
+                "Fix keystore.properties / LEXIFLOW_* env vars or remove them."
+        )
+    }
+    if (isBundleReleaseRequested && !hasReleaseSigning && !allowDebugReleaseSigning) {
+        throw GradleException(
+            "bundleRelease requires valid release signing (keystore.properties or LEXIFLOW_* env vars). " +
+                "For local R8 smoke builds ONLY, pass -PallowDebugReleaseSigning=true."
+        )
+    }
 
     signingConfigs {
         if (hasReleaseSigning) {

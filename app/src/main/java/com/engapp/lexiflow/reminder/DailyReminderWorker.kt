@@ -53,8 +53,10 @@ class DailyReminderWorker(
 
         var settingsReadFailed = false
         var rescheduledNext = false
+        var loadedSettings: com.engapp.lexiflow.data.local.AppSettings? = null
         try {
             val settings = app.container.settingsStore.readSettingsOrNull()
+            loadedSettings = settings
             if (settings == null) {
                 settingsReadFailed = true
             } else if (!isTest && !settings.reminderEnabled) {
@@ -132,10 +134,14 @@ class DailyReminderWorker(
             if (!isTest && !isStopped) {
                 kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
                     val freshSettings = app.container.settingsStore.readSettingsOrNull()
-                    if (freshSettings != null && freshSettings.reminderEnabled) {
+                    if (freshSettings != null && !freshSettings.reminderEnabled) {
+                        settingsReadFailed = false
+                    }
+                    val targetSettings = freshSettings ?: loadedSettings
+                    if (targetSettings != null && targetSettings.reminderEnabled) {
                         ReminderScheduler.syncSchedule(
                             context = applicationContext,
-                            settings = freshSettings,
+                            settings = targetSettings,
                             replaceExisting = false,
                             minLeadSeconds = 3600L,
                             fromWorker = true

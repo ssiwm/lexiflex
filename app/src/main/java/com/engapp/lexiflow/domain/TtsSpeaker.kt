@@ -461,7 +461,18 @@ class TtsSpeaker(context: Context) {
                 }
                 if (!applyVoice(engine, accent, preferredUkVoiceName)) return@synchronized TextToSpeech.ERROR
                 engine.setSpeechRate(speechRate.coerceIn(0.6f, 1.4f))
-                queuedSpeakSeq.incrementAndGet()
+                val stillValid = synchronized(stateLock) {
+                    if (isShutdown || stopSeq.get() != expectedSeq || speakSeq.get() != expectedSpeakSeq) {
+                        if (activeUtteranceId == id) activeUtteranceId = null
+                        false
+                    } else {
+                        queuedSpeakSeq.incrementAndGet()
+                        true
+                    }
+                }
+                if (!stillValid) {
+                    return@synchronized TextToSpeech.STOPPED
+                }
                 engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
             }
             queued = status == TextToSpeech.SUCCESS
@@ -563,7 +574,20 @@ class TtsSpeaker(context: Context) {
                         voiceReady = applyVoice(engine!!, accent, preferredUkVoiceName)
                         if (!voiceReady) return@synchronized
                         engine.setSpeechRate(speechRate.coerceIn(0.6f, 1.4f))
-                        myQueuedSeq.set(queuedSpeakSeq.incrementAndGet())
+                        val nextQueuedSeq = synchronized(stateLock) {
+                            if (isShutdown || stopSeq.get() != seq || speakSeq.get() != mySpeakSeq) {
+                                if (activeUtteranceId == id) activeUtteranceId = null
+                                -1L
+                            } else {
+                                queuedSpeakSeq.incrementAndGet()
+                            }
+                        }
+                        if (nextQueuedSeq < 0L) {
+                            inFlight.remove(id)
+                            stoppedBeforeStart = true
+                            return@synchronized
+                        }
+                        myQueuedSeq.set(nextQueuedSeq)
                         if (engine.speak(clean, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS) {
                             queuedFlag.set(true)
                         }
@@ -594,8 +618,10 @@ class TtsSpeaker(context: Context) {
                     runCatching {
                         ttsExecutor.execute {
                             synchronized(ttsLock) {
-                                val idle = synchronized(stateLock) { activeUtteranceId == null }
-                                if (idle && queuedSpeakSeq.get() == stopQueuedCheck) {
+                                val shouldStop = synchronized(stateLock) {
+                                    activeUtteranceId == null && queuedSpeakSeq.get() == stopQueuedCheck
+                                }
+                                if (shouldStop) {
                                     runCatching { tts?.stop() }
                                 }
                             }
@@ -640,8 +666,10 @@ class TtsSpeaker(context: Context) {
         runCatching {
             ttsExecutor.execute {
                 synchronized(ttsLock) {
-                    val idle = synchronized(stateLock) { activeUtteranceId == null }
-                    if (idle && stopSeq.get() == myStop && queuedSpeakSeq.get() == myQueued) {
+                    val shouldStop = synchronized(stateLock) {
+                        activeUtteranceId == null && stopSeq.get() == myStop && queuedSpeakSeq.get() == myQueued
+                    }
+                    if (shouldStop) {
                         runCatching { tts?.stop() }
                     }
                 }

@@ -752,7 +752,7 @@ fun QuizArenaScreen(
                 )
                 if (dailyBonusAwarded) {
                     Surface(
-                        color = (if (LexiTheme.isApple) AppleSystemColors.blueTint() else BrandCyan).copy(alpha = 0.16f),
+                        color = (if (LexiTheme.isApple) AppleSystemColors.blueTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.16f else 0.10f),
                         shape = RoundedCornerShape(999.dp)
                     ) {
                         Text(
@@ -785,7 +785,7 @@ fun QuizArenaScreen(
                                 missedEntries.forEach { entry ->
                                     Surface(
                                         modifier = Modifier.clip(RoundedCornerShape(999.dp)).clickable { onOpenWord(entry.id) },
-                                        color = (if (LexiTheme.isApple) AppleSystemColors.redTint() else RoseError).copy(alpha = if (lc.isDark) 0.20f else 0.10f),
+                                        color = (if (LexiTheme.isApple) AppleSystemColors.redTint() else RoseError).copy(alpha = if (lc.isDark) 0.12f else 0.10f),
                                         shape = RoundedCornerShape(999.dp)
                                     ) {
                                         Text(

@@ -159,6 +159,20 @@ object PolishTrapsQuizEngine {
                         result = slashRx.replace(result, "________")
                     }
                 }
+                // Separable 3-4 word idiom BEFORE tailTokens so "nip IT in the bud" masks as a single blank
+                if (tokens.size in 3..4) {
+                    val sepIdiom = "(?<![\\p{L}\\p{N}])${patternParts[0]}\\s+(?:[\\p{L}'’\\-]+\\s+){1,2}" +
+                        patternParts.drop(1).joinToString("[\\s-]+") + "(?![\\p{L}\\p{N}])"
+                    runCatching { Regex(sepIdiom, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
+                        result = rx.replace(result, "________")
+                    }
+                    // Also mask passive/reordered idioms like "get one's fingers burnt" for "burn one's fingers"
+                    val passiveReordered = "(?<![\\p{L}\\p{N}])(?:get|got|gotten|gets|getting|have|has|had)\\s+" +
+                        patternParts.drop(1).joinToString("[\\s-]+") + "\\s+${patternParts[0]}(?![\\p{L}\\p{N}])"
+                    runCatching { Regex(passiveReordered, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
+                        result = rx.replace(result, "________")
+                    }
+                }
                 // Hyphenated compound dropping leading verb + optional possessive ("bury one's head in the sand" -> "head-in-the-sand")
                 val articleSet = setOf("a", "an", "the")
                 val tailTokens = when {
@@ -209,11 +223,22 @@ object PolishTrapsQuizEngine {
                             if (headContrastLookbehindRx.containsMatchIn(clausePrefix)) m.value else "${m.groupValues[1]}________${m.groupValues[2]}"
                         }
                     }
-                } else if (tokens.size in 3..4) {
-                    val sepIdiom = "(?<![\\p{L}\\p{N}])${patternParts[0]}\\s+(?:[\\p{L}'’\\-]+\\s+){1,2}" +
-                        patternParts.drop(1).joinToString("[\\s-]+") + "(?![\\p{L}\\p{N}])"
-                    runCatching { Regex(sepIdiom, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
-                        result = rx.replace(result, "________")
+                }
+                // Mask distinctive irregular past/participle forms of head verb (e.g. "burnt" in "burn one's fingers")
+                val firstLow = tokens[0].lowercase().replace('’', '\'')
+                val irregHeadForms = ArticleAnalyzer.irregularVerbForms[firstLow]
+                    .orEmpty()
+                    .filter { it.length >= 5 && it != firstLow }
+                if (irregHeadForms.isNotEmpty()) {
+                    val irregRx = runCatching {
+                        Regex("(?<![\\p{L}\\p{N}])(?:${irregHeadForms.joinToString("|") { Regex.escape(it) }})(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+                    }.getOrNull()
+                    if (irregRx != null) {
+                        result = irregRx.replace(result) { m ->
+                            val start = (m.range.first - 42).coerceAtLeast(0)
+                            val clausePrefix = result.substring(start, m.range.first).substringAfterLast('.').substringAfterLast(';')
+                            if (headContrastLookbehindRx.containsMatchIn(clausePrefix)) m.value else "________"
+                        }
                     }
                 }
             }
@@ -223,6 +248,7 @@ object PolishTrapsQuizEngine {
             //    motive/motif, pros/prose, constituency/constituent) are NOT clobbered.
             val low = core.lowercase()
             val forms = linkedSetOf(Regex.escape(low))
+            ArticleAnalyzer.irregularVerbForms[low]?.forEach { forms.add(Regex.escape(it)) }
             val enSuffixes = "(?:s|es|ed|d|ing|er|est|ly|a|e|ę|i|y|u|o|ów|om|ach|ami|em)?"
             forms.add("${Regex.escape(low)}$enSuffixes")
             if (low.endsWith("e") && low.length >= 5) {
@@ -249,6 +275,25 @@ object PolishTrapsQuizEngine {
             val singleRx = "(?<![\\p{L}\\p{N}])(?:${forms.joinToString("|")})(?![\\p{L}\\p{N}])"
             runCatching { Regex(singleRx, RegexOption.IGNORE_CASE) }.getOrNull()?.let { rx ->
                 result = rx.replace(result, "________")
+            }
+            // Mask hyphen-spelled words (e.g. "d-i-s-i-l-l-u-s-i-o-n-e-d")
+            val lowCoreNoHyph = low.replace("-", "")
+            val hyphenSpelledRx = Regex("(?<![\\p{L}\\p{N}])\\p{L}(?:\\s*-\\s*\\p{L}){3,}(?![\\p{L}\\p{N}])")
+            result = hyphenSpelledRx.replace(result) { m ->
+                val collapsed = m.value.lowercase().replace(Regex("[\\s-]"), "")
+                if (collapsed == lowCoreNoHyph) "________" else m.value
+            }
+            // Mask asterisk-marked misspellings (e.g. *‘disilusioned’, *‘irrascible’) within Levenshtein <= 2
+            if (low.length >= 5) {
+                val starredQuotedRx = Regex("(\\*\\s*[‘'\"])([\\p{L}]{4,})([’'\"])")
+                result = starredQuotedRx.replace(result) { m ->
+                    val candidate = m.groupValues[2].lowercase()
+                    if (levenshtein(candidate, low) <= 2) {
+                        "${m.groupValues[1]}________${m.groupValues[3]}"
+                    } else {
+                        m.value
+                    }
+                }
             }
         }
 
@@ -328,7 +373,44 @@ object PolishTrapsQuizEngine {
                 !contrastMarkerRx.containsMatchIn(before)
             }
         }
-        val hasDerivativeLeak = if (!maskedTrap.contains("________") && !cleanTerm.contains(' ') && cleanTerm.length >= 6) {
+        val hasCorePairLeak = if (distinctiveTokens.isEmpty()) {
+            val tokens = cleanTerm.split(Regex("\\s+")).filter { it.isNotBlank() }
+            if (tokens.size >= 2) {
+                val head = tokens[0]
+                val particle = tokens[1]
+                val alts = mutableListOf<String>()
+                ArticleAnalyzer.irregularVerbForms[head]?.let { alts.addAll(it.map { f -> Regex.escape(f) }) }
+                if (head.endsWith("y") && head.length >= 3) {
+                    alts.add("${Regex.escape(head.dropLast(1))}(?:y|ies|ied|ying)")
+                }
+                val headStem = if (head.endsWith("e") && head.length > 3) head.dropLast(1) else head
+                if (head.endsWith("e") && head.length > 3) {
+                    alts.add("${Regex.escape(headStem)}(?:e|es|ed|ing)")
+                } else {
+                    alts.add("${Regex.escape(headStem)}(?:s|es|ed|d|ing)?")
+                }
+                val isCvc = head.length in 3..6 &&
+                    head.last() in "bdfgklmnprstz" &&
+                    head[head.length - 2] in "aeiou" &&
+                    head[head.length - 3] !in "aeiou"
+                if (isCvc) {
+                    alts.add("${Regex.escape(head + head.last())}(?:ed|ing)")
+                }
+                val pairRx = Regex(
+                    "(?<![\\p{L}\\p{N}])(?:${alts.distinct().joinToString("|")})[\\s+\\-]+${Regex.escape(particle)}(?![\\p{L}\\p{N}])",
+                    RegexOption.IGNORE_CASE
+                )
+                pairRx.findAll(maskedTrap).any { m ->
+                    val before = maskedTrap.substring((m.range.first - 24).coerceAtLeast(0), m.range.first)
+                    !contrastMarkerRx.containsMatchIn(before)
+                }
+            } else {
+                false
+            }
+        } else {
+            false
+        }
+        val hasDerivativeLeak = if (!cleanTerm.contains(' ') && cleanTerm.length >= 6) {
             val stemPrefix = cleanTerm.take(6)
             val derivRx = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(stemPrefix)}[\\p{L}]{1,8}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
             derivRx.findAll(maskedTrap).any { m ->
@@ -338,7 +420,7 @@ object PolishTrapsQuizEngine {
         } else {
             false
         }
-        if (hasDirectLeak || hasDerivativeLeak) return null
+        if (hasDirectLeak || hasCorePairLeak || hasDerivativeLeak) return null
         return PolishTrapQuestion(
             target = target,
             style = TrapQuestionStyle.TRAP_TO_TERM,
@@ -404,5 +486,24 @@ object PolishTrapsQuizEngine {
             correctOption = target.translationPl,
             blurArtworkBeforeAnswer = false
         )
+    }
+
+    private fun levenshtein(a: String, b: String): Int {
+        if (a == b) return 0
+        if (a.isEmpty()) return b.length
+        if (b.isEmpty()) return a.length
+        var prev = IntArray(b.length + 1) { it }
+        var curr = IntArray(b.length + 1)
+        for (i in a.indices) {
+            curr[0] = i + 1
+            for (j in b.indices) {
+                val cost = if (a[i] == b[j]) 0 else 1
+                curr[j + 1] = minOf(curr[j] + 1, prev[j + 1] + 1, prev[j] + cost)
+            }
+            val tmp = prev
+            prev = curr
+            curr = tmp
+        }
+        return prev[b.length]
     }
 }

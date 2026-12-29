@@ -321,7 +321,7 @@
       <h1>Privacy Policy / Polityka prywatności</h1>
       <p class="meta">
         App: <strong>LexiFlow C1–C2</strong> (<code>com.engapp.lexiflow</code>) &bull;
-        Version: <strong>1.40.0 (build 40)</strong> &bull;
+        Version: <strong>1.41.0 (build 41)</strong> &bull;
         Effective date: <strong>2026-12-29</strong>
       </p>
       <div class="highlights">
@@ -431,6 +431,10 @@
             <tr>
               <td><code>VIBRATE</code></td>
               <td>Optional tactile haptic feedback during reviews and quizzes (can be disabled in Settings).</td>
+            </tr>
+            <tr>
+              <td><code>RECEIVE_BOOT_COMPLETED</code> &amp;<br /><code>ACCESS_NETWORK_STATE</code></td>
+              <td>Automatically merged normal permissions from AndroidX WorkManager so optional daily study reminders persist across device restarts and check connectivity state for background work scheduling.</td>
             </tr>
           </tbody>
         </table>
@@ -566,6 +570,10 @@
             <tr>
               <td><code>VIBRATE</code></td>
               <td>Opcjonalna haptyka w trakcie powtórek i quizów (można wyłączyć w Ustawieniach).</td>
+            </tr>
+            <tr>
+              <td><code>RECEIVE_BOOT_COMPLETED</code> oraz<br /><code>ACCESS_NETWORK_STATE</code></td>
+              <td>Standardowe uprawnienia dołączane automatycznie przez bibliotekę AndroidX WorkManager, aby opcjonalne codzienne przypomnienia o nauce działały po restarcie urządzenia i poprawnie zarządzały stanem połączenia.</td>
             </tr>
           </tbody>
         </table>

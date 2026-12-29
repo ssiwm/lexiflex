@@ -361,9 +361,14 @@ object PracticeExerciseGenerator {
     ): Boolean {
         if (checkSpellingAnswer(input, expected)) return true
         if (surfaceForm.isNullOrBlank()) return false
-        val expectedWords = expected.trim().split(Regex("[\\s-]+")).count { it.isNotBlank() }
+        val strippedExpected = expected.trim()
+            .replace('’', '\'')
+            .replace(Regex("^(a|an|the)\\s+", RegexOption.IGNORE_CASE), "")
+        val placeholders = setOf("one's", "someone's", "someone", "something")
+        val minCoreWords = strippedExpected.split(Regex("[\\s-]+"))
+            .count { it.isNotBlank() && it.lowercase() !in placeholders }
         val surfaceWords = surfaceForm.trim().split(Regex("[\\s-]+")).count { it.isNotBlank() }
-        if (expectedWords >= 2 && surfaceWords < expectedWords) return false
+        if (minCoreWords >= 2 && surfaceWords < minCoreWords) return false
         return checkSpellingAnswer(input, surfaceForm)
     }
 
@@ -420,15 +425,24 @@ object PracticeExerciseGenerator {
                     }
                 }
                 if (tightClusters.size == 2 && tightClusters[1].first - tightClusters[0].last in 3..45) {
-                    val s0 = sentence.substring(tightClusters[0].first.coerceIn(0, sentence.length), (tightClusters[0].last + 1).coerceIn(0, sentence.length))
-                    val s1 = sentence.substring(tightClusters[1].first.coerceIn(0, sentence.length), (tightClusters[1].last + 1).coerceIn(0, sentence.length))
-                    val sb = StringBuilder(sentence)
-                    for (r in tightClusters.asReversed()) {
-                        val s = r.first.coerceIn(0, sb.length)
-                        val e = (r.last + 1).coerceIn(s, sb.length)
-                        sb.replace(s, e, "________")
+                    val gapText = sentence.substring(
+                        (tightClusters[0].last + 1).coerceIn(0, sentence.length),
+                        tightClusters[1].first.coerceIn(0, sentence.length)
+                    ).trim()
+                    val nonObjectGap = setOf(
+                        "a", "an", "the", "my", "your", "his", "her", "its", "our", "their", "one's", "someone's"
+                    )
+                    if (gapText.lowercase().replace('’', '\'') !in nonObjectGap) {
+                        val s0 = sentence.substring(tightClusters[0].first.coerceIn(0, sentence.length), (tightClusters[0].last + 1).coerceIn(0, sentence.length))
+                        val s1 = sentence.substring(tightClusters[1].first.coerceIn(0, sentence.length), (tightClusters[1].last + 1).coerceIn(0, sentence.length))
+                        val sb = StringBuilder(sentence)
+                        for (r in tightClusters.asReversed()) {
+                            val s = r.first.coerceIn(0, sb.length)
+                            val e = (r.last + 1).coerceIn(s, sb.length)
+                            sb.replace(s, e, "________")
+                        }
+                        return sb.toString() to "$s0 $s1"
                     }
-                    return sb.toString() to "$s0 $s1"
                 }
             }
             // Merge adjacent tokens of a single multi-word idiom into one clean span

@@ -1667,10 +1667,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.40.0"
+                    val verName = pkgInfo?.versionName ?: "1.41.0"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 40L
+                    } ?: 41L
                     Text(
                         text = "LexiFlow C1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

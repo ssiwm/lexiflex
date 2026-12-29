@@ -299,6 +299,51 @@ class BackupCodecTest {
     }
 
     @Test
+    fun r7_unseenSnapshotOntoUnseenEntryPreservesLocalLapsesAndEase() {
+        val localUnseen = VocabEntryEntity(
+            id = 42,
+            term = "recalcitrant",
+            definitionEn = "Uncooperative",
+            translationPl = "krnąbrny",
+            knowledgeState = KnowledgeState.UNSEEN,
+            srsEaseFactor = 1.9,
+            srsIntervalDays = 0,
+            srsRepetitions = 0,
+            srsLapses = 2,
+            srsNextReviewAt = 12_345L
+        )
+        val favOnlyUnseen = com.engapp.lexiflow.data.local.WordProgressSnapshot(
+            term = "recalcitrant",
+            knowledgeState = KnowledgeState.UNSEEN,
+            srsEaseFactor = 2.5,
+            srsIntervalDays = 0,
+            srsRepetitions = 0,
+            srsLapses = 0,
+            srsNextReviewAt = 0L,
+            isFavorite = true,
+            userNote = "Keep note"
+        )
+        val merged = BackupCodec.mergeProgressOntoEntry(localUnseen, favOnlyUnseen)
+        assertEquals(KnowledgeState.UNSEEN, merged.knowledgeState)
+        assertEquals(2, merged.srsLapses)
+        assertEquals(1.9, merged.srsEaseFactor, 0.0001)
+        assertEquals(12_345L, merged.srsNextReviewAt)
+        assertTrue(merged.isFavorite)
+        assertEquals("Keep note", merged.userNote)
+
+        val learningSnap = favOnlyUnseen.copy(
+            knowledgeState = KnowledgeState.TO_LEARN,
+            srsEaseFactor = 2.3,
+            srsLapses = 0,
+            srsNextReviewAt = 99_000L
+        )
+        val promoted = BackupCodec.mergeProgressOntoEntry(localUnseen, learningSnap)
+        assertEquals(KnowledgeState.TO_LEARN, promoted.knowledgeState)
+        assertEquals(2.3, promoted.srsEaseFactor, 0.0001)
+        assertEquals(99_000L, promoted.srsNextReviewAt)
+    }
+
+    @Test
     fun mergeSettings_clampsOutOfRangeTextScaleAndPreservesOnLegacyBackup() {
         val current = AppSettings(textScale = 1.30f)
         val outOfRangeJson = """

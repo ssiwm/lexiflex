@@ -458,7 +458,7 @@ fun SrsReviewScreen(
                             ) {
                                 missedWords.forEach { w ->
                                     Surface(
-                                        color = (if (LexiTheme.isApple) AppleSystemColors.redTint() else RoseError).copy(alpha = 0.16f),
+                                        color = (if (LexiTheme.isApple) AppleSystemColors.redTint() else RoseError).copy(alpha = if (lc.isDark) 0.12f else 0.10f),
                                         shape = RoundedCornerShape(999.dp)
                                     ) {
                                         Text(

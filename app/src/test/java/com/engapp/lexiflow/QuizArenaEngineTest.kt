@@ -12,6 +12,7 @@ import com.engapp.lexiflow.domain.QuizArenaEngine
 import com.engapp.lexiflow.domain.QuizMode
 import com.engapp.lexiflow.domain.QuizScope
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -24,6 +25,7 @@ class QuizArenaEngineTest {
         level: String = "C1",
         state: String = KnowledgeState.UNSEEN,
         artKey: String = "",
+        type: String = EntryType.WORD,
         syns: List<String> = listOf("synA$id", "synB$id"),
         collocs: List<String> = listOf("strong $term", "clear $term")
     ) = VocabEntryEntity(
@@ -32,7 +34,7 @@ class QuizArenaEngineTest {
         phoneticUk = "/$term/",
         cefrLevel = level,
         registerTag = "Formal",
-        entryType = EntryType.WORD,
+        entryType = type,
         definitionEn = "Meaning of $term",
         translationPl = pl,
         knowledgeState = state,
@@ -177,5 +179,72 @@ class QuizArenaEngineTest {
         upgrade.forEach { q ->
             assertTrue(!q.promptTitle.contains("proste słowo", ignoreCase = true))
         }
+    }
+
+    @Test
+    fun r7_nonObjectMiddleIdiomSeparationAndSynonymStemFilter() {
+        val causation = makeEntry(
+            id = 201,
+            term = "causation",
+            pl = "przyczynowość",
+            level = "C1",
+            syns = listOf("causality", "origin")
+        ).copy(nuanceNote = "")
+        assertEquals("origin", QuizArenaEngine.extractSimpleB2Phrase(causation))
+
+        val seeThrough = makeEntry(
+            id = 202,
+            term = "see through",
+            pl = "przejrzeć",
+            level = "C1",
+            type = EntryType.PHRASAL_VERB,
+            syns = listOf("detect")
+        ).copy(
+            nuanceNote = "Stronger than 'detect'.",
+            examplesJson = encodeExamples(listOf(ExampleSentence("Daily", "I can see right through your bluff.")))
+        )
+        val ploughThrough = makeEntry(
+            id = 203,
+            term = "plough through",
+            pl = "przedrzeć się przez",
+            level = "C1",
+            type = EntryType.PHRASAL_VERB,
+            syns = listOf("finish")
+        ).copy(
+            nuanceNote = "More forceful than 'finish'.",
+            examplesJson = encodeExamples(listOf(ExampleSentence("Work", "They plough straight through the backlog.")))
+        )
+        val nipInBud = makeEntry(
+            id = 204,
+            term = "nip in the bud",
+            pl = "zdusić w zarodku",
+            level = "C1",
+            type = EntryType.IDIOM,
+            syns = listOf("stop")
+        ).copy(
+            nuanceNote = "Stronger than 'stop'.",
+            examplesJson = encodeExamples(listOf(ExampleSentence("Work", "Managers nip passive aggression in the bud.")))
+        )
+        val blindEye = makeEntry(
+            id = 205,
+            term = "turn a blind eye",
+            pl = "przymykać oko",
+            level = "C1",
+            type = EntryType.IDIOM,
+            syns = listOf("ignore")
+        ).copy(
+            nuanceNote = "More idiomatic than 'ignore'.",
+            examplesJson = encodeExamples(listOf(ExampleSentence("Work", "They turned a blind eye to it.")))
+        )
+        val pool = listOf(seeThrough, ploughThrough, nipInBud, blindEye) + samplePool
+        val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.UPGRADE_B2_C2, pool, pool, count = pool.size, seed = 3)
+        val seeQ = qs.first { it.entry.term == "see through" }
+        assertTrue("Must not reorder 'right': ${seeQ.promptTitle}", seeQ.promptTitle.contains("________ right ________"))
+        val ploughQ = qs.first { it.entry.term == "plough through" }
+        assertTrue("Must not reorder 'straight': ${ploughQ.promptTitle}", ploughQ.promptTitle.contains("________ straight ________"))
+        val nipQ = qs.first { it.entry.term == "nip in the bud" }
+        assertTrue("Must preserve direct object in idiom: ${nipQ.promptTitle}", nipQ.promptTitle.contains("________ passive aggression ________"))
+        val eyeQ = qs.first { it.entry.term == "turn a blind eye" }
+        assertFalse("Must not split bare article 'a' in idiom: ${eyeQ.promptTitle}", eyeQ.promptTitle.contains("________ a ________"))
     }
 }

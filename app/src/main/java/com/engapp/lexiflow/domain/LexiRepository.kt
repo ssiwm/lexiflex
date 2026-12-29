@@ -1228,10 +1228,28 @@ class LexiRepository(
                             progressRestored++
                         } else {
                             val normalized = if (existing != null) {
-                                custom.copy(
+                                val merged = BackupCodec.mergeProgressOntoEntry(
+                                    existing = existing,
+                                    snap = com.engapp.lexiflow.data.local.WordProgressSnapshot(
+                                        term = custom.term,
+                                        knowledgeState = custom.knowledgeState,
+                                        srsEaseFactor = custom.srsEaseFactor,
+                                        srsIntervalDays = custom.srsIntervalDays,
+                                        srsRepetitions = custom.srsRepetitions,
+                                        srsLapses = custom.srsLapses,
+                                        srsNextReviewAt = custom.srsNextReviewAt,
+                                        customExamples = custom.examples(),
+                                        isFavorite = custom.isFavorite,
+                                        userNote = custom.userNote
+                                    )
+                                )
+                                merged.copy(
                                     id = existing.id,
                                     isCustom = true,
-                                    customImagePath = existing.customImagePath
+                                    customImagePath = existing.customImagePath,
+                                    definitionEn = existing.definitionEn.ifBlank { custom.definitionEn },
+                                    translationPl = existing.translationPl.ifBlank { custom.translationPl },
+                                    phoneticUk = existing.phoneticUk.ifBlank { custom.phoneticUk }
                                 )
                             } else {
                                 custom.copy(id = 0L, isCustom = true, customImagePath = "")

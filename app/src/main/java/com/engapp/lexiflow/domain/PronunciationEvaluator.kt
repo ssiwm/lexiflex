@@ -131,7 +131,6 @@ object PronunciationEvaluator {
         "manoeuvres" to "maneuvers",
         "candour" to "candor",
         "rigour" to "rigor",
-        "rigorous" to "rigorous",
         "sombre" to "somber",
         "theatre" to "theater",
         "plough" to "plow",
@@ -210,7 +209,15 @@ object PronunciationEvaluator {
         "monologue" to "monolog",
         "baulk" to "balk",
         "baulked" to "balked",
-        "burnt" to "burned"
+        "burnt" to "burned",
+        "spilt" to "spilled",
+        "savoury" to "savory",
+        "furore" to "furor",
+        "panellist" to "panelist",
+        "panellists" to "panelists",
+        "recognisable" to "recognizable",
+        "equaliser" to "equalizer",
+        "archaeological" to "archeological"
     )
 
     private fun normalizeUkUsSpelling(word: String): String {

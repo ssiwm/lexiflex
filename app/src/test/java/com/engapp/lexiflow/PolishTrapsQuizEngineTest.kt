@@ -5,6 +5,7 @@ import com.engapp.lexiflow.data.local.ExampleSentence
 import com.engapp.lexiflow.data.local.VocabEntryEntity
 import com.engapp.lexiflow.data.local.encodeExamples
 import com.engapp.lexiflow.domain.PolishTrapsQuizEngine
+import com.engapp.lexiflow.domain.TrapQuestionStyle
 import com.engapp.lexiflow.domain.TrapQuizCategory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -89,5 +90,67 @@ class PolishTrapsQuizEngineTest {
         val masked = PolishTrapsQuizEngine.maskTargetInTrap("Avoid a pan in panic situations.", "pan")
         assertTrue(masked.contains("panic"))
         assertTrue(masked.contains("________"))
+    }
+
+    @Test
+    fun r7_sepIdiomBeforeTailIrregularHyphenStarredAndLeakGuards() {
+        val nipMasked = PolishTrapsQuizEngine.maskTargetInTrap(
+            "Pamiętaj o szyku z zaimkiem: mówimy ‘nip IT in the bud’, a nie ‘nip in the bud it’!",
+            "nip in the bud"
+        )
+        assertFalse("Expected single blank without leaking 'nip IT': $nipMasked", nipMasked.contains("nip", ignoreCase = true))
+        assertTrue(nipMasked.contains("________"))
+
+        val burnMasked = PolishTrapsQuizEngine.maskTargetInTrap(
+            "W brytyjskim angielskim równie częsty imiesłów to ‘get one's fingers burnt’ (z ‘-t’).",
+            "burn one's fingers"
+        )
+        assertFalse("Expected 'burnt' masked: $burnMasked", burnMasked.contains("burnt", ignoreCase = true))
+        assertFalse("Expected 'fingers' masked: $burnMasked", burnMasked.contains("fingers", ignoreCase = true))
+
+        val disMasked = PolishTrapsQuizEngine.maskTargetInTrap(
+            "Piszemy ‘d-i-s-i-l-l-u-s-i-o-n-e-d’; błędne *‘disilusioned’.",
+            "disillusioned"
+        )
+        assertFalse("Expected hyphen-spelled masked: $disMasked", disMasked.contains("d-i-s", ignoreCase = true))
+        assertFalse("Expected starred misspelling masked: $disMasked", disMasked.contains("disilusioned", ignoreCase = true))
+
+        val irascibleMasked = PolishTrapsQuizEngine.maskTargetInTrap(
+            "Częsty błąd pisowni (nie *‘irrascible’ ani *‘irascable’).",
+            "irascible"
+        )
+        assertFalse("Expected *‘irrascible’ masked: $irascibleMasked", irascibleMasked.contains("irrascible", ignoreCase = true))
+        assertFalse("Expected *‘irascable’ masked: $irascibleMasked", irascibleMasked.contains("irascable", ignoreCase = true))
+
+        val leakPool = listOf(
+            VocabEntryEntity(
+                id = 101, term = "rub off on", entryType = EntryType.PHRASAL_VERB,
+                definitionEn = "Transfer.", translationPl = "udzielać się",
+                polishTrap = "Watch word order: say ‘His optimism rubbed off on the team’, NEVER *‘The team rubbed off his optimism’."
+            ),
+            VocabEntryEntity(
+                id = 102, term = "make do with", entryType = EntryType.PHRASAL_VERB,
+                definitionEn = "Manage with less.", translationPl = "zadowolić się",
+                polishTrap = "Fixed expression — always ‘make do’, NEVER *‘make doing’ or *‘do with’ alone."
+            ),
+            VocabEntryEntity(
+                id = 103, term = "rebuttal", entryType = EntryType.WORD,
+                definitionEn = "Counter-argument.", translationPl = "odparcie",
+                polishTrap = "Double the ‘t’! ‘Rebut’ → ‘rebutted’, ‘rebutting’, ‘rebuttal’."
+            ),
+            VocabEntryEntity(
+                id = 104, term = "perjury", entryType = EntryType.WORD,
+                definitionEn = "Lying under oath.", translationPl = "krzywoprzysięstwo",
+                polishTrap = "Don't confuse with lying; to perjure oneself is perjury."
+            ),
+            VocabEntryEntity(
+                id = 105, term = "apprehension", entryType = EntryType.WORD,
+                definitionEn = "Anxiety.", translationPl = "obawa",
+                polishTrap = "Related to apprehend; apprehension means unease."
+            )
+        )
+        val qs = PolishTrapsQuizEngine.generateSession(leakPool, TrapQuizCategory.ALL, count = 20, seed = 1)
+        val trapToTermTerms = qs.filter { it.style == TrapQuestionStyle.TRAP_TO_TERM }.map { it.target.term }.toSet()
+        assertTrue("Leaky traps must not produce TRAP_TO_TERM questions: $trapToTermTerms", trapToTermTerms.isEmpty())
     }
 }

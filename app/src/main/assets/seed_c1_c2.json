@@ -2,8 +2,8 @@
   "tracks": [
     {
       "id": "cpe_core",
-      "title": "CPE / CAE Precision",
-      "description": "High-impact C1–C2 vocabulary essential for nuanced expression and Cambridge Proficiency mastery.",
+      "title": "C1–C2 Exam Precision",
+      "description": "High-leverage precision vocabulary for advanced C1–C2 exams and executive writing.",
       "levelRange": "C1–C2",
       "iconName": "auto_awesome",
       "isBuiltIn": true
@@ -27,7 +27,7 @@
     {
       "id": "british_culture_media",
       "title": "British Press & Literary Nuance",
-      "description": "Quintessentially British commentary, editorial wit, and refined register from BBC, The Economist, and literature.",
+      "description": "Quintessentially British commentary, editorial wit, and refined register from quality journalism and literature.",
       "levelRange": "C1–C2",
       "iconName": "newspaper",
       "isBuiltIn": true
@@ -105,7 +105,7 @@
           "sentence": "Algorithmic recommendations have become so ubiquitous that few users notice them shaping their tastes."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Contactless payment terminals are now ubiquitous even in tiny coastal villages across Cornwall."
         },
         {
@@ -439,7 +439,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "No. 10 brushed off the logo row as a harmless storm in a teacup."
         },
         {
@@ -495,7 +495,7 @@
           "sentence": "Let's address the elephant in the room before planning summer trips."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Pension liabilities sat like an elephant in the room throughout the summit."
         }
       ],
@@ -534,7 +534,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Auditors cautioned the leaked invoices are merely the tip of the iceberg."
         },
         {
@@ -632,7 +632,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts warned that the leaked memo was a red herring masking deeper funding gaps."
         },
         {
@@ -736,7 +736,7 @@
           "sentence": "Transparent pay bands help dismantle the glass ceiling in technical leadership."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "When she took the chair, commentators hailed it as cracking a century-old glass ceiling."
         },
         {
@@ -780,7 +780,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The lone silver lining of high gas bills was surging heat-pump adoption."
         },
         {
@@ -879,7 +879,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A regional bank failure risked triggering a domino effect across small lenders."
         },
         {
@@ -937,7 +937,7 @@
           "sentence": "Remove that single flawed assumption and the entire thesis is a house of cards."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Insiders warned the truce was a house of cards waiting for one stray spark."
         }
       ],
@@ -987,7 +987,7 @@
           "sentence": "Hiring only alumni quietly turned leadership reviews into an echo chamber."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Local radio remains valuable precisely because it resists the online echo chamber."
         }
       ],
@@ -1029,7 +1029,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Field nurses mocked the policy as drafted inside a Whitehall ivory tower."
         },
         {
@@ -1134,7 +1134,7 @@
           "sentence": "He's so fastidious about espresso extraction that he weighs each dose to a tenth of a gram."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Auditors praised the charity's fastidious record-keeping across twelve regional offices."
         }
       ],
@@ -1175,7 +1175,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The minister offered an equivocal answer when pressed on whether council tax would rise."
         },
         {
@@ -1232,7 +1232,7 @@
           "sentence": "Early promotion feels like a double-edged sword when you suddenly manage close peers."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Cheap tourism proved a double-edged sword for fragile coastal towns."
         }
       ],
@@ -1327,7 +1327,7 @@
           "sentence": "Children who maintain one consistent mentor tend to grow into noticeably more resilient adults."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "High-street independent bookshops proved unexpectedly resilient despite steep rent rises."
         }
       ],
@@ -1425,7 +1425,7 @@
           "sentence": "Analysts warned of the pernicious habit of treating short-term beats as proof of durable strategy."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Misinformation spreads in a pernicious drip that quietly erodes civic trust."
         }
       ],
@@ -1466,7 +1466,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Lawmakers averted a shutdown by passing the bill at the eleventh hour."
         },
         {
@@ -1513,7 +1513,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The annual letter glossed over a sharp dip in core renewals."
         },
         {
@@ -1566,7 +1566,7 @@
           "sentence": "Dense boilerplate clauses are frequently used to obfuscate unfavourable cancellation terms."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Opposition MPs accused the department of using acronyms to obfuscate the real backlog."
         },
         {
@@ -1615,7 +1615,7 @@
           "sentence": "Rather than chasing an idealised rewrite, we took a pragmatic approach and shipped safe fixes."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Coalition leaders struck a pragmatic compromise that reassured nervous bond markets."
         },
         {
@@ -1713,7 +1713,7 @@
           "sentence": "After three failed hinges, we nearly threw in the towel before simplifying."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Two regional airlines threw in the towel amid soaring winter fuel bills."
         },
         {
@@ -1756,7 +1756,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Financial watchdogs moved to clamp down on misleading crypto promotions."
         },
         {
@@ -1812,7 +1812,7 @@
           "sentence": "One salient contrast between the two decades is the sheer speed of capital reallocation."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The coroner calmly summarised the salient facts before adjourning the inquest."
         }
       ],
@@ -1853,7 +1853,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "In a magnanimous concession speech, the outgoing MP urged supporters to back the transition."
         },
         {
@@ -1910,7 +1910,7 @@
           "sentence": "Modernising legacy workflows stalls when recalcitrant managers quietly hoard spreadsheets."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Inspectors threatened steep fines against recalcitrant landlords ignoring safety notices."
         }
       ],
@@ -1959,7 +1959,7 @@
           "sentence": "Every time the team signs off a spec, someone quietly moves the goalposts."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Union leaders accused ministers of moving the goalposts mid-negotiation."
         }
       ],
@@ -2056,7 +2056,7 @@
           "sentence": "To be completely candid, I don't think the launch date holds unless we trim scope."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The memoir offers a candid glimpse inside Downing Street during the currency crisis."
         }
       ],
@@ -2097,7 +2097,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The investigative reporter's tenacious digging eventually uncovered the missing procurement logs."
         },
         {
@@ -2195,7 +2195,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reading between the lines of the statement, the deal looks far shakier than claimed."
         },
         {
@@ -2247,7 +2247,7 @@
           "sentence": "Executive roundtables helped drum up early enterprise interest."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Campaigners toured port towns trying to drum up support for reserves."
         },
         {
@@ -2299,7 +2299,7 @@
           "sentence": "Our task is to unify four disparate customer portals under one clean identity layer."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The coalition stitched together disparate voters united mainly by frustration with housing."
         }
       ],
@@ -2340,7 +2340,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A handful of intrepid correspondents remained in the valley to document the relief effort."
         },
         {
@@ -2389,7 +2389,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A perspicacious commentator spotted the hidden fiscal drag months before the Treasury."
         },
         {
@@ -2442,7 +2442,7 @@
           "sentence": "I caught the last Eurostar out of Brussels by the skin of my teeth."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The incumbent kept her seat by the skin of her teeth after a two-day recount."
         },
         {
@@ -2489,7 +2489,7 @@
           "sentence": "Profiling let engineers zero in on the memory leak in ten minutes."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Auditors swiftly zeroed in on three suspicious shell invoices."
         },
         {
@@ -2533,7 +2533,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "An intransigent stance on fishing quotas threatened to derail the entire trade accord."
         },
         {
@@ -2631,7 +2631,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Delayed rail upgrades only exacerbate congestion along the already strained commuter belt."
         },
         {
@@ -2680,7 +2680,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Early exit polls should always be taken with a generous pinch of salt."
         },
         {
@@ -2728,7 +2728,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The communiqué barely papered over deep fiscal rifts in the bloc."
         },
         {
@@ -2777,7 +2777,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The ostensible purpose of the restructure is efficiency, though staff suspect deeper cuts."
         },
         {
@@ -2879,7 +2879,7 @@
           "sentence": "The link between the two minor variables proved statistically tenuous once income was controlled."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "After three resignations, the coalition holds an increasingly tenuous majority."
         },
         {
@@ -2924,7 +2924,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Moderates could no longer sit on the fence once the bill reached committee."
         },
         {
@@ -3019,7 +3019,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The bank issued a vehement denial following reports of unauthorised data sharing."
         },
         {
@@ -3072,7 +3072,7 @@
           "sentence": "After a perfunctory glance at the agenda, he moved straight to his pet topic."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Survivors dismissed the committee's perfunctory apology as wholly inadequate."
         },
         {
@@ -3269,7 +3269,7 @@
           "sentence": "Every strong abstract offers a succinct map of method, finding, and implication."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The judge gave a remarkably succinct ruling that left little room for spin."
         }
       ],
@@ -3363,7 +3363,7 @@
           "sentence": "With its low beams and log fire, the inn felt like the quintessential Cotswold pub."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "She became the quintessential editor—calm under deadline, merciless with clichés."
         },
         {
@@ -3455,7 +3455,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Broadcasters are coming to terms with viewers who never watch live TV."
         },
         {
@@ -3502,7 +3502,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Many view fax-only medical referrals as an indefensible anachronism in modern healthcare."
         },
         {
@@ -3649,7 +3649,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Few cabinets have dared grasp the nettle of long-term social-care funding."
         },
         {
@@ -3701,7 +3701,7 @@
           "sentence": "The lender issued fresh bonds to shore up capital buffers."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Ministers toured swing seats aiming to shore up flagging enthusiasm."
         },
         {
@@ -3754,7 +3754,7 @@
           "sentence": "There remains a striking dearth of longitudinal data on remote apprenticeships."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Commentators lamented the dearth of substantive policy detail in the televised debate."
         }
       ],
@@ -3844,7 +3844,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The referendum marked a watershed moment in modern British political realignment."
         },
         {
@@ -3897,7 +3897,7 @@
           "sentence": "Cutting corners on automated testing costs triple during live incidents."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Inspectors found the builder had cut corners on fire-resistant cladding."
         },
         {
@@ -4133,7 +4133,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Detectives vowed to leave no stone unturned until the archives surfaced."
         },
         {
@@ -4188,7 +4188,7 @@
           "sentence": "Her caution about friction was borne out by Q2 churn metrics."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Early rainfall charts bore out meteorologists' grim warnings."
         }
       ],
@@ -4281,7 +4281,7 @@
           "sentence": "Manual approval from a single architect quickly turned into the release bottleneck."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Border customs clearance remains the sharpest bottleneck along that freight corridor."
         },
         {
@@ -4378,7 +4378,7 @@
           "sentence": "Sweeping recurring billing bugs under the carpet guarantees louder churn."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reporters uncovered a scandal ministers hoped to sweep under the carpet."
         },
         {
@@ -4478,7 +4478,7 @@
           "sentence": "Directors receive reasonable remuneration commensurate with their fiduciary burden."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Parliament grilled executives over record remuneration during a year of service cuts."
         }
       ],
@@ -4527,7 +4527,7 @@
           "sentence": "Independent advisers must meet a strict fiduciary standard when recommending pensions."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Lawsuits alleged the trustees breached their fiduciary obligations during the buyout."
         }
       ],
@@ -4571,7 +4571,7 @@
           "sentence": "Leadership relied on natural attrition to trim headcount gently over eighteen months."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The prolonged patent fight turned into a bruising war of attrition for both startups."
         },
         {
@@ -4619,7 +4619,7 @@
           "sentence": "Her second monograph continues in the same vein, pairing rigour with dry wit."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Several peers spoke in the same vein, urging oversight without stifling research."
         },
         {
@@ -4715,7 +4715,7 @@
           "sentence": "The incoming CFO received an unambiguous mandate to restore positive free cash flow."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Voters handed the coalition a narrow mandate for fiscal reform."
         },
         {
@@ -4763,7 +4763,7 @@
           "sentence": "Data-retention policy falls squarely within legal counsel's remit rather than marketing."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Ministers expanded the watchdog's remit to cover AI-generated financial promotions."
         },
         {
@@ -4911,7 +4911,7 @@
           "sentence": "The thesis hinges on how strictly one defines autonomy."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Winter stability hinges on gas reserves topping ninety percent."
         }
       ],
@@ -4956,7 +4956,7 @@
           "sentence": "Despite currency headwinds, operating margins rose 140 basis points year on year."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Higher mortgage rates present sharp headwinds for first-time buyers across London."
         },
         {
@@ -5008,7 +5008,7 @@
           "sentence": "We stress-tested three pricing tiers before finding one that felt genuinely viable."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rural bus routes rarely stay viable without modest municipal underwriting."
         }
       ],
@@ -5048,7 +5048,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The conglomerate agreed to divest its print division to fund cloud infrastructure."
         },
         {
@@ -5100,7 +5100,7 @@
           "sentence": "Officially the panel signs deals, though everyone knows the regional director calls the shots."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts debated whether editors or ranking algorithms truly call the shots."
         },
         {
@@ -5143,7 +5143,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Emergency credit lines helped ward off wider banking contagion."
         },
         {
@@ -5391,7 +5391,7 @@
           "sentence": "Double espresso barely staved off jet lag past three o'clock."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Emergency pumps staved off flooding along the Thames embankment."
         }
       ],
@@ -5440,7 +5440,7 @@
           "sentence": "Climate projections reflect decades of international scientific consensus."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "All-party consensus broke down once funding specifics reached the floor."
         }
       ],
@@ -5489,7 +5489,7 @@
           "sentence": "Teams locked in multi-year chip capacity to preempt forecast supply bottlenecks."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The Chancellor released interim figures to preempt rumours of a tax U-turn."
         }
       ],
@@ -5529,7 +5529,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The Bank of England signalled a calibrated pace of cuts to avoid reigniting inflation."
         },
         {
@@ -5674,7 +5674,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Stronger retail sales helped bolster confidence across sterling markets this morning."
         },
         {
@@ -5776,7 +5776,7 @@
           "sentence": "She was invited to spearhead the firm's sustainability transition across Europe."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Local charities spearheaded the drive to reopen the historic riverside baths."
         },
         {
@@ -5915,7 +5915,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The report's stark findings galvanised MPs into drafting cross-party legislation."
         },
         {
@@ -5964,7 +5964,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "After the leaked memo, the minister's position became politically untenable."
         },
         {
@@ -6069,7 +6069,7 @@
           "sentence": "She rarely states her salary floor early—cards firmly close to her chest."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "No. 10 kept its cards close to its chest ahead of the fiscal statement."
         }
       ],
@@ -6112,7 +6112,7 @@
           "sentence": "Careful refactoring whittled hosting bills down by nearly a third."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Late injuries whittled down the champion's early points lead."
         },
         {
@@ -6160,7 +6160,7 @@
           "sentence": "Without primary archival citations, the author cannot substantiate the central thesis."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Watchdogs asked the airline for audited figures to substantiate its green claims."
         },
         {
@@ -6301,7 +6301,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Regulators faced backlash for turning a blind eye to early safety alerts."
         },
         {
@@ -6401,7 +6401,7 @@
           "sentence": "Ice-core records corroborate tree-ring measurements indicating a sudden cooling episode."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Two independent witnesses corroborated the cyclist's account of the collision."
         },
         {
@@ -6453,7 +6453,7 @@
           "sentence": "I'll endorse the rollout on one caveat: we preserve a one-click rollback."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists welcomed the GDP bounce, issuing the familiar caveat on seasonal quirks."
         }
       ],
@@ -6550,7 +6550,7 @@
           "sentence": "Her candid talk on failed launches struck a deep chord across the hall."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Promises of steadier train fares struck a chord in commuter towns."
         }
       ],
@@ -6593,7 +6593,7 @@
           "sentence": "Before drafting a formal offer, the chair sounded out two candidates."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Envoys sounded out neighbouring capitals on the draft accord."
         },
         {
@@ -6786,7 +6786,7 @@
           "sentence": "One crisp question from the CFO took all the wind out of the pitch's sails."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Softer hiring figures took the wind out of Friday's equity rally."
         },
         {
@@ -6879,7 +6879,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Patchy enforcement rapidly undermines public confidence in well-drafted laws."
         },
         {
@@ -6932,7 +6932,7 @@
           "sentence": "She laid out a remarkably cogent case for reforming assessment methods."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Few commentators offered a more cogent reading of the housing impasse."
         },
         {
@@ -6984,7 +6984,7 @@
           "sentence": "Please don't conflate healthy scepticism with outright cynicism."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The report warned not to conflate seasonal dips with structural decline."
         }
       ],
@@ -7024,7 +7024,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "With three northern wards still polling tight, victory is hardly a foregone conclusion."
         },
         {
@@ -7071,7 +7071,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Union leaders lashed out at bonuses announced ahead of layoffs."
         },
         {
@@ -7127,7 +7127,7 @@
           "sentence": "That prosperous decade looks increasingly anomalous across a century-long ledger."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Meteorologists flagged anomalous winter warmth across southern Britain."
         }
       ],
@@ -7267,7 +7267,7 @@
           "sentence": "Market leaders stumble the year they decide to rest on their laurels."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Despite winning the title, the captain refused to rest on his laurels."
         },
         {
@@ -7367,7 +7367,7 @@
           "sentence": "Open-source models chipped away at the quiet hegemony of closed platforms."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Regional powers grew wary of any single bloc reasserting trade hegemony."
         }
       ],
@@ -7407,7 +7407,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Offered the keynote slot on short notice, she accepted with unmistakable alacrity."
         },
         {
@@ -7456,7 +7456,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The coalition issued an unequivocal condemnation of the infrastructure attack."
         },
         {
@@ -7513,7 +7513,7 @@
           "sentence": "They pulled out all the stops for their grandmother's eightieth in Devon."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Engineers pulled out all the stops to restore rail power before dawn."
         }
       ],
@@ -7657,7 +7657,7 @@
           "sentence": "Please elucidate how currency hedging alters next quarter's cash forecast."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A landmark documentary helped elucidate the hidden history of coastal dialects."
         }
       ],
@@ -7800,7 +7800,7 @@
           "sentence": "We put forward a phased budget capping Q1 risk cleanly."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Three local councillors were put forward for the interim role."
         }
       ],
@@ -7845,7 +7845,7 @@
           "sentence": "Subsequent DNA testing conclusively refuted the earlier migration hypothesis."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The regulator released raw logs to refute allegations of selective auditing."
         },
         {
@@ -7945,7 +7945,7 @@
           "sentence": "Reliable logistics underpin every promise our retail brand makes to shoppers."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Low energy costs long underpinned heavy manufacturing along the river valley."
         }
       ],
@@ -8034,7 +8034,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Lobbying watered down draft emissions caps ahead of the vote."
         },
         {
@@ -8082,7 +8082,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Parliamentary committees will scrutinise the draft rail bill line by line next week."
         },
         {
@@ -8131,7 +8131,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "City analysts sounded surprisingly sanguine about sterling despite slower winter output."
         },
         {
@@ -8183,7 +8183,7 @@
           "sentence": "With sunshine and free tea on the lawn, it would feel churlish to grumble about midges."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics admitted it was churlish not to praise the hospital's sharp drop in wait times."
         },
         {
@@ -8227,7 +8227,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The Chancellor walks a tightrope between fiscal discipline and strained services."
         },
         {
@@ -8278,7 +8278,7 @@
           "sentence": "She's bearing up admirably juggling the move and two launches."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Small exporters are bearing up better than analysts forecast."
         },
         {
@@ -8323,7 +8323,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The spending watchdog released a scathing report on delays inside the tunnel project."
         },
         {
@@ -8371,7 +8371,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "MPs dismissed the minister's shrug as deeply disingenuous given last autumn's memo."
         },
         {
@@ -8420,7 +8420,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Long a staunch ally of free trade, the chamber pushed back against fresh tariffs."
         },
         {
@@ -8472,7 +8472,7 @@
           "sentence": "We have three major European integrations already in the pipeline."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Tighter privacy enforcement measures are reportedly in the pipeline."
         },
         {
@@ -8564,7 +8564,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Inspectors condemned the firm's brazen disregard for river discharge caps."
         },
         {
@@ -8612,7 +8612,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Voters swiftly saw past the candidate's glib reassurance on hospital waiting lists."
         },
         {
@@ -8660,7 +8660,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics accused Whitehall of dithering for two years over high-speed rail links."
         },
         {
@@ -8712,7 +8712,7 @@
           "sentence": "Nobody defending the buyout spoke volumes about internal morale."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Low local turnout speaks volumes about civic fatigue."
         },
         {
@@ -8755,7 +8755,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The bank sought to play down fears of a liquidity squeeze."
         },
         {
@@ -8803,7 +8803,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Unresolved border rules risked pulling negotiators into a diplomatic quagmire."
         },
         {
@@ -8852,7 +8852,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Launching without local partners struck veteran retailers as textbook corporate hubris."
         },
         {
@@ -8901,7 +8901,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Green hydrogen remains a nascent industry awaiting cheaper grid storage."
         },
         {
@@ -9097,7 +9097,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Zero-hours contracts leave many hospitality workers in a precarious financial state."
         },
         {
@@ -9146,7 +9146,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "She delivered a trenchant critique of short-termism in regional transport planning."
         },
         {
@@ -9202,7 +9202,7 @@
           "sentence": "Migrations go pear-shaped whenever teams skip dry-run rehearsals."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Holiday travel went pear-shaped after freezing fog shut two runways."
         }
       ],
@@ -9247,7 +9247,7 @@
           "sentence": "Q3 renewals fell slightly short of the ambitious board target."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The draft accord fell short of binding climate enforcement."
         },
         {
@@ -9347,7 +9347,7 @@
           "sentence": "I don't begrudge good craftsmen charging fairly for enduring work."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Even rivals refused to begrudge the veteran coach a final trophy."
         }
       ],
@@ -9387,7 +9387,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The unflappable newsreader kept broadcasting smoothly when the studio teleprompter froze."
         },
         {
@@ -9439,7 +9439,7 @@
           "sentence": "Soaked to the bone at the garden wedding, guests kept a cheerful stiff upper lip."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Historians trace the modern stiff upper lip to Victorian public schools."
         },
         {
@@ -9536,7 +9536,7 @@
           "sentence": "Courtiers crowded the anteroom whispering obsequious praise before every decree."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reviewers bristled at the biography's obsequious deference to its living subject."
         },
         {
@@ -9677,7 +9677,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Back-to-back reshuffles left the department thoroughly at sixes and sevens."
         },
         {
@@ -9726,7 +9726,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Renewables accounted for nearly half of UK electricity output last quarter."
         },
         {
@@ -9783,7 +9783,7 @@
           "sentence": "Persuasive essays concede valid counterpoints before dismantling them."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Local mayors mounted a persuasive case for keeping night buses running."
         }
       ],
@@ -9919,7 +9919,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The surprise audit instantly put the minister on the back foot during PMQs."
         },
         {
@@ -9967,7 +9967,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Ministers finally backed down after widespread backlash over school funding."
         },
         {
@@ -10023,7 +10023,7 @@
           "sentence": "Reviewers praised the rigour while noting its occasional slip into polemic."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "What began as a panel talk swiftly descended into partisan polemic."
         }
       ],
@@ -10072,7 +10072,7 @@
           "sentence": "Subtle sampling flaws create insidious bias inside automated hiring models."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rising damp causes insidious structural damage long before plaster peels."
         }
       ],
@@ -10121,7 +10121,7 @@
           "sentence": "Readers remain ambivalent about synthetic voices narrating cherished audiobooks."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Voters sounded ambivalent, backing cleaner air while dreading vehicle levies."
         }
       ],
@@ -10165,7 +10165,7 @@
           "sentence": "Our twelve-person studio punches well above its weight in global fintech."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Regional universities routinely punch above their weight in climate science."
         },
         {
@@ -10264,7 +10264,7 @@
           "sentence": "The live cello concerto provoked a visceral silence across the entire hall."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Fuel-price hikes trigger more visceral anger than subtle tax adjustments."
         }
       ],
@@ -10357,7 +10357,7 @@
           "sentence": "Even modest altruistic habits noticeably lift long-term personal resilience."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Blood donors act out of quiet altruistic pride rather than financial gain."
         },
         {
@@ -10501,7 +10501,7 @@
           "sentence": "Market leaders collapse swiftly once teams grow complacent about reliability."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Health chiefs warned against a complacent stance heading into flu season."
         },
         {
@@ -10550,7 +10550,7 @@
           "sentence": "Investors flocked to the burgeoning ecosystem of edge-computing hardware."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Bristol boasts a burgeoning creative quarter packed with animation studios."
         },
         {
@@ -10643,7 +10643,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "By abandoning the peg, the central bank decisively crossed the Rubicon."
         },
         {
@@ -10691,7 +10691,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Retailers rushed to cash in on retro nineties fashion."
         },
         {
@@ -10835,7 +10835,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Congestion charges remain one of London's most polarising urban policies."
         },
         {
@@ -10888,7 +10888,7 @@
           "sentence": "Winning the price war by gutting R&D turned into a costly Pyrrhic victory."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics warned the narrow court win risked becoming a Pyrrhic victory."
         },
         {
@@ -11277,7 +11277,7 @@
           "sentence": "Recurring enterprise renewals locked revenue onto a predictable upward trajectory."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Demographers warned the current birth-rate trajectory will reshape pension policy."
         },
         {
@@ -11322,7 +11322,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Judges weighed the wider ramifications of the copyright ruling for publishers."
         },
         {
@@ -11379,7 +11379,7 @@
           "sentence": "Single-country manufacturing proved the retailer's Achilles' heel."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Distribution bottlenecks stayed the coalition's Achilles' heel."
         }
       ],
@@ -11466,7 +11466,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The incumbent mayor trailed slightly in northern wards despite high name recognition."
         },
         {
@@ -11515,7 +11515,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Unilateral tariffs risked triggering swift retaliatory duties across key ports."
         },
         {
@@ -11613,7 +11613,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Having championed strict transparency laws, the MP was hoist by his own petard."
         },
         {
@@ -11669,7 +11669,7 @@
           "sentence": "Traces let us delve into tail latency beyond misleading averages."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The podcast delves into forgotten corners of British design."
         }
       ],
@@ -11861,7 +11861,7 @@
           "sentence": "Saying 'trustworthy media never lie' neatly begs the question of trustworthiness."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The soaring price tag begs the question of who actually funds the rebuild."
         },
         {
@@ -11905,7 +11905,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Border negotiations dragged on well past the agreed midnight cutoff."
         },
         {
@@ -11961,7 +11961,7 @@
           "sentence": "True resilience isn't stoic numbness—it's recovering thoughtfully after setbacks."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Local food co-ops proved vital to neighbourhood resilience last winter."
         }
       ],
@@ -12058,7 +12058,7 @@
           "sentence": "Despite their ubiquity today, public libraries were fiercely debated in 1850."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Observers noted the ubiquity of matcha cafés across East London."
         }
       ],
@@ -12107,7 +12107,7 @@
           "sentence": "Skip the polite build-up and cut straight to the chase."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The interviewer cut to the chase on rising rail fares."
         }
       ],
@@ -12251,7 +12251,7 @@
           "sentence": "Campaigners demand independent audits for high-stakes algorithmic credit scores."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Musicians debated whether algorithmic playlists reward identical safe intros."
         }
       ],
@@ -12348,7 +12348,7 @@
           "sentence": "She went out on a limb championing the niche product before data caught up."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Few forecasters went out on a limb predicting a June cut."
         }
       ],
@@ -12395,7 +12395,7 @@
           "sentence": "Graduates embarked on archival fieldwork across Edinburgh."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Councils embarked on ambitious insulation programmes."
         }
       ],
@@ -12732,7 +12732,7 @@
           "sentence": "Peatland restoration doubles as a cost-effective flood-mitigation tool."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Defence counsel urged leniency in mitigation during sentencing."
         }
       ],
@@ -12772,7 +12772,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Colleagues remembered her unwavering commitment to independent local reporting."
         },
         {
@@ -12824,7 +12824,7 @@
           "sentence": "Low debt helped the family publisher weather the advertising storm."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Local bakeries leaned on loyal regulars to weather winter energy shocks."
         },
         {
@@ -12868,7 +12868,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The executive deftly fended off sharp questions from committee MPs."
         },
         {
@@ -12916,7 +12916,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Procurement contracts came under intense scrutiny after the audit leaked."
         },
         {
@@ -12965,7 +12965,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The power outage proved a catalyst for modernising the entire grid."
         },
         {
@@ -13018,7 +13018,7 @@
           "sentence": "Fresh census tables laid bare the untenability of the old housing model."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Commentators pointed to the sheer untenability of dual tax promises."
         },
         {
@@ -13066,7 +13066,7 @@
           "sentence": "Procurement calmly called the vendor's bluff on walking away mid-quarter."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rivals called the minister's bluff by demanding an immediate floor vote."
         },
         {
@@ -13109,7 +13109,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Optimistic merger rumours quietly fizzled out before Easter."
         },
         {
@@ -13215,7 +13215,7 @@
           "sentence": "The monograph was praised for tackling an abstruse branch of topology without sacrificing clarity."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics complained that the minister’s speech retreated into abstruse fiscal jargon to deflect tough questions."
         },
         {
@@ -13262,7 +13262,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Her commercial acumen turned a struggling regional publisher into an international digital contender."
         },
         {
@@ -13318,7 +13318,7 @@
           "sentence": "Sending that angry reply at midnight would burn every bridge in the lab."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Harsh rhetoric burned bridges with erstwhile coalition partners."
         }
       ],
@@ -13361,7 +13361,7 @@
           "sentence": "Bioethicists grapple with consent rules for synthetic medical twins."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Cities across Europe grapple with rising summer heat."
         },
         {
@@ -13417,7 +13417,7 @@
           "sentence": "Notice how the speaker deploys antithesis to sharpen the contrast between short-term applause and enduring reform."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "His quiet, methodical briefing style proved the antithesis of his predecessor’s theatrical press conferences."
         }
       ],
@@ -13712,7 +13712,7 @@
           "sentence": "Once the team recalibrated the baseline sensors, the dramatic winter surge vanished as a mere artefact of instrument drift."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Researchers cautioned that the apparent drop in regional turnout might be an artefact of revised electoral rolls."
         },
         {
@@ -13763,7 +13763,7 @@
           "sentence": "Asymmetric information between lenders and borrowers distorts credit markets far more acutely than modest rate hikes."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists warned of an asymmetric recovery in which coastal tech hubs surge ahead while former industrial towns lag."
         },
         {
@@ -13807,7 +13807,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Investors got wind of the buyout talks hours before the London bell."
         },
         {
@@ -13858,7 +13858,7 @@
           "sentence": "Profiling let engineers home in on the exact blocking query."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Detectives homed in on a timeline gap after reviewing CCTV."
         },
         {
@@ -13964,7 +13964,7 @@
           "sentence": "Logistic regression models binary outcomes such as loan default or patient recovery within thirty days."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Public debate rarely thrives on binary slogans when voters face competing trade-offs."
         }
       ],
@@ -14063,7 +14063,7 @@
           "sentence": "Her question on onboarding churn hit the nail on the head."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "One columnist hit the nail on the head about regional rail trust."
         }
       ],
@@ -14161,7 +14161,7 @@
           "sentence": "Natural experiments allow economists to isolate causation where randomised trials would be unethical."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Medical charities urged readers not to jump from headline associations to claims of direct causation."
         }
       ],
@@ -14263,7 +14263,7 @@
           "sentence": "Even after adjusting for age and smoking as confounders, the mortality gap remained statistically robust."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Independent experts praised the paper’s ambition but noted that lifestyle confounders could still explain part of the link."
         }
       ],
@@ -14349,7 +14349,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Headlines instantly latched onto the minister's unscripted remark."
         },
         {
@@ -14400,7 +14400,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Without access to the original flight logs, much of the commentary remains sheer conjecture."
         },
         {
@@ -14554,7 +14554,7 @@
           "sentence": "Her uncle pulled a few strings to get us backstage after the symphony."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Inquiries questioned whether donors pulled strings over planning waivers."
         },
         {
@@ -14597,7 +14597,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Food inflation began to level off across UK supermarkets this autumn."
         },
         {
@@ -14700,7 +14700,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The playwright avoids turning the family drama into a didactic lecture, letting quiet ironies speak for themselves."
         },
         {
@@ -14751,7 +14751,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Repeated energy shocks have forced regulators to revisit long-standing market dogma."
         },
         {
@@ -14807,7 +14807,7 @@
           "sentence": "Teasing the host before coffee means skating on thin ice."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts warned over-leveraged lenders are skating on thin ice."
         }
       ],
@@ -14901,7 +14901,7 @@
           "sentence": "Her eclectic methodology blends archival correspondence with satellite imagery and oral histories."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The festival curator assembled an eclectic programme spanning baroque chamber works and West African synth-pop."
         },
         {
@@ -14956,7 +14956,7 @@
           "sentence": "Modern jurisprudence is an immense historical edifice assembled piece by piece over centuries of precedent."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "One leaked audit email threatened to topple the carefully maintained edifice of corporate neutrality."
         }
       ],
@@ -14999,7 +14999,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Several European cities are eager to emulate Copenhagen’s protected cycling network."
         },
         {
@@ -15047,7 +15047,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Regional transit funding remained a stubborn bone of contention for years."
         },
         {
@@ -15094,7 +15094,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Watchdogs gained fresh powers to mete out steeper fines for leaks."
         },
         {
@@ -15149,7 +15149,7 @@
           "sentence": "Dark energy remains the most formidable enigma in contemporary observational cosmology."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Despite six biographies, the reclusive mathematician remains an enigma to colleagues and historians alike."
         },
         {
@@ -15196,7 +15196,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Her erudite yet accessible radio essays turned obscure medieval manuscripts into Sunday morning favourites."
         },
         {
@@ -15255,7 +15255,7 @@
           "sentence": "Persisting with an unviable rail link simply because billions are already spent reflects the sunk-cost fallacy."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists dismantled the fallacy that national budgets behave identically to household chequebooks."
         }
       ],
@@ -15351,7 +15351,7 @@
           "sentence": "If the gallery role doesn't pan out, two solid leads remain open."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts waited to see how the rate cut would pan out for savers."
         }
       ],
@@ -15444,7 +15444,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The committee chair subjected the transport minister to twenty minutes of forensic questioning over missing costings."
         },
         {
@@ -15552,7 +15552,7 @@
           "sentence": "Shipping daily beats is a far cry from fragile annual deployments."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The modest settlement proved a far cry from union demands."
         }
       ],
@@ -15591,7 +15591,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Sellers were fined for passing cheap reprints off as signed editions."
         },
         {
@@ -15646,7 +15646,7 @@
           "sentence": "Smart meters supply far more granular consumption data than quarterly estimated bills."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts asked the Treasury for a more granular breakdown showing how rural households would fare."
         },
         {
@@ -15792,7 +15792,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Retail footfall stayed stuck in the doldrums through a damp January."
         },
         {
@@ -15841,7 +15841,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Ministers pressed ahead with rail ticketing overhaul despite protests."
         },
         {
@@ -15896,7 +15896,7 @@
           "sentence": "Early psychological studies relied disproportionately on remarkably homogeneous cohorts of university undergraduates."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics argue that a homogeneous editorial room inevitably overlooks regional perspectives."
         },
         {
@@ -16093,7 +16093,7 @@
           "sentence": "The factory ramped up battery output to match autumn EV orders."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Charities ramped up shelter staffing ahead of freezing forecasts."
         },
         {
@@ -16141,7 +16141,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Inspectors presented incontrovertible satellite evidence showing the clearance had occurred weeks earlier."
         },
         {
@@ -16251,7 +16251,7 @@
           "sentence": "Mystical traditions routinely turn to paradox precisely because they treat ultimate truth as ineffable."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The late-night cello recital left the auditorium hushed in a moment of almost ineffable stillness."
         }
       ],
@@ -16291,7 +16291,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Several papers jumped the gun announcing a verdict before judges returned."
         },
         {
@@ -16338,7 +16338,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Coastal towns must reckon with fiercer winter tides every decade."
         },
         {
@@ -16397,7 +16397,7 @@
           "sentence": "Epistemic humility begins with conceding that even our finest sensory instruments remain fallible, never infallible."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "No single polling average offers an infallible forecast in a volatile multi-party race."
         }
       ],
@@ -16539,7 +16539,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rebel backbenchers refused to toe the party line on the transport vote."
         },
         {
@@ -16588,7 +16588,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Downing Street refused to rule out adjustments to fuel duty."
         },
         {
@@ -16639,7 +16639,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Terms like ‘supply-chain bottleneck’ and ‘net zero’ have swiftly migrated into the everyday British lexicon."
         },
         {
@@ -16749,7 +16749,7 @@
           "sentence": "Attrition poses the thorniest practical threat to any ambitious longitudinal panel survey."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Longitudinal scans suggest regular brisk walking helps preserve neural connectivity well into older age."
         }
       ],
@@ -16791,7 +16791,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Taking over the ministry six months before an election looked like a poisoned chalice."
         },
         {
@@ -16839,7 +16839,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Sterling shrugged off choppy morning trade to finish higher."
         },
         {
@@ -16890,7 +16890,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The Supreme Court judgement was widely commended for its crisp lucidity and restraint."
         },
         {
@@ -16996,7 +16996,7 @@
           "sentence": "Coleridge’s exuberant marginalia often proved far sharper than the philosophical treatises he was annotating."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Archivists discovered furious pencilled marginalia scribbled beside draft budget projections from 1976."
         },
         {
@@ -17050,7 +17050,7 @@
           "sentence": "Glacier retreat acts as a stark canary in the coal mine for regional water security."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Regional publishers warned their closures were the canary in the coal mine for local democracy."
         }
       ],
@@ -17094,7 +17094,7 @@
           "sentence": "The chair singled out the support squad for extraordinary calm."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reviewers singled out the lighting designer for special praise."
         },
         {
@@ -17149,7 +17149,7 @@
           "sentence": "Your methodology chapter should defend the trade-offs of your design, not merely list software packages."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Following complaints from industry bodies, the statistics agency published an updated inflation methodology."
         }
       ],
@@ -17200,7 +17200,7 @@
           "sentence": "That chapter alone feels substantial enough to anchor a standalone monograph rather than a journal article."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The exhibition opens alongside a lavishly illustrated monograph on post-war British printmakers."
         }
       ],
@@ -17247,7 +17247,7 @@
           "sentence": "Scholars increasingly reject the habit of portraying medieval Christendom as a monolithic intellectual culture."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Regional mayors argued that a monolithic national funding formula fails diverse local economies."
         },
         {
@@ -17293,7 +17293,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Opposition MPs branded the headline tax cut pure smoke and mirrors."
         },
         {
@@ -17341,7 +17341,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The leaked map sparked off heated debate across coastal parishes."
         },
         {
@@ -17392,7 +17392,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Once the contractor filed for insolvency, the dispute over bonus penalties became largely moot."
         },
         {
@@ -17444,7 +17444,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Consumer confidence sank to a fifteen-year nadir during the sharpest winter surge in energy bills."
         },
         {
@@ -17499,7 +17499,7 @@
           "sentence": "Without operational indicators, ‘well-being’ risks remaining a comforting yet nebulous buzzword."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Opposition MPs dismissed the white paper’s timetable as dangerously nebulous."
         },
         {
@@ -17549,7 +17549,7 @@
           "sentence": "During turnaround planning, the CEO announced there would be no sacred cows."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Every manifesto pretends to reform taxation until it hits a sacred cow."
         },
         {
@@ -17699,7 +17699,7 @@
           "sentence": "Double-blinding shields clinical scoring from subtle expectations and bolsters objective assessment."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "An independent panel was appointed to deliver an objective review of procurement delays."
         },
         {
@@ -17799,7 +17799,7 @@
           "sentence": "No one tipped Maya for the cello prize, yet she turned out to be a real dark horse."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A regional mayor has emerged as the dark horse in the leadership race."
         },
         {
@@ -17843,7 +17843,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Applications tend to taper off steeply after the mid-month deadline."
         },
         {
@@ -17944,7 +17944,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Persistent inflation prompted central bankers to rethink decades of monetary orthodoxy."
         },
         {
@@ -18003,7 +18003,7 @@
           "sentence": "Shakespeare sharpens tragic tension by slipping compressed oxymorons like ‘sweet sorrow’ into tender dialogue."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "To many exhausted commuters, ‘affordable London flat’ now sounds like a bitter oxymoron."
         }
       ],
@@ -18144,7 +18144,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The relief across the research hall was palpable when the orbital probe re-established contact."
         },
         {
@@ -18199,7 +18199,7 @@
           "sentence": "Protecting participant anonymity remains of paramount importance when archiving sensitive interview transcripts."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Safety regulators stressed that independent inspection is paramount before full passenger service resumes."
         },
         {
@@ -18247,7 +18247,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Markets spent the afternoon attempting to parse every hesitant pause in the governor’s press conference."
         },
         {
@@ -18297,7 +18297,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Background checks are meant to spot any skeleton in the closet before a ministerial appointment."
         },
         {
@@ -18349,7 +18349,7 @@
           "sentence": "Sleep on the email and tone down paragraph two before hitting send."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Advisers urged the speaker to tone down sweeping fiscal promises."
         },
         {
@@ -18450,7 +18450,7 @@
           "sentence": "Forgive me for sounding pedantic, yet ‘fewer’ rather than ‘less’ still belongs before countable participants."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Judges warned against pedantic readings of the statute that would frustrate its plain protective purpose."
         },
         {
@@ -18505,7 +18505,7 @@
           "sentence": "Check the penultimate column of Table 3, where standard errors are clustered by municipality."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Negotiators entered the penultimate round of talks with key fishing quotas still unresolved."
         }
       ],
@@ -18595,7 +18595,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Electric ferries ushered in a far quieter chapter along the fjord."
         },
         {
@@ -18647,7 +18647,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Backbenchers resented the whip’s peremptory email ordering them to cancel constituency surgeries."
         },
         {
@@ -18702,7 +18702,7 @@
           "sentence": "Rosalind Franklin’s X-ray diffraction images proved pivotal in determining the double-helix geometry of DNA."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Grid storage has emerged as pivotal to balancing intermittent wind capacity across northern Europe."
         },
         {
@@ -18754,7 +18754,7 @@
           "sentence": "Though occasionally polemical, her book forces complacent economists to confront ecological limits."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reviewers divided sharply over whether the documentary offered sober history or polemical advocacy."
         },
         {
@@ -18804,7 +18804,7 @@
           "sentence": "The pending antitrust ruling hangs over the merger like the sword of Damocles."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Variable-rate renewals hung like the sword of Damocles above first-time buyers."
         },
         {
@@ -18899,7 +18899,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Few universities now reward the restless curiosity of a genuine polymath across arts and hard sciences."
         },
         {
@@ -19005,7 +19005,7 @@
           "sentence": "Before critiquing a dense chapter, compose a generous one-paragraph précis its author would happily sign."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The briefing note opened with a razor-sharp précis of the regulator’s four-hundred-page consultation."
         },
         {
@@ -19099,7 +19099,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Former governors weighed in on central-bank independence overnight."
         },
         {
@@ -19154,7 +19154,7 @@
           "sentence": "Classical deterrence theory is predicated on the assumption that rival leaders calculate risks rationally."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Treasury growth targets remain heavily predicated on sustained private investment in grid capacity."
         },
         {
@@ -19256,7 +19256,7 @@
           "sentence": "Single-case anecdotes rarely carry sufficient probative weight to overturn pooled randomised findings."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The judge excluded the leaked memo, ruling its probative value was minimal relative to potential jury bias."
         },
         {
@@ -19302,7 +19302,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The community theatre rose from the ashes two winters after the devastating blaze."
         },
         {
@@ -19409,7 +19409,7 @@
           "sentence": "A profusion of metrics can create an illusion of precision while obscuring strategic priorities."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Early summer brought a dazzling profusion of coastal wildflowers across the chalk cliffs."
         }
       ],
@@ -19506,7 +19506,7 @@
           "sentence": "Reviewers checked whether the published regressions matched the pre-registered trial protocol."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Hospital trusts issued revised triage protocols ahead of the anticipated winter spike."
         },
         {
@@ -19552,7 +19552,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Cutting rural bus routes outright proved a bridge too far for backbench MPs."
         },
         {
@@ -19759,7 +19759,7 @@
           "sentence": "Rigorous quantitative training equips historians to test broad demographic claims against parish registers."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The central bank signalled it would taper quantitative easing as inflation expectations cooled."
         },
         {
@@ -19914,7 +19914,7 @@
           "sentence": "Honestly, we can quibble over the subtitle later — let’s settle the core argument first."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reviewers praised the biography warmly, offering only the faintest quibble about its brisk final chapter."
         }
       ],
@@ -19965,7 +19965,7 @@
           "sentence": "Grand geopolitical doctrines rarely register immediately amid the quotidian preoccupations of commuters and carers."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The exhibition celebrates the quiet grace of quotidian objects — enamel kettles, woven baskets, and brass keys."
         }
       ],
@@ -20013,7 +20013,7 @@
           "sentence": "Please outline the statistical rationale for excluding outliers beyond three standard deviations."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Ministers struggled to articulate a coherent rationale for cancelling the northern rail spur mid-contract."
         },
         {
@@ -20161,7 +20161,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The regulator published a swift, point-by-point rebuttal contesting every headline claim in the lobbyist brief."
         },
         {
@@ -20216,7 +20216,7 @@
           "sentence": "Sleep quality and mood appear locked in a reciprocal feedback loop rather than a one-way causal arrow."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Both governments ratified a reciprocal recognition accord covering university engineering degrees."
         },
         {
@@ -20313,7 +20313,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Without enforcement powers, the new watchdog risks becoming a paper tiger."
         },
         {
@@ -20469,7 +20469,7 @@
           "sentence": "Open data archives and transparent code notebooks dramatically raise the odds of producing replicable science."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The headline miracle cure drew swift caution after independent labs failed to observe a replicable effect."
         },
         {
@@ -20519,7 +20519,7 @@
           "sentence": "Few early-career researchers possess the requisite statistical training to audit complex Bayesian hierarchies solo."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Inspectors closed the laboratory until management restored the requisite ventilation safeguards."
         },
         {
@@ -20667,7 +20667,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Independent auditors cautioned that the department’s green rhetoric far outpaced funded grid upgrades."
         },
         {
@@ -20723,7 +20723,7 @@
           "sentence": "Replication requires rigorous documentation of every exclusion rule applied during data cleaning."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Patient groups demanded rigorous long-term safety monitoring alongside expedited approval."
         },
         {
@@ -20925,7 +20925,7 @@
           "sentence": "Even a rudimentary acquaintance with sampling error shields readers from alarming yet noisy headlines."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Emergency clinics initially operated with only rudimentary diagnostic kits before mobile labs arrived."
         },
         {
@@ -20976,7 +20976,7 @@
           "sentence": "A quiet methodological schism widened between quantitative modellers and archival ethnographers."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The resignations exposed a lasting schism inside the cabinet over regional infrastructure priorities."
         },
         {
@@ -21031,7 +21031,7 @@
           "sentence": "Before reading this week’s critiques, revisit the seminal monograph that triggered the whole debate."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The gallery marks the fiftieth anniversary of a seminal exhibition that redefined British sculpture."
         }
       ],
@@ -21082,7 +21082,7 @@
           "sentence": "Teams still chase an AI silver bullet instead of fixing messy upstream data."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists stressed that deregulation alone is rarely a silver bullet for productivity."
         }
       ],
@@ -21179,7 +21179,7 @@
           "sentence": "Presenting selective five-day weather swings as climate refutation amounts to transparent sophistry."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Opposition spokespersons brushed aside the minister’s creative accounting as parliamentary sophistry."
         },
         {
@@ -21281,7 +21281,7 @@
           "sentence": "Testing hundreds of hypotheses without correction guarantees a crop of spurious correlations."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Fact-checkers dismantled a spate of spurious social-media claims linking the outage to weather balloons."
         },
         {
@@ -21327,7 +21327,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Commentators swiftly highlighted the double standard in parliamentary expenses enforcement."
         },
         {
@@ -21533,7 +21533,7 @@
           "sentence": "The commission proposed a rigorous taxonomy separating outright fraud from honest methodological oversight."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Ministers clashed over whether nuclear power belonged inside the updated sustainable-investment taxonomy."
         },
         {
@@ -21934,7 +21934,7 @@
           "sentence": "Adam Smith spent over a decade refining his sweeping treatise on moral sentiments and commercial society."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The report reads less like a quick white paper than a dense treatise on municipal governance."
         },
         {
@@ -21989,7 +21989,7 @@
           "sentence": "Whenever one dataset feels shaky, triangulate it against an independent administrative archive."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Correspondents worked through the night to triangulate eyewitness accounts before broadcasting the timeline."
         }
       ],
@@ -22036,7 +22036,7 @@
           "sentence": "The novel mischievously subverts the Victorian trope of the lonely heiress awaiting rescue."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists urged commentators to drop the stale trope that ageing societies inevitably cease to innovate."
         },
         {
@@ -22082,7 +22082,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The clean-air charge swiftly became a lightning rod for commuter frustration."
         },
         {
@@ -22289,7 +22289,7 @@
           "sentence": "No single empirical discipline commands an unassailable monopoly on human understanding."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Prosecutors maintained that forensic timestamps left the defence facing an unassailable chain of proof."
         },
         {
@@ -22343,7 +22343,7 @@
           "sentence": "Unresolved grief clung to the narrator like an albatross around his neck."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Coalition promises from 2015 remain an albatross around the party's neck."
         }
       ],
@@ -22487,7 +22487,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Independent investigators struggled to confirm the veracity of anonymously leaked procurement spreadsheets."
         },
         {
@@ -22547,7 +22547,7 @@
           "sentence": "Your conclusion packs a real punch, though the opening two pages still read a little verbose."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Consumer advocates criticised the insurer’s verbose policy schedule for burying crucial exclusions."
         }
       ],
@@ -22694,7 +22694,7 @@
           "sentence": "Deep-space telescope images dramatically vindicated theoretical models that had spent decades on the margins."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The retired engineer said the safety tribunal’s final report left her whistleblowing entirely vindicated."
         },
         {
@@ -22749,7 +22749,7 @@
           "sentence": "The Supreme Court held that secondary legislation cannot abrogate a fundamental common-law right without express statutory wording."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Bond yields jumped after the incoming administration threatened to abrogate the bilateral trade pact within ninety days."
         }
       ],
@@ -22799,7 +22799,7 @@
           "sentence": "An independent panel will adjudicate disputed invoices within twenty-one working days to avoid halting the rail build."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Trade lawyers expect the panel to adjudicate the subsidy complaint before the next ministerial summit."
         }
       ],
@@ -22945,7 +22945,7 @@
           "sentence": "Counsel filed a sworn affidavit confirming that all relevant board minutes had been disclosed to the claimant."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The former finance director submitted an affidavit detailing off-ledger payments made prior to the merger."
         },
         {
@@ -22994,7 +22994,7 @@
           "sentence": "Ministers defended the short-lived tax amnesty as a pragmatic way to repatriate undeclared offshore assets."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The ceasefire accord includes a conditional amnesty for low-level combatants who surrender heavy weaponry."
         },
         {
@@ -23040,7 +23040,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Foreign ministers condemned the move to annex the coastal enclave as a flagrant breach of the UN Charter."
         },
         {
@@ -23089,7 +23089,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The rail upgrade promises a welcome shot in the arm for seaside high streets."
         },
         {
@@ -23193,7 +23193,7 @@
           "sentence": "An appellate panel rarely interferes with a trial judge’s findings of fact unless the error is demonstrably perverse."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Global exporters warned that gridlock in the WTO’s appellate body leaves cross-border trade disputes unresolved."
         },
         {
@@ -23242,7 +23242,7 @@
           "sentence": "Our joint-venture agreement channels deadlocked pricing reviews into binding arbitration in London."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The energy group launched a $2 billion investor-state arbitration claim after the sudden cancellation of its licence."
         },
         {
@@ -23288,7 +23288,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The prime minister used the summit margins to hold a frosty twenty-minute bilateral with her counterpart."
         },
         {
@@ -23438,7 +23438,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "After three months of shareholder rebellion, the board finally capitulated and agreed to spin off its European retail arm."
         },
         {
@@ -23492,7 +23492,7 @@
           "sentence": "Defence counsel cited the defendant’s cooperation with investigators in an impassioned plea for clemency."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Foreign Office diplomats pressed quietly behind the scenes for clemency on behalf of the detained journalist."
         },
         {
@@ -23538,7 +23538,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "G7 leaders pledged a coordinated fund to shield smaller exporters from diplomatic and economic coercion."
         },
         {
@@ -23688,7 +23688,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The Competition and Markets Authority fined four construction firms for covert collusion during public hospital tenders."
         },
         {
@@ -23746,7 +23746,7 @@
           "sentence": "Campaigners argued that weak export controls rendered the government complicit in the conflict’s escalation."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Prosecutors stopped short of calling the lender complicit, citing careless rather than deliberate oversight failures."
         }
       ],
@@ -23788,7 +23788,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Union leaders described the inflation-linked bonus as a meaningful concession, though fell short of recommending acceptance."
         },
         {
@@ -23838,7 +23838,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Her quiet, unhurried documentary broke the mould for prime-time science television."
         },
         {
@@ -23938,7 +23938,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Analysts were surprised by the envoy’s notably conciliatory remarks following weeks of tit-for-tat tariff threats."
         },
         {
@@ -23988,7 +23988,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Defence planners noted that expanding reserves would be politically easier than seeking to conscript twenty-somethings."
         },
         {
@@ -24041,7 +24041,7 @@
           "sentence": "Dozens of constituents have written to my office complaining about unreliable rural bus links."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Healthcare giants were the strongest-performing constituents of the blue-chip index during the third quarter."
         },
         {
@@ -24187,7 +24187,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Border officials intercepted over £4 million of contraband pharmaceuticals hidden inside agricultural machinery."
         },
         {
@@ -24244,7 +24244,7 @@
           "sentence": "Peers will convene in the chamber on Tuesday to debate the remaining amendments to the energy bill."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Central bank governors are due to convene in Basel next week to review cross-border liquidity buffers."
         }
       ],
@@ -24290,7 +24290,7 @@
           "sentence": "Rising interest rates pushed net debt dangerously close to the group’s senior-facility leverage covenant."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Private-credit funds offered covenant-lite terms to lure mid-market borrowers away from traditional clearing banks."
         },
         {
@@ -24340,7 +24340,7 @@
           "sentence": "After ten silent months, the brothers buried the hatchet over Sunday roast."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Long-time rivals appeared together to signal they had buried the hatchet."
         },
         {
@@ -24444,7 +24444,7 @@
           "sentence": "Committee members concluded that successive ministers were culpable for ignoring repeated infrastructure warnings."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Shareholders questioned whether non-executive directors were equally culpable in approving the ill-fated acquisition."
         }
       ],
@@ -24490,7 +24490,7 @@
           "sentence": "The publisher relied on the statutory defence of honest opinion to defeat the executive’s defamation claim."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "London’s claimant-friendly rules long made it a global magnet for costly cross-border defamation suits."
         },
         {
@@ -24586,7 +24586,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Pretending coastal erosion won't reach the rail line is burying our heads in the sand."
         },
         {
@@ -24686,7 +24686,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Joint technical teams met in Geneva to demarcate the disputed maritime boundary around the offshore gas field."
         },
         {
@@ -24736,7 +24736,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Lawmakers debated whether to deregulate regional banking capital rules to stimulate small-business lending."
         },
         {
@@ -24786,7 +24786,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Markets rallied cautiously on signs of a fragile trade détente ahead of the Pacific summit."
         },
         {
@@ -24940,7 +24940,7 @@
           "sentence": "Northern mayors pressed Whitehall to match transport devolution with multi-year local revenue-raising powers."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Healthcare divergence across the four nations has accelerated since the landmark devolution settlement of 1999."
         },
         {
@@ -24994,7 +24994,7 @@
           "sentence": "Issuing dual-class super-voting shares would effectively disenfranchise institutional minority investors."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Decades of industrial decline left former manufacturing towns deeply disenfranchised from Westminster politics."
         }
       ],
@@ -25044,7 +25044,7 @@
           "sentence": "Cross-border data-localisation rules sit high on the trade committee’s docket for the spring session."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Several blockbuster antitrust trials are crowded onto the appellate docket over the next six months."
         }
       ],
@@ -25085,7 +25085,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Audit cameras caught the contractor red-handed removing copper piping."
         },
         {
@@ -25189,7 +25189,7 @@
           "sentence": "The select committee published a 200-page dossier detailing systemic delays across the defence procurement pipeline."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Activist short-sellers released a forensic dossier questioning the distributor’s inventory valuations."
         },
         {
@@ -25239,7 +25239,7 @@
           "sentence": "Staff pushed back against the sudden return-to-office edict issued without consulting regional managers."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Markets recoiled after regulators imposed dividend freezes by administrative edict rather than parliamentary statute."
         },
         {
@@ -25285,7 +25285,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Analysts warned that a tightening maritime oil embargo would reroute global tanker flows within weeks."
         },
         {
@@ -25534,7 +25534,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Political-risk insurers hiked premiums on lithium projects amid fears of resource nationalism and asset expropriation."
         },
         {
@@ -25592,7 +25592,7 @@
           "sentence": "Your grandson rebuilt that radio in an hour — proper chip off the old block!"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts called the debut novel proof that the young playwright is a chip off the old block."
         }
       ],
@@ -25688,7 +25688,7 @@
           "sentence": "The magistrate rejected the extradition request, ruling that the alleged offence failed the dual-criminality test."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Prosecutors filed an urgent extradition warrant after the financier boarded a private jet to a non-treaty jurisdiction."
         },
         {
@@ -25733,7 +25733,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Inflation surges whenever investors lose faith in the fiscal discipline anchoring a fiat currency."
         },
         {
@@ -25787,7 +25787,7 @@
           "sentence": "Backbench opponents deployed an afternoon-long filibuster to talk out the private member’s housing bill before recess."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Energy investors braced for delay after Senate moderates declined to override the opposition filibuster."
         },
         {
@@ -25840,7 +25840,7 @@
           "sentence": "I rang Sam straight away to clear the air before rumours snowballed."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The apology went some way toward clearing the air inside the committee."
         }
       ],
@@ -25932,7 +25932,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Independent boundary commissions exist in the UK specifically to prevent governing parties from attempting to gerrymander seats."
         },
         {
@@ -25985,7 +25985,7 @@
           "sentence": "Institutional investors demanded a governance overhaul after consecutive related-party transactions went undisclosed."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Independent directors cited weak boardroom governance as the root cause of the fintech’s abrupt collapse."
         },
         {
@@ -26081,7 +26081,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Ministers closed ranks swiftly after the leaked audio triggered opposition calls."
         },
         {
@@ -26181,7 +26181,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Enforcement budgets must expand so repeat market manipulators cannot continue trading with impunity."
         },
         {
@@ -26239,7 +26239,7 @@
           "sentence": "The consultant carries £10 million in professional indemnity cover to satisfy institutional procurement rules."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Pharmaceutical firms negotiated sovereign indemnity protections before accelerating emergency vaccine deliveries."
         }
       ],
@@ -26285,7 +26285,7 @@
           "sentence": "Investigators issued a subpoena compelling the cloud provider to hand over encrypted compliance logs."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The former executive challenged the congressional subpoena, invoking statutory privilege over board emails."
         },
         {
@@ -26434,7 +26434,7 @@
           "sentence": "Debates over sovereignty centre on how much rule-making power citizens accept delegating to supranational bodies."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Bond desks treated the supranational issuer’s green debt as a liquid proxy for core sovereign paper."
         },
         {
@@ -26484,7 +26484,7 @@
           "sentence": "Poorly documented redundancies expose the UK subsidiary to costly unfair-dismissal claims at an employment tribunal."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "An international maritime tribunal affirmed freedom of navigation through the disputed strait."
         },
         {
@@ -26534,7 +26534,7 @@
           "sentence": "The Crown Court indictment listed six counts of fraudulent trading spanning four financial years."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Falling productivity numbers represent a damning indictment of a decade of under-investment in infrastructure."
         },
         {
@@ -26580,7 +26580,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Shareholders pressed the board to come clean about legacy accounting delays."
         },
         {
@@ -26684,7 +26684,7 @@
           "sentence": "Solicitors obtained an urgent interim injunction preventing the former partner from contacting key clients."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The airline sought a High Court injunction to halt wildcat strike action ahead of the bank-holiday weekend."
         },
         {
@@ -26734,7 +26734,7 @@
           "sentence": "Both parties submitted to the exclusive jurisdiction of the courts of England and Wales."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Crypto exchanges have migrated rapidly toward more predictable licensing jurisdictions across Asia and the Gulf."
         },
         {
@@ -26784,7 +26784,7 @@
           "sentence": "Our standard SaaS contract caps indirect liability at twelve months’ trailing subscription fees."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Long-dated pension liabilities weighed heavily on the engineering group’s valuation throughout the takeover bid."
         },
         {
@@ -26830,7 +26830,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The minute a lottery jackpot hits the headlines, distant cousins come out of the woodwork."
         },
         {
@@ -26934,7 +26934,7 @@
           "sentence": "Settling at mediation preserves management bandwidth and spares the group years of distracting litigation."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Provisions for legacy product litigation wiped nearly 18 per cent off the chemicals giant’s annual profit."
         },
         {
@@ -26980,7 +26980,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The insolvency administrator launched recovery claims alleging brazen corporate malfeasance by former directors."
         },
         {
@@ -27034,7 +27034,7 @@
           "sentence": "Environmental groups pressed the cabinet to retain the temporary moratorium on deep-sea seabed mining."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Creditors granted a six-month debt moratorium while the distressed retailer negotiated refinancing terms."
         },
         {
@@ -27084,7 +27084,7 @@
           "sentence": "Forensic accountants spotted three shell invoices proving someone cooked the books."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Regulators fined the subsidiary heavily for cooking the books prior to listing."
         },
         {
@@ -27180,7 +27180,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Treasury officials pushed multilateral development banks to leverage private green capital more aggressively."
         },
         {
@@ -27233,7 +27233,7 @@
           "sentence": "The nominations committee tightened conflict-of-interest disclosures to stamp out any perception of nepotism."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Investors slashed the emerging-market bank’s governance score following revelations of rampant executive nepotism."
         },
         {
@@ -27283,7 +27283,7 @@
           "sentence": "The private-equity consortium tabled a non-binding indicative offer valuing the logistics arm at £1.4 billion."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Although legally non-binding, the shareholders’ advisory vote triggered the departure of the remuneration chair."
         },
         {
@@ -27429,7 +27429,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Complaints upheld by the Financial Ombudsman over motor-finance commissions surged to a record quarterly high."
         },
         {
@@ -27483,7 +27483,7 @@
           "sentence": "Management negotiated an exit from three onerous legacy retail leases dragging down UK store profitability."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Smaller asset managers warned that onerous disclosure rules could stifle London’s mid-cap IPO pipeline."
         },
         {
@@ -27533,7 +27533,7 @@
           "sentence": "Judges cautioned that vague ministerial powers risk blurring democratic scrutiny and inviting executive overreach."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Critics branded the extraterritorial fine an instance of aggressive regulatory overreach."
         },
         {
@@ -27729,7 +27729,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Diverging central-bank rate paths pushed the single currency perilously close to parity with the dollar."
         },
         {
@@ -27783,7 +27783,7 @@
           "sentence": "Reformers sought to curb prime-ministerial patronage over appointments to the upper chamber."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "State-owned utilities long served as lucrative engines of regional political patronage."
         },
         {
@@ -27933,7 +27933,7 @@
           "sentence": "Cross-party peers urged a comprehensive programme of penal reform to ease chronic prison overcrowding."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Entrepreneur founders warned that penal capital-gains rates risk driving high-growth startups offshore."
         },
         {
@@ -27982,7 +27982,7 @@
           "sentence": "Witnesses signing sworn affidavits face prosecution for perjury if they knowingly omit material facts."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The former lobbyist pleaded guilty to perjury after denying knowledge of offshore consultancy invoices."
         },
         {
@@ -28027,7 +28027,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Bypassing stalled embassies, the president dispatched a plenipotentiary envoy directly to the peace talks."
         },
         {
@@ -28080,7 +28080,7 @@
           "sentence": "Noisy alert thresholds teach on-call teams to assume monitoring is crying wolf."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists who predicted recessions every quarter were accused of crying wolf."
         },
         {
@@ -28284,7 +28284,7 @@
           "sentence": "The standards watchdog warned that opaque consultancy contracts erode faith in public probity."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Investors prized the Swiss private bank’s centuries-old reputation for discretion and probity."
         }
       ],
@@ -28326,7 +28326,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Backbenchers accused the reshuffle of rewarding loyalty rather than currying favour."
         },
         {
@@ -28430,7 +28430,7 @@
           "sentence": "Unlike breach of contract, liability in tort arises from duties imposed by the general law rather than mutual agreement."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "US litigation firms spent billions pursuing mass-tort settlements against chemical manufacturers."
         },
         {
@@ -28479,7 +28479,7 @@
           "sentence": "Voters signalled mounting fatigue with prolonged fiscal austerity across local libraries and municipal transport."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Sovereign bond markets demanded credible austerity measures before rolling over the treasury’s maturing debt."
         },
         {
@@ -28525,7 +28525,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "A European energy consortium submitted the winning bid to construct the North Sea interconnectors."
         },
         {
@@ -28583,7 +28583,7 @@
           "sentence": "The vendor lost our parcel twice — to cut a long story short, we cancelled."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Cutting a long story short, the pilot outperformed projections by 20 per cent."
         }
       ],
@@ -28675,7 +28675,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "The lender conditioned the next €300 million disbursement on verifiable fiscal-reform milestones."
         },
         {
@@ -28733,7 +28733,7 @@
           "sentence": "Both sides appointed an independent London bank as escrow agent to release completion funds automatically."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Buyers demanded stronger escrow protections after two mid-sized housebuilders entered administration mid-project."
         }
       ],
@@ -28779,7 +28779,7 @@
           "sentence": "The Chancellor acknowledged that higher gilt yields have sharply narrowed the government’s fiscal headroom."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Economists urged tight fiscal discipline alongside gradual monetary easing to avoid reigniting services inflation."
         },
         {
@@ -28925,7 +28925,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Soaring refinancing costs pushed half-empty regional office towers into a widening wave of foreclosure proceedings."
         },
         {
@@ -28983,7 +28983,7 @@
           "sentence": "If the tenant falls into arrears, the landlord may recover unpaid rent directly from the guarantor."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Regional powers hesitated to act as diplomatic guarantors without enforceable ceasefire inspection rights."
         }
       ],
@@ -29025,7 +29025,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Port authorities moved to impound the freighter pending safety inspections and unpaid bunkering liens."
         },
         {
@@ -29174,7 +29174,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Rising refinancing costs pushed UK corporate insolvency filings to their highest annual total since 2009."
         },
         {
@@ -29224,7 +29224,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Supply-chain shocks ended a thirty-year consensus favouring laissez-faire industrial policy across Western capitals."
         },
         {
@@ -29278,7 +29278,7 @@
           "sentence": "New transparency rules require consultants to log every ministerial meeting on the statutory lobbying register."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Months of intense lobbying by aviation groups softened the initial draft of the sustainable-fuel mandate."
         },
         {
@@ -29324,7 +29324,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Most senior editors cut their teeth on gruelling provincial court reporting."
         },
         {
@@ -29428,7 +29428,7 @@
           "sentence": "Our capital-allocation plan assumes a tougher macroeconomic backdrop with higher-for-longer real yields."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Bond traders fixated on Friday’s payrolls release as the defining signal for domestic macroeconomics this quarter."
         },
         {
@@ -29477,7 +29477,7 @@
           "sentence": "Critics argued that utility privatisation transferred monopoly pricing power without delivering promised leakage cuts."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Treasury officials earmarked partial privatisation stakes to trim sovereign borrowing requirements next spring."
         },
         {
@@ -29581,7 +29581,7 @@
           "sentence": "Auditing unused microservices trimmed years of dead wood off our cloud bill."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The new coach promised a rebuild stripping away costly dead wood."
         }
       ],
@@ -29681,7 +29681,7 @@
           "sentence": "Before relying on the supplier’s informal fee waiver, check with counsel whether promissory estoppel would protect us."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Liquidity dried up as short-term promissory notes issued by regional developers failed to find buyers."
         }
       ],
@@ -29723,7 +29723,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Global exporters warned that a resurgence of green protectionism risks fragmenting clean-energy supply chains."
         },
         {
@@ -29923,7 +29923,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Brussels signalled readiness to deploy punitive tariffs if anti-subsidy talks break down without concessions."
         },
         {
@@ -30023,7 +30023,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Bondholders absorbed steep haircuts during the distressed airline’s £900 million recapitalisation."
         },
         {
@@ -30177,7 +30177,7 @@
           "sentence": "Debating votes at sixteen revives timeless constitutional questions about who deserves universal suffrage."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Historians mark a century since equal suffrage transformed Britain’s parliamentary landscape."
         },
         {
@@ -30227,7 +30227,7 @@
           "sentence": "Lenders granted a temporary covenant waiver after management pledged to dispose of non-core inventory."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Refiners lobbied for a short-term sanctions waiver to prevent sudden winter fuel bottlenecks."
         },
         {
@@ -30277,7 +30277,7 @@
           "sentence": "Our audit committee reviews every anonymised whistleblower submission independently of line management."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Documents supplied by an internal whistleblower triggered the FCA’s sweeping governance probe."
         },
         {
@@ -30331,7 +30331,7 @@
           "sentence": "I completely dropped the ball and forgot to book the vet check."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Auditors concluded the council dropped the ball inspecting fire doors."
         }
       ],
@@ -30427,7 +30427,7 @@
           "sentence": "Ministers laid the trade pact before the Commons ahead of its formal twenty-one-day ratification window."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Exporters held off on factory orders pending ratification of the bilateral customs accord."
         },
         {
@@ -30472,7 +30472,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Energy shortages forced European capitals back toward a blunt brand of gas-pipeline realpolitik."
         },
         {
@@ -30522,7 +30522,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Two heavily leveraged regional shopping centres slipped into receivership after missing covenant cure deadlines."
         },
         {
@@ -30572,7 +30572,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The outspoken pundit ate humble pie on live radio after the underdog won 3–0."
         },
         {
@@ -30680,7 +30680,7 @@
           "sentence": "Consumers left stranded by unregulated platforms often have limited legal recourse against overseas directors."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Diplomats viewed secondary sanctions as a tool of last recourse if mediation stalled again."
         }
       ],
@@ -30726,7 +30726,7 @@
           "sentence": "Constitutional purists argued that major electoral-system changes require endorsement in a national referendum."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Bond spreads tightened sharply after voters rejected fiscal austerity exemptions in Sunday’s referendum."
         },
         {
@@ -30772,7 +30772,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Diplomatic talks stalled over how frozen sovereign reserves could legally fund post-war reconstruction reparations."
         },
         {
@@ -30821,7 +30821,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rather than resigning silently, the chair promised to face the music before MPs."
         },
         {
@@ -30925,7 +30925,7 @@
           "sentence": "The bill seeks to repeal outdated nineteenth-century restrictions governing Sunday freight movements."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Business lobbies urged the incoming administration to repeal the windfall levy on domestic energy output."
         },
         {
@@ -30970,7 +30970,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Commodity traders hedged shipping exposure amid fears of maritime reprisals across the Red Sea."
         },
         {
@@ -31024,7 +31024,7 @@
           "sentence": "Unilaterally cutting off key software access amounted to a repudiatory breach entitling the client to terminate."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Economists warned that threatening to repudiate external sovereign bonds would freeze market access for a decade."
         },
         {
@@ -31070,7 +31070,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Local residents' warnings about river drainage fell on deaf ears for three winters."
         },
         {
@@ -31178,7 +31178,7 @@
           "sentence": "Insurance underwriters issued a rescission notice after uncovering material non-disclosure in the cyber application."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Regulators enforced a cooling-off rescission window allowing retail savers to unwind high-fee annuities penalty-free."
         }
       ],
@@ -31223,7 +31223,7 @@
           "sentence": "The court ordered full restitution of fees collected under the void swap arrangement."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Museums across Europe accelerated voluntary restitution of looted bronze artefacts to West African states."
         },
         {
@@ -31268,7 +31268,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Bourbon and motorcycle exporters braced for swift retaliatory tariffs following the steel-duty announcement."
         },
         {
@@ -31318,7 +31318,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Audit reports hinted that committee chairs had been feathering their own nests."
         },
         {
@@ -31418,7 +31418,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Repeated anti-money-laundering breaches left the payments startup facing imminent revocation of its UK licence."
         },
         {
@@ -31468,7 +31468,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Western treasuries widened secondary sanctions targeting intermediaries facilitating illicit oil transfers."
         },
         {
@@ -31518,7 +31518,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Rights watchdogs criticised the sweeping sedition statutes as a pretext for silencing peaceful journalists."
         },
         {
@@ -31571,7 +31571,7 @@
           "sentence": "In coastal wind, straightening curly hair feels like fighting a losing battle."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Independent bookshops sometimes fight a losing battle against soaring rents."
         },
         {
@@ -31671,7 +31671,7 @@
           "sentence": "A court may order sequestration of a union’s assets if it persistently defies an injunction."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Oil majors poured billions into North Sea carbon-sequestration hubs to offset residual industrial emissions."
         },
         {
@@ -31721,7 +31721,7 @@
           "sentence": "Shareholders baulked at the departing CEO’s £4.5 million severance package following a dismal share-price run."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Restructuring charges reflected one-off severance payouts across three European manufacturing plants."
         },
         {
@@ -31775,7 +31775,7 @@
           "sentence": "Critics derided the newly created quango chairmanship as a comfortable sinecure for retired party loyalists."
         },
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Turnaround directors quickly learn that steering a distressed FTSE 250 retailer is no gentleman’s sinecure."
         }
       ],
@@ -31917,7 +31917,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "European insurers welcomed adjustments to Solvency II capital buffers aimed at unlocking green infrastructure lending."
         },
         {
@@ -31967,7 +31967,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Middle Eastern sovereign wealth funds snapped up cornerstone stakes across European grid-upgrade IPOs."
         },
         {
@@ -32070,7 +32070,7 @@
           "sentence": "Debating the cancelled legacy roadmap now is simply flogging a dead horse."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Commentators suggested the opposition was flogging a dead horse over the old slogan."
         },
         {
@@ -32216,7 +32216,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "FT / News",
+          "contextLabel": "Finance / Press",
           "sentence": "Aid agencies warned that food convoys stalled across border regions where the central government’s writ no longer runs."
         },
         {
@@ -32266,7 +32266,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The minister seemed not in the least abashed by the select committee’s damning report."
         },
         {
@@ -32425,7 +32425,7 @@
           "sentence": "Children who routinely acquiesce to avoid conflict often struggle to assert boundaries as adults."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics accused the backbenchers of acquiescing in a policy they privately condemned."
         }
       ],
@@ -32468,7 +32468,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Behind his affable television persona lies a shrewd negotiator who rarely concedes ground."
         },
         {
@@ -32569,7 +32569,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Local councils fear households will end up footing the bill for flood defences."
         },
         {
@@ -32673,7 +32673,7 @@
           "sentence": "An aloof attachment style often conceals a deep fear of rejection behind an armour of indifference."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "For decades, the institution remained aloof from public criticism, insisting its traditions needed no defence."
         },
         {
@@ -32770,7 +32770,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The Chancellor’s longstanding antipathy towards sweeping deregulation shaped the Autumn Statement."
         },
         {
@@ -32929,7 +32929,7 @@
           "sentence": "‘How are you feeling about the keynote?’ ‘A healthy dose of apprehension, mostly.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "There is palpable apprehension across the high street ahead of next quarter’s business-rates review."
         }
       ],
@@ -32975,7 +32975,7 @@
           "sentence": "Jung argued that the trickster archetype reappears across cultures because it embodies human ambivalence toward rules."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The drama subverts the archetype of the brooding detective by centring on a cheerful archivist."
         },
         {
@@ -33022,7 +33022,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "An astute reading of the party’s mood allowed the newcomer to rise through the cabinet ranks."
         },
         {
@@ -33081,7 +33081,7 @@
           "sentence": "Poor onboarding guarantees new hires get off on the wrong foot."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The trade summit got off on the wrong foot after leaked draft comments."
         }
       ],
@@ -33177,7 +33177,7 @@
           "sentence": "‘He had the sheer audacity to complain about the bill after arriving two hours late.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The heist stunned Scotland Yard with its brazen audacity and split-second timing."
         },
         {
@@ -33232,7 +33232,7 @@
           "sentence": "‘I miss the Friday afternoon banter around the studio desk more than anything.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "What began as cheeky pundit banter quickly escalated into an awkward silence live on air."
         }
       ],
@@ -33275,7 +33275,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The presenter cut the interview short when the caller grew increasingly belligerent."
         },
         {
@@ -33334,7 +33334,7 @@
           "sentence": "What began as six guests for pasta quickly got cheerfully out of hand."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Stewards intervened before the touchline argument got out of hand."
         }
       ],
@@ -33477,7 +33477,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "In the second half, the team looked completely bereft of creativity and defensive composure."
         },
         {
@@ -33532,7 +33532,7 @@
           "sentence": "The inquiry exposed how casual bigotry had been normalised inside the club’s private WhatsApp groups."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Commentators noted that disguised bigotry often masquerades as ‘plain speaking’ on social media."
         },
         {
@@ -33586,7 +33586,7 @@
           "sentence": "I sent the doodle poll out to get the ball rolling on our reunion."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A seed pledge from the trust got the ball rolling for roof repairs."
         }
       ],
@@ -33678,7 +33678,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Markets remained remarkably blasé about the shock resignation, barely nudging the pound."
         },
         {
@@ -33733,7 +33733,7 @@
           "sentence": "Rumination differs from reflection because brooding traps the mind in repetitive grievance without insight."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The acclaimed ITV thriller trades brisk dialogue for a brooding coastal atmosphere."
         },
         {
@@ -33784,7 +33784,7 @@
           "sentence": "Despite brutal winters on the wards, the junior doctors described an unforgettable camaraderie."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Backstage footage revealed genuine camaraderie between rivals once the cameras stopped rolling."
         },
         {
@@ -33835,7 +33835,7 @@
           "sentence": "Ever since the promotion vote, Tom has been giving me the cold shoulder."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Backbenchers gave the revised charter the cold shoulder inside the chamber."
         },
         {
@@ -33935,7 +33935,7 @@
           "sentence": "Growing up under a capricious parent forces children to become hyper-vigilant readers of subtle tone shifts."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Exporters warned that capricious regulatory changes were deterring long-term investment in the UK."
         },
         {
@@ -33982,7 +33982,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The sitcom risked reducing working-class life to a lazy caricature rather than affectionate satire."
         },
         {
@@ -34037,7 +34037,7 @@
           "sentence": "Post-war satire mercilessly mocked the polite chauvinism embedded in clubland institutions."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Historians distinguished quiet civic pride from the strident chauvinism of the tabloid front pages."
         },
         {
@@ -34192,7 +34192,7 @@
           "sentence": "Elite private schools often replicate social cliques that endure well into boardroom life."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Backbenchers complained that decisions were taken by an inner clique around the Prime Minister."
         }
       ],
@@ -34239,7 +34239,7 @@
           "sentence": "Overprotective parents who coddle anxious children inadvertently teach them that ordinary stress is unmanageable."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics argued the bailout would merely coddle executives who had gambled recklessly with depositors’ savings."
         },
         {
@@ -34286,7 +34286,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The report exposed years of institutional complicity through wilful failure to ask awkward questions."
         },
         {
@@ -34345,7 +34345,7 @@
           "sentence": "Their reckless high defensive line went down in flames inside twenty minutes."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts predicted the rushed merger would go down in flames within a year."
         }
       ],
@@ -34441,7 +34441,7 @@
           "sentence": "‘What grates isn’t her disagreement—it’s the sugary condescension in her voice.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Voters swiftly punished the campaign for its palpable condescension toward provincial towns."
         },
         {
@@ -34488,7 +34488,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The sudden cancellation sparked consternation across the arts sector, threatening dozens of regional theatres."
         },
         {
@@ -34547,7 +34547,7 @@
           "sentence": "‘We spent a wonderfully convivial Sunday afternoon around their kitchen table.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Despite fierce policy rivalries earlier in the week, the gala dinner struck an unexpectedly convivial tone."
         }
       ],
@@ -34690,7 +34690,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Sensationalist podcasts routinely monetise outrage aimed at a credulous online audience."
         },
         {
@@ -34741,7 +34741,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The editorial warned that economic anxiety leaves democratic norms vulnerable to the loudest demagogue."
         },
         {
@@ -34796,7 +34796,7 @@
           "sentence": "Vague, shifting performance targets demoralise high-achievers faster than demanding but fair goals."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Years of real-terms pay erosion have left frontline NHS staff exhausted and demoralised."
         },
         {
@@ -34943,7 +34943,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Former colleagues accused him of trying to denigrate the inquiry before its findings were published."
         },
         {
@@ -35002,7 +35002,7 @@
           "sentence": "‘Don’t sound so despondent—one rejected draft doesn’t sink the entire book.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Supporters filed out of the stadium in despondent silence after the late equaliser."
         }
       ],
@@ -35053,7 +35053,7 @@
           "sentence": "Diffident pupils rarely interrupt, which teachers can mistakenly interpret as disengagement."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The novelist remained famously diffident in interviews, preferring her prose to speak for itself."
         }
       ],
@@ -35196,7 +35196,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Pollsters warned that rising disaffection among first-time voters was reshaping the electoral map."
         },
         {
@@ -35251,7 +35251,7 @@
           "sentence": "Information abundance makes discernment—knowing what to ignore—far more precious than raw access."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The gallery’s director was praised for curatorial discernment rather than headline-chasing spectacle."
         },
         {
@@ -35302,7 +35302,7 @@
           "sentence": "Younger graduates are increasingly disillusioned with careers that promise purpose while demanding burnout."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A wave of disillusioned backbenchers openly questioned the leadership’s electoral strategy."
         },
         {
@@ -35349,7 +35349,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Watchdogs alleged regulators operated hand in glove with legacy broadcasters."
         },
         {
@@ -35449,7 +35449,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reviewers accused the panel of disparaging regional fiction as merely parochial."
         },
         {
@@ -35500,7 +35500,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Senior civil servants expressed private disquiet over the speed of the procurement rollout."
         },
         {
@@ -35602,7 +35602,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "After three cancelled flights and missing permits, the summit hung by a thread."
         },
         {
@@ -35752,7 +35752,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Leaked emails exposed the staggering duplicity of lobbying firms posing as grassroots charities."
         },
         {
@@ -35811,7 +35811,7 @@
           "sentence": "Egalitarian classrooms reward curiosity rather than inherited polish or private tutoring."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The orchestra adopted blind auditions as part of a fiercely egalitarian recruitment drive."
         }
       ],
@@ -35861,7 +35861,7 @@
           "sentence": "Don't mind his tone — he's carried a chip on his shoulder since the reshuffle."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Pundits wondered if the coach's underdog mentality masked a chip on his shoulder."
         }
       ],
@@ -35953,7 +35953,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Arts funding bodies face mounting pressure to shed their reputation as metropolitan and elitist."
         },
         {
@@ -36011,7 +36011,7 @@
           "sentence": "Affluent adolescents sometimes confuse mild existential ennui with clinical depression."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The novel captures the velvety ennui of London’s leisured weekend set with razor-sharp wit."
         }
       ],
@@ -36105,7 +36105,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Opponents mocked the pledge to cut taxes and triple clinics as trying to have their cake and eat it."
         },
         {
@@ -36209,7 +36209,7 @@
           "sentence": "Adult family estrangement often follows years of unacknowledged boundaries rather than a single row."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The memoir recounts a decade-long estrangement softened only by a handwritten postcard."
         },
         {
@@ -36256,7 +36256,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Veterans fear privatisation would hollow out the BBC’s founding public-service ethos."
         },
         {
@@ -36311,7 +36311,7 @@
           "sentence": "‘I asked three times for the invoice, trying not to let the exasperation show in my voice.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Backbench exasperation boiled over during Prime Minister’s Questions as the timetable slipped again."
         },
         {
@@ -36466,7 +36466,7 @@
           "sentence": "Even benign hobbies slide into fanaticism when devotion turns hostile toward outsiders."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The documentary examines how online echo chambers convert casual grievance into hardened fanaticism."
         }
       ],
@@ -36509,7 +36509,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Pundits quickly tired of the minister’s faux outrage over a leaked memo his own office had briefed."
         },
         {
@@ -36568,7 +36568,7 @@
           "sentence": "Habitually feigning cheerfulness drains emotional bandwidth, a phenomenon researchers call surface acting."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Few backbenchers bothered to feign enthusiasm for the hastily rewritten policy pledge."
         }
       ],
@@ -36711,7 +36711,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Tabloid fame is notoriously fickle: yesterday’s national treasure becomes tomorrow’s punchline."
         },
         {
@@ -36762,7 +36762,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The flamboyant art historian turned obscure Renaissance frescoes into prime-time television events."
         },
         {
@@ -36968,7 +36968,7 @@
           "sentence": "‘Her forbearance during that interminable panel Q&A bordered on heroic.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Transport officials appealed for commuters’ forbearance while signalling repairs continued overnight."
         },
         {
@@ -37023,7 +37023,7 @@
           "sentence": "As winter darkened, the diaries recorded an unmistakable foreboding before any headline broke."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists met the forecast with quiet foreboding rather than open panic."
         }
       ],
@@ -37066,7 +37066,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Tributes praised the family’s extraordinary fortitude throughout the five-year campaign for justice."
         },
         {
@@ -37125,7 +37125,7 @@
           "sentence": "Her internship portfolio proved she could hit the ground running immediately."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "With elections looming, the incoming minister has to hit the ground running."
         }
       ],
@@ -37217,7 +37217,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The judge swiftly threw out the lawsuit as vexatious and utterly frivolous."
         },
         {
@@ -37268,7 +37268,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Right-wing tabloids routinely fulminate against low-traffic neighbourhoods as a ‘war on motorists’."
         },
         {
@@ -37327,7 +37327,7 @@
           "sentence": "‘She cast a furtive glance at the door before sliding the envelope beneath her blotter.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The report criticised furtive late-night amendments slipped past parliamentary scrutiny."
         }
       ],
@@ -37525,7 +37525,7 @@
           "sentence": "Artisan bakeries often herald the bittersweet tipping point of urban gentrification."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Long-standing market traders fear redevelopment will accelerate gentrification across the borough."
         },
         {
@@ -37576,7 +37576,7 @@
           "sentence": "‘I’m not going to gloat, though I did warn you three months ago.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Opposition leaders resisted gloating over the humiliating by-election defeat, opting for quiet gravity."
         },
         {
@@ -37623,7 +37623,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The broadcaster landed in hot water after airing an unverified claim live."
         },
         {
@@ -37723,7 +37723,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Few contemporary broadcasters match the quiet gravitas of the veteran news anchor."
         },
         {
@@ -37778,7 +37778,7 @@
           "sentence": "Groupthink thrives when dissenting voices feel safer nodding silently than risking ostracism."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The pandemic inquiry highlighted how institutional groupthink slowed early course corrections."
         },
         {
@@ -37980,7 +37980,7 @@
           "sentence": "Psychologists note the ‘hedonic treadmill’: pure hedonism rapidly loses its sparkle as novelty fades."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The exhibition traces Soho’s shift from post-war bohemia to glossy late-nineties hedonism."
         },
         {
@@ -38027,7 +38027,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "From fierce satire to bold architecture, London has long sheltered outspoken iconoclasts."
         },
         {
@@ -38078,7 +38078,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The champion suffered the ignominy of being knocked out in the opening round on home soil."
         },
         {
@@ -38129,7 +38129,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Dozens of legacy brands jumped on the sustainability bandwagon overnight."
         },
         {
@@ -38229,7 +38229,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Even as the studio lights failed mid-broadcast, the anchor stayed admirably imperturbable."
         },
         {
@@ -38331,7 +38331,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Viewers switched off in droves, weary of inane celebrity panel banter masquerading as debate."
         },
         {
@@ -38482,7 +38482,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The revelation of executive bonuses ignited immediate public indignation across the country."
         },
         {
@@ -38588,7 +38588,7 @@
           "sentence": "People who compulsively ingratiate themselves with authority often learned to equate safety with pleasing."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Biographers note how skilfully the aide ingratiated himself with rival cabinet factions."
         },
         {
@@ -38635,7 +38635,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Economists criticised the interim budget as kicking pension reform down the road."
         },
         {
@@ -38789,7 +38789,7 @@
           "sentence": "‘It began as an innocuous comment about biscuits and ended in a philosophical feud.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Lawyers warned that an apparently innocuous clause carried sweeping privacy implications."
         },
         {
@@ -38840,7 +38840,7 @@
           "sentence": "‘There’s confident, and then there’s flashing an insolent smirk during a disciplinary meeting.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics dismissed the minister’s one-word retort to the inquiry chair as brazenly insolent."
         },
         {
@@ -38991,7 +38991,7 @@
           "sentence": "Even wealthy capital cities can grow strangely insular when everyone shares the same media diet."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics accused the industry’s awards panel of becoming insular and out of touch with regional talent."
         },
         {
@@ -39046,7 +39046,7 @@
           "sentence": "‘He’s not sulking—just overdue a bit of honest introspection after a manic quarter.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "A humbling defeat triggered rare introspection across the party’s senior ranks."
         }
       ],
@@ -39240,7 +39240,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Even jaded Westminster sketch writers conceded the speech carried unusual emotional force."
         },
         {
@@ -39291,7 +39291,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Serious diplomats warned that tabloid jingoism could derail delicate trade negotiations."
         },
         {
@@ -39346,7 +39346,7 @@
           "sentence": "‘The coach driver kept everyone laughing with jovial commentary the whole way to Bath.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Behind the jovial banquet speeches lay fierce disagreements over budget allocations."
         },
         {
@@ -39493,7 +39493,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Jubilant supporters packed Trafalgar Square well past midnight after the final whistle."
         },
         {
@@ -39544,7 +39544,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts blamed the slump on a deeper national malaise rather than a single disappointing quarter."
         },
         {
@@ -39646,7 +39646,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Small retailers finally spotted light at the end of the tunnel as inflation cooled."
         },
         {
@@ -39907,7 +39907,7 @@
           "sentence": "Data residency inside the EU remains a non-negotiable line in the sand."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Union leaders framed the pension clause as a clear line in the sand."
         }
       ],
@@ -39999,7 +39999,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Despite widespread protests from parents, the council remained obdurate over closing the library."
         },
         {
@@ -40058,7 +40058,7 @@
           "sentence": "Whistleblowers routinely risk being ostracised by colleagues desperate to preserve office harmony."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The report documented how apprentices who challenged banter were swiftly ostracised."
         }
       ],
@@ -40101,7 +40101,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The regulator stressed that public broadcasters must resist partisan framing during election campaigns."
         },
         {
@@ -40156,7 +40156,7 @@
           "sentence": "That unpatched legacy billing server has been living on borrowed time since 2021."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics declared the minority coalition was living on borrowed time."
         },
         {
@@ -40252,7 +40252,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The documentary blends wry British humour with devastating pathos in its closing ten minutes."
         },
         {
@@ -40307,7 +40307,7 @@
           "sentence": "‘I know she meant well, yet her advice sounded excruciatingly patronising.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rural voters frequently dismiss Westminster campaigns as out-of-touch and patronising."
         },
         {
@@ -40354,7 +40354,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The striker’s petulant reaction to being substituted overshadowed a commanding team victory."
         },
         {
@@ -40405,7 +40405,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The chancellor and transport secretary locked horns over high-speed rail phasing."
         },
         {
@@ -40509,7 +40509,7 @@
           "sentence": "Critics argue that billionaire philanthropy should never substitute for fair, predictable public taxation."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The university’s new research wing was funded jointly through public grants and alumni philanthropy."
         },
         {
@@ -40556,7 +40556,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The apology did little to placate grieving relatives demanding full documentary disclosure."
         },
         {
@@ -40607,7 +40607,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Analysts traced the populist wave across Europe to stagnant wages and collapsing regional infrastructure."
         },
         {
@@ -40766,7 +40766,7 @@
           "sentence": "‘Don’t be so prudish—it’s only a mildly cheeky Renaissance painting.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The streaming platform faced accusations of prudish algorithmic censoring of classical art."
         }
       ],
@@ -40809,7 +40809,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Every pundit predicted a landslide, yet the exit poll stunned the entire studio at ten o’clock."
         },
         {
@@ -40864,7 +40864,7 @@
           "sentence": "Economic downturns tempt opportunistic leaders to manufacture a convenient scapegoat."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Unions accused executives of making middle managers the scapegoat for flawed boardroom strategy."
         },
         {
@@ -41015,7 +41015,7 @@
           "sentence": "Brain imaging links schadenfreude closely to envy: we savour stumbles hardest when rivals seemed untouchable."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "London commentators watched the rival tech titan’s product flop with barely disguised schadenfreude."
         },
         {
@@ -41062,7 +41062,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Media watchdogs condemned the coverage as reckless sensationalism dressed up as public interest."
         },
         {
@@ -41121,7 +41121,7 @@
           "sentence": "Campaigners warned that harsh welfare labels stigmatise working families already scraping by."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Schools are working steadily to destigmatise vocational apprenticeships alongside university degrees."
         }
       ],
@@ -41164,7 +41164,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rising rents force many early-career teachers to juggle tutoring just to make ends meet."
         },
         {
@@ -41272,7 +41272,7 @@
           "sentence": "Healthy stoicism accepts discomfort without suppressing genuine grief when loss arrives."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Commuters responded with stoic resignation as yet another signalling fault halted the line."
         }
       ],
@@ -41315,7 +41315,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Leaders surrounded by sycophants stop hearing unpleasant truths until reality intervenes abruptly."
         },
         {
@@ -41366,7 +41366,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The press inquiry exposed decades of unlawful phone hacking fuelled by ruthless tabloid rivalry."
         },
         {
@@ -41521,7 +41521,7 @@
           "sentence": "Evolutionary tribalism makes us forgive our own side’s blunders while magnifying rivals’ flaws."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Moderates warn that parliamentary tribalism prevents sensible compromise on long-term housing reform."
         },
         {
@@ -41572,7 +41572,7 @@
           "sentence": "‘Behind that unassuming shopfront hides London’s finest violin repairer.’"
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Friends remembered an unassuming scientist who deflected honours straight back to her laboratory team."
         },
         {
@@ -41623,7 +41623,7 @@
           "sentence": "Vindictive rumination keeps the wound raw, harming the avenger’s sleep far more than the target’s."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Former ministers alleged the reshuffle looked vindictive rather than genuinely strategic."
         },
         {
@@ -41774,7 +41774,7 @@
           "sentence": "Economic uncertainty routinely gives politicians an excuse to rebrand xenophobia as common sense."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Community leaders stressed that firmness on border administration must never slide into xenophobia."
         },
         {
@@ -41821,7 +41821,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Pragmatic reformers clashed repeatedly with ideological zealots unwilling to trim a single clause."
         },
         {
@@ -41872,7 +41872,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Rarely has a debut novel captured the anxious zeitgeist of a generation quite so effortlessly."
         },
         {
@@ -41923,7 +41923,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "There is notoriously no love lost between the two neighbouring mayors."
         },
         {
@@ -42170,7 +42170,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "An off-the-cuff remark at the lectern promptly overshadowed the policy launch."
         },
         {
@@ -42662,7 +42662,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "With three constituencies still recounting, control of the council sits on a knife-edge."
         },
         {
@@ -43404,7 +43404,7 @@
           "sentence": "An old university flatmate rang completely out of the blue after eleven silent years."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "The acquisition offer landed out of the blue ahead of Tuesday's bell."
         },
         {
@@ -43650,7 +43650,7 @@
           "sentence": "Promoted straight from analyst to VP, he initially felt hopelessly out of his depth."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Critics argued the newly minted regulator looked out of its depth during the inquiry."
         },
         {
@@ -44142,7 +44142,7 @@
           "sentence": "Shared ownership rules stop ops and product from endlessly passing the buck."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Inquiries routinely expose layers of management passing the buck downward."
         },
         {
@@ -45120,7 +45120,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Auditors dismissed claims that the board hadn't noticed — nobody pulled the wool over their eyes."
         },
         {
@@ -46101,7 +46101,7 @@
       ],
       "examples": [
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Raiding school maintenance budgets to cover bus subsidies robs Peter to pay Paul."
         },
         {
@@ -46845,7 +46845,7 @@
           "sentence": "An unverified crypto link promising doubled rent? Wouldn't touch it with a bargepole."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Reputable underwriters wouldn't touch the leveraged buyout with a bargepole."
         },
         {
@@ -47092,7 +47092,7 @@
           "sentence": "A decent director never throws a junior analyst under the bus before the board."
         },
         {
-          "contextLabel": "BBC / News",
+          "contextLabel": "News / Press",
           "sentence": "Commentators noted the sudden reshuffle effectively threw the minister under the bus."
         },
         {

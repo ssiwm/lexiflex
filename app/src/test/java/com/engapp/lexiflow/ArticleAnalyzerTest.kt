@@ -231,4 +231,32 @@ class ArticleAnalyzerTest {
         val protectMatch = analysis.matches.filter { it.entry.term == "protectionism" }.map { it.surfaceText.lowercase() }
         assertFalse("'protect' must not falsely match protectionism: $protectMatch", "protect" in protectMatch)
     }
+
+    @Test
+    fun r7_spacedInitialsUsBoundaryClosingBracketContractionsAndSentinels() {
+        val jk = "J. K. Rowling wrote a famous novel."
+        val jkSent = ArticleAnalyzer.extractSentenceAt(jk, jk.indexOf("Rowling"), jk.indexOf("Rowling") + 7)
+        assertTrue("Must keep spaced initials 'J. K. Rowling': $jkSent", jkSent.startsWith("J. K. Rowling"))
+
+        val us = "Policy shifted in the U.S. However, markets stayed calm."
+        val usSent = ArticleAnalyzer.extractSentenceAt(us, us.indexOf("Policy"), us.indexOf("Policy") + 6)
+        assertFalse("Must break after 'U.S.' before 'However': $usSent", usSent.contains("However"))
+        assertTrue(usSent.endsWith("U.S."))
+
+        val bracketed = "[Wait.] Next sentence."
+        val bracketSent = ArticleAnalyzer.extractSentenceAt(bracketed, bracketed.indexOf("Wait"), bracketed.indexOf("Wait") + 4)
+        assertTrue("Must keep closing ']': $bracketSent", bracketSent.endsWith("]"))
+        assertFalse(bracketSent.contains("Next"))
+
+        val tokens = ArticleAnalyzer.tokenizeForDisplay("You're sure we're ready, aren't they're?", emptyList())
+        val tappable = tokens.filter { it.isTappableUnknownWord }.map { it.text.lowercase() }
+        assertFalse("Contractions must not be tappable unknown words: $tappable", "you're" in tappable || "we're" in tappable || "they're" in tappable)
+
+        val sentinelEntries = listOf(
+            VocabEntryEntity(id = 31, term = "treatment", definitionEn = "d", translationPl = "p", wordFamily = "treat (v)"),
+            VocabEntryEntity(id = 32, term = "objective", definitionEn = "d", translationPl = "p", wordFamily = "object (n)")
+        )
+        val res = ArticleAnalyzer.analyzeArticle("They treat the object carefully.", sentinelEntries)
+        assertTrue("Sentinel wordFamily items must not match: ${res.uniqueMatchedEntries.map { it.term }}", res.uniqueMatchedEntries.isEmpty())
+    }
 }

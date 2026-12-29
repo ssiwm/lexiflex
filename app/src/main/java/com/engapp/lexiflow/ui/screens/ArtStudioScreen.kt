@@ -237,7 +237,7 @@ fun ArtStudioScreen(
                                 Text(
                                     tr(
                                         "Używa Twojego klucza Gemini/OpenAI przy otwarciu karty (zapis jako ~35 KB WebP).",
-                                        "Uses each word's bespoke Pixar 3D prompt when you open it in Knowledge Map or Word Detail (saved as ~35 KB WebP)."
+                                        "Uses each word's bespoke 3D illustration prompt when you open it in Knowledge Map or Word Detail (saved as ~35 KB WebP)."
                                     ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant

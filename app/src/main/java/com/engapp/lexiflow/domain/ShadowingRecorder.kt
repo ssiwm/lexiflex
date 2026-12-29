@@ -363,9 +363,12 @@ class ShadowingRecorder(
         val token = playbackToken.incrementAndGet()
         val started = withContext(Dispatchers.IO) {
             var createdPlayer: MediaPlayer? = null
+            var registered = false
             try {
                 if (manageAudioFocus) requestTransientAudioFocus(token)
-                val player = MediaPlayer().apply {
+                val player = MediaPlayer()
+                createdPlayer = player
+                player.apply {
                     setAudioAttributes(
                         AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -412,7 +415,6 @@ class ShadowingRecorder(
                     }
                     prepare()
                 }
-                createdPlayer = player
                 val superseded: MediaPlayer?
                 val oldDeferred: CompletableDeferred<Unit>?
                 val stillActive = currentCoroutineContext().isActive
@@ -427,6 +429,7 @@ class ShadowingRecorder(
                         userPlayer = player
                         userPlayerToken = token
                         activePlayDeferred = done
+                        registered = true
                         true
                     }
                 }
@@ -436,6 +439,7 @@ class ShadowingRecorder(
                 }
                 oldDeferred?.complete(Unit)
                 if (!shouldStart) {
+                    createdPlayer = null
                     if (manageAudioFocus) abandonTransientAudioFocus(token)
                     done.complete(Unit)
                     return@withContext false
@@ -458,14 +462,21 @@ class ShadowingRecorder(
                 }
                 true
             } catch (ce: CancellationException) {
-                synchronized(lock) {
-                    if (userPlayer === createdPlayer) {
+                val ownsRelease = synchronized(lock) {
+                    if (!registered) {
+                        true
+                    } else if (userPlayer === createdPlayer && userPlayerToken == token) {
                         userPlayer = null
                         userPlayerToken = 0L
                         activePlayDeferred = null
+                        true
+                    } else {
+                        false
                     }
                 }
-                runCatching { createdPlayer?.release() }
+                if (ownsRelease) {
+                    runCatching { createdPlayer?.release() }
+                }
                 if (manageAudioFocus) abandonTransientAudioFocus(token)
                 if (playbackToken.get() == token) {
                     _state.update { it.copy(isPlayingUser = false) }
@@ -473,14 +484,21 @@ class ShadowingRecorder(
                 done.complete(Unit)
                 throw ce
             } catch (_: Throwable) {
-                synchronized(lock) {
-                    if (userPlayer === createdPlayer) {
+                val ownsRelease = synchronized(lock) {
+                    if (!registered) {
+                        true
+                    } else if (userPlayer === createdPlayer && userPlayerToken == token) {
                         userPlayer = null
                         userPlayerToken = 0L
                         activePlayDeferred = null
+                        true
+                    } else {
+                        false
                     }
                 }
-                runCatching { createdPlayer?.release() }
+                if (ownsRelease) {
+                    runCatching { createdPlayer?.release() }
+                }
                 if (manageAudioFocus) abandonTransientAudioFocus(token)
                 if (playbackToken.get() == token) {
                     _state.update { it.copy(isPlayingUser = false) }

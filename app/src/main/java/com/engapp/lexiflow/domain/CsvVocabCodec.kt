@@ -144,26 +144,32 @@ object CsvVocabCodec {
                         while (look < sampleLine.length && (sampleLine[look] == ' ' || sampleLine[look] == '\t')) look++
                         val nextIsQuote = look < sampleLine.length && sampleLine[look] == '"'
                         val isLeadingIndentBeforeQuote = tabs == 0 && commas == 0 && semis == 0 && atFieldStart && nextIsQuote &&
-                            sampleLine.substring(look).let { tail ->
-                                var q = false
-                                var found = false
-                                var k = 0
-                                while (k < tail.length) {
-                                    val c = tail[k]
-                                    if (q) {
-                                        if (c == '"') {
-                                            if (k + 1 < tail.length && tail[k + 1] == '"') { k += 2; continue }
-                                            q = false
+                            run {
+                                // Find the closing quote of the first quoted field and verify ONLY
+                                // the first non-space char immediately after it is ',' or ';'.
+                                var k = look + 1
+                                var closed = false
+                                while (k < sampleLine.length) {
+                                    val c = sampleLine[k]
+                                    if (c == '"') {
+                                        if (k + 1 < sampleLine.length && sampleLine[k + 1] == '"') {
+                                            k += 2
+                                            continue
                                         }
-                                    } else {
-                                        if (c == '"') q = true
-                                        else if (c == ',' || c == ';') { found = true; break }
+                                        closed = true
+                                        break
                                     }
                                     k++
                                 }
-                                found
+                                if (!closed) {
+                                    false
+                                } else {
+                                    var after = k + 1
+                                    while (after < sampleLine.length && sampleLine[after] == ' ') after++
+                                    after < sampleLine.length && (sampleLine[after] == ',' || sampleLine[after] == ';')
+                                }
                             }
-                        if (!((prevWasCommaOrSemi && nextIsQuote) || isLeadingIndentBeforeQuote)) {
+                        if (!(prevWasCommaOrSemi || isLeadingIndentBeforeQuote)) {
                             tabs++
                         }
                         atFieldStart = true

@@ -5,6 +5,10 @@ import com.engapp.lexiflow.ui.i18n.AppLang
 import com.google.gson.JsonParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.Call
@@ -17,6 +21,7 @@ import java.io.IOException
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
@@ -41,6 +46,7 @@ class FreeDictionaryClient(
         .followRedirects(false)
         .followSslRedirects(false)
         .build()
+    @OptIn(ExperimentalCoroutinesApi::class)
     suspend fun lookup(rawTerm: String, lang: AppLang = AppLang.PL): Result<DictionaryLookupResult> = withContext(Dispatchers.IO) {
         val clean = rawTerm.trim()
         if (clean.isEmpty() || clean == "." || clean == "..") return@withContext Result.failure(
@@ -55,40 +61,56 @@ class FreeDictionaryClient(
                 .get()
                 .build()
 
-            val response = suspendCancellableCoroutine<Response> { cont ->
-                val call = httpClient.newCall(request)
-                cont.invokeOnCancellation { call.cancel() }
-                call.enqueue(object : Callback {
-                    override fun onFailure(call: Call, e: IOException) {
-                        if (cont.isActive) cont.resumeWithException(e)
-                    }
-                    override fun onResponse(call: Call, response: Response) {
-                        cont.resume(response) { _, res, _ -> runCatching { res.close() } }
-                    }
-                })
+            val call = httpClient.newCall(request)
+            val cancelHandle = currentCoroutineContext().job.invokeOnCompletion { cause ->
+                if (cause != null) runCatching { call.cancel() }
             }
-            response.use { resp ->
-                val body = resp.body?.byteStream()?.use { stream ->
-                    readCappedUtf8(stream, MAX_RESPONSE_BYTES)
-                }.orEmpty()
-                if (!resp.isSuccessful) {
-                    if (resp.code == 404) {
-                        error(
-                            lang.pick(
-                                "Nie znaleziono hasła „$clean” w słowniku online. Użyj wzbogacania AI.",
-                                "Word \"$clean\" was not found in the online dictionary. Try AI Enrichment instead."
-                            )
-                        )
-                    } else {
-                        error(
-                            lang.pick(
-                                "Błąd słownika online (HTTP ${resp.code}).",
-                                "Dictionary API error (HTTP ${resp.code})."
-                            )
-                        )
+            try {
+                val response = suspendCancellableCoroutine<Response> { cont ->
+                    val ref = AtomicReference<Response?>(null)
+                    cont.invokeOnCancellation {
+                        runCatching { call.cancel() }
+                        ref.getAndSet(null)?.let { runCatching { it.close() } }
                     }
+                    call.enqueue(object : Callback {
+                        override fun onFailure(call: Call, e: IOException) {
+                            if (cont.isActive) cont.resumeWithException(e)
+                        }
+                        override fun onResponse(call: Call, response: Response) {
+                            ref.set(response)
+                            if (cont.isActive) {
+                                cont.resume(response) { _, res, _ -> runCatching { res.close() } }
+                            } else {
+                                ref.getAndSet(null)?.let { runCatching { it.close() } }
+                            }
+                        }
+                    })
                 }
-                Result.success(parseDictionaryJson(clean, body, lang))
+                response.use { resp ->
+                    val body = resp.body?.byteStream()?.use { stream ->
+                        readCappedUtf8(stream, MAX_RESPONSE_BYTES)
+                    }.orEmpty()
+                    if (!resp.isSuccessful) {
+                        if (resp.code == 404) {
+                            error(
+                                lang.pick(
+                                    "Nie znaleziono hasła „$clean” w słowniku online. Użyj wzbogacania AI.",
+                                    "Word \"$clean\" was not found in the online dictionary. Try AI Enrichment instead."
+                                )
+                            )
+                        } else {
+                            error(
+                                lang.pick(
+                                    "Błąd słownika online (HTTP ${resp.code}).",
+                                    "Dictionary API error (HTTP ${resp.code})."
+                                )
+                            )
+                        }
+                    }
+                    Result.success(parseDictionaryJson(clean, body, lang))
+                }
+            } finally {
+                cancelHandle.dispose()
             }
         } catch (ce: CancellationException) {
             throw ce
@@ -97,11 +119,12 @@ class FreeDictionaryClient(
         }
     }
 
-    private fun readCappedUtf8(stream: java.io.InputStream, maxBytes: Int): String {
+    private suspend fun readCappedUtf8(stream: java.io.InputStream, maxBytes: Int): String {
         val out = ByteArrayOutputStream()
         val buf = ByteArray(8192)
         var total = 0
         while (total < maxBytes) {
+            currentCoroutineContext().ensureActive()
             val read = stream.read(buf, 0, minOf(buf.size, maxBytes - total))
             if (read <= 0) break
             out.write(buf, 0, read)
