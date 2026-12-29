@@ -351,4 +351,25 @@ class QuizArenaEngineTest {
         assertFalse(QuizScope.B1_ONLY in c12 || QuizScope.B2_ONLY in c12)
         assertEquals(QuizScope.entries, all)
     }
+
+    @Test
+    fun visual3dMasksVerbatimTargetTermInMetaphor() {
+        val masked = QuizArenaEngine.maskTargetInMetaphor("A flour-dusted recipe card pinned on the wall.", "recipe")
+        assertFalse("Metaphor clue must not leak 'recipe': $masked", masked.contains("recipe", ignoreCase = true))
+        assertTrue("Expected blank placeholder in masked metaphor: $masked", masked.contains("________"))
+
+        val pool = listOf(
+            makeEntry(id = 901, term = "recipe", pl = "przepis", level = "B1").copy(visualMetaphor = "A flour-dusted recipe card on a table."),
+            makeEntry(id = 902, term = "platform", pl = "peron", level = "B1").copy(visualMetaphor = "A crowded platform under a station clock."),
+            makeEntry(id = 903, term = "ferry", pl = "prom", level = "B1").copy(visualMetaphor = "A white ferry crossing calm water."),
+            makeEntry(id = 904, term = "gallery", pl = "galeria", level = "B1").copy(visualMetaphor = "A sunlit gallery with framed paintings.")
+        )
+        val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.VISUAL_3D, pool, pool, count = 4, seed = 7)
+        qs.forEach { q ->
+            assertFalse(
+                "VISUAL_3D promptSubtitle leaked '${q.entry.term}': ${q.promptSubtitle}",
+                Regex("(?i)\\b${Regex.escape(q.entry.term)}\\b").containsMatchIn(q.promptSubtitle)
+            )
+        }
+    }
 }

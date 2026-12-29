@@ -68,7 +68,11 @@ object PracticeExerciseGenerator {
             when (cardIndex % 4) {
                 0 -> PracticeMode.FLASHCARD
                 1 -> PracticeMode.CLOZE
-                2 -> PracticeMode.COLLOCATION
+                2 -> if (entry.entryType != com.engapp.lexiflow.data.local.EntryType.IDIOM) {
+                    PracticeMode.COLLOCATION
+                } else {
+                    PracticeMode.CLOZE
+                }
                 else -> if (!entry.term.contains(' ') && entry.term.length <= 22) {
                     PracticeMode.LISTENING
                 } else {
@@ -85,8 +89,15 @@ object PracticeExerciseGenerator {
                 else PracticeMode.FLASHCARD
             }
             PracticeMode.COLLOCATION -> {
-                if (entry.collocations().isNotEmpty() && poolSize >= 4) PracticeMode.COLLOCATION
-                else PracticeMode.FLASHCARD
+                if (entry.entryType != com.engapp.lexiflow.data.local.EntryType.IDIOM &&
+                    entry.collocations().isNotEmpty() && poolSize >= 4
+                ) {
+                    PracticeMode.COLLOCATION
+                } else if (entry.examples().isNotEmpty() && poolSize >= 4) {
+                    PracticeMode.CLOZE
+                } else {
+                    PracticeMode.FLASHCARD
+                }
             }
             PracticeMode.LISTENING -> PracticeMode.LISTENING
             PracticeMode.ACTIVE_RECALL -> PracticeMode.ACTIVE_RECALL
@@ -222,6 +233,7 @@ object PracticeExerciseGenerator {
                         (!isPhrasal || it.term.trim().split(Regex("\\s+")).size == entryWordCount)
                 }
                 .shuffled(rng)
+                .asSequence()
                 .mapNotNull { other ->
                     val otherLow = other.term.trim().lowercase()
                     if (otherLow.length < 3) return@mapNotNull null
@@ -240,6 +252,7 @@ object PracticeExerciseGenerator {
                 }
                 .distinctBy { it.lowercase() }
                 .take(3)
+                .toList()
         } else {
             emptyList()
         }

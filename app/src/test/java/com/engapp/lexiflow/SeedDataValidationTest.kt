@@ -4,6 +4,7 @@ import com.engapp.lexiflow.data.local.EntryType
 import com.engapp.lexiflow.data.local.SeedFile
 import com.google.gson.Gson
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -198,5 +199,19 @@ class SeedDataValidationTest {
             val count = trackUsage[tid] ?: 0
             assertTrue("B1-B2 track $tid should have >= 45 entries, got $count", count >= 45)
         }
+    }
+
+    @Test
+    fun seedImporterRejectsPartialOrEmptySeedLoads() {
+        val dummyEntry = com.engapp.lexiflow.data.local.SeedEntry(
+            term = "sample",
+            definitionEn = "Def",
+            translationPl = "Pl"
+        )
+        val valid = com.engapp.lexiflow.data.local.SeedFile(entries = listOf(dummyEntry))
+        val empty = com.engapp.lexiflow.data.local.SeedFile(entries = emptyList())
+        assertFalse(com.engapp.lexiflow.data.local.SeedImporter.areAllSeedsValid(2, listOf(valid)))
+        assertFalse(com.engapp.lexiflow.data.local.SeedImporter.areAllSeedsValid(2, listOf(valid, empty)))
+        assertTrue(com.engapp.lexiflow.data.local.SeedImporter.areAllSeedsValid(2, listOf(valid, valid)))
     }
 }

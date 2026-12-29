@@ -376,7 +376,9 @@ object PolishTrapsQuizEngine {
             when (desiredStyle) {
                 TrapQuestionStyle.CONTEXT_PITFALL -> buildContextPitfallQuestion(target, pool, idx + seed, lang)
                     ?: buildTrapToTermQuestion(target, pool, rng, lang)
+                    ?: buildMeaningNuanceQuestion(target, pool, rng, lang)
                 TrapQuestionStyle.MEANING_NUANCE -> buildMeaningNuanceQuestion(target, pool, rng, lang)
+                    ?: buildContextPitfallQuestion(target, pool, idx + seed, lang)
                     ?: buildTrapToTermQuestion(target, pool, rng, lang)
                 TrapQuestionStyle.TRAP_TO_TERM -> buildTrapToTermQuestion(target, pool, rng, lang)
                     ?: buildContextPitfallQuestion(target, pool, idx + seed, lang)

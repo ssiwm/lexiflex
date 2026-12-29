@@ -110,7 +110,6 @@ fun LearnScreen(
     onStartSrs: (String) -> Unit,
     onStartTriage: (Long?) -> Unit,
     onOpenWord: (Long) -> Unit,
-    onOpenWriting: (Long) -> Unit,
     onOpenSearch: () -> Unit,
     onOpenTracks: () -> Unit,
     onOpenTrack: (String) -> Unit,
@@ -942,7 +941,7 @@ fun LearnScreen(
                             fontWeight = FontWeight.SemiBold
                         )
 
-                        val collocs = spotlight.collocations().take(3)
+                        val collocs = remember(spotlight.collocationsJson) { spotlight.collocations().take(3) }
                         if (collocs.isNotEmpty()) {
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -974,7 +973,8 @@ fun LearnScreen(
                             }
                         }
 
-                        spotlight.examples().firstOrNull()?.let { ex ->
+                        val spotlightEx = remember(spotlight.examplesJson) { spotlight.examples().firstOrNull() }
+                        spotlightEx?.let { ex ->
                             if (isApple) {
                                 AppleInsetDivider(startInsetDp = 0)
                                 Row(

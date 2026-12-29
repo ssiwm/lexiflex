@@ -34,15 +34,19 @@ import com.engapp.lexiflow.ui.i18n.tr
 import com.engapp.lexiflow.ui.theme.BrandCyan
 import com.engapp.lexiflow.ui.theme.LexiTheme
 
+private fun escapeWithApostrophe(raw: String): String =
+    raw.replace('’', '\'').split('\'').joinToString("['’]") { Regex.escape(it) }
+
 fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
     if (sentence.isBlank() || targetTerm.isBlank()) return emptyList()
-    val cleanTarget = targetTerm.trim()
+    val cleanTarget = targetTerm.trim().replace('’', '\'')
 
     // 1. Whole-word / phrase match first (including inflected suffix for single words, Unicode boundaries)
+    val escTarget = escapeWithApostrophe(cleanTarget)
     val exactPattern = if (!cleanTarget.contains(' ')) {
-        "(?<![\\p{L}\\p{N}])${Regex.escape(cleanTarget)}[\\p{L}'’-]*?(?![\\p{L}\\p{N}])"
+        "(?<![\\p{L}\\p{N}])$escTarget[\\p{L}'’-]*?(?![\\p{L}\\p{N}])"
     } else {
-        "(?<![\\p{L}\\p{N}])${Regex.escape(cleanTarget)}(?![\\p{L}\\p{N}])"
+        "(?<![\\p{L}\\p{N}])$escTarget(?![\\p{L}\\p{N}])"
     }
     val exactRegex = Regex(exactPattern, RegexOption.IGNORE_CASE)
     val exactMatches = exactRegex.findAll(sentence).map { it.range }.toList()
@@ -58,7 +62,7 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
 
     if (core.isNotEmpty()) {
         val coreMatches = Regex(
-            "(?<![\\p{L}\\p{N}])${Regex.escape(core)}(?![\\p{L}\\p{N}])",
+            "(?<![\\p{L}\\p{N}])${escapeWithApostrophe(core)}(?![\\p{L}\\p{N}])",
             RegexOption.IGNORE_CASE
         ).findAll(sentence).map { it.range }.toList()
         if (coreMatches.isNotEmpty()) return coreMatches
@@ -100,7 +104,7 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
 
         // Build proper English verb inflections (never blind dropLast(1)+wildcard like "call"->"calmly" or "in"->"into")
         val verbRegex = if (firstLow in nonInflectingHeads) {
-            Regex("(?<![\\p{L}\\p{N}])${Regex.escape(firstLow)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+            Regex("(?<![\\p{L}\\p{N}])${escapeWithApostrophe(firstLow)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
         } else if (firstLow == "be") {
             Regex(
                 "(?<![\\p{L}\\p{N}])(?:be|am|is|are|was|were|been|being|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|i['’]m|you['’]re|we['’]re|they['’]re|he['’]s|she['’]s|it['’]s)(?![\\p{L}\\p{N}])",
@@ -110,9 +114,9 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
             val alts = linkedSetOf<String>()
             val irregForms = com.engapp.lexiflow.domain.ArticleAnalyzer.irregularVerbForms[firstLow]
             if (irregForms != null) {
-                alts.addAll(irregForms.map { Regex.escape(it) })
+                alts.addAll(irregForms.map { escapeWithApostrophe(it) })
             }
-            val escFirst = Regex.escape(firstLow)
+            val escFirst = escapeWithApostrophe(firstLow)
             alts.add("${escFirst}(?:s|es|ed|d|ing)?")
             if (firstLow.endsWith("e") && firstLow.length >= 3) {
                 alts.add("${Regex.escape(firstLow.dropLast(1))}(?:es|ed|ing)")
@@ -260,22 +264,24 @@ fun HighlightedContextSentence(
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip
 ) {
-    val ranges = findHighlightRanges(sentence, targetTerm)
-    val annotated = buildAnnotatedString {
-        append(sentence)
-        ranges.forEach { range ->
-            val start = range.first.coerceIn(0, sentence.length)
-            val end = (range.last + 1).coerceIn(start, sentence.length)
-            if (end > start) {
-                addStyle(
-                    SpanStyle(
-                        color = highlightColor,
-                        fontWeight = FontWeight.Bold,
-                        background = if (showBackgroundPill) highlightColor.copy(alpha = 0.12f) else Color.Unspecified
-                    ),
-                    start = start,
-                    end = end
-                )
+    val annotated = androidx.compose.runtime.remember(sentence, targetTerm, highlightColor, showBackgroundPill) {
+        val ranges = findHighlightRanges(sentence, targetTerm)
+        buildAnnotatedString {
+            append(sentence)
+            ranges.forEach { range ->
+                val start = range.first.coerceIn(0, sentence.length)
+                val end = (range.last + 1).coerceIn(start, sentence.length)
+                if (end > start) {
+                    addStyle(
+                        SpanStyle(
+                            color = highlightColor,
+                            fontWeight = FontWeight.Bold,
+                            background = if (showBackgroundPill) highlightColor.copy(alpha = 0.12f) else Color.Unspecified
+                        ),
+                        start = start,
+                        end = end
+                    )
+                }
             }
         }
     }
@@ -294,8 +300,8 @@ fun HighlightedContextSentence(
 fun ExampleSentenceBox(
     sentence: String,
     targetTerm: String,
-    contextLabel: String = "",
     modifier: Modifier = Modifier,
+    contextLabel: String = "",
     exampleIndex: Int = 0,
     exampleCount: Int = 1,
     onNextExample: (() -> Unit)? = null,
@@ -306,7 +312,7 @@ fun ExampleSentenceBox(
     val lc = LexiTheme.colors
     val isApple = LexiTheme.isApple
     Surface(
-        color = if (isApple) lc.cardTinted else lc.cardTinted,
+        color = lc.cardTinted,
         shape = RoundedCornerShape(14.dp),
         border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(
             1.dp,

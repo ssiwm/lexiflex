@@ -1,5 +1,6 @@
 package com.engapp.lexiflow.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -57,6 +58,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -195,6 +197,10 @@ fun QuizArenaScreen(
     val effectivePool = frozenPool.ifEmpty { filteredPool }
     val effectiveAll = frozenAll.ifEmpty { scopeSource.ifEmpty { allEntries } }
 
+    BackHandler(enabled = activeMode != null) {
+        activeMode = null
+    }
+
     LaunchedEffect(activeMode, filteredPool, scopeSource, allEntries, crossRefs, settingsLoaded) {
         if (settingsLoaded && activeMode != null && frozenPool.isEmpty() && allEntries.isNotEmpty() &&
             (selectedScope != QuizScope.PRIORITY_TRACKS || crossRefs.isNotEmpty())
@@ -204,23 +210,39 @@ fun QuizArenaScreen(
         }
     }
 
-    val mcqQuestions = remember(activeMode, effectivePool, effectiveAll, sessionSeed, lang) {
+    val mcqQuestions by produceState<List<com.engapp.lexiflow.domain.ArenaMcqQuestion>>(
+        initialValue = emptyList(),
+        key1 = activeMode,
+        key2 = effectivePool to effectiveAll,
+        key3 = sessionSeed to lang
+    ) {
         val m = activeMode
-        when (m) {
+        value = when (m) {
             null, QuizMode.MATCH_PAIRS -> emptyList()
-            QuizMode.DAILY_CHALLENGE -> QuizArenaEngine.buildDailyChallengeQuestions(
-                pool = effectivePool,
-                allEntries = effectiveAll,
-                daySeed = java.time.LocalDate.now().toEpochDay().toInt(),
-                lang = lang
-            )
-            else -> QuizArenaEngine.buildMcqQuestions(m, effectivePool, effectiveAll, m.defaultQuestions, sessionSeed, lang)
+            QuizMode.DAILY_CHALLENGE -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                QuizArenaEngine.buildDailyChallengeQuestions(
+                    pool = effectivePool,
+                    allEntries = effectiveAll,
+                    daySeed = java.time.LocalDate.now().toEpochDay().toInt(),
+                    lang = lang
+                )
+            }
+            else -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                QuizArenaEngine.buildMcqQuestions(m, effectivePool, effectiveAll, m.defaultQuestions, sessionSeed, lang)
+            }
         }
     }
 
-    val matchRounds = remember(activeMode, effectivePool, effectiveAll, sessionSeed) {
-        if (activeMode != QuizMode.MATCH_PAIRS) emptyList()
-        else QuizArenaEngine.buildMatchPairsRounds(effectivePool, effectiveAll, rounds = 3, pairsPerRound = 5, seed = sessionSeed)
+    val matchRounds by produceState<List<com.engapp.lexiflow.domain.MatchPairsRound>>(
+        initialValue = emptyList(),
+        key1 = activeMode,
+        key2 = effectivePool to effectiveAll,
+        key3 = sessionSeed
+    ) {
+        value = if (activeMode != QuizMode.MATCH_PAIRS) emptyList()
+        else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            QuizArenaEngine.buildMatchPairsRounds(effectivePool, effectiveAll, rounds = 3, pairsPerRound = 5, seed = sessionSeed)
+        }
     }
 
     fun startMode(mode: QuizMode) {
@@ -1061,9 +1083,7 @@ fun QuizArenaScreen(
                         ) {
                             if (mode == QuizMode.BLITZ_60S) {
                                 val warn = secondsLeft <= 10
-                                val warnColor = if (lc.isDark) {
-                                    if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
-                                } else Color(0xFF991B1B)
+                                val warnColor = if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
                                 Surface(
                                     color = if (warn) warnColor.copy(alpha = if (lc.isDark) 0.2f else 0.10f) else lc.accentGold.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
                                     shape = RoundedCornerShape(999.dp)
@@ -1081,9 +1101,7 @@ fun QuizArenaScreen(
                                 Text("${qIndex + 1} / ${mcqQuestions.size}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = lc.textPrimary)
                                 if (mode == QuizMode.DAILY_CHALLENGE) {
                                     val warn = secondsLeft <= 15
-                                    val warnColor = if (lc.isDark) {
-                                        if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
-                                    } else Color(0xFF991B1B)
+                                    val warnColor = if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
                                     Surface(
                                         color = if (warn) warnColor.copy(alpha = if (lc.isDark) 0.2f else 0.10f) else lc.accentCyan.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
                                         shape = RoundedCornerShape(999.dp)
@@ -1474,7 +1492,10 @@ private fun MatchTile(
         border = BorderStroke(if (selected || wrong || matched) 1.5.dp else 1.dp, border)
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 84.dp)
+                .padding(horizontal = 10.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

@@ -1,5 +1,6 @@
 package com.engapp.lexiflow.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -166,6 +167,9 @@ fun ProfileScreen(
         savedBanner = false
     }
 
+    BackHandler(enabled = isOnboarding && step > 1) {
+        step--
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -253,7 +257,6 @@ fun ProfileScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 if (!isOnboarding) {
-                    val lvl = ProfileCatalog.levelByKey(draftProfile.levelTarget)
                     val goal = ProfileCatalog.goalByKey(draftProfile.learningGoal)
                     Card(
                         colors = CardDefaults.cardColors(containerColor = lc.card),
@@ -292,12 +295,13 @@ fun ProfileScreen(
                         }
                     }
 
-                    val analytics = remember(allEntries, studyLogs) {
-                        ProgressAnalytics.compute(allEntries, studyLogs)
+                    val activeBand = draftProfile.resolvedLevelBand()
+                    val analytics = remember(allEntries, studyLogs, activeBand) {
+                        ProgressAnalytics.compute(allEntries, studyLogs, activeBand = activeBand)
                     }
                     LearningAnalyticsCard(
                         summary = analytics,
-                        activeBand = draftProfile.resolvedLevelBand(),
+                        activeBand = activeBand,
                         onOpenWord = onOpenWord,
                         showWeakestWords = true
                     )
@@ -699,7 +703,7 @@ fun ProfileScreen(
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(tr("Preferowany akcent", "Preferred accent"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             FilterChip(
                                 selected = draftAccent == "UK",
                                 onClick = { draftAccent = "UK"; savedBanner = false },
@@ -839,7 +843,6 @@ fun ProfileScreen(
                                 accent = draftAccent,
                                 dailyPointGoal = draftPointGoal
                             )
-                            savedBanner = true
                             onFinished()
                         },
                         heightDp = 52

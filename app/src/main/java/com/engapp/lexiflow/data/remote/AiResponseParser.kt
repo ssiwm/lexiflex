@@ -186,9 +186,14 @@ object AiResponseParser {
             phoneticUk = obj.stringOrDefault("phoneticUk", ""),
             phoneticUs = obj.stringOrDefault("phoneticUs", ""),
             partOfSpeech = obj.stringOrDefault("partOfSpeech", "noun"),
-            cefrLevel = obj.stringOrDefault("cefrLevel", "C1").trim().uppercase().let {
-                if (it in setOf("B1", "B2", "B1/B2", "C1", "C2", "C1/C2")) it else "C1"
-            },
+            cefrLevel = obj.stringOrDefault("cefrLevel", "C1")
+                .trim()
+                .uppercase()
+                .replace('–', '/')
+                .replace('-', '/')
+                .let {
+                    if (it in setOf("B1", "B2", "B1/B2", "C1", "C2", "C1/C2")) it else "C1"
+                },
             registerTag = obj.stringOrDefault("registerTag", "Formal"),
             definitionEn = obj.stringOrDefault("definitionEn", ""),
             translationPl = obj.stringOrDefault("translationPl", ""),

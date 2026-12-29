@@ -201,4 +201,20 @@ class PolishTrapsQuizEngineTest {
             qs.any { it.style == TrapQuestionStyle.TRAP_TO_TERM && it.target.term == "keep your fingers crossed" }
         )
     }
+
+    @Test
+    fun contextPitfallSlotFallsBackToMeaningNuanceToPreserveCount() {
+        val pool = (1..6).map { i ->
+            VocabEntryEntity(
+                id = 300L + i,
+                term = "sensible$i",
+                entryType = EntryType.WORD,
+                definitionEn = "Practical and wise choice $i.",
+                translationPl = "rozsądny $i",
+                polishTrap = "Nie myl sensible$i z sensitive$i — oba słowa są fałszywymi przyjaciółmi!"
+            )
+        }
+        val session = PolishTrapsQuizEngine.generateSession(pool, TrapQuizCategory.ALL, count = 6, seed = 1)
+        assertEquals(6, session.size)
+    }
 }

@@ -236,4 +236,24 @@ class PracticeExerciseGeneratorTest {
         assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("to be honest", "to be honest", "be honest"))
         assertTrue(PracticeExerciseGenerator.checkActiveRecallAnswer("kept my chin up", "keep your chin up", "kept my chin up"))
     }
+
+    @Test
+    fun pickStageForCardSkipsCollocationForIdioms() {
+        val idiom = VocabEntryEntity(
+            id = 501,
+            term = "bite the bullet",
+            entryType = EntryType.IDIOM,
+            definitionEn = "Endure something difficult.",
+            translationPl = "zacisnąć zęby",
+            collocationsJson = encodeStrings(listOf("finally bite the bullet")),
+            examplesJson = encodeExamples(listOf(ExampleSentence("Work", "She decided to bite the bullet and sign.")))
+        )
+        val stage = PracticeExerciseGenerator.pickStageForCard(
+            entry = idiom,
+            cardIndex = 2,
+            selectedMode = PracticeMode.ADAPTIVE,
+            poolSize = 10
+        )
+        assertEquals(PracticeMode.CLOZE, stage)
+    }
 }

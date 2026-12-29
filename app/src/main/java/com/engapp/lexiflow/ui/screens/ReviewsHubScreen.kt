@@ -141,7 +141,13 @@ fun ReviewsHubScreen(
         ReviewPlanner.buildOverview(allEntries, studyLogs, nowMillis, todayEpoch, lang)
     }
 
-    var selectedMode by remember(settings.profile.preferredPracticeMode) {
+    var selectedMode by androidx.compose.runtime.saveable.rememberSaveable(
+        inputs = arrayOf(settings.profile.preferredPracticeMode),
+        stateSaver = androidx.compose.runtime.saveable.Saver(
+            save = { it.name },
+            restore = { PracticeMode.fromKey(it) }
+        )
+    ) {
         mutableStateOf(PracticeMode.fromKey(settings.profile.preferredPracticeMode))
     }
     var selectedLimit by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(20) }
@@ -451,8 +457,8 @@ fun ReviewsHubScreen(
 
         // 2b. 30-Day Heatmap, CEFR Mastery & Weakest Words
         item {
-            val analytics = remember(allEntries, studyLogs, todayEpoch) {
-                ProgressAnalytics.compute(allEntries, studyLogs, todayEpoch)
+            val analytics = remember(allEntries, studyLogs, todayEpoch, activeBand) {
+                ProgressAnalytics.compute(allEntries, studyLogs, todayEpoch, activeBand = activeBand)
             }
             LearningAnalyticsCard(
                 summary = analytics,
@@ -709,7 +715,7 @@ fun ReviewsHubScreen(
                     FilterChip(
                         selected = queueFilter == QueueFilter.UPCOMING,
                         onClick = { queueFilter = QueueFilter.UPCOMING },
-                        label = { Text("${QueueFilter.UPCOMING.label(lang)} (${overview.ahead7dCount})", style = MaterialTheme.typography.labelSmall) }
+                        label = { Text("${QueueFilter.UPCOMING.label(lang)} (${overview.upcomingCount})", style = MaterialTheme.typography.labelSmall) }
                     )
                 }
             }
@@ -950,7 +956,7 @@ private fun ReviewQueueRow(
                             Text(
                                 text = tr("${entry.srsLapses}× błąd", "${entry.srsLapses}× lapse"),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (lc.isDark) errCol else Color(0xFF991B1B),
+                                color = errCol,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
@@ -1017,22 +1023,27 @@ private fun ReviewQueueRow(
                 }
                 if (!isDue) {
                     val pullCol = if (LexiTheme.isApple) AppleSystemColors.blueTint() else lc.accentCyan
-                    Surface(
+                    Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .heightIn(min = 44.dp)
+                            .clip(RoundedCornerShape(10.dp))
                             .clickable(onClick = onPullToToday),
-                        color = pullCol.copy(alpha = 0.14f),
-                        shape = RoundedCornerShape(8.dp),
-                        border = BorderStroke(1.dp, pullCol.copy(alpha = 0.45f))
+                        contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = tr("Teraz", "Pull"),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = pullCol,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 10.sp,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                        )
+                        Surface(
+                            color = pullCol.copy(alpha = 0.14f),
+                            shape = RoundedCornerShape(8.dp),
+                            border = BorderStroke(1.dp, pullCol.copy(alpha = 0.45f))
+                        ) {
+                            Text(
+                                text = tr("Teraz", "Pull"),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = pullCol,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
                     }
                 }
             }

@@ -328,9 +328,13 @@ class LexiViewModel(
 
     private val _aiEnrichDetailState = MutableStateFlow<String?>(null)
     val aiEnrichDetailState: StateFlow<String?> = _aiEnrichDetailState.asStateFlow()
+    private var enrichDetailJob: kotlinx.coroutines.Job? = null
+    private var enrichDetailWordId: Long = -1L
 
     private val _customArtState = MutableStateFlow<String?>(null)
     val customArtState: StateFlow<String?> = _customArtState.asStateFlow()
+    private var customArtJob: kotlinx.coroutines.Job? = null
+    private var customArtWordId: Long = -1L
 
     private val _backupFeedback = MutableStateFlow<BackupFeedbackState?>(null)
     val backupFeedback: StateFlow<BackupFeedbackState?> = _backupFeedback.asStateFlow()
@@ -724,22 +728,36 @@ class LexiViewModel(
     }
 
     fun generateMoreExamplesForWord(wordId: Long) {
+        if (enrichDetailJob?.isActive == true && enrichDetailWordId == wordId) return
+        enrichDetailJob?.cancel()
+        enrichDetailWordId = wordId
         _aiEnrichDetailState.value = lang().pick("Generowanie przykładów zdań...", "Generating fresh examples...")
-        viewModelScope.launch {
+        val job = viewModelScope.launch {
             repository.appendAiExamples(wordId)
                 .onSuccess { added ->
-                    _aiEnrichDetailState.value = lang().pick(
-                        "Dodano $added nowe przykłady AI.",
-                        "Added $added fresh AI example(s)."
-                    )
+                    if (enrichDetailWordId == wordId) {
+                        _aiEnrichDetailState.value = lang().pick(
+                            "Dodano $added nowe przykłady AI.",
+                            "Added $added fresh AI example(s)."
+                        )
+                    }
                 }
                 .onFailure { err ->
-                    _aiEnrichDetailState.value = err.message ?: lang().pick(
-                        "Nie udało się wygenerować przykładów.",
-                        "Failed to generate examples."
-                    )
+                    if (enrichDetailWordId == wordId) {
+                        _aiEnrichDetailState.value = err.message ?: lang().pick(
+                            "Nie udało się wygenerować przykładów.",
+                            "Failed to generate examples."
+                        )
+                    }
                 }
         }
+        enrichDetailJob = job
+    }
+
+    fun clearAiEnrichDetailState() {
+        enrichDetailJob?.cancel()
+        enrichDetailWordId = -1L
+        _aiEnrichDetailState.value = null
     }
 
     fun awardQuizPoints(points: Int = 20) {
@@ -778,25 +796,35 @@ class LexiViewModel(
     }
 
     fun generateCustom3dArt(wordId: Long) {
+        if (customArtJob?.isActive == true && customArtWordId == wordId) return
+        customArtJob?.cancel()
+        customArtWordId = wordId
         _customArtState.value = lang().pick("Generowanie grafiki 3D...", "Generating 3D stylized art...")
-        viewModelScope.launch {
+        val job = viewModelScope.launch {
             repository.generateCustom3dIllustration(wordId, customArtDir)
                 .onSuccess {
-                    _customArtState.value = lang().pick(
-                        "Zapisano własną ilustrację 3D!",
-                        "Custom 3D illustration saved!"
-                    )
+                    if (customArtWordId == wordId) {
+                        _customArtState.value = lang().pick(
+                            "Zapisano własną ilustrację 3D!",
+                            "Custom 3D illustration saved!"
+                        )
+                    }
                 }
                 .onFailure { err ->
-                    _customArtState.value = err.message ?: lang().pick(
-                        "Nie udało się wygenerować grafiki.",
-                        "Image generation failed."
-                    )
+                    if (customArtWordId == wordId) {
+                        _customArtState.value = err.message ?: lang().pick(
+                            "Nie udało się wygenerować grafiki.",
+                            "Image generation failed."
+                        )
+                    }
                 }
         }
+        customArtJob = job
     }
 
     fun clearCustomArtState() {
+        customArtJob?.cancel()
+        customArtWordId = -1L
         _customArtState.value = null
     }
 
@@ -1656,7 +1684,7 @@ class LexiViewModel(
         speechInputManager.cancel()
         shadowingRecorder.stopAll()
         britishAudioPlayer.stop()
-        val launchedJob = viewModelScope.launch {
+        val launchedJob = viewModelScope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
             val myJob = coroutineContext[kotlinx.coroutines.Job]
             _articleAudioState.value = ArticleAudioState(
                 isPlaying = true,
@@ -1704,6 +1732,7 @@ class LexiViewModel(
             }
         }
         articleAudioJob = launchedJob
+        launchedJob.start()
     }
 
     fun setArticleNarrationSpeed(paragraphs: List<String>, newSpeed: Float) {

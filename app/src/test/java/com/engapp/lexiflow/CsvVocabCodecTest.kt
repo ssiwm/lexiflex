@@ -267,4 +267,11 @@ class CsvVocabCodecTest {
         val defaultParsed = CsvVocabCodec.parseCsvOrTsvDetailed(raw)
         assertEquals("C1", defaultParsed.rows.first().cefrLevel)
     }
+
+    @Test
+    fun normalizesInvalidCefrColumnToDefault() {
+        val raw = "Term,Translation,IPA,Def,Ex,Collocs,CEFR\nreliable,niezawodny,,,,a,DECK_1"
+        val parsed = CsvVocabCodec.parseCsvOrTsvDetailed(raw, defaultCefr = "B2")
+        assertEquals("B2", parsed.rows.first().cefrLevel)
+    }
 }

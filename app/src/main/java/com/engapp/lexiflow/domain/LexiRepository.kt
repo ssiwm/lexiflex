@@ -1,5 +1,6 @@
 package com.engapp.lexiflow.domain
 
+import androidx.core.graphics.scale
 import androidx.room.withTransaction
 import com.engapp.lexiflow.data.local.AiProvider
 import com.engapp.lexiflow.data.local.AppSettings
@@ -29,13 +30,23 @@ import com.engapp.lexiflow.data.remote.AiWordEnrichment
 import com.engapp.lexiflow.data.remote.DictionaryLookupResult
 import com.engapp.lexiflow.data.remote.FreeDictionaryClient
 import com.engapp.lexiflow.data.remote.WritingEvaluation
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.util.UUID
@@ -50,10 +61,25 @@ class LexiRepository(
     private val onDataMutated: () -> Unit = {},
     private val onSettingsUpdated: (AppSettings) -> Unit = {}
 ) {
+    private val repoScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val clockPulseFlow = MutableStateFlow(System.currentTimeMillis())
+
+    private val minuteTickerFlow: Flow<Long> = flow {
+        while (currentCoroutineContext().isActive) {
+            emit(System.currentTimeMillis())
+            delay(60_000L)
+        }
+    }
+
+    fun refreshTimeDependentStats() {
+        clockPulseFlow.value = System.currentTimeMillis()
+    }
+
     suspend fun ensureSeeded() = seedImporter.syncSeedCatalog()
 
     val settingsFlow: Flow<AppSettings> = settingsStore.settingsFlow
     val allEntriesFlow: Flow<List<VocabEntryEntity>> = dao.observeAllEntries()
+        .shareIn(repoScope, SharingStarted.WhileSubscribed(5_000L), replay = 1)
     val toLearnFlow: Flow<List<VocabEntryEntity>> = dao.observeToLearnEntries()
     val unseenFlow: Flow<List<VocabEntryEntity>> = dao.observeUnseenEntries()
     val idiomsAndPhrasalsFlow: Flow<List<VocabEntryEntity>> = dao.observeIdiomsAndPhrasals()
@@ -74,10 +100,11 @@ class LexiRepository(
     val knowledgeStatsFlow: Flow<KnowledgeStats> = combine(
         allEntriesFlow,
         studyLogsFlow,
-        settingsFlow.map { it.dailyPointGoal to it.profile.resolvedLevelBand() }.distinctUntilChanged()
-    ) { entries, logs, (dailyPointGoal, activeBand) ->
+        settingsFlow.map { it.dailyPointGoal to it.profile.resolvedLevelBand() }.distinctUntilChanged(),
+        combine(clockPulseFlow, minuteTickerFlow) { pulse, tick -> maxOf(pulse, tick) }
+    ) { entries, logs, (dailyPointGoal, activeBand), clockNow ->
         val scopedEntries = entries.filter { activeBand.matchesEntry(it) }.ifEmpty { entries }
-        val now = System.currentTimeMillis()
+        val now = maxOf(clockNow, System.currentTimeMillis())
         val todayEpoch = LocalDate.now().toEpochDay()
         val known = scopedEntries.count { it.knowledgeState == KnowledgeState.KNOWN }
         val toLearn = scopedEntries.count { it.knowledgeState == KnowledgeState.TO_LEARN }
@@ -219,14 +246,25 @@ class LexiRepository(
         if (changed) onDataMutated()
     }
 
+    private suspend fun getEntriesByIdsChunked(ids: List<Long>): Map<Long, VocabEntryEntity> {
+        val unique = ids.distinct()
+        if (unique.isEmpty()) return emptyMap()
+        val map = LinkedHashMap<Long, VocabEntryEntity>(unique.size)
+        unique.chunked(500).forEach { chunk ->
+            dao.getEntriesByIds(chunk).forEach { map[it.id] = it }
+        }
+        return map
+    }
+
     suspend fun queueWordsForSrsNoPoints(wordIds: List<Long>) {
         if (wordIds.isEmpty()) return
         var changed = false
         database.withTransaction {
             val now = System.currentTimeMillis()
+            val entryMap = getEntriesByIdsChunked(wordIds)
             val toUpdate = mutableListOf<VocabEntryEntity>()
             wordIds.distinct().forEach { id ->
-                val entry = dao.getEntryById(id) ?: return@forEach
+                val entry = entryMap[id] ?: return@forEach
                 toUpdate.add(
                     entry.copy(
                         knowledgeState = KnowledgeState.TO_LEARN,
@@ -340,9 +378,10 @@ class LexiRepository(
         var changed = false
         database.withTransaction {
             val now = System.currentTimeMillis()
+            val entryMap = getEntriesByIdsChunked(unique)
             val updates = mutableListOf<VocabEntryEntity>()
             for (id in unique) {
-                val entry = dao.getEntryById(id) ?: continue
+                val entry = entryMap[id] ?: continue
                 updates.add(
                     entry.copy(
                         knowledgeState = KnowledgeState.TO_LEARN,
@@ -554,10 +593,11 @@ class LexiRepository(
         var changed = false
         database.withTransaction {
             val now = System.currentTimeMillis()
+            val entryMap = getEntriesByIdsChunked(wordIds)
             val toUpdate = mutableListOf<VocabEntryEntity>()
 
             for (id in wordIds.distinct()) {
-                val entry = dao.getEntryById(id) ?: continue
+                val entry = entryMap[id] ?: continue
                 val articleSentence = sentenceByWordId[id]?.trim().orEmpty()
                 val existingEx = entry.examples()
                 val mergedExamples = if (articleSentence.length >= 6 &&
@@ -723,8 +763,9 @@ class LexiRepository(
         val now = System.currentTimeMillis()
         val toUpdate = mutableListOf<VocabEntryEntity>()
         database.withTransaction {
+            val entryMap = getEntriesByIdsChunked(wordIds)
             for (id in wordIds.distinct()) {
-                val entry = dao.getEntryById(id) ?: continue
+                val entry = entryMap[id] ?: continue
                 if (entry.knowledgeState != KnowledgeState.TO_LEARN) continue
                 val currentState = SrsState(
                     easeFactor = entry.srsEaseFactor,
@@ -890,19 +931,38 @@ class LexiRepository(
         rawText: String,
         autoFetchDefinitions: Boolean
     ): Int = withContext(Dispatchers.IO) {
-        val lang = settingsFlow.first().resolvedLang()
+        val initialSettings = settingsFlow.first()
+        val lang = initialSettings.resolvedLang()
+        val activeBand = initialSettings.profile.resolvedLevelBand()
+        val defaultCefr = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1"
+        val targetTrack = dao.getAllTracksOnce().firstOrNull { it.id == trackId }
+        val allowBuiltInLink = targetTrack != null && !targetTrack.isBuiltIn
+
         val terms = rawText
             .split(Regex("[\\n,;]+"))
             .map { it.trim() }
             .filter { it.isNotBlank() }
             .distinctBy { it.lowercase() }
+        if (terms.isEmpty()) return@withContext 0
 
-        var importedCount = 0
+        data class PreparedWord(
+            val term: String,
+            val existing: VocabEntryEntity?,
+            val defEn: String = "",
+            val phonetic: String = "",
+            val pos: String = "noun",
+            val examples: List<ExampleSentence> = emptyList(),
+            val synonyms: List<String> = emptyList()
+        )
+
+        val existingMap = dao.getAllEntriesOnce().associateBy { it.term.trim().lowercase() }
+        var fetchBudget = if (autoFetchDefinitions) 20 else 0
+        val prepared = mutableListOf<PreparedWord>()
         for (term in terms) {
-            val existing = dao.getEntryByTerm(term)
+            currentCoroutineContext().ensureActive()
+            val existing = existingMap[term.lowercase()]
             if (existing != null) {
-                dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = existing.id))
-                importedCount++
+                prepared.add(PreparedWord(term = term, existing = existing))
                 continue
             }
             var defEn = lang.pick(
@@ -914,7 +974,8 @@ class LexiRepository(
             var examples = emptyList<ExampleSentence>()
             var synonyms = emptyList<String>()
 
-            if (autoFetchDefinitions) {
+            if (fetchBudget > 0) {
+                fetchBudget--
                 freeDictionaryClient.lookup(term, lang).onSuccess { res ->
                     defEn = res.definitionEn
                     phonetic = res.phonetic
@@ -923,25 +984,58 @@ class LexiRepository(
                     synonyms = res.synonyms
                 }
             }
-
-            val activeBand = settingsFlow.first().profile.resolvedLevelBand()
-            addCustomWord(
-                term = term,
-                partOfSpeech = pos,
-                cefrLevel = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1",
-                registerTag = "Neutral",
-                entryType = if (term.contains(" ")) EntryType.PHRASAL_VERB else EntryType.WORD,
-                definitionEn = defEn,
-                translationPl = lang.pick("(do uzupełnienia)", "(to be added)"),
-                phoneticUk = phonetic,
-                phoneticUs = phonetic,
-                examples = examples,
-                synonyms = synonyms,
-                addToSrs = true,
-                trackId = trackId
+            prepared.add(
+                PreparedWord(
+                    term = term,
+                    existing = null,
+                    defEn = defEn,
+                    phonetic = phonetic,
+                    pos = pos,
+                    examples = examples,
+                    synonyms = synonyms
+                )
             )
-            importedCount++
         }
+
+        var importedCount = 0
+        database.withTransaction {
+            val now = System.currentTimeMillis()
+            for (item in prepared) {
+                val existing = item.existing
+                if (existing != null) {
+                    if (allowBuiltInLink || existing.isCustom) {
+                        dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = existing.id))
+                        importedCount++
+                    }
+                    continue
+                }
+                val entry = VocabEntryEntity(
+                    term = item.term,
+                    phoneticUk = item.phonetic,
+                    phoneticUs = item.phonetic,
+                    partOfSpeech = item.pos,
+                    cefrLevel = defaultCefr,
+                    registerTag = "Neutral",
+                    entryType = if (item.term.contains(" ")) EntryType.PHRASAL_VERB else EntryType.WORD,
+                    definitionEn = item.defEn,
+                    translationPl = lang.pick("(do uzupełnienia)", "(to be added)"),
+                    examplesJson = encodeExamples(item.examples),
+                    synonymsJson = encodeStrings(item.synonyms),
+                    knowledgeState = KnowledgeState.TO_LEARN,
+                    srsNextReviewAt = now,
+                    isCustom = true
+                )
+                val insertedId = dao.insertEntryIgnore(entry)
+                val savedId = if (insertedId > 0L) insertedId else dao.getEntryByTerm(item.term)?.id ?: 0L
+                if (savedId > 0L) {
+                    if (allowBuiltInLink) {
+                        dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = savedId))
+                    }
+                    importedCount++
+                }
+            }
+        }
+        if (importedCount > 0) onDataMutated()
         importedCount
     }
 
@@ -1051,10 +1145,11 @@ class LexiRepository(
         database.withTransaction {
             val now = System.currentTimeMillis()
             val todayEpoch = LocalDate.now().toEpochDay()
+            val entryMap = getEntriesByIdsChunked(unique)
             var totalPoints = 0
             var newlyLearned = 0
             for (id in unique) {
-                val entry = dao.getEntryById(id) ?: continue
+                val entry = entryMap[id] ?: continue
                 val baseEntry = if (entry.knowledgeState == KnowledgeState.UNSEEN) {
                     entry.copy(knowledgeState = KnowledgeState.TO_LEARN, srsNextReviewAt = now)
                 } else {
@@ -1150,7 +1245,7 @@ class LexiRepository(
         val y = (decoded.height - side) / 2
         val cropped = android.graphics.Bitmap.createBitmap(decoded, x, y, side, side)
         val scaled = if (side != sizePx) {
-            android.graphics.Bitmap.createScaledBitmap(cropped, sizePx, sizePx, true)
+            cropped.scale(sizePx, sizePx)
         } else cropped
         val out = java.io.ByteArrayOutputStream()
         val fmt = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
@@ -1215,16 +1310,18 @@ class LexiRepository(
 
     suspend fun exportBackupV4(): BackupExportResult = withContext(Dispatchers.IO) {
         val currentSettings = settingsFlow.first()
-        BackupCodec.buildBackupV4(
-            entries = dao.getAllEntriesOnce(),
-            tracks = dao.getAllTracksOnce(),
-            crossRefs = dao.getAllCrossRefsOnce(),
-            writingSubmissions = dao.getAllWritingSubmissionsOnce(),
-            studyLogs = dao.getAllStudyLogsOnce(),
-            settings = currentSettings,
-            savedArticles = dao.getAllSavedArticlesOnce(),
-            roleplayHistory = dao.getAllRoleplayHistoryOnce()
-        )
+        database.withTransaction {
+            BackupCodec.buildBackupV4(
+                entries = dao.getAllEntriesOnce(),
+                tracks = dao.getAllTracksOnce(),
+                crossRefs = dao.getAllCrossRefsOnce(),
+                writingSubmissions = dao.getAllWritingSubmissionsOnce(),
+                studyLogs = dao.getAllStudyLogsOnce(),
+                settings = currentSettings,
+                savedArticles = dao.getAllSavedArticlesOnce(),
+                roleplayHistory = dao.getAllRoleplayHistoryOnce()
+            )
+        }
     }
 
     suspend fun exportBackupJson(): String = exportBackupV4().json
@@ -1323,8 +1420,12 @@ class LexiRepository(
                             } else {
                                 custom.copy(id = 0L, isCustom = true, customImagePath = "")
                             }
-                            val insertedId = dao.upsertEntry(normalized)
-                            val savedId = if (existing != null) existing.id else insertedId
+                            val savedId = if (existing != null) {
+                                dao.updateEntry(normalized)
+                                existing.id
+                            } else {
+                                dao.upsertEntry(normalized)
+                            }
                             existingByTerm[key] = normalized.copy(id = savedId)
                             customWordsRestored++
                         }
@@ -1469,10 +1570,14 @@ class LexiRepository(
 
             var settingsRestored = false
             val mergedSettings = if (BackupCodec.preview(payload).hasSettings) {
-                settingsStore.transformSettings { current ->
-                    val (next, restored) = BackupCodec.mergeSettings(current, payload)
-                    settingsRestored = restored
-                    if (restored) next else current
+                runCatching {
+                    settingsStore.transformSettings { current ->
+                        val (next, restored) = BackupCodec.mergeSettings(current, payload)
+                        settingsRestored = restored
+                        if (restored) next else current
+                    }
+                }.getOrElse {
+                    settingsFlow.first()
                 }
             } else {
                 settingsFlow.first()

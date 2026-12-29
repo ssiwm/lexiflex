@@ -20,8 +20,8 @@ android {
         applicationId = "com.engapp.lexiflow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 50
-        versionName = "1.47.0"
+        versionCode = 51
+        versionName = "1.48.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -133,6 +133,10 @@ kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {

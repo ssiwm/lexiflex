@@ -45,6 +45,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -151,6 +152,7 @@ fun SpeakingPracticePanel(
         }
     }
 
+    val currentOnCompletedAttempt by rememberUpdatedState(onCompletedAttempt)
     LaunchedEffect(speechState.finalResultNonce, speechState.activeSessionId, targetMode) {
         if (speechState.activeSessionId == sessionId &&
             speechState.finalResultNonce > handledNonce &&
@@ -163,7 +165,7 @@ fun SpeakingPracticePanel(
                 targetTerm = entry.term
             )
             lastResult = eval
-            onCompletedAttempt(eval)
+            currentOnCompletedAttempt(eval)
         }
     }
 
@@ -172,7 +174,7 @@ fun SpeakingPracticePanel(
             wasRecordingThisTake = true
         } else if (wasRecordingThisTake && hasTakeHere) {
             wasRecordingThisTake = false
-            onCompletedAttempt(null)
+            currentOnCompletedAttempt(null)
         } else if (wasRecordingThisTake && !isRecordingHere && !hasTakeHere) {
             wasRecordingThisTake = false
         }

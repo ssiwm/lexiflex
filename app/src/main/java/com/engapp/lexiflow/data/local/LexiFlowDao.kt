@@ -25,6 +25,9 @@ interface LexiFlowDao {
     @Query("SELECT * FROM vocab_entries WHERE id = :wordId LIMIT 1")
     suspend fun getEntryById(wordId: Long): VocabEntryEntity?
 
+    @Query("SELECT * FROM vocab_entries WHERE id IN (:ids)")
+    suspend fun getEntriesByIds(ids: List<Long>): List<VocabEntryEntity>
+
     @Query("SELECT * FROM vocab_entries WHERE LOWER(term) = LOWER(:term) LIMIT 1")
     suspend fun getEntryByTerm(term: String): VocabEntryEntity?
 

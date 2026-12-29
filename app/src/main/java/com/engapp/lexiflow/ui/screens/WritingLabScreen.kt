@@ -306,7 +306,7 @@ fun WritingLabScreen(
                                 ) {
                                     Text(w.term, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                                     CefrBadge(w.cefrLevel)
-                                    IconButton(onClick = { viewModel.speak(w.term, "UK", entry = w) }, modifier = Modifier.size(28.dp)) {
+                                    IconButton(onClick = { viewModel.speak(w.term, "UK", entry = w) }, modifier = Modifier.size(44.dp)) {
                                         Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa brytyjska UK", "Speak British UK"), modifier = Modifier.size(18.dp))
                                     }
                                 }
@@ -317,7 +317,7 @@ fun WritingLabScreen(
                                 )
                             }
                         }
-                        val targetCollocs = w.collocations()
+                        val targetCollocs = remember(w.collocationsJson) { w.collocations() }
                         if (targetCollocs.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(

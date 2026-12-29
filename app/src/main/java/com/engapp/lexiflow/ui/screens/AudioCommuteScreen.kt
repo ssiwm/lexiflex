@@ -283,9 +283,7 @@ fun AudioCommuteScreen(
             if (state.lastActionBadge.isNotBlank()) {
                 val isKnown = state.lastActionBadge.startsWith("KNOWN:")
                 val termLabel = state.lastActionBadge.substringAfter(":")
-                val errTint = if (lc.isDark) {
-                    if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
-                } else Color(0xFF991B1B)
+                val errTint = if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
                 Surface(
                     color = if (isKnown) (if (isApple) AppleSystemColors.greenTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.16f else 0.10f) else errTint.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
                     shape = RoundedCornerShape(999.dp)

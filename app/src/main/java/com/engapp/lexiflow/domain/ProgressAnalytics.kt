@@ -1,6 +1,7 @@
 package com.engapp.lexiflow.domain
 
 import com.engapp.lexiflow.data.local.KnowledgeState
+import com.engapp.lexiflow.data.local.LevelBand
 import com.engapp.lexiflow.data.local.StudyLogEntity
 import com.engapp.lexiflow.data.local.VocabEntryEntity
 import java.time.LocalDate
@@ -55,7 +56,8 @@ object ProgressAnalytics {
     fun compute(
         entries: List<VocabEntryEntity>,
         studyLogs: List<StudyLogEntity>,
-        todayEpochDay: Long = LocalDate.now().toEpochDay()
+        todayEpochDay: Long = LocalDate.now().toEpochDay(),
+        activeBand: LevelBand = LevelBand.ALL
     ): LearningAnalyticsSummary {
         val logByDay = studyLogs.associateBy { it.epochDay }
         val heatmap = (29 downTo 0).map { offset ->
@@ -76,11 +78,14 @@ object ProgressAnalytics {
         val totalReviews30 = heatmap.sumOf { it.reviewsDone }
         val totalPoints30 = heatmap.sumOf { it.pointsEarned }
 
+        val bandEntries = if (activeBand == LevelBand.ALL) entries
+        else entries.filter { activeBand.matchesEntry(it) }
+
         val b1List = mutableListOf<VocabEntryEntity>()
         val b2List = mutableListOf<VocabEntryEntity>()
         val c1List = mutableListOf<VocabEntryEntity>()
         val c2List = mutableListOf<VocabEntryEntity>()
-        entries.forEach { e ->
+        bandEntries.forEach { e ->
             val lvl = e.cefrLevel
             when {
                 lvl.contains("C2", ignoreCase = true) -> c2List.add(e)
@@ -94,10 +99,11 @@ object ProgressAnalytics {
         val c1Entries = c1List
         val c2Entries = c2List
 
-        val knownCount = entries.count { it.knowledgeState == KnowledgeState.KNOWN }
-        val masteryPct = if (entries.isEmpty()) 0
-        else ((knownCount * 100.0) / entries.size).roundToInt().coerceIn(0, 100)
+        val knownCount = bandEntries.count { it.knowledgeState == KnowledgeState.KNOWN }
+        val masteryPct = if (bandEntries.isEmpty()) 0
+        else ((knownCount * 100.0) / bandEntries.size).roundToInt().coerceIn(0, 100)
 
+        // Compute retention consistently across global entries vs global 30-day review logs
         var totalReps = 0L
         var totalLapses = 0L
         entries.forEach { e ->
@@ -120,7 +126,7 @@ object ProgressAnalytics {
             ((successful * 100.0) / (successful + totalLapses)).roundToInt().coerceIn(0, 100)
         }
 
-        val weakest = entries
+        val weakest = bandEntries
             .filter {
                 it.knowledgeState == KnowledgeState.TO_LEARN &&
                     (it.srsLapses > 0 || (it.srsRepetitions > 0 && it.srsEaseFactor < 2.2))

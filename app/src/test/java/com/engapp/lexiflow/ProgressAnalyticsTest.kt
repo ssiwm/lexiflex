@@ -117,4 +117,28 @@ class ProgressAnalyticsTest {
         assertEquals(1, mixedSummary.b1.total + mixedSummary.b2.total + mixedSummary.c1.total + mixedSummary.c2.total)
         assertEquals(1, mixedSummary.c1.total)
     }
+
+    @Test
+    fun activeBandScopesMasteryAndWeakestWordsWithoutInflatingGlobalRetention() {
+        val today = 20_400L
+        val entries = listOf(
+            VocabEntryEntity(id = 1, term = "reliable", cefrLevel = "B1", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.KNOWN, srsRepetitions = 4),
+            VocabEntryEntity(id = 2, term = "commute", cefrLevel = "B2", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.TO_LEARN, srsRepetitions = 1, srsLapses = 2),
+            VocabEntryEntity(id = 3, term = "cogent", cefrLevel = "C1", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.TO_LEARN, srsRepetitions = 1, srsLapses = 5),
+            VocabEntryEntity(id = 4, term = "perspicacious", cefrLevel = "C2", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.UNSEEN)
+        )
+        val logs = listOf(StudyLogEntity(epochDay = today, reviewsDone = 20, pointsEarned = 100))
+        val summary = ProgressAnalytics.compute(
+            entries = entries,
+            studyLogs = logs,
+            todayEpochDay = today,
+            activeBand = com.engapp.lexiflow.data.local.LevelBand.B1_B2
+        )
+        assertEquals(50, summary.masteryPercent)
+        assertEquals(listOf(2L), summary.weakestWords.map { it.id })
+        assertEquals(0, summary.c1.total)
+        assertEquals(0, summary.c2.total)
+        // Global retention uses all 4 entries: reps=6, lapses=7, recentReviews=20 -> max(6, 20-7)=13 -> 13/20 = 65%
+        assertEquals(65, summary.retentionPercent)
+    }
 }

@@ -126,6 +126,7 @@ fun ArticleReaderScreen(
     viewModel: LexiViewModel,
     initialText: String? = null,
     initialUrl: String? = null,
+    onInitialConsumed: () -> Unit = {},
     onBack: () -> Unit,
     onOpenWord: (Long) -> Unit
 ) {
@@ -158,7 +159,10 @@ fun ArticleReaderScreen(
     }
 
     DisposableEffect(Unit) {
-        onDispose { viewModel.stopArticleNarration() }
+        onDispose {
+            onInitialConsumed()
+            viewModel.stopArticleNarration()
+        }
     }
 
     var consumedInitialUrl by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
@@ -217,6 +221,20 @@ fun ArticleReaderScreen(
         value = if (activeText.isBlank() || activeEntries.isEmpty()) null
         else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             ArticleAnalyzer.analyzeArticle(activeText, activeEntries)
+        }
+    }
+
+    val paragraphSpans by androidx.compose.runtime.produceState<List<List<com.engapp.lexiflow.domain.ArticleTokenSpan>>>(
+        initialValue = emptyList(),
+        key1 = paragraphs,
+        key2 = entryStateSignature
+    ) {
+        value = if (paragraphs.isEmpty() || activeEntries.isEmpty()) emptyList()
+        else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            paragraphs.map { paraText ->
+                val pAnalysis = ArticleAnalyzer.analyzeArticle(paraText, activeEntries)
+                ArticleAnalyzer.tokenizeForDisplay(paraText, pAnalysis.matches)
+            }
         }
     }
 
@@ -846,19 +864,6 @@ fun ArticleReaderScreen(
                                     style = MaterialTheme.typography.labelSmall,
                                     color = lc.textMuted
                                 )
-                                val paragraphSpans by androidx.compose.runtime.produceState<List<List<com.engapp.lexiflow.domain.ArticleTokenSpan>>>(
-                                    initialValue = emptyList(),
-                                    key1 = paragraphs,
-                                    key2 = entryStateSignature
-                                ) {
-                                    value = if (paragraphs.isEmpty() || activeEntries.isEmpty()) emptyList()
-                                    else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                                        paragraphs.map { paraText ->
-                                            val pAnalysis = ArticleAnalyzer.analyzeArticle(paraText, activeEntries)
-                                            ArticleAnalyzer.tokenizeForDisplay(paraText, pAnalysis.matches)
-                                        }
-                                    }
-                                }
                                 paragraphs.forEachIndexed { paraIdx, paraText ->
                                     val isReadingThis = audioState.isPlaying && audioState.activeParagraphIndex == paraIdx
                                     val paraSpans = paragraphSpans.getOrNull(paraIdx)
@@ -875,60 +880,65 @@ fun ArticleReaderScreen(
                                             verticalAlignment = Alignment.Top,
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
-                                            val annotated = buildAnnotatedString {
-                                                paraSpans.forEach { span ->
-                                                    val match = span.match
-                                                    if (match != null) {
-                                                        val style = when (match.entry.knowledgeState) {
-                                                            KnowledgeState.KNOWN -> SpanStyle(
-                                                                color = lc.accentCyan,
-                                                                fontWeight = FontWeight.SemiBold
-                                                            )
-                                                            KnowledgeState.TO_LEARN -> SpanStyle(
-                                                                color = lc.accentGold,
-                                                                fontWeight = FontWeight.Bold,
-                                                                background = (if (LexiTheme.isApple) AppleSystemColors.orangeTint() else BrandGold).copy(alpha = 0.16f)
-                                                            )
-                                                            else -> SpanStyle(
-                                                                color = lc.accentPurple,
-                                                                fontWeight = FontWeight.Bold,
-                                                                background = (if (LexiTheme.isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = 0.14f)
-                                                            )
+                                            val isAppleReader = LexiTheme.isApple
+                                            val toLearnBg = (if (isAppleReader) AppleSystemColors.orangeTint() else BrandGold).copy(alpha = 0.16f)
+                                            val unseenBg = (if (isAppleReader) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = 0.14f)
+                                            val annotated = remember(paraSpans, lc, paraIdx, paraText, toLearnBg, unseenBg) {
+                                                buildAnnotatedString {
+                                                    paraSpans.forEach { span ->
+                                                        val match = span.match
+                                                        if (match != null) {
+                                                            val style = when (match.entry.knowledgeState) {
+                                                                KnowledgeState.KNOWN -> SpanStyle(
+                                                                    color = lc.accentCyan,
+                                                                    fontWeight = FontWeight.SemiBold
+                                                                )
+                                                                KnowledgeState.TO_LEARN -> SpanStyle(
+                                                                    color = lc.accentGold,
+                                                                    fontWeight = FontWeight.Bold,
+                                                                    background = toLearnBg
+                                                                )
+                                                                else -> SpanStyle(
+                                                                    color = lc.accentPurple,
+                                                                    fontWeight = FontWeight.Bold,
+                                                                    background = unseenBg
+                                                                )
+                                                            }
+                                                            val link = LinkAnnotation.Clickable(
+                                                                tag = "m_${paraIdx}_${match.entry.id}_${span.start}",
+                                                                styles = TextLinkStyles(style = style)
+                                                            ) {
+                                                                val sentence = ArticleAnalyzer.extractSentenceAt(
+                                                                    paraText, span.start, span.endExclusive
+                                                                )
+                                                                sheetSelection = SheetSelection(
+                                                                    clickedWord = span.text,
+                                                                    matchedEntryId = match.entry.id,
+                                                                    contextSentence = sentence
+                                                                )
+                                                            }
+                                                            withLink(link) { append(span.text) }
+                                                        } else if (span.isTappableUnknownWord) {
+                                                            val link = LinkAnnotation.Clickable(
+                                                                tag = "u_${paraIdx}_${span.start}",
+                                                                styles = TextLinkStyles(
+                                                                    style = SpanStyle(color = lc.textPrimary)
+                                                                )
+                                                            ) {
+                                                                val sentence = ArticleAnalyzer.extractSentenceAt(
+                                                                    paraText, span.start, span.endExclusive
+                                                                )
+                                                                viewModel.clearLookupState()
+                                                                sheetSelection = SheetSelection(
+                                                                    clickedWord = ArticleAnalyzer.cleanSelection(span.text),
+                                                                    matchedEntryId = null,
+                                                                    contextSentence = sentence
+                                                                )
+                                                            }
+                                                            withLink(link) { append(span.text) }
+                                                        } else {
+                                                            append(span.text)
                                                         }
-                                                        val link = LinkAnnotation.Clickable(
-                                                            tag = "m_${paraIdx}_${match.entry.id}_${span.start}",
-                                                            styles = TextLinkStyles(style = style)
-                                                        ) {
-                                                            val sentence = ArticleAnalyzer.extractSentenceAt(
-                                                                paraText, span.start, span.endExclusive
-                                                            )
-                                                            sheetSelection = SheetSelection(
-                                                                clickedWord = span.text,
-                                                                matchedEntryId = match.entry.id,
-                                                                contextSentence = sentence
-                                                            )
-                                                        }
-                                                        withLink(link) { append(span.text) }
-                                                    } else if (span.isTappableUnknownWord) {
-                                                        val link = LinkAnnotation.Clickable(
-                                                            tag = "u_${paraIdx}_${span.start}",
-                                                            styles = TextLinkStyles(
-                                                                style = SpanStyle(color = lc.textPrimary)
-                                                            )
-                                                        ) {
-                                                            val sentence = ArticleAnalyzer.extractSentenceAt(
-                                                                paraText, span.start, span.endExclusive
-                                                            )
-                                                            viewModel.clearLookupState()
-                                                            sheetSelection = SheetSelection(
-                                                                clickedWord = ArticleAnalyzer.cleanSelection(span.text),
-                                                                matchedEntryId = null,
-                                                                contextSentence = sentence
-                                                            )
-                                                        }
-                                                        withLink(link) { append(span.text) }
-                                                    } else {
-                                                        append(span.text)
                                                     }
                                                 }
                                             }
@@ -992,12 +1002,7 @@ fun ArticleReaderScreen(
                                     onSpeakSentence = { sentence -> viewModel.speak(sentence, "UK") },
                                     onToggleFavorite = { viewModel.toggleFavorite(entry.id) },
                                     onToggleKnowledge = {
-                                        val next = when (entry.knowledgeState) {
-                                            KnowledgeState.UNSEEN -> KnowledgeState.TO_LEARN
-                                            KnowledgeState.TO_LEARN -> KnowledgeState.KNOWN
-                                            else -> KnowledgeState.UNSEEN
-                                        }
-                                        viewModel.setKnowledgeState(entry.id, next)
+                                        viewModel.setKnowledgeState(entry.id, KnowledgeState.nextCycle(entry.knowledgeState))
                                     },
                                     onClick = { onOpenWord(entry.id) }
                                 )
@@ -1087,12 +1092,7 @@ fun ArticleReaderScreen(
                         KnowledgeChip(
                             state = matched.knowledgeState,
                             onClick = {
-                                val next = when (matched.knowledgeState) {
-                                    KnowledgeState.UNSEEN -> KnowledgeState.TO_LEARN
-                                    KnowledgeState.TO_LEARN -> KnowledgeState.KNOWN
-                                    else -> KnowledgeState.UNSEEN
-                                }
-                                viewModel.setKnowledgeState(matched.id, next)
+                                viewModel.setKnowledgeState(matched.id, KnowledgeState.nextCycle(matched.knowledgeState))
                             }
                         )
                     }
@@ -1135,7 +1135,7 @@ fun ArticleReaderScreen(
                         }
                     }
 
-                    val collocs = matched.collocations().take(3)
+                    val collocs = remember(matched.collocationsJson) { matched.collocations().take(3) }
                     if (collocs.isNotEmpty()) {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             collocs.forEach { c ->

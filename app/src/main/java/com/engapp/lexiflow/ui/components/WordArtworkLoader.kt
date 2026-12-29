@@ -415,8 +415,11 @@ fun DiamondPointsBadge(
     val badgeDensity = androidx.compose.runtime.remember(baseDensity) {
         androidx.compose.ui.unit.Density(baseDensity.density, baseDensity.fontScale.coerceAtMost(1.15f))
     }
+    val pointsLabel = com.engapp.lexiflow.ui.i18n.tr("$points punktów", "$points points")
     Surface(
-        modifier = modifier,
+        modifier = modifier.semantics(mergeDescendants = true) {
+            contentDescription = pointsLabel
+        },
         color = if (darkPill) lc.elevated else Color.Black.copy(alpha = 0.26f),
         shape = RoundedCornerShape(999.dp)
     ) {
@@ -632,6 +635,7 @@ fun DailyGoalCelebrationOverlay(
                             .clip(RoundedCornerShape(999.dp))
                             .background(
                                 if (LexiTheme.isAppleNeon) com.engapp.lexiflow.ui.components.AppleSystemColors.primaryGradientBrush()
+                                else if (LexiTheme.isApple) Brush.horizontalGradient(listOf(AppleSystemColors.blueTint(), AppleSystemColors.blueTint()))
                                 else Brush.horizontalGradient(listOf(Color(0xFFFFA726), Color(0xFFFFA726)))
                             )
                     )

@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -71,6 +72,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -122,13 +124,18 @@ fun RoleplayScreen(
     val lang = LocalAppLang.current
     val lc = LexiTheme.colors
 
-    var composer by remember { mutableStateOf("") }
+    var composer by rememberSaveable { mutableStateOf("") }
     var inspectedMissionWord by remember { mutableStateOf<VocabEntryEntity?>(null) }
     var handledSpeechNonce by remember { mutableLongStateOf(speechState.finalResultNonce) }
     var micDeniedMessage by remember { mutableStateOf<String?>(null) }
-    var showCustomDialog by remember { mutableStateOf(false) }
+    var showCustomDialog by rememberSaveable { mutableStateOf(false) }
     var viewingHistory by remember { mutableStateOf<RoleplayHistoryEntity?>(null) }
     val listState = rememberLazyListState()
+
+    BackHandler(enabled = state.activeScenario != null) {
+        inspectedMissionWord = null
+        viewModel.resetRoleplay()
+    }
 
     val isDictating = speechState.activeSessionId == "roleplay" && speechState.isListening
     val dictationError = if (speechState.activeSessionId == "roleplay") speechState.errorMessage else null
@@ -596,13 +603,14 @@ fun RoleplayScreen(
                                     )
                                     IconButton(
                                         onClick = { viewModel.speak(hintWord.term, "UK", entry = hintWord) },
-                                        modifier = Modifier.size(28.dp)
+                                        modifier = Modifier.size(44.dp)
                                     ) {
                                         Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa UK", "Speak UK"), tint = lc.accentCyan, modifier = Modifier.size(16.dp))
                                     }
                                 }
+                                val hintCollocs = remember(hintWord.collocationsJson) { hintWord.collocations().take(3) }
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    hintWord.collocations().take(3).forEach { c ->
+                                    hintCollocs.forEach { c ->
                                         Surface(
                                             modifier = Modifier.clickable {
                                                 composer = if (composer.isBlank()) c else "${composer.trimEnd()} $c"

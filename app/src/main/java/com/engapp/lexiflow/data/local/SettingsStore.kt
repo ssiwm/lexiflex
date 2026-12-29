@@ -448,25 +448,23 @@ class SettingsStore(private val context: Context) {
     suspend fun updateSettings(updated: AppSettings, allowApiKeyOverwrite: Boolean = false) =
         withContext(Dispatchers.IO) {
             writeMutex.withLock {
-                context.settingsDataStore.edit { prefs ->
+                val savedPrefs = context.settingsDataStore.edit { prefs ->
                     val previous = if (allowApiKeyOverwrite) null else decodePreferences(prefs)
                     applySettingsToMutablePrefs(prefs, updated, previousForKeyGuard = previous)
                 }
+                lastKnownSettings = decodePreferences(savedPrefs)
             }
         }
 
     suspend fun transformSettings(transform: (AppSettings) -> AppSettings): AppSettings =
         withContext(Dispatchers.IO) {
             writeMutex.withLock {
-                var result = AppSettings()
-                context.settingsDataStore.edit { prefs ->
+                val savedPrefs = context.settingsDataStore.edit { prefs ->
                     val current = decodePreferences(prefs)
                     val updated = transform(current)
                     applySettingsToMutablePrefs(prefs, updated, previousForKeyGuard = current)
-                    result = updated
                 }
-                lastKnownSettings = result
-                result
+                decodePreferences(savedPrefs).also { lastKnownSettings = it }
             }
         }
 
@@ -515,7 +513,7 @@ class SettingsStore(private val context: Context) {
             val trimmedKey = apiKey.trim()
             val encrypted = KeystoreCipher.encryptOrNull(trimmedKey)
                 ?: throw KeystoreEncryptionException("Android Keystore could not encrypt API key.")
-            context.settingsDataStore.edit { prefs ->
+            val savedPrefs = context.settingsDataStore.edit { prefs ->
                 prefs[Keys.ACTIVE_PROVIDER] = provider.name
                 when (provider) {
                     AiProvider.GEMINI -> {
@@ -539,7 +537,7 @@ class SettingsStore(private val context: Context) {
                     }
                 }
             }
-            settingsFlow.first()
+            decodePreferences(savedPrefs).also { lastKnownSettings = it }
         }
     }
 

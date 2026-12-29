@@ -73,11 +73,12 @@ fun TrackDetailScreen(
     val track by viewModel.observeTrackById(trackId).collectAsStateWithLifecycle(initialValue = null)
     val words by viewModel.observeEntriesForTrack(trackId).collectAsStateWithLifecycle(initialValue = emptyList())
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val accentCode = if (settings.accent.equals("US", ignoreCase = true)) "US" else "UK"
     val lang = LocalAppLang.current
 
-    var showBulkDialog by remember { mutableStateOf(false) }
-    var showMiniLesson by remember { mutableStateOf(false) }
-    var showDeleteConfirm by remember { mutableStateOf(false) }
+    var showBulkDialog by androidx.compose.runtime.saveable.rememberSaveable(trackId) { mutableStateOf(false) }
+    var showMiniLesson by androidx.compose.runtime.saveable.rememberSaveable(trackId) { mutableStateOf(false) }
+    var showDeleteConfirm by androidx.compose.runtime.saveable.rememberSaveable(trackId) { mutableStateOf(false) }
     var lessonMessage by remember { mutableStateOf<String?>(null) }
 
     val isApple = LexiTheme.isApple
@@ -186,15 +187,11 @@ fun TrackDetailScreen(
                 items(words, key = { it.id }) { entry ->
                     VocabListRow(
                         entry = entry,
-                        onSpeak = { viewModel.speak(entry.term, "UK", entry = entry) },
-                        onSpeakSentence = { sentence -> viewModel.speak(sentence, "UK") },
+                        onSpeak = { viewModel.speak(entry.term, accentCode, entry = entry) },
+                        onSpeakSentence = { sentence -> viewModel.speak(sentence, accentCode) },
+                        accentCode = accentCode,
                         onToggleKnowledge = {
-                            val next = when (entry.knowledgeState) {
-                                KnowledgeState.UNSEEN -> KnowledgeState.TO_LEARN
-                                KnowledgeState.TO_LEARN -> KnowledgeState.KNOWN
-                                else -> KnowledgeState.UNSEEN
-                            }
-                            viewModel.setKnowledgeState(entry.id, next)
+                            viewModel.setKnowledgeState(entry.id, KnowledgeState.nextCycle(entry.knowledgeState))
                         },
                         onClick = { onOpenWord(entry.id) }
                     )
@@ -204,8 +201,8 @@ fun TrackDetailScreen(
     }
 
     if (showBulkDialog) {
-        var rawText by remember { mutableStateOf("") }
-        var autoFetch by remember { mutableStateOf(true) }
+        var rawText by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+        var autoFetch by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
         var importing by remember { mutableStateOf(false) }
 
         AlertDialog(

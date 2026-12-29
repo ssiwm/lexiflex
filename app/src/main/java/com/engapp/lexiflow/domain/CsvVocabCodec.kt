@@ -344,7 +344,8 @@ object CsvVocabCodec {
                 .map { it.trim() }
                 .filter { it.isNotBlank() }
                 .take(8)
-            val cefr = cleanCol(cols.getOrNull(6)).uppercase().take(12).ifBlank { defaultCefr }
+            val rawCefr = cleanCol(cols.getOrNull(6)).take(12)
+            val cefr = if (rawCefr.isBlank()) defaultCefr else CustomEntryEditor.normalizeCefr(rawCefr, defaultCefr)
             val note = cleanCol(cols.getOrNull(7)).take(500)
 
             rows.add(

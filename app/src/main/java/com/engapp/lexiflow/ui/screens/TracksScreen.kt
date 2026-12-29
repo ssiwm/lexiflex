@@ -76,11 +76,11 @@ fun TracksScreen(
 ) {
     val tracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
-    var showCreateDialog by remember { mutableStateOf(false) }
+    var showCreateDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val isApple = LexiTheme.isApple
 
-    val builtIn = tracks.filter { it.track.isBuiltIn }
-    val custom = tracks.filter { !it.track.isBuiltIn }
+    val builtIn = remember(tracks) { tracks.filter { it.track.isBuiltIn } }
+    val custom = remember(tracks) { tracks.filter { !it.track.isBuiltIn } }
 
     Scaffold(
         containerColor = LexiTheme.colors.bg,
@@ -188,8 +188,8 @@ fun TracksScreen(
     }
 
     if (showCreateDialog) {
-        var title by remember { mutableStateOf("") }
-        var desc by remember { mutableStateOf("") }
+        var title by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+        var desc by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showCreateDialog = false },
             title = { Text(tr("Nowa własna lista", "New Custom List")) },

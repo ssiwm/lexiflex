@@ -1,6 +1,7 @@
 package com.engapp.lexiflow.data.local
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.room.withTransaction
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
@@ -78,7 +79,7 @@ class SeedImporter(
                 }
             }.getOrNull()
         }
-        if (loadedSeeds.isEmpty()) return
+        if (!areAllSeedsValid(SEED_FILES.size, loadedSeeds)) return
 
         val allTracks = loadedSeeds
             .flatMap { it.tracks }
@@ -320,10 +321,16 @@ class SeedImporter(
             }
         }
 
-        prefs.edit().putInt(KEY_SEED_VERSION, SEED_VERSION).apply()
+        prefs.edit { putInt(KEY_SEED_VERSION, SEED_VERSION) }
     }
 
     companion object {
+        internal fun areAllSeedsValid(expectedCount: Int, loadedSeeds: List<SeedFile>): Boolean {
+            return expectedCount > 0 &&
+                loadedSeeds.size == expectedCount &&
+                loadedSeeds.all { it.entries.isNotEmpty() }
+        }
+
         const val SEED_VERSION = 17
         private val USER_EXAMPLE_LABELS = setOf("Article", "AI Context", "Custom")
         private val RETIRED_TERM_MIGRATIONS = mapOf(

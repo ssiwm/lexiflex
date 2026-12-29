@@ -166,21 +166,26 @@ object QuizArenaEngine {
                 (poolUnique + poolRest + fallback).distinctBy { it.id }
             }
             QuizMode.SYNONYMS_REGISTER -> {
-                val poolSyn = pool.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
-                val poolRest = pool.filter { it.synonyms().isEmpty() }.shuffled(rng)
+                val poolSyn = pool.asSequence().filter { it.synonyms().isNotEmpty() }.toList().shuffled(rng)
+                val poolRest = pool.filter { item -> poolSyn.none { it.id == item.id } }.shuffled(rng)
                 val fallback = if (pool.size < count) {
-                    (safeAll.filter { it.synonyms().isNotEmpty() }.shuffled(rng) + safeAll.shuffled(rng))
+                    (safeAll.asSequence().filter { it.synonyms().isNotEmpty() }.toList().shuffled(rng) + safeAll.shuffled(rng))
                 } else emptyList()
                 (poolSyn + poolRest + fallback).distinctBy { it.id }
             }
             QuizMode.UPGRADE_B2_C2 -> {
                 val allCatalogTerms = safeAll.map { it.term.trim().lowercase() }.toSet()
-                val poolWithContrast = pool.filter {
-                    extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it)
-                }.shuffled(rng)
-                val poolWithSynAndEx = pool.filter {
-                    it.synonyms().isNotEmpty() && hasMaskableExample(it)
-                }.shuffled(rng)
+                val poolWithContrast = pool.shuffled(rng).asSequence()
+                    .filter { extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it) }
+                    .take(count)
+                    .toList()
+                val contrastIds = poolWithContrast.map { it.id }.toSet()
+                val poolWithSynAndEx = if (poolWithContrast.size < count) {
+                    pool.shuffled(rng).asSequence()
+                        .filter { it.id !in contrastIds && it.synonyms().isNotEmpty() && hasMaskableExample(it) }
+                        .take(count - poolWithContrast.size)
+                        .toList()
+                } else emptyList()
                 val poolRest = pool.shuffled(rng)
                 val fallback = if (pool.size < count) safeAll.shuffled(rng) else emptyList()
                 (poolWithContrast + poolWithSynAndEx + poolRest + fallback).distinctBy { it.id }
@@ -199,13 +204,14 @@ object QuizArenaEngine {
             cursor++
         }
 
+        val precomputedCatalogTerms = distractorSource.map { it.term.trim().lowercase() }.toSet()
         return selected.mapIndexedNotNull { idx, entry ->
             when (mode) {
                 QuizMode.BLITZ_60S -> buildBlitzQuestion(entry, distractorSource, idx, rng)
                 QuizMode.VISUAL_3D -> buildVisual3dQuestion(entry, distractorSource, rng, lang)
                 QuizMode.SYNONYMS_REGISTER -> buildSynonymQuestion(entry, distractorSource, idx, rng, lang)
                 QuizMode.CPE_USE_OF_ENGLISH -> buildCpeQuestion(entry, distractorSource, idx, seed + idx * 17, rng, lang)
-                QuizMode.UPGRADE_B2_C2 -> buildUpgradeB2C2Question(entry, distractorSource, seed + idx * 19, rng, lang)
+                QuizMode.UPGRADE_B2_C2 -> buildUpgradeB2C2Question(entry, distractorSource, seed + idx * 19, rng, lang, precomputedCatalogTerms)
                 QuizMode.DAILY_CHALLENGE -> buildBlitzQuestion(entry, distractorSource, idx, rng)
                 QuizMode.MATCH_PAIRS -> null
             }
@@ -224,11 +230,14 @@ object QuizArenaEngine {
         val distractorSource = (pool + safeAll).distinctBy { it.id }
 
         val targetSource = if (pool.size >= 4) pool else distractorSource
-        val trapPool = targetSource.filter { it.polishTrap.isNotBlank() }.shuffled(rng)
-        val artPool = targetSource.filter { it.hasUniqueArt() }.shuffled(rng)
-        val synPool = targetSource.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
+        val trapPool = targetSource.shuffled(rng).asSequence().filter { it.polishTrap.isNotBlank() }.take(3).toList()
+        val artPool = targetSource.shuffled(rng).asSequence().filter { it.hasUniqueArt() }.take(3).toList()
+        val synPool = targetSource.shuffled(rng).asSequence().filter { it.synonyms().isNotEmpty() }.take(3).toList()
         val allCatalogTerms = safeAll.map { it.term.trim().lowercase() }.toSet()
-        val upgradePool = targetSource.filter { extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it) }.shuffled(rng)
+        val upgradePool = targetSource.shuffled(rng).asSequence()
+            .filter { extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it) }
+            .take(3)
+            .toList()
         val basePool = (pool.shuffled(rng) + if (pool.size < 5) safeAll.shuffled(rng) else emptyList()).distinctBy { it.id }
 
         val chosenIds = mutableSetOf<Long>()
@@ -363,7 +372,7 @@ object QuizArenaEngine {
         if (distractors.size < 3) return null
         val isUnique = entry.hasUniqueArt()
         val subtitle = if (!isUnique && entry.visualMetaphor.isNotBlank()) {
-            entry.visualMetaphor
+            maskTargetInMetaphor(entry.visualMetaphor, entry.term)
         } else {
             "${entry.cefrLevel} • ${entry.partOfSpeech}"
         }
@@ -408,13 +417,17 @@ object QuizArenaEngine {
 
         return if (idx % 2 == 0) {
             val distractors = source
+                .asSequence()
                 .filter { it.id != entry.id }
+                .toList()
                 .shuffled(rng)
-                .flatMap { it.synonyms() }
+                .asSequence()
+                .flatMap { it.synonyms().asSequence() }
                 .map { it.trim() }
                 .filter { it.isNotBlank() && it.lowercase() !in forbidden }
                 .distinctBy { it.lowercase() }
                 .take(3)
+                .toList()
             if (distractors.size < 3) return buildBlitzQuestion(entry, source, 0, rng)
             ArenaMcqQuestion(
                 entry = entry,
@@ -593,14 +606,34 @@ object QuizArenaEngine {
             ?: validSyns.minByOrNull { it.length }
     }
 
+    internal fun maskTargetInMetaphor(metaphor: String, term: String): String {
+        val cleanTerm = term.trim()
+        if (metaphor.isBlank() || cleanTerm.isBlank()) return metaphor
+        val ranges = findHighlightRanges(metaphor, cleanTerm)
+        var masked = metaphor
+        if (ranges.isNotEmpty()) {
+            for (r in ranges.sortedByDescending { it.first }) {
+                val s = r.first.coerceIn(0, masked.length)
+                val e = (r.last + 1).coerceIn(s, masked.length)
+                if (e > s) masked = masked.substring(0, s) + "________" + masked.substring(e)
+            }
+        }
+        val exactRx = wholeTermRegex(cleanTerm)
+        if (exactRx.containsMatchIn(masked)) {
+            masked = exactRx.replace(masked, "________")
+        }
+        return masked
+    }
+
     private fun buildUpgradeB2C2Question(
         entry: VocabEntryEntity,
         source: List<VocabEntryEntity>,
         seed: Int,
         rng: Random,
-        lang: AppLang
+        lang: AppLang,
+        precomputedCatalogTerms: Set<String>? = null
     ): ArenaMcqQuestion? {
-        val allCatalogTerms = source
+        val allCatalogTerms = precomputedCatalogTerms ?: source
             .map { it.term.trim().lowercase() }
             .toSet()
         val simpleB2 = extractSimpleB2Phrase(entry, allCatalogTerms)

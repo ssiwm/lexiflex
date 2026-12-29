@@ -32,6 +32,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
+import androidx.core.content.edit
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -62,7 +65,16 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
         newOptions: android.os.Bundle
     ) {
         super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
-        refreshAllWidgets(context)
+        val pending = goAsync()
+        widgetScope.launch {
+            try {
+                withTimeoutOrNull(5_500L) {
+                    refreshAllWidgetsSuspend(context)
+                }
+            } finally {
+                pending.finish()
+            }
+        }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -90,7 +102,7 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 refreshMutex.withLock {
                     val prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                     val nextOffset = prefs.getInt(KEY_OFFSET, 0) + 1
-                    prefs.edit().putInt(KEY_OFFSET, nextOffset).apply()
+                    prefs.edit { putInt(KEY_OFFSET, nextOffset) }
                 }
                 refreshAllWidgetsSuspend(appCtx)
             }
@@ -231,180 +243,185 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     else -> (appCtx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
                 }
 
-                val views = RemoteViews(appCtx.packageName, R.layout.widget_lexiflow_word)
-                if (isApple) {
-                    val palette = ApplePalette.fromKey(settings.applePalette)
-                    val isNeonCrimson = palette == ApplePalette.NEON_CRIMSON
-                    val bgRes = if (isDark) R.drawable.widget_bg_apple_dark else R.drawable.widget_bg_apple_light
-                    val pillRes = if (isDark) R.drawable.widget_pill_apple_dark else R.drawable.widget_pill_apple_light
-                    val ctaRes = when {
-                        isNeonCrimson && isDark -> R.drawable.widget_pill_apple_neon
-                        isNeonCrimson && !isDark -> R.drawable.widget_pill_apple_neon_light
-                        else -> R.drawable.widget_pill_apple_blue
-                    }
-                    val primaryText = if (isDark) 0xFFFFFFFF.toInt() else 0xFF000000.toInt()
-                    val secondaryText = if (isDark) 0xFFD1D1D6.toInt() else 0xFF3C3C43.toInt()
-                    val accentPrimary = if (isNeonCrimson) {
-                        if (isDark) 0xFFFF5CA8.toInt() else 0xFFB81862.toInt()
-                    } else {
-                        if (isDark) 0xFF409CFF.toInt() else 0xFF0055B8.toInt()
-                    }
-                    val accentDue = if (isNeonCrimson) {
-                        if (isDark) 0xFFC084FC.toInt() else 0xFF6D28D9.toInt()
-                    } else {
-                        accentPrimary
-                    }
-                    val accentPoints = if (isNeonCrimson) {
-                        if (isDark) 0xFFFF5A78.toInt() else 0xFFB91C3C.toInt()
-                    } else {
-                        if (isDark) 0xFFFFB340.toInt() else 0xFF8A4700.toInt()
-                    }
-                    views.setInt(R.id.widget_root, "setBackgroundResource", bgRes)
-                    views.setInt(R.id.widget_due_badge, "setBackgroundResource", pillRes)
-                    views.setInt(R.id.widget_points_badge, "setBackgroundResource", pillRes)
-                    views.setInt(R.id.widget_btn_speak, "setBackgroundResource", pillRes)
-                    views.setInt(R.id.widget_btn_next, "setBackgroundResource", pillRes)
-                    views.setInt(R.id.widget_btn_practice, "setBackgroundResource", ctaRes)
-                    views.setTextColor(R.id.widget_brand, accentPrimary)
-                    views.setTextColor(R.id.widget_due_badge, accentDue)
-                    views.setTextColor(R.id.widget_points_badge, accentPoints)
-                    views.setTextColor(R.id.widget_term, primaryText)
-                    views.setTextColor(R.id.widget_phonetic, accentPrimary)
-                    views.setTextColor(R.id.widget_translation, if (isNeonCrimson) accentDue else primaryText)
-                    views.setTextColor(R.id.widget_definition, secondaryText)
-                    views.setTextColor(R.id.widget_example, secondaryText)
-                    views.setTextColor(R.id.widget_btn_speak, primaryText)
-                    views.setTextColor(R.id.widget_btn_next, primaryText)
-                    views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
-                } else if (isDark) {
-                    views.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg_obsidian)
-                    views.setInt(R.id.widget_due_badge, "setBackgroundResource", R.drawable.widget_pill_dark)
-                    views.setInt(R.id.widget_points_badge, "setBackgroundResource", R.drawable.widget_pill_dark)
-                    views.setInt(R.id.widget_btn_speak, "setBackgroundResource", R.drawable.widget_pill_dark)
-                    views.setInt(R.id.widget_btn_next, "setBackgroundResource", R.drawable.widget_pill_dark)
-                    views.setInt(R.id.widget_btn_practice, "setBackgroundResource", R.drawable.widget_pill_purple)
-                    views.setTextColor(R.id.widget_brand, 0xFFD8B4FE.toInt())
-                    views.setTextColor(R.id.widget_due_badge, 0xFF33B5C8.toInt())
-                    views.setTextColor(R.id.widget_points_badge, 0xFFFFB830.toInt())
-                    views.setTextColor(R.id.widget_term, 0xFFFFFFFF.toInt())
-                    views.setTextColor(R.id.widget_phonetic, 0xFF33B5C8.toInt())
-                    views.setTextColor(R.id.widget_translation, 0xFFC084FC.toInt())
-                    views.setTextColor(R.id.widget_definition, 0xFFD1D5DB.toInt())
-                    views.setTextColor(R.id.widget_example, 0xFFE9D5FF.toInt())
-                    views.setTextColor(R.id.widget_btn_speak, 0xFFFFFFFF.toInt())
-                    views.setTextColor(R.id.widget_btn_next, 0xFFFFFFFF.toInt())
-                    views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
-                } else {
-                    views.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg_apple_light)
-                    views.setInt(R.id.widget_due_badge, "setBackgroundResource", R.drawable.widget_pill_apple_light)
-                    views.setInt(R.id.widget_points_badge, "setBackgroundResource", R.drawable.widget_pill_apple_light)
-                    views.setInt(R.id.widget_btn_speak, "setBackgroundResource", R.drawable.widget_pill_apple_light)
-                    views.setInt(R.id.widget_btn_next, "setBackgroundResource", R.drawable.widget_pill_apple_light)
-                    views.setInt(R.id.widget_btn_practice, "setBackgroundResource", R.drawable.widget_pill_purple)
-                    views.setTextColor(R.id.widget_brand, 0xFF6D28D9.toInt())
-                    views.setTextColor(R.id.widget_due_badge, 0xFF0B637A.toInt())
-                    views.setTextColor(R.id.widget_points_badge, 0xFF8A4700.toInt())
-                    views.setTextColor(R.id.widget_term, 0xFF141624.toInt())
-                    views.setTextColor(R.id.widget_phonetic, 0xFF0B637A.toInt())
-                    views.setTextColor(R.id.widget_translation, 0xFF6D28D9.toInt())
-                    views.setTextColor(R.id.widget_definition, 0xFF3C3C43.toInt())
-                    views.setTextColor(R.id.widget_example, 0xFF4C1D95.toInt())
-                    views.setTextColor(R.id.widget_btn_speak, 0xFF141624.toInt())
-                    views.setTextColor(R.id.widget_btn_next, 0xFF141624.toInt())
-                    views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
-                }
                 val isUs = settings.accent.equals("US", ignoreCase = true)
                 val firstEx = word?.examples()?.firstOrNull { it.sentence.isNotBlank() }?.sentence
                 val bmp = if (word != null) loadRoundedWidgetArt(appCtx, word, 128) else null
 
-                views.setTextViewText(R.id.widget_brand, "LexiFlow ${activeBand.badge}")
-                views.setTextViewText(R.id.widget_due_badge, lang.pick("$dueCount do powt.", "$dueCount due"))
-                views.setTextViewText(R.id.widget_points_badge, lang.pick("$totalPoints pkt", "$totalPoints pts"))
-                views.setTextViewText(R.id.widget_btn_speak, if (isUs) "🔊 US" else "🔊 UK")
-                views.setTextViewText(R.id.widget_btn_next, lang.pick("↻ Dalej", "↻ Next"))
-                views.setTextViewText(R.id.widget_btn_practice, lang.pick("Ćwicz", "Practice"))
-                views.setTextViewTextSize(R.id.widget_term, TypedValue.COMPLEX_UNIT_SP, 18f * wScale)
-                views.setTextViewTextSize(R.id.widget_phonetic, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
-                views.setTextViewTextSize(R.id.widget_translation, TypedValue.COMPLEX_UNIT_SP, 13f * wScale)
-                views.setTextViewTextSize(R.id.widget_definition, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
-                views.setTextViewTextSize(R.id.widget_example, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
-
-                if (word != null) {
-                    views.setViewVisibility(R.id.widget_btn_speak, View.VISIBLE)
-                    views.setTextViewText(R.id.widget_term, word.term)
-                    views.setTextViewText(
-                        R.id.widget_phonetic,
-                        if (isUs) word.phoneticUs.ifBlank { word.phoneticUk }.ifBlank { word.cefrLevel }
-                        else word.phoneticUk.ifBlank { word.cefrLevel }
-                    )
-                    views.setTextViewText(R.id.widget_translation, word.translationPl)
-                    views.setTextViewText(R.id.widget_definition, word.definitionEn)
-                    if (bmp != null) {
-                        views.setImageViewBitmap(R.id.widget_art, bmp)
+                fun buildWidgetViews(): RemoteViews {
+                    val views = RemoteViews(appCtx.packageName, R.layout.widget_lexiflow_word)
+                    if (isApple) {
+                        val palette = ApplePalette.fromKey(settings.applePalette)
+                        val isNeonCrimson = palette == ApplePalette.NEON_CRIMSON
+                        val bgRes = if (isDark) R.drawable.widget_bg_apple_dark else R.drawable.widget_bg_apple_light
+                        val pillRes = if (isDark) R.drawable.widget_pill_apple_dark else R.drawable.widget_pill_apple_light
+                        val ctaRes = when {
+                            isNeonCrimson && isDark -> R.drawable.widget_pill_apple_neon
+                            isNeonCrimson && !isDark -> R.drawable.widget_pill_apple_neon_light
+                            else -> R.drawable.widget_pill_apple_blue
+                        }
+                        val primaryText = if (isDark) 0xFFFFFFFF.toInt() else 0xFF000000.toInt()
+                        val secondaryText = if (isDark) 0xFFD1D1D6.toInt() else 0xFF3C3C43.toInt()
+                        val accentPrimary = if (isNeonCrimson) {
+                            if (isDark) 0xFFFF5CA8.toInt() else 0xFFB81862.toInt()
+                        } else {
+                            if (isDark) 0xFF409CFF.toInt() else 0xFF0055B8.toInt()
+                        }
+                        val accentDue = if (isNeonCrimson) {
+                            if (isDark) 0xFFC084FC.toInt() else 0xFF6D28D9.toInt()
+                        } else {
+                            accentPrimary
+                        }
+                        val accentPoints = if (isNeonCrimson) {
+                            if (isDark) 0xFFFF5A78.toInt() else 0xFFB91C3C.toInt()
+                        } else {
+                            if (isDark) 0xFFFFB340.toInt() else 0xFF8A4700.toInt()
+                        }
+                        views.setInt(R.id.widget_root, "setBackgroundResource", bgRes)
+                        views.setInt(R.id.widget_due_badge, "setBackgroundResource", pillRes)
+                        views.setInt(R.id.widget_points_badge, "setBackgroundResource", pillRes)
+                        views.setInt(R.id.widget_btn_speak, "setBackgroundResource", pillRes)
+                        views.setInt(R.id.widget_btn_next, "setBackgroundResource", pillRes)
+                        views.setInt(R.id.widget_btn_practice, "setBackgroundResource", ctaRes)
+                        views.setTextColor(R.id.widget_brand, accentPrimary)
+                        views.setTextColor(R.id.widget_due_badge, accentDue)
+                        views.setTextColor(R.id.widget_points_badge, accentPoints)
+                        views.setTextColor(R.id.widget_term, primaryText)
+                        views.setTextColor(R.id.widget_phonetic, accentPrimary)
+                        views.setTextColor(R.id.widget_translation, if (isNeonCrimson) accentDue else primaryText)
+                        views.setTextColor(R.id.widget_definition, secondaryText)
+                        views.setTextColor(R.id.widget_example, secondaryText)
+                        views.setTextColor(R.id.widget_btn_speak, primaryText)
+                        views.setTextColor(R.id.widget_btn_next, primaryText)
+                        views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
+                    } else if (isDark) {
+                        views.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg_obsidian)
+                        views.setInt(R.id.widget_due_badge, "setBackgroundResource", R.drawable.widget_pill_dark)
+                        views.setInt(R.id.widget_points_badge, "setBackgroundResource", R.drawable.widget_pill_dark)
+                        views.setInt(R.id.widget_btn_speak, "setBackgroundResource", R.drawable.widget_pill_dark)
+                        views.setInt(R.id.widget_btn_next, "setBackgroundResource", R.drawable.widget_pill_dark)
+                        views.setInt(R.id.widget_btn_practice, "setBackgroundResource", R.drawable.widget_pill_purple)
+                        views.setTextColor(R.id.widget_brand, 0xFFD8B4FE.toInt())
+                        views.setTextColor(R.id.widget_due_badge, 0xFF33B5C8.toInt())
+                        views.setTextColor(R.id.widget_points_badge, 0xFFFFB830.toInt())
+                        views.setTextColor(R.id.widget_term, 0xFFFFFFFF.toInt())
+                        views.setTextColor(R.id.widget_phonetic, 0xFF33B5C8.toInt())
+                        views.setTextColor(R.id.widget_translation, 0xFFC084FC.toInt())
+                        views.setTextColor(R.id.widget_definition, 0xFFD1D5DB.toInt())
+                        views.setTextColor(R.id.widget_example, 0xFFE9D5FF.toInt())
+                        views.setTextColor(R.id.widget_btn_speak, 0xFFFFFFFF.toInt())
+                        views.setTextColor(R.id.widget_btn_next, 0xFFFFFFFF.toInt())
+                        views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
                     } else {
-                        views.setImageViewResource(R.id.widget_art, R.mipmap.ic_launcher)
+                        views.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg_apple_light)
+                        views.setInt(R.id.widget_due_badge, "setBackgroundResource", R.drawable.widget_pill_apple_light)
+                        views.setInt(R.id.widget_points_badge, "setBackgroundResource", R.drawable.widget_pill_apple_light)
+                        views.setInt(R.id.widget_btn_speak, "setBackgroundResource", R.drawable.widget_pill_apple_light)
+                        views.setInt(R.id.widget_btn_next, "setBackgroundResource", R.drawable.widget_pill_apple_light)
+                        views.setInt(R.id.widget_btn_practice, "setBackgroundResource", R.drawable.widget_pill_purple)
+                        views.setTextColor(R.id.widget_brand, 0xFF6D28D9.toInt())
+                        views.setTextColor(R.id.widget_due_badge, 0xFF0B637A.toInt())
+                        views.setTextColor(R.id.widget_points_badge, 0xFF8A4700.toInt())
+                        views.setTextColor(R.id.widget_term, 0xFF141624.toInt())
+                        views.setTextColor(R.id.widget_phonetic, 0xFF0B637A.toInt())
+                        views.setTextColor(R.id.widget_translation, 0xFF6D28D9.toInt())
+                        views.setTextColor(R.id.widget_definition, 0xFF3C3C43.toInt())
+                        views.setTextColor(R.id.widget_example, 0xFF4C1D95.toInt())
+                        views.setTextColor(R.id.widget_btn_speak, 0xFF141624.toInt())
+                        views.setTextColor(R.id.widget_btn_next, 0xFF141624.toInt())
+                        views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
                     }
 
-                    val speakPending = PendingIntent.getBroadcast(
-                        appCtx,
-                        201,
-                        Intent(appCtx, WidgetActionReceiver::class.java).apply {
-                            action = ACTION_WIDGET_SPEAK
-                            putExtra(EXTRA_WORD_ID, word.id)
-                        },
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                    )
-                    views.setOnClickPendingIntent(R.id.widget_btn_speak, speakPending)
+                    views.setTextViewText(R.id.widget_brand, "LexiFlow ${activeBand.badge}")
+                    views.setTextViewText(R.id.widget_due_badge, lang.pick("$dueCount do powt.", "$dueCount due"))
+                    views.setTextViewText(R.id.widget_points_badge, lang.pick("$totalPoints pkt", "$totalPoints pts"))
+                    views.setTextViewText(R.id.widget_btn_speak, if (isUs) "🔊 US" else "🔊 UK")
+                    views.setTextViewText(R.id.widget_btn_next, lang.pick("↻ Dalej", "↻ Next"))
+                    views.setTextViewText(R.id.widget_btn_practice, lang.pick("Ćwicz", "Practice"))
+                    views.setTextViewTextSize(R.id.widget_term, TypedValue.COMPLEX_UNIT_SP, 18f * wScale)
+                    views.setTextViewTextSize(R.id.widget_phonetic, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
+                    views.setTextViewTextSize(R.id.widget_translation, TypedValue.COMPLEX_UNIT_SP, 13f * wScale)
+                    views.setTextViewTextSize(R.id.widget_definition, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
+                    views.setTextViewTextSize(R.id.widget_example, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
 
-                    val openCardPending = PendingIntent.getActivity(
+                    if (word != null) {
+                        views.setViewVisibility(R.id.widget_btn_speak, View.VISIBLE)
+                        views.setTextViewText(R.id.widget_term, word.term)
+                        views.setTextViewText(
+                            R.id.widget_phonetic,
+                            if (isUs) word.phoneticUs.ifBlank { word.phoneticUk }.ifBlank { word.cefrLevel }
+                            else word.phoneticUk.ifBlank { word.cefrLevel }
+                        )
+                        views.setTextViewText(R.id.widget_translation, word.translationPl)
+                        views.setTextViewText(R.id.widget_definition, word.definitionEn)
+                        if (bmp != null) {
+                            views.setImageViewBitmap(R.id.widget_art, bmp)
+                        } else {
+                            views.setImageViewResource(R.id.widget_art, R.mipmap.ic_launcher)
+                        }
+
+                        val speakPending = PendingIntent.getBroadcast(
+                            appCtx,
+                            201,
+                            Intent(appCtx, WidgetActionReceiver::class.java).apply {
+                                action = ACTION_WIDGET_SPEAK
+                                putExtra(EXTRA_WORD_ID, word.id)
+                            },
+                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                        )
+                        views.setOnClickPendingIntent(R.id.widget_btn_speak, speakPending)
+
+                        val openCardPending = PendingIntent.getActivity(
+                            appCtx,
+                            202,
+                            Intent(appCtx, MainActivity::class.java).apply {
+                                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                putExtra(MainActivity.EXTRA_OPEN_WORD_ID, word.id)
+                            },
+                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                        )
+                        views.setOnClickPendingIntent(R.id.widget_content_row, openCardPending)
+                    } else {
+                        views.setViewVisibility(R.id.widget_btn_speak, View.GONE)
+                        views.setTextViewText(R.id.widget_term, "LexiFlow ${activeBand.badge}")
+                        views.setTextViewText(R.id.widget_phonetic, "")
+                        views.setTextViewText(R.id.widget_translation, lang.pick("Otwórz aplikację, aby rozpocząć", "Open app to start learning"))
+                        views.setTextViewText(R.id.widget_definition, "")
+                        views.setViewVisibility(R.id.widget_example, View.GONE)
+                        val openAppPending = PendingIntent.getActivity(
+                            appCtx,
+                            205,
+                            Intent(appCtx, MainActivity::class.java).apply {
+                                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            },
+                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                        )
+                        views.setOnClickPendingIntent(R.id.widget_content_row, openAppPending)
+                    }
+
+                    val nextPending = PendingIntent.getBroadcast(
                         appCtx,
-                        202,
+                        203,
+                        Intent(appCtx, WidgetActionReceiver::class.java).apply { action = ACTION_WIDGET_NEXT },
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                    views.setOnClickPendingIntent(R.id.widget_btn_next, nextPending)
+
+                    val practicePending = PendingIntent.getActivity(
+                        appCtx,
+                        204,
                         Intent(appCtx, MainActivity::class.java).apply {
                             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                            putExtra(MainActivity.EXTRA_OPEN_WORD_ID, word.id)
+                            putExtra(MainActivity.EXTRA_START_ROUTE, "srs_session?mode=ADAPTIVE")
                         },
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                     )
-                    views.setOnClickPendingIntent(R.id.widget_content_row, openCardPending)
-                } else {
-                    views.setViewVisibility(R.id.widget_btn_speak, View.GONE)
-                    views.setTextViewText(R.id.widget_term, "LexiFlow ${activeBand.badge}")
-                    views.setTextViewText(R.id.widget_phonetic, "")
-                    views.setTextViewText(R.id.widget_translation, lang.pick("Otwórz aplikację, aby rozpocząć", "Open app to start learning"))
-                    views.setTextViewText(R.id.widget_definition, "")
-                    views.setViewVisibility(R.id.widget_example, View.GONE)
-                    val openAppPending = PendingIntent.getActivity(
-                        appCtx,
-                        205,
-                        Intent(appCtx, MainActivity::class.java).apply {
-                            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                        },
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                    )
-                    views.setOnClickPendingIntent(R.id.widget_content_row, openAppPending)
+                    views.setOnClickPendingIntent(R.id.widget_btn_practice, practicePending)
+                    return views
                 }
-
-                val nextPending = PendingIntent.getBroadcast(
-                    appCtx,
-                    203,
-                    Intent(appCtx, WidgetActionReceiver::class.java).apply { action = ACTION_WIDGET_NEXT },
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                views.setOnClickPendingIntent(R.id.widget_btn_next, nextPending)
-
-                val practicePending = PendingIntent.getActivity(
-                    appCtx,
-                    204,
-                    Intent(appCtx, MainActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                        putExtra(MainActivity.EXTRA_START_ROUTE, "srs_session?mode=ADAPTIVE")
-                    },
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                views.setOnClickPendingIntent(R.id.widget_btn_practice, practicePending)
 
                 ids.forEach { id ->
                     runCatching {
+                        val views = buildWidgetViews()
                         val opts = manager.getAppWidgetOptions(id)
                         val minHeightDp = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 220)
                         val showExample = !firstEx.isNullOrBlank() &&
@@ -473,8 +490,8 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 val x = (src.width - side) / 2
                 val y = (src.height - side) / 2
                 cropped = Bitmap.createBitmap(src, x, y, side, side)
-                scaled = Bitmap.createScaledBitmap(cropped, sizePx, sizePx, true)
-                val out = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+                scaled = cropped.scale(sizePx, sizePx)
+                val out = createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
                 val canvas = Canvas(out)
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG)
                 val rect = RectF(0f, 0f, sizePx.toFloat(), sizePx.toFloat())

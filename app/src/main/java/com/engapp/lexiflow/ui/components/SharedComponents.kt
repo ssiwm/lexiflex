@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -50,11 +51,23 @@ import androidx.compose.ui.unit.dp
 import com.engapp.lexiflow.data.local.EntryType
 import com.engapp.lexiflow.data.local.KnowledgeState
 import com.engapp.lexiflow.ui.i18n.tr
-import com.engapp.lexiflow.ui.theme.AmberWarn
 import com.engapp.lexiflow.ui.theme.KnownGreen
 import com.engapp.lexiflow.ui.theme.LexiTheme
-import com.engapp.lexiflow.ui.theme.RoseError
-import com.engapp.lexiflow.ui.theme.TealAccent
+
+@Composable
+fun CappedFontScale(
+    maxScale: Float = 1.15f,
+    content: @Composable () -> Unit
+) {
+    val baseDensity = LocalDensity.current
+    val cappedDensity = remember(baseDensity, maxScale) {
+        Density(
+            density = baseDensity.density,
+            fontScale = baseDensity.fontScale.coerceAtMost(maxScale)
+        )
+    }
+    CompositionLocalProvider(LocalDensity provides cappedDensity, content = content)
+}
 
 @Composable
 fun PillTag(
@@ -80,16 +93,18 @@ fun PillTag(
 
 @Composable
 fun CefrBadge(level: String, modifier: Modifier = Modifier) {
-    val isDark = LexiTheme.colors.isDark
+    val lc = LexiTheme.colors
+    val isDark = lc.isDark
+    val isAppleNeon = LexiTheme.isApple && LexiTheme.applePalette == com.engapp.lexiflow.ui.theme.ApplePalette.NEON_CRIMSON
     val (bg, fg) = when {
         level.contains("C2") -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
         level.contains("C1") -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
         level.contains("B2") -> {
-            val fgColor = if (isDark) Color(0xFF7DD3FC) else Color(0xFF075985)
+            val fgColor = if (isAppleNeon) lc.accentViolet else if (isDark) Color(0xFF7DD3FC) else Color(0xFF075985)
             fgColor.copy(alpha = if (isDark) 0.18f else 0.12f) to fgColor
         }
         level.contains("B1") -> {
-            val fgColor = if (isDark) Color(0xFF6EE7B7) else Color(0xFF065F46)
+            val fgColor = if (isAppleNeon) lc.accentGoldText else if (isDark) Color(0xFF6EE7B7) else Color(0xFF065F46)
             fgColor.copy(alpha = if (isDark) 0.18f else 0.12f) to fgColor
         }
         else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
@@ -154,13 +169,7 @@ fun LevelBandSelector(
                     shape = RoundedCornerShape(9.dp),
                     border = if (selected && isApple) BorderStroke(0.5.dp, lc.borderStrong.copy(alpha = 0.45f)) else null
                 ) {
-                    val baseDensity = LocalDensity.current
-                    CompositionLocalProvider(
-                        LocalDensity provides Density(
-                            density = baseDensity.density,
-                            fontScale = baseDensity.fontScale.coerceAtMost(1.20f)
-                        )
-                    ) {
+                    CappedFontScale(maxScale = 1.20f) {
                         Text(
                             text = when (band) {
                                 com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B1–B2"
@@ -223,7 +232,7 @@ fun KnowledgeChip(
     }
     Surface(
         modifier = modifier.then(
-            if (onClick != null) Modifier.clip(RoundedCornerShape(999.dp)).clickable(onClick = onClick) else Modifier
+            if (onClick != null) Modifier.heightIn(min = 36.dp).clip(RoundedCornerShape(999.dp)).clickable(onClick = onClick) else Modifier
         ),
         color = tint.copy(alpha = if (isApple) 0.12f else 0.14f),
         contentColor = tint,
@@ -253,7 +262,7 @@ fun SpeakerPill(
     val accent = if (isApple) AppleSystemColors.blueTint() else lc.accentPurple
     val shape = if (isApple) RoundedCornerShape(999.dp) else RoundedCornerShape(12.dp)
     Surface(
-        modifier = modifier.clip(shape).clickable(onClick = onClick),
+        modifier = modifier.heightIn(min = 40.dp).clip(shape).clickable(onClick = onClick),
         color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant,
         shape = shape,
         border = if (isApple) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))

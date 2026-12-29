@@ -129,4 +129,15 @@ class ContextHighlightTest {
         val treeTexts = findHighlightRanges(trees, "money doesn't grow on trees").map { trees.substring(it).lowercase() }
         assertTrue("Expected 'grew' for non-initial idiom verb 'grow': $treeTexts", treeTexts.contains("grew"))
     }
+
+    @Test
+    fun highlightsCurlyApostropheIdioms() {
+        val sent = "Poor logistics remained their Achilles’ heel throughout the launch."
+        val hits = findHighlightRanges(sent, "Achilles' heel").map { sent.substring(it) }
+        assertTrue("Expected curly-apostrophe match: $hits", hits.any { it.contains("Achilles’ heel") })
+
+        val pandoraSent = "The vote opened Pandora’s box of regional disputes."
+        val pandoraHits = findHighlightRanges(pandoraSent, "Pandora's box").map { pandoraSent.substring(it) }
+        assertTrue("Expected curly-apostrophe Pandora’s box match: $pandoraHits", pandoraHits.any { it.contains("Pandora’s box") })
+    }
 }

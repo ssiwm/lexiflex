@@ -54,6 +54,7 @@ data class ReviewOverview(
     val masteredCount: Int,
     val leechCount: Int,
     val ahead7dCount: Int,
+    val upcomingCount: Int = ahead7dCount,
     val forecast7Days: List<DayForecast>,
     val activity7Days: List<DayActivity>
 )
@@ -145,6 +146,7 @@ object ReviewPlanner {
         val masteredCount = entries.count { it.knowledgeState == KnowledgeState.KNOWN }
         val leechCount = entries.count { isLeech(it) }
         val ahead7dCount = toLearn.count { it.srsNextReviewAt in (nowMillis + 1L)..(nowMillis + 7L * oneDay) }
+        val upcomingCount = toLearn.count { it.srsNextReviewAt > nowMillis }
 
         val forecast7Days = (0..6).map { offset ->
             val count = if (offset == 0) {
@@ -187,6 +189,7 @@ object ReviewPlanner {
             masteredCount = masteredCount,
             leechCount = leechCount,
             ahead7dCount = ahead7dCount,
+            upcomingCount = upcomingCount,
             forecast7Days = forecast7Days,
             activity7Days = activity7Days
         )

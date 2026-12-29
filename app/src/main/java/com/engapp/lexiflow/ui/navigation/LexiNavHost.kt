@@ -293,7 +293,6 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                         else navController.navigate("triage_session?wordId=-1")
                     },
                     onOpenWord = { id -> navController.navigate("word/$id") },
-                    onOpenWriting = { id -> navController.navigate("writing?wordId=$id") },
                     onOpenSearch = { navController.navigate("dictionary") },
                     onOpenTracks = { navController.navigate("tracks") },
                     onOpenTrack = { tid -> navController.navigate("track/$tid") },
@@ -495,6 +494,10 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     viewModel = viewModel,
                     initialText = pendingReaderText,
                     initialUrl = pendingReaderUrl,
+                    onInitialConsumed = {
+                        pendingReaderText = null
+                        pendingReaderUrl = null
+                    },
                     onBack = {
                         pendingReaderText = null
                         pendingReaderUrl = null

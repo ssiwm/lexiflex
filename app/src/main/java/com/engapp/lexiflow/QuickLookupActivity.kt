@@ -97,7 +97,7 @@ import com.engapp.lexiflow.ui.theme.BrandPurple
 import com.engapp.lexiflow.ui.theme.KnownGreen
 import com.engapp.lexiflow.ui.theme.LexiFlowTheme
 import com.engapp.lexiflow.ui.theme.LexiTheme
-import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
+import com.engapp.lexiflow.ui.viewmodel.QuickLookupViewModel
 
 class QuickLookupActivity : ComponentActivity() {
 
@@ -111,8 +111,8 @@ class QuickLookupActivity : ComponentActivity() {
 
         val app = application as LexiFlowApp
         setContent {
-            val viewModel: LexiViewModel = viewModel(
-                factory = LexiViewModel.Factory(app.container, isSecondaryActivity = true)
+            val viewModel: QuickLookupViewModel = viewModel(
+                factory = QuickLookupViewModel.Factory(app.container)
             )
             val settings by viewModel.settings.collectAsStateWithLifecycle()
             val appLang = settings.resolvedLang()
@@ -188,7 +188,7 @@ class QuickLookupActivity : ComponentActivity() {
 @Composable
 private fun QuickLookupOverlay(
     rawSelection: String,
-    viewModel: LexiViewModel,
+    viewModel: QuickLookupViewModel,
     onOpenFullCard: (Long) -> Unit,
     onOpenReader: (String) -> Unit,
     onDismiss: () -> Unit

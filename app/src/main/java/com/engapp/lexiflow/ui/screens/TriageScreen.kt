@@ -581,7 +581,7 @@ fun TriageScreen(
                                         )
                                         IconButton(
                                             onClick = { viewModel.speak(entry.term, "UK", entry = entry) },
-                                            modifier = Modifier.size(34.dp)
+                                            modifier = Modifier.size(44.dp)
                                         ) {
                                             Icon(
                                                 Icons.AutoMirrored.Filled.VolumeUp,
@@ -629,7 +629,7 @@ fun TriageScreen(
                                             onSpeak = { viewModel.speak(activeEx.sentence, "UK") }
                                         )
                                     }
-                                    val collocs = entry.collocations().take(2)
+                                    val collocs = remember(entry.collocationsJson) { entry.collocations().take(2) }
                                     if (collocs.isNotEmpty()) {
                                         Text(
                                             text = collocs.joinToString(" · "),

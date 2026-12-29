@@ -247,4 +247,17 @@ class ReviewPlannerTest {
         )
         assertEquals(listOf("b1word", "c1word", "b2word", "c2word"), queue.map { it.term })
     }
+
+    @Test
+    fun buildOverview_upcomingCountIncludesCardsBeyondSevenDays() {
+        val oneDay = SrsScheduler.ONE_DAY_MS
+        val items = listOf(
+            entry(1, "soon", state = KnowledgeState.TO_LEARN, nextAt = now + 2 * oneDay),
+            entry(2, "later", state = KnowledgeState.TO_LEARN, nextAt = now + 14 * oneDay),
+            entry(3, "due", state = KnowledgeState.TO_LEARN, nextAt = now - oneDay)
+        )
+        val overview = ReviewPlanner.buildOverview(items, emptyList(), now, todayEpochDay = 20_400L)
+        assertEquals(1, overview.ahead7dCount)
+        assertEquals(2, overview.upcomingCount)
+    }
 }

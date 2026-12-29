@@ -847,13 +847,16 @@ object ArticleAnalyzer {
         return compiled
     }
 
+    private fun escapeApostrophe(s: String): String =
+        s.replace('’', '\'').split('\'').joinToString("['’]") { Regex.escape(it) }
+
     private fun firstWordPattern(word: String): String {
         if (word == "be") {
             return "(?:be|am|is|are|was|were|been|being|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|(?:i['’]m|you['’]re|we['’]re|they['’]re|he['’]s|she['’]s|it['’]s))"
         }
         val irregulars = irregularVerbForms[word]
         if (irregulars != null) {
-            val all = (listOf(word) + irregulars).distinct().joinToString("|") { Regex.escape(it) }
+            val all = (listOf(word) + irregulars).distinct().joinToString("|") { escapeApostrophe(it) }
             return "(?:$all)"
         }
         if (word.length >= 3 && word.all { it.isLetter() }) {
@@ -870,7 +873,7 @@ object ArticleAnalyzer {
             }
             return "(?:${extra.joinToString("|")})"
         }
-        return Regex.escape(word)
+        return escapeApostrophe(word)
     }
 
     private fun anyOccupied(occupied: BooleanArray, start: Int, endExclusive: Int): Boolean {

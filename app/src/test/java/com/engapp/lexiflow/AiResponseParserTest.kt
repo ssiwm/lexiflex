@@ -161,5 +161,7 @@ class AiResponseParserTest {
         assertEquals("B2", parsed.cefrLevel)
         val b1 = AiResponseParser.parseWordEnrichment(raw.replace("\"b2\"", "\"B1\""), "sensible")
         assertEquals("B1", b1.cefrLevel)
+        val enDash = AiResponseParser.parseWordEnrichment(raw.replace("\"b2\"", "\"B1–B2\""), "sensible")
+        assertEquals("B1/B2", enDash.cefrLevel)
     }
 }

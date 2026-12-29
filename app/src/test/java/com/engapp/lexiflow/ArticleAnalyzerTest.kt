@@ -303,4 +303,18 @@ class ArticleAnalyzerTest {
         assertEquals(ArticleAnalyzer.sampleArticles.size, all.size)
         assertEquals(b12.size + c12.size, all.size)
     }
+
+    @Test
+    fun matchesCurlyApostrophesInFirstTokenOfBundledIdioms() {
+        val entries = listOf(
+            VocabEntryEntity(id = 501, term = "Achilles' heel", entryType = com.engapp.lexiflow.data.local.EntryType.IDIOM, definitionEn = "d", translationPl = "t"),
+            VocabEntryEntity(id = 502, term = "Hobson's choice", entryType = com.engapp.lexiflow.data.local.EntryType.IDIOM, definitionEn = "d", translationPl = "t"),
+            VocabEntryEntity(id = 503, term = "Pandora's box", entryType = com.engapp.lexiflow.data.local.EntryType.IDIOM, definitionEn = "d", translationPl = "t"),
+            VocabEntryEntity(id = 504, term = "wouldn't touch with a bargepole", entryType = com.engapp.lexiflow.data.local.EntryType.IDIOM, definitionEn = "d", translationPl = "t"),
+            VocabEntryEntity(id = 505, term = "don't judge a book by its cover", entryType = com.engapp.lexiflow.data.local.EntryType.IDIOM, definitionEn = "d", translationPl = "t")
+        )
+        val prose = "His Achilles’ heel became clear. It was Hobson’s choice, opening Pandora’s box. I wouldn’t touch with a bargepole such advice; don’t judge a book by its cover."
+        val matched = ArticleAnalyzer.analyzeArticle(prose, entries).uniqueMatchedEntries.map { it.term }.toSet()
+        assertEquals(entries.map { it.term }.toSet(), matched)
+    }
 }

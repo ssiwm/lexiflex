@@ -219,7 +219,7 @@ fun IdiomsScreen(
                                     )
                                     IconButton(
                                         onClick = { viewModel.speak(item.term, "UK", entry = item) },
-                                        modifier = Modifier.size(30.dp)
+                                        modifier = Modifier.size(44.dp)
                                     ) {
                                         Icon(
                                             Icons.AutoMirrored.Filled.VolumeUp,
@@ -231,12 +231,7 @@ fun IdiomsScreen(
                                     KnowledgeChip(
                                         state = item.knowledgeState,
                                         onClick = {
-                                            val next = when (item.knowledgeState) {
-                                                KnowledgeState.UNSEEN -> KnowledgeState.TO_LEARN
-                                                KnowledgeState.TO_LEARN -> KnowledgeState.KNOWN
-                                                else -> KnowledgeState.UNSEEN
-                                            }
-                                            viewModel.setKnowledgeState(item.id, next)
+                                            viewModel.setKnowledgeState(item.id, KnowledgeState.nextCycle(item.knowledgeState))
                                         }
                                     )
                                 }
@@ -261,7 +256,7 @@ fun IdiomsScreen(
                             text = item.definitionEn,
                             style = MaterialTheme.typography.bodyMedium
                         )
-                        val collocs = item.collocations().take(2)
+                        val collocs = remember(item.collocationsJson) { item.collocations().take(2) }
                         if (collocs.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
@@ -270,7 +265,8 @@ fun IdiomsScreen(
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
-                        item.examples().firstOrNull()?.let { ex ->
+                        val firstEx = remember(item.examplesJson) { item.examples().firstOrNull() }
+                        firstEx?.let { ex ->
                             Spacer(modifier = Modifier.height(8.dp))
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),

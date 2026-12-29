@@ -1,12 +1,16 @@
 package com.engapp.lexiflow.reminder
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
@@ -121,9 +125,18 @@ class DailyReminderWorker(
                         builder.addAction(0, decision.secondaryActionLabel, secondaryActionIntent)
                     }
 
-                    runCatching {
-                        NotificationManagerCompat.from(applicationContext)
-                            .notify(ReminderScheduler.NOTIFICATION_ID, builder.build())
+                    val canNotify = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                        ContextCompat.checkSelfPermission(
+                            applicationContext,
+                            Manifest.permission.POST_NOTIFICATIONS
+                        ) == PackageManager.PERMISSION_GRANTED
+                    if (canNotify) {
+                        try {
+                            NotificationManagerCompat.from(applicationContext)
+                                .notify(ReminderScheduler.NOTIFICATION_ID, builder.build())
+                        } catch (_: SecurityException) {
+                            // Notification permission revoked between check and post.
+                        }
                     }
                 }
             }

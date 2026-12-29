@@ -17,8 +17,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SavedArticleEntity::class,
         RoleplayHistoryEntity::class
     ],
-    version = 6,
-    exportSchema = false
+    version = 7,
+    exportSchema = true
 )
 abstract class LexiFlowDatabase : RoomDatabase() {
     abstract fun dao(): LexiFlowDao
@@ -93,6 +93,14 @@ abstract class LexiFlowDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_vocab_entries_state_next_review` ON `vocab_entries` (`knowledgeState`, `srsNextReviewAt`)"
+                )
+            }
+        }
+
         @Volatile
         private var INSTANCE: LexiFlowDatabase? = null
 
@@ -103,7 +111,14 @@ abstract class LexiFlowDatabase : RoomDatabase() {
                     LexiFlowDatabase::class.java,
                     "lexiflow.db"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                    .addMigrations(
+                        MIGRATION_1_2,
+                        MIGRATION_2_3,
+                        MIGRATION_3_4,
+                        MIGRATION_4_5,
+                        MIGRATION_5_6,
+                        MIGRATION_6_7
+                    )
                     .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
                     .build()
                     .also { INSTANCE = it }

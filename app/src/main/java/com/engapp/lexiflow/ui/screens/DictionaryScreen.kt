@@ -58,6 +58,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -428,12 +429,7 @@ fun DictionaryScreen(
                             accentCode = accentCode,
                             onToggleFavorite = { viewModel.toggleFavorite(entry.id) },
                             onToggleKnowledge = {
-                                val next = when (entry.knowledgeState) {
-                                    KnowledgeState.UNSEEN -> KnowledgeState.TO_LEARN
-                                    KnowledgeState.TO_LEARN -> KnowledgeState.KNOWN
-                                    else -> KnowledgeState.UNSEEN
-                                }
-                                viewModel.setKnowledgeState(entry.id, next)
+                                viewModel.setKnowledgeState(entry.id, KnowledgeState.nextCycle(entry.knowledgeState))
                             },
                             onClick = { onOpenWord(entry.id) }
                         )
@@ -604,7 +600,7 @@ fun VocabListRow(
                             )
                             IconButton(
                                 onClick = { onSpeakSentence(primaryExample.sentence) },
-                                modifier = Modifier.size(26.dp)
+                                modifier = Modifier.size(44.dp)
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.VolumeUp,
@@ -677,15 +673,15 @@ private fun AddCustomWordDialog(
     onDismiss: () -> Unit,
     onSave: (String, String, String, String, String, String, String, String, String) -> Unit
 ) {
-    var term by remember { mutableStateOf("") }
-    var pos by remember { mutableStateOf("verb") }
-    var cefr by remember(defaultCefr) { mutableStateOf(defaultCefr) }
-    var reg by remember { mutableStateOf("Formal") }
-    var entryType by remember { mutableStateOf(EntryType.WORD) }
-    var defEn by remember { mutableStateOf("") }
-    var pl by remember { mutableStateOf("") }
-    var ex by remember { mutableStateOf("") }
-    var nuance by remember { mutableStateOf("") }
+    var term by rememberSaveable { mutableStateOf("") }
+    var pos by rememberSaveable { mutableStateOf("verb") }
+    var cefr by rememberSaveable(defaultCefr) { mutableStateOf(defaultCefr) }
+    var reg by rememberSaveable { mutableStateOf("Formal") }
+    var entryType by rememberSaveable { mutableStateOf(EntryType.WORD) }
+    var defEn by rememberSaveable { mutableStateOf("") }
+    var pl by rememberSaveable { mutableStateOf("") }
+    var ex by rememberSaveable { mutableStateOf("") }
+    var nuance by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -729,6 +729,12 @@ class AiService(
                 out.write(buf, 0, read)
                 total += read
             }
+            if (total >= maxBytes) {
+                val extra = input.read()
+                if (extra != -1) {
+                    throw java.io.IOException("Response exceeded maximum allowed size ($maxBytes bytes).")
+                }
+            }
             return out.toByteArray()
         }
     }

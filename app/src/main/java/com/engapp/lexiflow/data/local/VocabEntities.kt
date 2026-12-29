@@ -10,6 +10,12 @@ object KnowledgeState {
     const val UNSEEN = "UNSEEN"
     const val TO_LEARN = "TO_LEARN"
     const val KNOWN = "KNOWN"
+
+    fun nextCycle(current: String): String = when (current) {
+        UNSEEN -> TO_LEARN
+        TO_LEARN -> KNOWN
+        else -> UNSEEN
+    }
 }
 
 object EntryType {
@@ -28,7 +34,8 @@ data class ExampleSentence(
     indices = [
         Index(value = ["term"], unique = true),
         Index(value = ["knowledgeState"]),
-        Index(value = ["entryType"])
+        Index(value = ["entryType"]),
+        Index(value = ["knowledgeState", "srsNextReviewAt"], name = "index_vocab_entries_state_next_review")
     ]
 )
 data class VocabEntryEntity(

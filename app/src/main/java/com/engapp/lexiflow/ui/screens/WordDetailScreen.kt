@@ -138,11 +138,11 @@ fun WordDetailScreen(
     val customArtStatus by viewModel.customArtState.collectAsStateWithLifecycle()
     val playbackSource by viewModel.lastPlaybackSource.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
-    var showEditDialog by remember { mutableStateOf(false) }
-    var showDeleteConfirm by remember { mutableStateOf(false) }
-    var showAddExampleDialog by remember { mutableStateOf(false) }
-    var showSpeakingStudio by remember(wordId) { mutableStateOf(false) }
-    var inspectedExternalSyn by remember(wordId) { mutableStateOf<String?>(null) }
+    var showEditDialog by androidx.compose.runtime.saveable.rememberSaveable(wordId) { mutableStateOf(false) }
+    var showDeleteConfirm by androidx.compose.runtime.saveable.rememberSaveable(wordId) { mutableStateOf(false) }
+    var showAddExampleDialog by androidx.compose.runtime.saveable.rememberSaveable(wordId) { mutableStateOf(false) }
+    var showSpeakingStudio by androidx.compose.runtime.saveable.rememberSaveable(wordId) { mutableStateOf(false) }
+    var inspectedExternalSyn by androidx.compose.runtime.saveable.rememberSaveable(wordId) { mutableStateOf<String?>(null) }
     var savedSynFeedback by remember(wordId) { mutableStateOf<String?>(null) }
 
     val catalogTermToId = remember(activeEntries) {
@@ -151,7 +151,15 @@ fun WordDetailScreen(
 
     LaunchedEffect(wordId) {
         viewModel.clearDetailBanner()
+        viewModel.clearCustomArtState()
         viewModel.autoGenerateArtIfNeeded(wordId)
+    }
+
+    androidx.compose.runtime.DisposableEffect(wordId) {
+        onDispose {
+            viewModel.clearCustomArtState()
+            viewModel.clearAiEnrichDetailState()
+        }
     }
 
     val word = entry

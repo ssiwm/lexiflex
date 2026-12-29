@@ -195,11 +195,11 @@ fun SrsReviewScreen(
     var selectedMode by remember(initialModeKey) {
         mutableStateOf(restoredCache?.selectedMode ?: PracticeMode.fromKey(initialModeKey))
     }
-    var imageRevealed by remember { mutableStateOf(false) }
-    var showPolish by remember { mutableStateOf(true) }
-    var showRatingRow by remember { mutableStateOf(false) }
+    var imageRevealed by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showPolish by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
+    var showRatingRow by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showCelebration by remember { mutableStateOf(false) }
-    var celebratedOnce by remember { mutableStateOf(false) }
+    var celebratedOnce by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
     var lastToastDelta by remember { mutableStateOf<Int?>(null) }
     var requeueBannerText by remember { mutableStateOf<String?>(null) }
@@ -231,11 +231,11 @@ fun SrsReviewScreen(
     var undoNoticeText by remember { mutableStateOf<String?>(null) }
 
     // Interactive stage state (reset per card)
-    var selectedOption by remember { mutableStateOf<String?>(null) }
-    var spellingInput by remember { mutableStateOf("") }
-    var spellingSubmitted by remember { mutableStateOf(false) }
-    var spellingCorrect by remember { mutableStateOf(false) }
-    var showRecallDefHint by remember { mutableStateOf(false) }
+    var selectedOption by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    var spellingInput by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var spellingSubmitted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var spellingCorrect by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showRecallDefHint by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(lastToastDelta) {
         if (lastToastDelta != null) {
@@ -737,7 +737,7 @@ fun SrsReviewScreen(
                         }
                         if (SrsScheduler.isLeech(current)) {
                             Surface(
-                                color = Color(0xFFBE123C).copy(alpha = 0.92f),
+                                color = (if (LexiTheme.isApple) AppleSystemColors.RedFill else Color(0xFFBE123C)).copy(alpha = 0.92f),
                                 shape = RoundedCornerShape(999.dp),
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
@@ -1425,7 +1425,7 @@ fun SrsReviewScreen(
                             }
 
                             // Interactive UK-audio collocations strip after reveal
-                            val collocs = current.collocations().take(4)
+                            val collocs = remember(current.collocationsJson) { current.collocations().take(4) }
                             if (collocs.isNotEmpty() && showRatingRow && effectiveStage != PracticeMode.COLLOCATION) {
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
@@ -1496,130 +1496,61 @@ fun SrsReviewScreen(
                             lapses = current.srsLapses,
                             nextReviewAt = current.srsNextReviewAt
                         )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            val ratingColors = if (LexiTheme.isApple) {
-                                if (LexiTheme.isAppleNeon) {
-                                    if (lc.isDark) {
-                                        listOf(
-                                            ReviewQuality.AGAIN to Color(0xFFC8193B),
-                                            ReviewQuality.HARD to Color(0xFF9D174D),
-                                            ReviewQuality.GOOD to Color(0xFFD91B60),
-                                            ReviewQuality.EASY to Color(0xFF7E22CE)
-                                        )
-                                    } else {
-                                        listOf(
-                                            ReviewQuality.AGAIN to Color(0xFFB91C3C),
-                                            ReviewQuality.HARD to Color(0xFF831843),
-                                            ReviewQuality.GOOD to Color(0xFFB81862),
-                                            ReviewQuality.EASY to Color(0xFF6D28D9)
-                                        )
-                                    }
-                                } else if (lc.isDark) {
-                                    listOf(
-                                        ReviewQuality.AGAIN to Color(0xFFB81D2B),
-                                        ReviewQuality.HARD to Color(0xFFB45309),
-                                        ReviewQuality.GOOD to Color(0xFF0055B8),
-                                        ReviewQuality.EASY to Color(0xFF146C2E)
-                                    )
-                                } else {
-                                    listOf(
-                                        ReviewQuality.AGAIN to Color(0xFFC82333),
-                                        ReviewQuality.HARD to Color(0xFFA65900),
-                                        ReviewQuality.GOOD to Color(0xFF0055B8),
-                                        ReviewQuality.EASY to Color(0xFF1A7F37)
-                                    )
+                        SrsRatingBar(
+                            srsState = srsState,
+                            lang = lang,
+                            onSelectQuality = { quality ->
+                                val prevPoints = stats.todayPoints
+                                val gain = when (quality) {
+                                    ReviewQuality.AGAIN -> 5
+                                    ReviewQuality.HARD -> 10
+                                    ReviewQuality.GOOD -> 15
+                                    ReviewQuality.EASY -> 20
                                 }
-                            } else {
-                                listOf(
-                                    ReviewQuality.AGAIN to Color(0xFFBE123C),
-                                    ReviewQuality.HARD to Color(0xFFB45309),
-                                    ReviewQuality.GOOD to BrandPurple,
-                                    ReviewQuality.EASY to Color(0xFF0E7490)
+                                when (quality) {
+                                    ReviewQuality.AGAIN -> viewModel.feedbackEngine.error()
+                                    ReviewQuality.HARD -> viewModel.feedbackEngine.click()
+                                    ReviewQuality.GOOD, ReviewQuality.EASY -> viewModel.feedbackEngine.success()
+                                }
+                                lastToastDelta = gain
+                                val nowMs = System.currentTimeMillis()
+                                val fuzzSeed = nowMs + current.id * 31L
+                                val epochDay = java.time.LocalDate.now().toEpochDay()
+                                lastUndoSnapshot = ReviewPlanner.captureUndo(
+                                    state = sessionState,
+                                    quality = quality,
+                                    nowMillis = nowMs,
+                                    applyFuzz = true,
+                                    fuzzSeed = fuzzSeed,
+                                    recordedEpochDay = epochDay
                                 )
-                            }
-                            ratingColors.forEach { (quality, accent) ->
-                                val interval = SrsScheduler.previewIntervalLabel(srsState, quality, lang)
-                                Button(
-                                    onClick = {
-                                        val prevPoints = stats.todayPoints
-                                        val gain = when (quality) {
-                                            ReviewQuality.AGAIN -> 5
-                                            ReviewQuality.HARD -> 10
-                                            ReviewQuality.GOOD -> 15
-                                            ReviewQuality.EASY -> 20
-                                        }
-                                        when (quality) {
-                                            ReviewQuality.AGAIN -> viewModel.feedbackEngine.error()
-                                            ReviewQuality.HARD -> viewModel.feedbackEngine.click()
-                                            ReviewQuality.GOOD, ReviewQuality.EASY -> viewModel.feedbackEngine.success()
-                                        }
-                                        lastToastDelta = gain
-                                        val nowMs = System.currentTimeMillis()
-                                        val fuzzSeed = nowMs + current.id * 31L
-                                        val epochDay = java.time.LocalDate.now().toEpochDay()
-                                        lastUndoSnapshot = ReviewPlanner.captureUndo(
-                                            state = sessionState,
-                                            quality = quality,
-                                            nowMillis = nowMs,
-                                            applyFuzz = true,
-                                            fuzzSeed = fuzzSeed,
-                                            recordedEpochDay = epochDay
-                                        )
-                                        viewModel.recordSrsReview(
-                                            wordId = current.id,
-                                            quality = quality,
-                                            nowMillis = nowMs,
-                                            fuzzSeed = fuzzSeed,
-                                            recordedEpochDay = epochDay
-                                        )
-                                        val updated = ReviewPlanner.applyAnswer(
-                                            state = sessionState,
-                                            quality = quality,
-                                            nowMillis = nowMs,
-                                            lang = lang,
-                                            applyFuzz = true,
-                                            fuzzSeed = fuzzSeed
-                                        )
-                                        sessionState = updated
-                                        if (updated.lastFeedbackBanner != null) {
-                                            requeueBannerText = updated.lastFeedbackBanner
-                                        }
-                                        if (!celebratedOnce && prevPoints < stats.dailyPointGoal && prevPoints + gain >= stats.dailyPointGoal) {
-                                            celebratedOnce = true
-                                            viewModel.feedbackEngine.levelUp()
-                                            showCelebration = true
-                                        }
-                                        resetCardState()
-                                    },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 58.dp),
-                                    shape = RoundedCornerShape(14.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
-                                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
-                                ) {
-                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text(
-                                            quality.label(lang),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Text(
-                                            interval,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = Color.White,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
+                                viewModel.recordSrsReview(
+                                    wordId = current.id,
+                                    quality = quality,
+                                    nowMillis = nowMs,
+                                    fuzzSeed = fuzzSeed,
+                                    recordedEpochDay = epochDay
+                                )
+                                val updated = ReviewPlanner.applyAnswer(
+                                    state = sessionState,
+                                    quality = quality,
+                                    nowMillis = nowMs,
+                                    lang = lang,
+                                    applyFuzz = true,
+                                    fuzzSeed = fuzzSeed
+                                )
+                                sessionState = updated
+                                if (updated.lastFeedbackBanner != null) {
+                                    requeueBannerText = updated.lastFeedbackBanner
                                 }
+                                if (!celebratedOnce && prevPoints < stats.dailyPointGoal && prevPoints + gain >= stats.dailyPointGoal) {
+                                    celebratedOnce = true
+                                    viewModel.feedbackEngine.levelUp()
+                                    showCelebration = true
+                                }
+                                resetCardState()
                             }
-                        }
+                        )
                     }
                 }
             }

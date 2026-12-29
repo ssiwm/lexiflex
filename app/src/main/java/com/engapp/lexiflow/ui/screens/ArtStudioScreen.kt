@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -68,7 +70,7 @@ import com.engapp.lexiflow.ui.theme.RoseError
 import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
 import java.io.File
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ArtStudioScreen(
     viewModel: LexiViewModel,
@@ -209,9 +211,10 @@ fun ArtStudioScreen(
                         if (rFrac > 0.001f) Box(Modifier.weight(rFrac).height(12.dp))
                     }
 
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text("● ${tr("W aplikacji (offline)", "Bundled offline")}: $bundledCount", style = MaterialTheme.typography.labelSmall, color = lc.accentPurple)
                         Text("● ${tr("Wygenerowane na urządzeniu", "Generated on device")}: $customCount", style = MaterialTheme.typography.labelSmall, color = lc.accentCyan)
@@ -362,6 +365,7 @@ fun ArtStudioScreen(
                             GradientPillButton(
                                 text = tr("Wygeneruj kolejne ${minOf(25, missingTotal)} brakujące", "Generate Next ${minOf(25, missingTotal)} Missing"),
                                 onClick = { viewModel.startBatchArtGeneration(onlyToLearn = false, limit = 25) },
+                                enabled = imageProviderReady,
                                 heightDp = 50
                             )
                             if (toLearnMissing > 0) {
