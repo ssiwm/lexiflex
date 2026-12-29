@@ -122,15 +122,17 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                             )
                         }
                         if (entry != null && speakSeq.get() == mySeq) {
+                            val isUs = settings.accent.equals("US", ignoreCase = true)
                             app.container.britishAudioPlayer.speakAndAwait(
                                 entry = entry,
                                 text = entry.term,
-                                accent = "UK",
+                                accent = if (isUs) "US" else "UK",
                                 speechRate = settings.speechRate,
                                 slow = false,
-                                preferNativeUkMp3 = settings.preferNativeUkAudio,
-                                preferredUkVoiceName = settings.ukVoiceName,
-                                allowNetworkFetch = false
+                                preferNativeUkMp3 = !isUs && settings.preferNativeUkAudio,
+                                preferredUkVoiceName = if (isUs) settings.usVoiceName else settings.ukVoiceName,
+                                allowNetworkFetch = false,
+                                randomizeUkVoice = !isUs && settings.randomizeUkVoice && settings.ukVoiceName.isBlank()
                             )
                         }
                     } ?: run {
@@ -301,9 +303,11 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     views.setTextColor(R.id.widget_btn_next, 0xFF141624.toInt())
                     views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
                 }
+                val isUs = settings.accent.equals("US", ignoreCase = true)
                 views.setTextViewText(R.id.widget_brand, "LexiFlow ${activeBand.badge}")
                 views.setTextViewText(R.id.widget_due_badge, lang.pick("$dueCount do powt.", "$dueCount due"))
                 views.setTextViewText(R.id.widget_points_badge, lang.pick("$totalPoints pkt", "$totalPoints pts"))
+                views.setTextViewText(R.id.widget_btn_speak, if (isUs) "🔊 US" else "🔊 UK")
                 views.setTextViewText(R.id.widget_btn_next, lang.pick("↻ Następne", "↻ Next"))
                 views.setTextViewText(R.id.widget_btn_practice, lang.pick("Ćwicz", "Practice"))
                 views.setTextViewTextSize(R.id.widget_term, TypedValue.COMPLEX_UNIT_SP, 18f * wScale)
@@ -314,7 +318,11 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
 
                 if (word != null) {
                     views.setTextViewText(R.id.widget_term, word.term)
-                    views.setTextViewText(R.id.widget_phonetic, word.phoneticUk.ifBlank { word.cefrLevel })
+                    views.setTextViewText(
+                        R.id.widget_phonetic,
+                        if (isUs) word.phoneticUs.ifBlank { word.phoneticUk }.ifBlank { word.cefrLevel }
+                        else word.phoneticUk.ifBlank { word.cefrLevel }
+                    )
                     views.setTextViewText(R.id.widget_translation, word.translationPl)
                     views.setTextViewText(R.id.widget_definition, word.definitionEn)
                     val firstEx = word.examples().firstOrNull { it.sentence.isNotBlank() }?.sentence

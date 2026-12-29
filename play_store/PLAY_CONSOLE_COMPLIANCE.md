@@ -1,7 +1,7 @@
 # Google Play Console Compliance & Launch Checklist — LexiFlow B1–C2
 
 **App:** LexiFlow B1–C2 (`com.engapp.lexiflow`)  
-**Release:** `v1.46.2` (`versionCode = 48`, `minSdk = 26`, `targetSdk = 36`)  
+**Release:** `v1.46.3` (`versionCode = 49`, `minSdk = 26`, `targetSdk = 36`)  
 **Privacy Policy URL:** `https://ssiwm.github.io/lexiflex/privacy-policy.html`  
 **Support / Issues URL:** `https://github.com/ssiwm/lexiflex/issues`  
 **Support Email (replace before submission):** `[YOUR_SUPPORT_EMAIL]`
@@ -161,7 +161,7 @@ For personal Google Play developer accounts created after **November 13, 2023**:
 
 ## 10. Internal Testing → Pre-Launch Report Checklist
 
-Before promoting `v1.46.2 (build 48)` beyond Internal Testing:
+Before promoting `v1.46.3 (build 49)` beyond Internal Testing:
 - [ ] Privacy Policy live at `https://ssiwm.github.io/lexiflex/privacy-policy.html` (EN & PL).
 - [ ] `[YOUR_SUPPORT_EMAIL]` replaced with a real monitored email in Play Console.
 - [ ] Store listing PL & EN pasted and double-checked (`<= 30 / <= 80 / <= 4000 / <= 500` chars).
