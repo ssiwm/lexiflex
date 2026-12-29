@@ -60,7 +60,6 @@ import com.engapp.lexiflow.ui.components.AppleLargeHeader
 import com.engapp.lexiflow.ui.components.AppleSubHeader
 import com.engapp.lexiflow.ui.components.AppleSystemColors
 import com.engapp.lexiflow.ui.components.CefrBadge
-import com.engapp.lexiflow.ui.components.LevelBandSelector
 import com.engapp.lexiflow.ui.components.PillTag
 import com.engapp.lexiflow.ui.i18n.LocalAppLang
 import com.engapp.lexiflow.ui.i18n.TrackLocalization
@@ -115,15 +114,6 @@ fun TracksScreen(
                         }
                     }
                 }
-            }
-            item {
-                LevelBandSelector(
-                    activeBand = activeBand,
-                    onSelect = { band ->
-                        viewModel.feedbackEngine.toggle()
-                        viewModel.setActiveLevelBand(band)
-                    }
-                )
             }
             item {
                 if (isApple) {

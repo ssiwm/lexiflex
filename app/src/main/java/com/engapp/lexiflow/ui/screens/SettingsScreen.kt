@@ -142,6 +142,7 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val persisted by viewModel.settings.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val testState by viewModel.settingsTestState.collectAsStateWithLifecycle()
     val backupFeedback by viewModel.backupFeedback.collectAsStateWithLifecycle()
     val ukVoices by viewModel.availableUkVoices.collectAsStateWithLifecycle()
@@ -454,6 +455,28 @@ fun SettingsScreen(
                     OutlinedButton(onClick = onOpenProfile, shape = RoundedCornerShape(10.dp)) {
                         Text(tr("Edytuj", "Edit"))
                     }
+                }
+            }
+
+            // Vocabulary Level Pack Card (B1–B2 | C1–C2 | B1–C2)
+            Card(
+                colors = CardDefaults.cardColors(containerColor = lc.card),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        tr("Poziom słownictwa", "Vocabulary Level"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    com.engapp.lexiflow.ui.components.LevelBandSelector(
+                        activeBand = activeBand,
+                        onSelect = { band ->
+                            viewModel.feedbackEngine.toggle()
+                            viewModel.setActiveLevelBand(band)
+                        }
+                    )
                 }
             }
 

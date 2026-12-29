@@ -87,7 +87,6 @@ import com.engapp.lexiflow.ui.components.ApplePillChip
 import com.engapp.lexiflow.ui.components.AppleSectionHeader
 import com.engapp.lexiflow.ui.components.AppleSystemColors
 import com.engapp.lexiflow.ui.components.DiamondPointsBadge
-import com.engapp.lexiflow.ui.components.LevelBandSelector
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import com.engapp.lexiflow.ui.components.GradientPillButton
@@ -207,15 +206,6 @@ fun LearnScreen(
                         onLearnClick = { onStartSrs("ADAPTIVE") },
                         onStartedClick = onOpenReviews,
                         onKnownClick = { onStartTriage(null) },
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
-
-                    LevelBandSelector(
-                        activeBand = activeBand,
-                        onSelect = { band ->
-                            viewModel.feedbackEngine.toggle()
-                            viewModel.setActiveLevelBand(band)
-                        },
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
                 }
@@ -385,14 +375,6 @@ fun LearnScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
-
-                    LevelBandSelector(
-                        activeBand = activeBand,
-                        onSelect = { band ->
-                            viewModel.feedbackEngine.toggle()
-                            viewModel.setActiveLevelBand(band)
-                        }
-                    )
                 }
             }
             }
