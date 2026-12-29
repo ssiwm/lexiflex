@@ -53,7 +53,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -76,7 +75,6 @@ import com.engapp.lexiflow.ui.i18n.LocalAppLang
 import com.engapp.lexiflow.ui.i18n.tr
 import com.engapp.lexiflow.ui.theme.BrandCyan
 import com.engapp.lexiflow.ui.theme.BrandPurple
-import com.engapp.lexiflow.ui.theme.KnownGreen
 import com.engapp.lexiflow.ui.theme.LexiTheme
 import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
 

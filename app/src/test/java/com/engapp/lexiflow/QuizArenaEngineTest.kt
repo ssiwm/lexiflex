@@ -407,4 +407,23 @@ class QuizArenaEngineTest {
             assertTrue(q.correctOption in q.options)
         }
     }
+
+    @Test
+    fun synonymsRegisterFallbackExcludesPoolIdsAndAvoidsDuplicates() {
+        val partialPool = samplePool.take(9)
+        val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.SYNONYMS_REGISTER, partialPool, samplePool, count = 10, seed = 42)
+        assertEquals(10, qs.size)
+        assertEquals("Expected 10 distinct entries when safeAll has unused items", 10, qs.map { it.entry.id }.toSet().size)
+    }
+
+    @Test
+    fun maskTargetInMetaphorHandlesCurlyApostropheAndMatchPairsCarriesPhoneticUs() {
+        val masked = QuizArenaEngine.maskTargetInMetaphor("A wolf wearing sheep’s wool in the meadow.", "wolf in sheep's clothing")
+        assertFalse("Curly apostrophe token should be masked: $masked", masked.contains("sheep’s", ignoreCase = true))
+        assertTrue("Expected blank placeholder: $masked", masked.contains("________"))
+
+        val usPool = samplePool.map { it.copy(phoneticUs = "/us_${it.term}/") }
+        val rounds = QuizArenaEngine.buildMatchPairsRounds(usPool, usPool, rounds = 1, pairsPerRound = 5, seed = 11)
+        assertTrue(rounds.first().pairs.all { it.phoneticUs.startsWith("/us_") })
+    }
 }

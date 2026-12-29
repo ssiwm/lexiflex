@@ -1004,12 +1004,14 @@ class LexiRepository(
 
         var importedCount = 0
         database.withTransaction {
+            val liveTrack = dao.getAllTracksOnce().firstOrNull { it.id == trackId } ?: return@withTransaction
+            val liveAllowBuiltInLink = !liveTrack.isBuiltIn
             val now = System.currentTimeMillis()
             for (item in prepared) {
-                val existing = item.existing
-                if (existing != null) {
-                    if (allowBuiltInLink || existing.isCustom) {
-                        dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = existing.id))
+                val liveExisting = dao.getEntryByTerm(item.term)
+                if (liveExisting != null) {
+                    if (liveAllowBuiltInLink || liveExisting.isCustom) {
+                        dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = liveExisting.id))
                         importedCount++
                     }
                     continue
@@ -1036,7 +1038,7 @@ class LexiRepository(
                     importedCount++
                 } else {
                     val found = dao.getEntryByTerm(item.term)
-                    if (found != null && (allowBuiltInLink || found.isCustom)) {
+                    if (found != null && (liveAllowBuiltInLink || found.isCustom)) {
                         dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = found.id))
                         importedCount++
                     }

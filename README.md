@@ -2,7 +2,7 @@
 
 Natywna aplikacja Android do nauki języka angielskiego (**B1–B2** oraz **C1–C2**, wymowa brytyjska `en-GB` i amerykańska `en-US`), stworzona w **Kotlin**, **Jetpack Compose**, **Material 3**, **Room** i **DataStore**.
 
-**Aktualna wersja:** `v1.48.1` (build `52`) · `minSdk 26` · `targetSdk 36` · Room `v7` · `SEED_VERSION = 18` (**958** unikalnych ilustracji haseł + **24** tła tematyczne = **982** grafik WebP offline)
+**Aktualna wersja:** `v1.48.2` (build `53`) · `minSdk 26` · `targetSdk 36` · Room `v7` · `SEED_VERSION = 18` (**958** unikalnych ilustracji haseł + **24** tła tematyczne = **982** grafik WebP offline)
 
 ## Główne funkcje
 

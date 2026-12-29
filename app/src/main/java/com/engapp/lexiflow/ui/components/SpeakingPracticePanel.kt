@@ -281,7 +281,7 @@ fun SpeakingPracticePanel(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = tr("Powiedz na głos (sprawdź en-GB)", "Speak aloud (check en-GB)"),
+                        text = tr("Powiedz na głos (sprawdź $asrLocale)", "Speak aloud (check $asrLocale)"),
                         fontWeight = FontWeight.Bold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -312,7 +312,7 @@ fun SpeakingPracticePanel(
                         text = if (isAsrActiveHere) {
                             tr("Słucham… dotknij, aby zatrzymać", "Listening… tap to stop")
                         } else {
-                            tr("Powiedz na głos (sprawdź en-GB)", "Speak aloud (check en-GB)")
+                            tr("Powiedz na głos (sprawdź $asrLocale)", "Speak aloud (check $asrLocale)")
                         },
                         fontWeight = FontWeight.Bold,
                         maxLines = 2,

@@ -38,6 +38,7 @@ object CustomEntryEditor {
     fun normalizeCefr(raw: String, fallback: String = "C1"): String {
         val clean = raw.trim()
             .uppercase()
+            .replace('—', '/')
             .replace('–', '/')
             .replace('-', '/')
             .replace(Regex("\\s*/\\s*"), "/")
@@ -87,7 +88,7 @@ object CustomEntryEditor {
         existing.copy(
             term = draft.term.trim(),
             partOfSpeech = draft.partOfSpeech.trim().ifBlank { "word" },
-            cefrLevel = normalizeCefr(draft.cefrLevel, existing.cefrLevel.takeIf { it.trim().uppercase() in VALID_CEFR_LEVELS } ?: "C1"),
+            cefrLevel = normalizeCefr(draft.cefrLevel, normalizeCefr(existing.cefrLevel, "C1")),
             registerTag = draft.registerTag.trim().ifBlank { "Neutral" },
             entryType = draft.entryType.takeIf { it in VALID_ENTRY_TYPES } ?: EntryType.WORD,
             phoneticUk = draft.phoneticUk.trim(),

@@ -325,6 +325,51 @@ class LexiViewModel(
     private val _settingsTestState = MutableStateFlow(SettingsTestState())
     val settingsTestState: StateFlow<SettingsTestState> = _settingsTestState.asStateFlow()
 
+    data class AiDraftOverlay(
+        val activeProvider: com.engapp.lexiflow.data.local.AiProvider? = null,
+        val editedKeys: Map<com.engapp.lexiflow.data.local.AiProvider, String> = emptyMap(),
+        val editedModels: Map<com.engapp.lexiflow.data.local.AiProvider, String> = emptyMap(),
+        val customBaseUrl: String? = null,
+        val version: Int = 0
+    ) {
+        fun applyTo(base: com.engapp.lexiflow.data.local.AppSettings): com.engapp.lexiflow.data.local.AppSettings =
+            base.copy(
+                activeProvider = activeProvider ?: base.activeProvider,
+                geminiApiKey = editedKeys[com.engapp.lexiflow.data.local.AiProvider.GEMINI] ?: base.geminiApiKey,
+                geminiModel = editedModels[com.engapp.lexiflow.data.local.AiProvider.GEMINI] ?: base.geminiModel,
+                claudeApiKey = editedKeys[com.engapp.lexiflow.data.local.AiProvider.CLAUDE] ?: base.claudeApiKey,
+                claudeModel = editedModels[com.engapp.lexiflow.data.local.AiProvider.CLAUDE] ?: base.claudeModel,
+                openAiApiKey = editedKeys[com.engapp.lexiflow.data.local.AiProvider.OPENAI] ?: base.openAiApiKey,
+                openAiModel = editedModels[com.engapp.lexiflow.data.local.AiProvider.OPENAI] ?: base.openAiModel,
+                customBaseUrl = customBaseUrl ?: base.customBaseUrl,
+                customApiKey = editedKeys[com.engapp.lexiflow.data.local.AiProvider.CUSTOM] ?: base.customApiKey,
+                customModel = editedModels[com.engapp.lexiflow.data.local.AiProvider.CUSTOM] ?: base.customModel
+            )
+    }
+
+    private val _aiDraftOverlay = MutableStateFlow(AiDraftOverlay())
+    val aiDraftOverlay: StateFlow<AiDraftOverlay> = _aiDraftOverlay.asStateFlow()
+
+    fun updateAiDraftProvider(provider: com.engapp.lexiflow.data.local.AiProvider) {
+        val cur = _aiDraftOverlay.value
+        _aiDraftOverlay.value = cur.copy(activeProvider = provider, version = cur.version + 1)
+    }
+
+    fun updateAiDraftKey(provider: com.engapp.lexiflow.data.local.AiProvider, key: String) {
+        val cur = _aiDraftOverlay.value
+        _aiDraftOverlay.value = cur.copy(editedKeys = cur.editedKeys + (provider to key), version = cur.version + 1)
+    }
+
+    fun updateAiDraftModel(provider: com.engapp.lexiflow.data.local.AiProvider, model: String) {
+        val cur = _aiDraftOverlay.value
+        _aiDraftOverlay.value = cur.copy(editedModels = cur.editedModels + (provider to model), version = cur.version + 1)
+    }
+
+    fun updateAiDraftCustomBaseUrl(url: String) {
+        val cur = _aiDraftOverlay.value
+        _aiDraftOverlay.value = cur.copy(customBaseUrl = url, version = cur.version + 1)
+    }
+
     private val _aiEnrichDetailState = MutableStateFlow<String?>(null)
     val aiEnrichDetailState: StateFlow<String?> = _aiEnrichDetailState.asStateFlow()
     private var enrichDetailJob: kotlinx.coroutines.Job? = null
@@ -1077,11 +1122,16 @@ class LexiViewModel(
     fun saveAllAiConfigs(
         draft: com.engapp.lexiflow.data.local.AppSettings,
         dirtyKeyProviders: Set<com.engapp.lexiflow.data.local.AiProvider> = emptySet(),
+        draftVersion: Int? = null,
         onResult: (Boolean) -> Unit = {}
     ) {
         viewModelScope.launch {
             try {
                 repository.updateAllAiConfigs(draft, dirtyKeyProviders)
+                val cur = _aiDraftOverlay.value
+                if (draftVersion == null || cur.version == draftVersion) {
+                    _aiDraftOverlay.value = AiDraftOverlay(version = cur.version)
+                }
                 onResult(true)
             } catch (ce: kotlinx.coroutines.CancellationException) {
                 throw ce

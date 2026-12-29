@@ -31,8 +31,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -42,7 +40,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
@@ -60,7 +57,6 @@ import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Widgets
@@ -75,11 +71,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -92,10 +86,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -110,7 +102,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -118,7 +109,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -206,81 +196,11 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    var aiDirty by rememberSaveable { mutableStateOf(false) }
-    var savedAiProviderName by rememberSaveable { mutableStateOf(persisted.activeProvider.name) }
-    var savedGeminiKey by rememberSaveable { mutableStateOf(persisted.geminiApiKey) }
-    var savedGeminiModel by rememberSaveable { mutableStateOf(persisted.geminiModel) }
-    var savedClaudeKey by rememberSaveable { mutableStateOf(persisted.claudeApiKey) }
-    var savedClaudeModel by rememberSaveable { mutableStateOf(persisted.claudeModel) }
-    var savedOpenAiKey by rememberSaveable { mutableStateOf(persisted.openAiApiKey) }
-    var savedOpenAiModel by rememberSaveable { mutableStateOf(persisted.openAiModel) }
-    var savedCustomBaseUrl by rememberSaveable { mutableStateOf(persisted.customBaseUrl) }
-    var savedCustomKey by rememberSaveable { mutableStateOf(persisted.customApiKey) }
-    var savedCustomModel by rememberSaveable { mutableStateOf(persisted.customModel) }
-    var draft by remember {
-        mutableStateOf(
-            if (aiDirty) {
-                persisted.copy(
-                    activeProvider = AiProvider.entries.firstOrNull { it.name == savedAiProviderName } ?: persisted.activeProvider,
-                    geminiApiKey = savedGeminiKey,
-                    geminiModel = savedGeminiModel,
-                    claudeApiKey = savedClaudeKey,
-                    claudeModel = savedClaudeModel,
-                    openAiApiKey = savedOpenAiKey,
-                    openAiModel = savedOpenAiModel,
-                    customBaseUrl = savedCustomBaseUrl,
-                    customApiKey = savedCustomKey,
-                    customModel = savedCustomModel
-                )
-            } else {
-                persisted
-            }
-        )
-    }
-    var dirtyKeyProvidersCsv by rememberSaveable { mutableStateOf("") }
-    var dirtyKeyProviders by remember {
-        mutableStateOf(
-            dirtyKeyProvidersCsv.split(',').mapNotNull { name ->
-                AiProvider.entries.firstOrNull { it.name == name }
-            }.toSet()
-        )
-    }
-    LaunchedEffect(dirtyKeyProviders) {
-        dirtyKeyProvidersCsv = dirtyKeyProviders.joinToString(",") { it.name }
-    }
-    LaunchedEffect(draft, aiDirty) {
-        if (aiDirty) {
-            savedAiProviderName = draft.activeProvider.name
-            savedGeminiKey = draft.geminiApiKey
-            savedGeminiModel = draft.geminiModel
-            savedClaudeKey = draft.claudeApiKey
-            savedClaudeModel = draft.claudeModel
-            savedOpenAiKey = draft.openAiApiKey
-            savedOpenAiModel = draft.openAiModel
-            savedCustomBaseUrl = draft.customBaseUrl
-            savedCustomKey = draft.customApiKey
-            savedCustomModel = draft.customModel
-        }
-    }
-    var aiEditVersion by remember { mutableIntStateOf(0) }
-    var pendingSavedAi by remember { mutableStateOf<com.engapp.lexiflow.data.local.AppSettings?>(null) }
+    val aiOverlay by viewModel.aiDraftOverlay.collectAsStateWithLifecycle()
+    val aiDraft = remember(persisted, aiOverlay) { aiOverlay.applyTo(persisted) }
+    var draft by remember { mutableStateOf(persisted) }
     LaunchedEffect(persisted) {
-        draft = if (aiDirty || pendingSavedAi != null) {
-            persisted.copy(
-                activeProvider = draft.activeProvider,
-                geminiApiKey = draft.geminiApiKey,
-                geminiModel = draft.geminiModel,
-                claudeApiKey = draft.claudeApiKey,
-                claudeModel = draft.claudeModel,
-                openAiApiKey = draft.openAiApiKey,
-                openAiModel = draft.openAiModel,
-                customBaseUrl = draft.customBaseUrl,
-                customApiKey = draft.customApiKey,
-                customModel = draft.customModel
-            )
-        } else {
-            persisted
-        }
+        draft = persisted
     }
     var showKey by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showImportDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -495,15 +415,15 @@ fun SettingsScreen(
         viewModel.clearBackupFeedback()
     }
 
-    val modelPresets = when (draft.activeProvider) {
+    val modelPresets = when (aiDraft.activeProvider) {
         AiProvider.GEMINI -> listOf("gemini-2.5-flash", "gemini-2.5-pro")
         AiProvider.CLAUDE -> listOf("claude-sonnet-4-5", "claude-haiku-4-5")
         AiProvider.OPENAI -> listOf("gpt-4.1-mini", "gpt-4.1")
         AiProvider.CUSTOM -> listOf("gpt-4.1-mini", "llama-3.3-70b-versatile")
     }
 
-    val currentKey = draft.activeApiKey()
-    val currentModel = draft.activeModel()
+    val currentKey = aiDraft.activeApiKey()
+    val currentModel = aiDraft.activeModel()
 
     var showApiHelp by rememberSaveable { mutableStateOf(false) }
     val isApple = LexiTheme.isApple
@@ -601,11 +521,7 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
-                    val langSegBase = LocalDensity.current
-                    val langSegDensity = remember(langSegBase.density, langSegBase.fontScale) {
-                        Density(langSegBase.density, langSegBase.fontScale.coerceAtMost(1.15f))
-                    }
-                    CompositionLocalProvider(LocalDensity provides langSegDensity) {
+                    CappedFontScale(maxScale = 1.15f) {
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             AppLang.entries.forEachIndexed { idx, opt ->
                                 SegmentedButton(
@@ -662,15 +578,11 @@ fun SettingsScreen(
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
-                        val pillBaseDensity = LocalDensity.current
-                        val pillDensity = remember(pillBaseDensity.density, pillBaseDensity.fontScale) {
-                            Density(pillBaseDensity.density, pillBaseDensity.fontScale.coerceAtMost(1.10f))
-                        }
                         Surface(
                             color = MaterialTheme.colorScheme.primaryContainer,
                             shape = RoundedCornerShape(999.dp)
                         ) {
-                            CompositionLocalProvider(LocalDensity provides pillDensity) {
+                            CappedFontScale(maxScale = 1.10f) {
                                 Text(
                                     text = "${activeTextPreset.label(lang)} · ${activeTextPreset.percentLabel}",
                                     style = MaterialTheme.typography.labelSmall,
@@ -967,10 +879,9 @@ fun SettingsScreen(
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             AiProvider.entries.forEachIndexed { idx, provider ->
                                 SegmentedButton(
-                                    selected = draft.activeProvider == provider,
+                                    selected = aiDraft.activeProvider == provider,
                                     onClick = {
-                                        aiDirty = true; aiEditVersion++
-                                        draft = draft.copy(activeProvider = provider)
+                                        viewModel.updateAiDraftProvider(provider)
                                         viewModel.clearSettingsTest()
                                     },
                                     shape = SegmentedButtonDefaults.itemShape(idx, AiProvider.entries.size),
@@ -982,13 +893,10 @@ fun SettingsScreen(
                         }
                     }
 
-                    if (draft.activeProvider == AiProvider.CUSTOM) {
+                    if (aiDraft.activeProvider == AiProvider.CUSTOM) {
                         OutlinedTextField(
-                            value = draft.customBaseUrl,
-                            onValueChange = {
-                                aiDirty = true; aiEditVersion++
-                                draft = draft.copy(customBaseUrl = it)
-                            },
+                            value = aiDraft.customBaseUrl,
+                            onValueChange = { viewModel.updateAiDraftCustomBaseUrl(it) },
                             label = { Text(tr("Bazowy URL zgodny z OpenAI", "OpenAI-compatible Base URL")) },
                             placeholder = { Text("https://api.openai.com/v1") },
                             singleLine = true,
@@ -999,20 +907,13 @@ fun SettingsScreen(
                     OutlinedTextField(
                         value = currentKey,
                         onValueChange = { newKey ->
-                            aiDirty = true; aiEditVersion++
-                            dirtyKeyProviders = dirtyKeyProviders + draft.activeProvider
-                            draft = when (draft.activeProvider) {
-                                AiProvider.GEMINI -> draft.copy(geminiApiKey = newKey)
-                                AiProvider.CLAUDE -> draft.copy(claudeApiKey = newKey)
-                                AiProvider.OPENAI -> draft.copy(openAiApiKey = newKey)
-                                AiProvider.CUSTOM -> draft.copy(customApiKey = newKey)
-                            }
+                            viewModel.updateAiDraftKey(aiDraft.activeProvider, newKey)
                         },
                         label = {
                             Text(
                                 tr(
-                                    "Klucz API ${draft.activeProvider.displayName} (szyfrowany w Keystore)",
-                                    "${draft.activeProvider.displayName} API Key (Keystore encrypted)"
+                                    "Klucz API ${aiDraft.activeProvider.displayName} (szyfrowany w Keystore)",
+                                    "${aiDraft.activeProvider.displayName} API Key (Keystore encrypted)"
                                 )
                             )
                         },
@@ -1032,13 +933,7 @@ fun SettingsScreen(
                     OutlinedTextField(
                         value = currentModel,
                         onValueChange = { newModel ->
-                            aiDirty = true; aiEditVersion++
-                            draft = when (draft.activeProvider) {
-                                AiProvider.GEMINI -> draft.copy(geminiModel = newModel)
-                                AiProvider.CLAUDE -> draft.copy(claudeModel = newModel)
-                                AiProvider.OPENAI -> draft.copy(openAiModel = newModel)
-                                AiProvider.CUSTOM -> draft.copy(customModel = newModel)
-                            }
+                            viewModel.updateAiDraftModel(aiDraft.activeProvider, newModel)
                         },
                         label = { Text(tr("ID modelu", "Model ID")) },
                         singleLine = true,
@@ -1049,15 +944,7 @@ fun SettingsScreen(
                         modelPresets.forEach { preset ->
                             FilterChip(
                                 selected = currentModel == preset,
-                                onClick = {
-                                    aiDirty = true; aiEditVersion++
-                                    draft = when (draft.activeProvider) {
-                                        AiProvider.GEMINI -> draft.copy(geminiModel = preset)
-                                        AiProvider.CLAUDE -> draft.copy(claudeModel = preset)
-                                        AiProvider.OPENAI -> draft.copy(openAiModel = preset)
-                                        AiProvider.CUSTOM -> draft.copy(customModel = preset)
-                                    }
-                                },
+                                onClick = { viewModel.updateAiDraftModel(aiDraft.activeProvider, preset) },
                                 label = { Text(preset, style = MaterialTheme.typography.labelSmall) }
                             )
                         }
@@ -1066,19 +953,11 @@ fun SettingsScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
                             onClick = {
-                                pendingSavedAi = draft
-                                val snap = draft
-                                val savedVer = aiEditVersion
-                                viewModel.saveAllAiConfigs(snap, dirtyKeyProviders) { ok ->
+                                val snap = aiDraft
+                                val savedVer = aiOverlay.version
+                                viewModel.saveAllAiConfigs(snap, aiOverlay.editedKeys.keys, draftVersion = savedVer) { ok ->
                                     if (ok) {
-                                        if (aiEditVersion == savedVer) {
-                                            aiDirty = false
-                                            dirtyKeyProviders = emptySet()
-                                            pendingSavedAi = null
-                                        }
                                         viewModel.testAiConnection(snap)
-                                    } else {
-                                        pendingSavedAi = null
                                     }
                                 }
                             },
@@ -1095,18 +974,9 @@ fun SettingsScreen(
                         }
                         ApplePrimaryButton(
                             onClick = {
-                                pendingSavedAi = draft
-                                val snap = draft
-                                val savedVer = aiEditVersion
-                                viewModel.saveAllAiConfigs(snap, dirtyKeyProviders) { ok ->
-                                    if (ok && aiEditVersion == savedVer) {
-                                        aiDirty = false
-                                        dirtyKeyProviders = emptySet()
-                                        pendingSavedAi = null
-                                    } else if (!ok) {
-                                        pendingSavedAi = null
-                                    }
-                                }
+                                val snap = aiDraft
+                                val savedVer = aiOverlay.version
+                                viewModel.saveAllAiConfigs(snap, aiOverlay.editedKeys.keys, draftVersion = savedVer)
                             },
                             modifier = Modifier.weight(1f)
                         ) {
@@ -1297,7 +1167,6 @@ fun SettingsScreen(
                     }
 
                     // Apple-style 2-segment Accent Switch
-                    val segBaseDensity = LocalDensity.current
                     Surface(
                         color = if (isApple) lc.elevated else lc.card,
                         shape = RoundedCornerShape(12.dp),
@@ -1336,12 +1205,7 @@ fun SettingsScreen(
                                             }
                                         )
                                 ) {
-                                    CompositionLocalProvider(
-                                        LocalDensity provides Density(
-                                            density = segBaseDensity.density,
-                                            fontScale = segBaseDensity.fontScale.coerceAtMost(1.20f)
-                                        )
-                                    ) {
+                                    CappedFontScale(maxScale = 1.20f) {
                                         Text(
                                             text = label,
                                             style = MaterialTheme.typography.labelMedium,
@@ -1512,12 +1376,7 @@ fun SettingsScreen(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier.padding(horizontal = 10.dp)
                                 ) {
-                                    CompositionLocalProvider(
-                                        LocalDensity provides Density(
-                                            density = segBaseDensity.density,
-                                            fontScale = segBaseDensity.fontScale.coerceAtMost(1.15f)
-                                        )
-                                    ) {
+                                    CappedFontScale(maxScale = 1.15f) {
                                         Text(
                                             text = "0.7×",
                                             style = MaterialTheme.typography.labelMedium,
@@ -1959,13 +1818,7 @@ fun SettingsScreen(
                         "DARK" to tr("Ciemny", "Dark"),
                         "LIGHT" to tr("Jasny", "Light")
                     )
-                    val segDensity = androidx.compose.ui.platform.LocalDensity.current
-                    val cappedSegDensity = remember(segDensity.density, segDensity.fontScale) {
-                        androidx.compose.ui.unit.Density(segDensity.density, segDensity.fontScale.coerceAtMost(1.15f))
-                    }
-                    androidx.compose.runtime.CompositionLocalProvider(
-                        androidx.compose.ui.platform.LocalDensity provides cappedSegDensity
-                    ) {
+                    CappedFontScale(maxScale = 1.15f) {
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             themes.forEachIndexed { idx, (key, label) ->
                                 SegmentedButton(
@@ -1991,9 +1844,7 @@ fun SettingsScreen(
                         UiStyle.APPLE_GLASS to tr("Glass Minimal", "Glass Minimal"),
                         UiStyle.NEON to tr("Neon Pulse", "Neon Pulse")
                     )
-                    androidx.compose.runtime.CompositionLocalProvider(
-                        androidx.compose.ui.platform.LocalDensity provides cappedSegDensity
-                    ) {
+                    CappedFontScale(maxScale = 1.15f) {
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             uiStyles.forEachIndexed { idx, (style, label) ->
                                 SegmentedButton(
@@ -2023,7 +1874,7 @@ fun SettingsScreen(
                             ApplePalette.NEON_CRIMSON to tr("Neon", "Neon"),
                             ApplePalette.CLASSIC_BLUE to tr("Blue", "Blue")
                         )
-                        CompositionLocalProvider(LocalDensity provides cappedSegDensity) {
+                        CappedFontScale(maxScale = 1.15f) {
                             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                                 applePalettes.forEachIndexed { idx, (palette, label) ->
                                 SegmentedButton(
@@ -2396,10 +2247,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.48.1"
+                    val verName = pkgInfo?.versionName ?: "1.48.2"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 52L
+                    } ?: 53L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

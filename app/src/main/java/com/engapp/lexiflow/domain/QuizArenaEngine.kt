@@ -103,7 +103,8 @@ data class MatchPairItem(
     val wordId: Long,
     val term: String,
     val translationPl: String,
-    val phoneticUk: String
+    val phoneticUk: String,
+    val phoneticUs: String = ""
 )
 
 data class MatchPairsRound(
@@ -114,6 +115,15 @@ data class MatchPairsRound(
 )
 
 object QuizArenaEngine {
+
+    private val METAPHOR_STOPWORDS = setOf(
+        "a", "an", "the", "to", "of", "in", "on", "at", "by", "for", "up", "it",
+        "out", "off", "from", "into", "over", "down", "with", "under", "about",
+        "around", "through", "across", "back", "away", "as", "all", "and", "or",
+        "is", "be", "not", "your", "my", "its", "his", "her", "our", "their",
+        "one's", "someone's", "someone", "something", "yourself", "oneself"
+    )
+    private val TOKEN_SPLIT_REGEX = Regex("[\\s-]+")
 
     fun filterPool(
         allEntries: List<VocabEntryEntity>,
@@ -171,10 +181,11 @@ object QuizArenaEngine {
                 val synIds = poolSyn.map { it.id }.toSet()
                 val poolRest = if (poolSyn.size < count) shuffledPool.filter { it.id !in synIds } else emptyList()
                 val fallback = if (pool.size < count) {
-                    val shuffledAll = safeAll.shuffled(rng)
+                    val poolIds = pool.mapTo(HashSet()) { it.id }
+                    val shuffledAll = safeAll.filter { it.id !in poolIds }.shuffled(rng)
                     val need = count - pool.size
                     val allSyn = shuffledAll.asSequence().filter { it.synonyms().isNotEmpty() }.take(need).toList()
-                    val allSynIds = allSyn.map { it.id }.toSet()
+                    val allSynIds = allSyn.mapTo(HashSet()) { it.id }
                     allSyn + shuffledAll.asSequence().filter { it.id !in allSynIds }.take(need).toList()
                 } else emptyList()
                 (poolSyn + poolRest + fallback).distinctBy { it.id }
@@ -615,13 +626,6 @@ object QuizArenaEngine {
     internal fun maskTargetInMetaphor(metaphor: String, term: String): String {
         val cleanTerm = term.trim()
         if (metaphor.isBlank() || cleanTerm.isBlank()) return metaphor
-        val stopwords = setOf(
-            "a", "an", "the", "to", "of", "in", "on", "at", "by", "for", "up", "it",
-            "out", "off", "from", "into", "over", "down", "with", "under", "about",
-            "around", "through", "across", "back", "away", "as", "all", "and", "or",
-            "is", "be", "not", "your", "my", "its", "his", "her", "our", "their",
-            "one's", "someone's", "someone", "something", "yourself", "oneself"
-        )
         val isMultiWord = cleanTerm.contains(' ')
         var masked = metaphor
         val exactRx = wholeTermRegex(cleanTerm)
@@ -640,7 +644,7 @@ object QuizArenaEngine {
                 val s = r.first.coerceIn(0, masked.length)
                 val e = (r.last + 1).coerceIn(s, masked.length)
                 val matchedText = masked.substring(s, e).trim().lowercase().replace('’', '\'')
-                matchedText.length >= 3 && matchedText !in stopwords
+                matchedText.length >= 3 && matchedText !in METAPHOR_STOPWORDS
             }
             if (contentRanges.isNotEmpty()) {
                 for (r in contentRanges.sortedByDescending { it.first }) {
@@ -649,13 +653,18 @@ object QuizArenaEngine {
                     if (e > s) masked = masked.substring(0, s) + "________" + masked.substring(e)
                 }
             }
-            // Also mask any verbatim distinctive (>=4 chars, non-stopword) idiom tokens
+            // Also mask any verbatim distinctive (>=4 chars, non-stopword) idiom tokens (matching straight or curly apostrophes)
             val distinctiveTokens = cleanTerm.lowercase().replace('’', '\'')
-                .split(Regex("[\\s-]+"))
-                .filter { it.length >= 4 && it !in stopwords }
+                .split(TOKEN_SPLIT_REGEX)
+                .filter { it.length >= 4 && it !in METAPHOR_STOPWORDS }
                 .distinct()
             for (tok in distinctiveTokens) {
-                val rx = wholeTermRegex(tok)
+                val rx = if (tok.contains('\'')) {
+                    val escaped = tok.split('\'').joinToString("['’]") { Regex.escape(it) }
+                    Regex("(?i)(?<![A-Za-z])$escaped(?![A-Za-z])")
+                } else {
+                    wholeTermRegex(tok)
+                }
                 if (rx.containsMatchIn(masked)) {
                     masked = rx.replace(masked, "________")
                 }
@@ -878,7 +887,7 @@ object QuizArenaEngine {
             if (tLow !in seenTerms && plLow !in seenPl) {
                 seenTerms.add(tLow)
                 seenPl.add(plLow)
-                picked.add(MatchPairItem(e.id, e.term, e.translationPl, e.phoneticUk))
+                picked.add(MatchPairItem(e.id, e.term, e.translationPl, e.phoneticUk, e.phoneticUs))
                 if (picked.size >= need) break
             }
         }

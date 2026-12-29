@@ -319,8 +319,8 @@ fun SrsReviewScreen(
     var savedCardId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Long?>(null) }
 
     LaunchedEffect(current?.id) {
-        val id = current?.id
-        if (id != null && savedCardId != null && savedCardId != id) {
+        val id = current?.id ?: return@LaunchedEffect
+        if (savedCardId != null && savedCardId != id) {
             resetCardState()
         }
         savedCardId = id
@@ -828,7 +828,7 @@ fun SrsReviewScreen(
                         ) {
                             Surface(
                                 modifier = Modifier
-                                    .size(38.dp)
+                                    .size(44.dp)
                                     .clickable { menuOpen = true },
                                 color = Color.Black.copy(alpha = 0.55f),
                                 shape = CircleShape
@@ -1009,7 +1009,7 @@ fun SrsReviewScreen(
 
                                 effectiveStage == PracticeMode.COLLOCATION && collocQ != null -> {
                                     Text(
-                                        text = tr("Wybierz naturalną brytyjską kolokację:", "Choose the natural British collocation:"),
+                                        text = tr("Wybierz naturalną kolokację:", "Choose the natural collocation:"),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = lc.textMuted
                                     )
@@ -1091,7 +1091,11 @@ fun SrsReviewScreen(
 
                                 effectiveStage == PracticeMode.LISTENING -> {
                                     Text(
-                                        text = tr("Posłuchaj wymowy UK i wpisz dokładną pisownię:", "Listen in British RP & type the exact spelling:"),
+                                        text = if (settings.accent.equals("US", ignoreCase = true)) {
+                                            tr("Posłuchaj wymowy US i wpisz dokładną pisownię:", "Listen in US English & type the exact spelling:")
+                                        } else {
+                                            tr("Posłuchaj wymowy UK i wpisz dokładną pisownię:", "Listen in British RP & type the exact spelling:")
+                                        },
                                         style = MaterialTheme.typography.labelMedium,
                                         color = lc.textMuted
                                     )

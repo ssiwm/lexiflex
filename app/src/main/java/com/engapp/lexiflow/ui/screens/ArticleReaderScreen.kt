@@ -232,10 +232,18 @@ fun ArticleReaderScreen(
                 val spans = mutableListOf<List<com.engapp.lexiflow.domain.ArticleTokenSpan>>()
                 val sentenceByWordId = LinkedHashMap<Long, String>()
                 val uniqueById = LinkedHashMap<Long, com.engapp.lexiflow.data.local.VocabEntryEntity>()
+                var searchFrom = 0
                 for (paraText in paragraphs) {
+                    val foundIdx = activeText.indexOf(paraText, searchFrom)
+                    val offset = if (foundIdx >= 0) foundIdx else searchFrom
+                    if (foundIdx >= 0) searchFrom = foundIdx + paraText.length
                     val pAnalysis = ArticleAnalyzer.analyzeArticle(paraText, activeEntries)
                     spans.add(ArticleAnalyzer.tokenizeForDisplay(paraText, pAnalysis.matches))
-                    allMatches.addAll(pAnalysis.matches)
+                    allMatches.addAll(
+                        pAnalysis.matches.map { m ->
+                            m.copy(start = m.start + offset, endExclusive = m.endExclusive + offset)
+                        }
+                    )
                     pAnalysis.uniqueMatchedEntries.forEach { uniqueById.putIfAbsent(it.id, it) }
                     pAnalysis.sentenceByWordId.forEach { (id, sent) -> sentenceByWordId.putIfAbsent(id, sent) }
                 }
@@ -448,7 +456,7 @@ fun ArticleReaderScreen(
                                         }
                                         IconButton(
                                             onClick = { viewModel.toggleArticleRead(saved.id, !saved.isRead) },
-                                            modifier = Modifier.size(34.dp)
+                                            modifier = Modifier.size(44.dp)
                                         ) {
                                             Icon(
                                                 Icons.Default.CheckCircle,
@@ -459,7 +467,7 @@ fun ArticleReaderScreen(
                                         }
                                         IconButton(
                                             onClick = { viewModel.deleteSavedArticle(saved.id) },
-                                            modifier = Modifier.size(34.dp)
+                                            modifier = Modifier.size(44.dp)
                                         ) {
                                             Icon(
                                                 Icons.Default.Delete,
@@ -796,13 +804,13 @@ fun ArticleReaderScreen(
                                                 val prev = (audioState.activeParagraphIndex - 1).coerceAtLeast(0)
                                                 viewModel.startArticleNarration(paragraphs, prev)
                                             },
-                                            modifier = Modifier.size(34.dp)
+                                            modifier = Modifier.size(44.dp)
                                         ) {
                                             Icon(Icons.Default.SkipPrevious, contentDescription = tr("Poprzedni akapit", "Previous"), tint = lc.textPrimary, modifier = Modifier.size(18.dp))
                                         }
                                         IconButton(
                                             onClick = { viewModel.stopArticleNarration() },
-                                            modifier = Modifier.size(34.dp)
+                                            modifier = Modifier.size(44.dp)
                                         ) {
                                             Icon(Icons.Default.Stop, contentDescription = tr("Zatrzymaj", "Stop"), tint = if (LexiTheme.isApple) AppleSystemColors.redTint() else com.engapp.lexiflow.ui.theme.RoseError, modifier = Modifier.size(18.dp))
                                         }
@@ -811,7 +819,7 @@ fun ArticleReaderScreen(
                                                 val next = (audioState.activeParagraphIndex + 1).coerceAtMost(paragraphs.lastIndex)
                                                 viewModel.startArticleNarration(paragraphs, next)
                                             },
-                                            modifier = Modifier.size(34.dp)
+                                            modifier = Modifier.size(44.dp)
                                         ) {
                                             Icon(Icons.Default.SkipNext, contentDescription = tr("Następny akapit", "Next"), tint = lc.textPrimary, modifier = Modifier.size(18.dp))
                                         }
@@ -1019,7 +1027,8 @@ fun ArticleReaderScreen(
                                     onToggleKnowledge = {
                                         viewModel.setKnowledgeState(entry.id, KnowledgeState.nextCycle(entry.knowledgeState))
                                     },
-                                    onClick = { onOpenWord(entry.id) }
+                                    onClick = { onOpenWord(entry.id) },
+                                    accentCode = if (isUsAccent) "US" else "UK"
                                 )
                             }
                         }

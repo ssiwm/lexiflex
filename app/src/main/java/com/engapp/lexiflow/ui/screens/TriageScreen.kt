@@ -236,7 +236,7 @@ fun TriageScreen(
                 ) {
                     Surface(
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(44.dp)
                             .clip(CircleShape)
                             .clickable(onClick = onBack),
                         color = lc.elevated,
@@ -263,7 +263,7 @@ fun TriageScreen(
                     if (undoSnap != null) {
                         Surface(
                             modifier = Modifier
-                                .size(34.dp)
+                                .size(44.dp)
                                 .clip(CircleShape)
                                 .clickable {
                                     viewModel.undoTriageDecision(undoSnap)
@@ -291,7 +291,7 @@ fun TriageScreen(
                     if (undoSnap == null) {
                         Surface(
                             modifier = Modifier
-                                .size(34.dp)
+                                .size(44.dp)
                                 .clip(CircleShape)
                                 .clickable { viewModel.cycleTextScale() },
                             color = if (settings.textScale > 1.05f) (if (isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = if (lc.isDark) 0.28f else 0.14f) else lc.elevated,
@@ -309,7 +309,7 @@ fun TriageScreen(
                     }
                     Surface(
                         modifier = Modifier
-                            .size(34.dp)
+                            .size(44.dp)
                             .clip(CircleShape)
                             .clickable {
                                 viewModel.updateSettingsField { it.copy(autoSpeakOnSwipe = !it.autoSpeakOnSwipe) }
@@ -320,7 +320,7 @@ fun TriageScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 if (settings.autoSpeakOnSwipe) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                                contentDescription = tr("Auto-odtwarzanie UK przy przesunięciu", "Auto-speak UK on swipe"),
+                                contentDescription = tr("Auto-odtwarzanie przy przesunięciu", "Auto-speak on swipe"),
                                 tint = if (settings.autoSpeakOnSwipe) (if (isApple) AppleSystemColors.blueTint() else lc.accentCyan) else lc.textMuted,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -328,7 +328,7 @@ fun TriageScreen(
                     }
                     Surface(
                         modifier = Modifier
-                            .size(34.dp)
+                            .size(44.dp)
                             .clip(CircleShape)
                             .clickable(onClick = onOpenArtStudio),
                         color = lc.elevated,
@@ -489,7 +489,7 @@ fun TriageScreen(
                                     ) {
                                         Surface(
                                             modifier = Modifier
-                                                .size(38.dp)
+                                                .size(44.dp)
                                                 .clickable { menuOpen = true },
                                             color = Color.Black.copy(alpha = 0.55f),
                                             shape = CircleShape

@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.48.1 / build 52**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.48.2 / build 53**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,703** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.48.1`) | **479** | 500 | OK |
+| `en-GB` | Release Notes (`v1.48.2`) | **451** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.48.1`) | **477** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.48.2`) | **441** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.48.1` (`versionCode = 52`) |
+| **Version** | `1.48.2` (`versionCode = 53`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -92,12 +92,12 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.48.1 (build 52)` (limit: 500 chars)
+### Release Notes — `v1.48.2 (build 53)` (limit: 500 chars)
 ```text
-• Added full B1–B2 pack: 1,000 new curated entries (600 words, 200 idioms, 200 phrasal verbs) across 10 new tracks — 2,000 unique B1–C2 entries total!
-• Level switcher (B1–B2 | C1–C2 | All B1–C2) in Settings & Onboarding scoping Home, Tracks, Triage, Quizzes, Audio Commute & Widget.
-• New A2→B2 Upgrade mode, 6 offline B1–B2 micro-articles, 4 B1–B2 British roleplay scenarios, and level-aware AI coaching.
-• Dictionary gains B1 & B2 filter chips; zero database migration needed.
+• Bundled 958 bespoke 3D illustrations (+24 scene backgrounds = 982 offline WebP artworks) with instant offline recall.
+• Full US/UK accent parity across SRS, Quiz Arena, Match Pairs, Roleplay dictation, Word Detail, Article Reader & Speaking drills.
+• Hardened AI draft handling (in-memory only, never saved to Android Bundle), rotation state preservation, larger 44dp touch targets & safer bulk import transactions.
+• General quiz and parsing fixes.
 ```
 
 ---
@@ -157,10 +157,10 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.48.1 (build 52)` (limit: 500 znaków)
+### Informacje o wersji — `v1.48.2 (build 53)` (limit: 500 znaków)
 ```text
-• Dodano pełny pakiet B1–B2: 1000 nowych haseł (600 słów, 200 idiomów, 200 czasowników frazowych) w 10 nowych ścieżkach — łącznie 2000 unikalnych haseł B1–C2!
-• Przełącznik poziomu (B1–B2 | C1–C2 | B1–C2) w Ustawieniach i onboardingu filtrujący Naukę, Ścieżki, Mapę wiedzy, Quizy, Audio i widżet.
-• Nowy tryb Upgrade A2→B2, 6 mikro-artykułów B1–B2 offline, 4 scenariusze Roleplay B1–B2 i coaching AI dopasowany do poziomu.
-• Filtry B1 i B2 w Słowniku; bez migracji bazy danych.
+• Wbudowano 958 autorskich ilustracji 3D (+24 tła tematyczne = 982 grafiki WebP offline).
+• Pełny parytet akcentu US/UK w SRS, Quiz Arenie, Dopasuj pary, dyktowaniu Roleplay, karcie słowa, Czytniku i panelu wymowy.
+• Bezpieczniejszy szkic AI (wyłącznie w pamięci RAM, bez zapisu w Android Bundle), zachowywanie formularzy przy obrocie, większe przyciski 44dp oraz bezpieczniejszy import masowy.
+• Poprawki stabilności quizów i podziału zdań.
 ```

@@ -177,6 +177,8 @@ class QuickLookupViewModel(
         commuteManager?.let { cm ->
             if (cm.state.value.isPlaying || cm.state.value.holdsAudioSession) {
                 cm.pause()
+            } else if (cm.isStarting()) {
+                cm.stopSession()
             }
         }
         speakJob = viewModelScope.launch {

@@ -217,18 +217,22 @@ fun QuizArenaScreen(
         key3 = sessionSeed to lang
     ) {
         val m = activeMode
-        value = when (m) {
-            null, QuizMode.MATCH_PAIRS -> emptyList()
-            QuizMode.DAILY_CHALLENGE -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                QuizArenaEngine.buildDailyChallengeQuestions(
-                    pool = effectivePool,
-                    allEntries = effectiveAll,
-                    daySeed = java.time.LocalDate.now().toEpochDay().toInt(),
-                    lang = lang
-                )
-            }
-            else -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                QuizArenaEngine.buildMcqQuestions(m, effectivePool, effectiveAll, m.defaultQuestions, sessionSeed, lang)
+        if (m == null || m == QuizMode.MATCH_PAIRS) {
+            value = emptyList()
+        } else {
+            value = null
+            value = when (m) {
+                QuizMode.DAILY_CHALLENGE -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    QuizArenaEngine.buildDailyChallengeQuestions(
+                        pool = effectivePool,
+                        allEntries = effectiveAll,
+                        daySeed = java.time.LocalDate.now().toEpochDay().toInt(),
+                        lang = lang
+                    )
+                }
+                else -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    QuizArenaEngine.buildMcqQuestions(m, effectivePool, effectiveAll, m.defaultQuestions, sessionSeed, lang)
+                }
             }
         }
     }
@@ -239,9 +243,13 @@ fun QuizArenaScreen(
         key2 = effectivePool to effectiveAll,
         key3 = sessionSeed
     ) {
-        value = if (activeMode != QuizMode.MATCH_PAIRS) emptyList()
-        else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            QuizArenaEngine.buildMatchPairsRounds(effectivePool, effectiveAll, rounds = 3, pairsPerRound = 5, seed = sessionSeed)
+        if (activeMode != QuizMode.MATCH_PAIRS) {
+            value = emptyList()
+        } else {
+            value = null
+            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                QuizArenaEngine.buildMatchPairsRounds(effectivePool, effectiveAll, rounds = 3, pairsPerRound = 5, seed = sessionSeed)
+            }
         }
     }
 
@@ -964,7 +972,7 @@ fun QuizArenaScreen(
                     }
                 }
 
-                val totalPairs = matchRounds.orEmpty().sumOf { it.pairs.size }.coerceAtLeast(1)
+                val totalPairs = matchRounds.sumOf { it.pairs.size }.coerceAtLeast(1)
                 val completedPairs = matchRounds.take(roundIdx).sumOf { it.pairs.size } + matchedInRound.size
                 val progress = if (matchRounds.isNotEmpty()) {
                     (completedPairs.toFloat() / totalPairs.toFloat()).coerceIn(0f, 1f)
@@ -1001,7 +1009,7 @@ fun QuizArenaScreen(
                                 val wrong = wrongFlashIds?.first == item.wordId
                                 MatchTile(
                                     text = item.term,
-                                    subtitle = item.phoneticUk,
+                                    subtitle = if (settings.accent.equals("US", ignoreCase = true)) item.phoneticUs.ifBlank { item.phoneticUk } else item.phoneticUk,
                                     matched = matched,
                                     selected = selected,
                                     wrong = wrong,
@@ -1043,7 +1051,7 @@ fun QuizArenaScreen(
                                                     matchedInRound.clear()
                                                     roundIdx++
                                                 } else {
-                                                    val totalPairs = matchRounds.orEmpty().sumOf { it.pairs.size }.coerceAtLeast(1)
+                                                    val totalPairs = matchRounds.sumOf { it.pairs.size }.coerceAtLeast(1)
                                                     val finalScore = (totalPairs - matchMistakes).coerceIn(0, totalPairs)
                                                     finalizeSession(QuizMode.MATCH_PAIRS, finalScore, finalScore, maxStreak)
                                                 }

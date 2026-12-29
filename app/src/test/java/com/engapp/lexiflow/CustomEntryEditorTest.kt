@@ -172,6 +172,18 @@ class CustomEntryEditorTest {
         assertEquals("C1/C2", CustomEntryEditor.normalizeCefr("C1-C2"))
         assertEquals("C1/C2", CustomEntryEditor.normalizeCefr("C1 / C2"))
         assertEquals("B1/B2", CustomEntryEditor.normalizeCefr("b1/b2"))
+        assertEquals("B1/B2", CustomEntryEditor.normalizeCefr("B1—B2"))
         assertEquals("C1", CustomEntryEditor.normalizeCefr("unknown", fallback = "C1"))
+
+        val legacyDash = VocabEntryEntity(
+            id = 56,
+            term = "bridge",
+            cefrLevel = "B1–B2",
+            definitionEn = "A structure spanning water.",
+            translationPl = "most",
+            isCustom = true
+        )
+        val edited = CustomEntryEditor.applyEdit(legacyDash, CustomEntryEditor.fromEntity(legacyDash).copy(cefrLevel = "invalid"))
+        assertEquals("B1/B2", edited.cefrLevel)
     }
 }

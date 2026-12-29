@@ -543,10 +543,11 @@ fun ReviewsHubScreen(
                         modifier = Modifier.weight(1f),
                         onClick = { onStartSrs(selectedMode.name, ReviewDeckType.IDIOMS_PHRASALS.key, selectedLimit, "") }
                     )
+                    val isUsCommute = settings.accent.equals("US", ignoreCase = true)
                     SmartDeckCard(
                         title = tr("Tryb Audio", "Audio Commute"),
-                        subtitle = tr("Słuchanie bez rąk", "Hands-free UK"),
-                        badge = "UK",
+                        subtitle = if (isUsCommute) tr("Słuchanie bez rąk (US)", "Hands-free US") else tr("Słuchanie bez rąk (UK)", "Hands-free UK"),
+                        badge = if (isUsCommute) "US" else "UK",
                         icon = Icons.Default.DirectionsCar,
                         accent = Color(0xFF06B6D4),
                         modifier = Modifier.weight(1f),

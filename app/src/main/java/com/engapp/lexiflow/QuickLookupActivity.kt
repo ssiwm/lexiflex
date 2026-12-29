@@ -194,6 +194,8 @@ private fun QuickLookupOverlay(
     onDismiss: () -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val accentCode = if (settings.accent.equals("US", ignoreCase = true)) "US" else "UK"
     val lookupState by viewModel.lookupState.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
     val lc = LexiTheme.colors
@@ -384,8 +386,8 @@ private fun QuickLookupOverlay(
                             Surface(
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
-                                    .padding(12.dp)
-                                    .size(34.dp)
+                                    .padding(8.dp)
+                                    .size(44.dp)
                                     .clickable(onClick = onDismiss),
                                 color = Color.Black.copy(alpha = 0.58f),
                                 shape = CircleShape
@@ -431,8 +433,7 @@ private fun QuickLookupOverlay(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                val isUs = viewModel.settings.collectAsStateWithLifecycle().value.accent.equals("US", ignoreCase = true)
-                                val accentCode = if (isUs) "US" else "UK"
+                                val isUs = accentCode == "US"
                                 SpeakerPill(
                                     label = if (isUs) "🇺🇸 US" else "🇬🇧 UK",
                                     phonetic = if (isUs) localMatch.phoneticUs.ifBlank { localMatch.phoneticUk } else localMatch.phoneticUk,
@@ -452,7 +453,7 @@ private fun QuickLookupOverlay(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolne UK", "Slow UK"), tint = lc.accentPurple, modifier = Modifier.size(15.dp))
+                                        Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolno 0.7×", "Slow 0.7×"), tint = lc.accentPurple, modifier = Modifier.size(15.dp))
                                         Text("0.7×", style = MaterialTheme.typography.labelMedium, color = lc.accentPurple)
                                     }
                                 }
@@ -787,7 +788,7 @@ private fun HeaderRow(title: String, onDismiss: () -> Unit) {
         )
         Surface(
             modifier = Modifier
-                .size(34.dp)
+                .size(44.dp)
                 .clip(CircleShape)
                 .clickable(onClick = onDismiss),
             color = lc.elevated,

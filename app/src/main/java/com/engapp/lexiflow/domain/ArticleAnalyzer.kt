@@ -40,6 +40,8 @@ object ArticleAnalyzer {
     private val multiSpace = Regex("\\s+")
     private val wordTokenRegex = Regex("[\\p{L}]+(?:['’\\-][\\p{L}]+)*")
     private val diacriticsRegex = Regex("\\p{M}+")
+    private val alwaysAbbrevRegex = Regex("(?:^|[\\s(\\[“\"‘'])(?:Dr|Mr|Mrs|Ms|Prof|St|vs|e\\.g|i\\.e)$", RegexOption.IGNORE_CASE)
+    private val trailingEndAbbrevRegex = Regex("(?:^|[\\s(\\[“\"‘'])(?:Inc|Ltd|etc)$", RegexOption.IGNORE_CASE)
 
     internal fun foldDiacritics(input: String): String =
         java.text.Normalizer.normalize(input, java.text.Normalizer.Form.NFD)
@@ -513,15 +515,13 @@ object ArticleAnalyzer {
                     if (ch == '.') {
                         val beforeDot = text.substring(0, s - 1)
                         var nextWordIdx = afterPunct
-                        while (nextWordIdx < text.length && text[nextWordIdx].isWhitespace()) {
+                        while (nextWordIdx < text.length && (text[nextWordIdx].isWhitespace() || text[nextWordIdx] in "\"'“‘([")) {
                             nextWordIdx++
                         }
                         val afterStartsCap = nextWordIdx < text.length && text[nextWordIdx].isUpperCase() &&
                             (nextWordIdx + 1 >= text.length || text[nextWordIdx + 1] != '.')
-                        val isAlwaysAbbrev = Regex("(?:^|[\\s(\\[“\"‘'])(?:Dr|Mr|Mrs|Ms|Prof|St|vs|e\\.g|i\\.e)$", RegexOption.IGNORE_CASE)
-                            .containsMatchIn(beforeDot)
-                        val isTrailingEndAbbrev = Regex("(?:^|[\\s(\\[“\"‘'])(?:Inc|Ltd|etc)$", RegexOption.IGNORE_CASE)
-                            .containsMatchIn(beforeDot) && !afterStartsCap
+                        val isAlwaysAbbrev = alwaysAbbrevRegex.containsMatchIn(beforeDot)
+                        val isTrailingEndAbbrev = trailingEndAbbrevRegex.containsMatchIn(beforeDot) && !afterStartsCap
                         val isInitial = s >= 2 && text[s - 2].isUpperCase() &&
                             (s - 2 == 0 || text[s - 3] in " .([") &&
                             !(s >= 3 && text[s - 3] == '.' && afterStartsCap)

@@ -267,11 +267,11 @@ fun LearnScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            IconButton(onClick = onOpenSearch, modifier = Modifier.size(34.dp)) {
+                            IconButton(onClick = onOpenSearch, modifier = Modifier.size(44.dp)) {
                                 Icon(Icons.Default.Search, contentDescription = tr("Szukaj", "Search"), tint = Color.White)
                             }
                             DiamondPointsBadge(points = stats.totalPoints)
-                            IconButton(onClick = onOpenSettings, modifier = Modifier.size(34.dp)) {
+                            IconButton(onClick = onOpenSettings, modifier = Modifier.size(44.dp)) {
                                 Icon(Icons.Default.Settings, contentDescription = tr("Ustawienia", "Settings"), tint = Color.White)
                             }
                         }

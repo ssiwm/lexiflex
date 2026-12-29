@@ -242,7 +242,7 @@ fun RoleplayScreen(
                         IconButton(onClick = { viewModel.toggleRoleplayAutoSpeak() }) {
                             Icon(
                                 if (state.autoSpeakPartner) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                                contentDescription = tr("Auto-odczyt odpowiedzi UK", "Auto-speak UK replies"),
+                                contentDescription = tr("Auto-odczyt odpowiedzi", "Auto-speak replies"),
                                 tint = if (state.autoSpeakPartner) lc.accentCyan else lc.textMuted
                             )
                         }
@@ -508,7 +508,7 @@ fun RoleplayScreen(
                                 }
                                 IconButton(
                                     onClick = { viewModel.deleteRoleplayHistoryItem(item.id) },
-                                    modifier = Modifier.size(34.dp)
+                                    modifier = Modifier.size(44.dp)
                                 ) {
                                     Icon(Icons.Default.Delete, contentDescription = tr("Usuń", "Delete"), tint = lc.textMuted, modifier = Modifier.size(18.dp))
                                 }
@@ -870,7 +870,7 @@ fun RoleplayScreen(
                                             micDeniedMessage = null
                                             viewModel.clearSpeechResult()
                                         },
-                                        modifier = Modifier.size(28.dp)
+                                        modifier = Modifier.size(44.dp)
                                     ) {
                                         Icon(
                                             Icons.Default.Close,

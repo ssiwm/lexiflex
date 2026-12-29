@@ -113,6 +113,8 @@ fun WordDetailScreen(
     val allTracks by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
     val activeTracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
     val wordBand = remember(entry?.cefrLevel) {
         val cefr = entry?.cefrLevel.orEmpty()
         when {
@@ -360,7 +362,7 @@ fun WordDetailScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = tr("BRYTYJSKA WYMOWA", "BRITISH PRONUNCIATION"),
+                            text = tr("WYMOWA", "PRONUNCIATION"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold,
@@ -389,7 +391,7 @@ fun WordDetailScreen(
                         )
                         Surface(
                             modifier = Modifier.clickable {
-                                viewModel.speak(word.term, "UK", entry = word, slow = true)
+                                viewModel.speak(word.term, entry = word, slow = true)
                             },
                             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
                             shape = RoundedCornerShape(12.dp)
@@ -401,7 +403,7 @@ fun WordDetailScreen(
                             ) {
                                 Icon(
                                     Icons.Default.SlowMotionVideo,
-                                    contentDescription = tr("Wolne UK", "Slow UK"),
+                                    contentDescription = tr("Wolno 0.7×", "Slow 0.7×"),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -412,13 +414,11 @@ fun WordDetailScreen(
                                 )
                             }
                         }
-                        if (word.phoneticUs.isNotBlank() && word.phoneticUs != word.phoneticUk) {
-                            SpeakerPill(
-                                label = "🇺🇸 US",
-                                phonetic = word.phoneticUs,
-                                onClick = { viewModel.speak(word.term, "US", entry = word, slow = false) }
-                            )
-                        }
+                        SpeakerPill(
+                            label = "🇺🇸 US",
+                            phonetic = word.phoneticUs.ifBlank { word.phoneticUk },
+                            onClick = { viewModel.speak(word.term, "US", entry = word, slow = false) }
+                        )
                         Surface(
                             modifier = Modifier.clickable { showSpeakingStudio = !showSpeakingStudio },
                             color = if (showSpeakingStudio) {
@@ -1139,7 +1139,7 @@ fun WordDetailScreen(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = "🇬🇧 $syn",
+                                                text = "${if (isUsAccent) "🇺🇸" else "🇬🇧"} $syn",
                                                 style = MaterialTheme.typography.titleSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = lc.accentCyan,
@@ -1151,7 +1151,7 @@ fun WordDetailScreen(
                                                     savedSynFeedback = null
                                                     viewModel.clearLookupState()
                                                 },
-                                                modifier = Modifier.size(28.dp)
+                                                modifier = Modifier.size(44.dp)
                                             ) {
                                                 Icon(
                                                     Icons.Default.Close,
@@ -1354,7 +1354,36 @@ fun WordDetailScreen(
     }
 
     if (showEditDialog && word != null) {
-        var draft by remember(word.id) { mutableStateOf(CustomEntryEditor.fromEntity(word)) }
+        val draftSaver = remember {
+            androidx.compose.runtime.saveable.listSaver<com.engapp.lexiflow.domain.CustomWordEditDraft, String>(
+                save = { d ->
+                    listOf(
+                        d.term, d.partOfSpeech, d.cefrLevel, d.registerTag, d.entryType,
+                        d.phoneticUk, d.definitionEn, d.translationPl, d.nuanceNote,
+                        d.collocationsRaw, d.synonymsRaw, d.polishTrap
+                    )
+                },
+                restore = { list ->
+                    com.engapp.lexiflow.domain.CustomWordEditDraft(
+                        term = list.getOrElse(0) { "" },
+                        partOfSpeech = list.getOrElse(1) { "word" },
+                        cefrLevel = list.getOrElse(2) { "C1" },
+                        registerTag = list.getOrElse(3) { "Neutral" },
+                        entryType = list.getOrElse(4) { EntryType.WORD },
+                        phoneticUk = list.getOrElse(5) { "" },
+                        definitionEn = list.getOrElse(6) { "" },
+                        translationPl = list.getOrElse(7) { "" },
+                        nuanceNote = list.getOrElse(8) { "" },
+                        collocationsRaw = list.getOrElse(9) { "" },
+                        synonymsRaw = list.getOrElse(10) { "" },
+                        polishTrap = list.getOrElse(11) { "" }
+                    )
+                }
+            )
+        }
+        var draft by androidx.compose.runtime.saveable.rememberSaveable(word.id, stateSaver = draftSaver) {
+            mutableStateOf(CustomEntryEditor.fromEntity(word))
+        }
         var editError by androidx.compose.runtime.saveable.rememberSaveable(word.id) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { showEditDialog = false },

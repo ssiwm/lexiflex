@@ -334,5 +334,11 @@ class ArticleAnalyzerTest {
         assertNotNull(s2)
         assertFalse("Should not bleed into prior sentence ending with U.S.: $s2", s2!!.contains("Rates rose"))
         assertTrue("Expected second sentence: $s2", s2.contains("Economists warned"))
+
+        val text3 = "Shares dipped at Acme Inc. \"The market surge shocked analysts.\""
+        val s3 = ArticleAnalyzer.analyzeArticle(text3, sampleEntries).sentenceByWordId[701L]
+        assertNotNull(s3)
+        assertFalse("Should not bleed across opening quote after Inc.: $s3", s3!!.contains("Acme"))
+        assertTrue("Expected quoted sentence: $s3", s3.contains("The market surge"))
     }
 }

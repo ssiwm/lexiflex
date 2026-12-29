@@ -667,8 +667,7 @@ class TtsSpeaker(context: Context) {
             accent.equals("PL", ignoreCase = true) -> {
                 val chosen = plVoiceObjects.firstOrNull { it.name == preferredVoiceName }
                     ?: plVoiceObjects.firstOrNull()
-                val setOk = chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)
-                if (setOk && chosen != null) {
+                if (chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)) {
                     val label = _availablePlVoices.value.firstOrNull { it.name == chosen.name }?.label ?: enginePrefix
                     "PL TTS · $label"
                 } else {
@@ -685,8 +684,7 @@ class TtsSpeaker(context: Context) {
             accent.equals("US", ignoreCase = true) -> {
                 val chosen = usVoiceObjects.firstOrNull { it.name == preferredVoiceName }
                     ?: usVoiceObjects.firstOrNull()
-                val setOk = chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)
-                if (setOk && chosen != null) {
+                if (chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)) {
                     val label = _availableUsVoices.value.firstOrNull { it.name == chosen.name }?.label ?: enginePrefix
                     "US TTS · $label"
                 } else {
@@ -705,8 +703,7 @@ class TtsSpeaker(context: Context) {
                     ukVoiceObjects.firstOrNull { it.name == preferredVoiceName }
                         ?: ukVoiceObjects.firstOrNull()
                 }
-                val setOk = chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)
-                if (setOk && chosen != null) {
+                if (chosen != null && runCatching { engine.setVoice(chosen) == TextToSpeech.SUCCESS }.getOrDefault(false)) {
                     val resolvedLabel = _availableUkVoices.value
                         .firstOrNull { it.name == chosen.name }?.label.orEmpty()
                     lastResolvedUkVoiceLabel = resolvedLabel
