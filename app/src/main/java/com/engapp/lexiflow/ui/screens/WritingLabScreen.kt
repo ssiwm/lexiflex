@@ -306,12 +306,14 @@ fun WritingLabScreen(
                                 ) {
                                     Text(w.term, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                                     CefrBadge(w.cefrLevel)
-                                    IconButton(onClick = { viewModel.speak(w.term, "UK", entry = w) }, modifier = Modifier.size(44.dp)) {
-                                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa brytyjska UK", "Speak British UK"), modifier = Modifier.size(18.dp))
+                                    IconButton(onClick = { viewModel.speak(w.term, entry = w) }, modifier = Modifier.size(44.dp)) {
+                                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa", "Pronunciation"), modifier = Modifier.size(18.dp))
                                     }
                                 }
+                                val isUsWriting = settings.accent.equals("US", ignoreCase = true)
+                                val writingPhonetic = if (isUsWriting) w.phoneticUs.ifBlank { w.phoneticUk } else w.phoneticUk
                                 Text(
-                                    text = "🇬🇧 ${w.phoneticUk}  •  PL: ${w.translationPl}",
+                                    text = "${if (isUsWriting) "🇺🇸" else "🇬🇧"} $writingPhonetic  •  PL: ${w.translationPl}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.secondary
                                 )
@@ -338,7 +340,7 @@ fun WritingLabScreen(
                                     Surface(
                                         modifier = Modifier.clickable {
                                             userInput = if (userInput.isBlank()) c else "${userInput.trimEnd()} $c"
-                                            viewModel.speak(c, "UK")
+                                            viewModel.speak(c)
                                         },
                                         color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f),
                                         shape = RoundedCornerShape(10.dp),
@@ -510,7 +512,7 @@ fun WritingLabScreen(
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(eval.c2UpgradeSentence, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                                 }
-                                IconButton(onClick = { viewModel.speak(eval.c2UpgradeSentence) }, modifier = Modifier.size(32.dp)) {
+                                IconButton(onClick = { viewModel.speak(eval.c2UpgradeSentence) }, modifier = Modifier.size(44.dp)) {
                                     Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Odsłuchaj ulepszoną wersję", "Listen to polished upgrade"), tint = MaterialTheme.colorScheme.secondary)
                                 }
                             }
@@ -588,7 +590,7 @@ fun WritingLabScreen(
                             )
                             IconButton(
                                 onClick = { submissionToDelete = sub },
-                                modifier = Modifier.size(28.dp)
+                                modifier = Modifier.size(44.dp)
                             ) {
                                 Icon(
                                     Icons.Default.DeleteOutline,

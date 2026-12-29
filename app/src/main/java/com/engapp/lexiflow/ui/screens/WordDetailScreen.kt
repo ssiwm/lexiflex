@@ -453,13 +453,14 @@ fun WordDetailScreen(
                             }
                         }
                     }
+                    val wordExamples = remember(word.examplesJson) { word.examples() }
                     if (showSpeakingStudio) {
                         Spacer(modifier = Modifier.height(4.dp))
                         SpeakingPracticePanel(
                             entry = word,
                             sessionId = "word_detail_${word.id}",
                             viewModel = viewModel,
-                            exampleSentence = word.examples().firstOrNull()?.sentence
+                            exampleSentence = wordExamples.firstOrNull()?.sentence
                         )
                     }
                 }
@@ -646,8 +647,8 @@ fun WordDetailScreen(
 
             // Personal Note / Mnemonic Card (available on ALL entries, saved in Room + Backup v4)
             run {
-                var editingNote by remember(wordId) { mutableStateOf(false) }
-                var noteDraft by remember(wordId, word.userNote) { mutableStateOf(word.userNote) }
+                var editingNote by androidx.compose.runtime.saveable.rememberSaveable(wordId) { mutableStateOf(false) }
+                var noteDraft by androidx.compose.runtime.saveable.rememberSaveable(wordId, word.userNote) { mutableStateOf(word.userNote) }
                 val lc = LexiTheme.colors
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -753,8 +754,8 @@ fun WordDetailScreen(
                 }
             }
 
-            // Word Family Chips (tap to hear UK pronunciation!)
-            val familyItems = word.wordFamilyItems()
+            // Word Family Chips (tap to open or listen)
+            val familyItems = remember(word.wordFamily) { word.wordFamilyItems() }
             if (familyItems.isNotEmpty()) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -779,7 +780,7 @@ fun WordDetailScreen(
                                 Surface(
                                     modifier = Modifier.clickable {
                                         if (linkedId != null) onOpenWord(linkedId)
-                                        else viewModel.speak(spoken, "UK")
+                                        else viewModel.speak(spoken)
                                     },
                                     color = if (linkedId != null) {
                                         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
@@ -832,8 +833,8 @@ fun WordDetailScreen(
                 }
             }
 
-            // Interactive Collocations Card (tap any chip to hear UK pronunciation!)
-            val collocs = word.collocations()
+            // Interactive Collocations Card (tap any chip to hear pronunciation!)
+            val collocs = remember(word.collocationsJson) { word.collocations() }
             if (collocs.isNotEmpty()) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -857,7 +858,7 @@ fun WordDetailScreen(
                                 modifier = Modifier.weight(1f).padding(end = 8.dp)
                             )
                             Text(
-                                text = tr("Dotknij, aby odsłuchać (UK)", "Tap to hear UK audio"),
+                                text = tr("Dotknij, aby odsłuchać", "Tap to listen"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -870,7 +871,7 @@ fun WordDetailScreen(
                         ) {
                             collocs.forEach { c ->
                                 Surface(
-                                    modifier = Modifier.clickable { viewModel.speak(c, "UK") },
+                                    modifier = Modifier.clickable { viewModel.speak(c) },
                                     color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
                                     shape = RoundedCornerShape(12.dp),
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f))
@@ -901,13 +902,14 @@ fun WordDetailScreen(
 
             // Contextual Examples with bold inline target highlighting + UK audio
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val detailExamples = remember(word.examplesJson) { word.examples() }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        tr("PRZYKŁADY W KONTEKŚCIE (${word.examples().size})", "CONTEXTUAL EXAMPLES (${word.examples().size})"),
+                        tr("PRZYKŁADY W KONTEKŚCIE (${detailExamples.size})", "CONTEXTUAL EXAMPLES (${detailExamples.size})"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.Bold,
@@ -938,7 +940,7 @@ fun WordDetailScreen(
                 bannerMessage?.let { msg ->
                     Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
                 }
-                word.examples().forEach { ex ->
+                detailExamples.forEach { ex ->
                     Surface(
                         color = MaterialTheme.colorScheme.surface,
                         shape = RoundedCornerShape(14.dp),
@@ -964,12 +966,12 @@ fun WordDetailScreen(
                                 )
                             }
                             IconButton(
-                                onClick = { viewModel.speak(ex.sentence, "UK") },
+                                onClick = { viewModel.speak(ex.sentence) },
                                 modifier = Modifier.size(44.dp)
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = tr("Posłuchaj po brytyjsku", "Listen in British English"),
+                                    contentDescription = tr("Posłuchaj przykładu", "Listen to example"),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -993,7 +995,7 @@ fun WordDetailScreen(
             }
 
             // Interactive Synonyms & Etymology
-            val syns = word.synonyms()
+            val syns = remember(word.synonymsJson) { word.synonyms() }
             if (syns.isNotEmpty() || word.etymology.isNotBlank()) {
                 val lc = LexiTheme.colors
                 Card(
@@ -1053,7 +1055,7 @@ fun WordDetailScreen(
                                                         modifier = Modifier
                                                             .size(44.dp)
                                                             .clip(CircleShape)
-                                                            .clickable { viewModel.speak(syn, "UK") },
+                                                            .clickable { viewModel.speak(syn) },
                                                         contentAlignment = Alignment.Center
                                                     ) {
                                                         Icon(
@@ -1082,7 +1084,7 @@ fun WordDetailScreen(
                                             val isSelected = inspectedExternalSyn.equals(syn, ignoreCase = true)
                                             Surface(
                                                 modifier = Modifier.clickable {
-                                                    viewModel.speak(syn, "UK")
+                                                    viewModel.speak(syn)
                                                     inspectedExternalSyn = syn
                                                     savedSynFeedback = null
                                                     viewModel.clearLookupState()
@@ -1301,8 +1303,8 @@ fun WordDetailScreen(
     }
 
     if (showAddExampleDialog && word != null) {
-        var sentenceInput by remember { mutableStateOf("") }
-        var exampleError by remember { mutableStateOf<String?>(null) }
+        var sentenceInput by androidx.compose.runtime.saveable.rememberSaveable(word.id) { mutableStateOf("") }
+        var exampleError by androidx.compose.runtime.saveable.rememberSaveable(word.id) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { showAddExampleDialog = false },
             title = { Text(tr("Dodaj własny przykład", "Add personal example")) },
@@ -1353,7 +1355,7 @@ fun WordDetailScreen(
 
     if (showEditDialog && word != null) {
         var draft by remember(word.id) { mutableStateOf(CustomEntryEditor.fromEntity(word)) }
-        var editError by remember { mutableStateOf<String?>(null) }
+        var editError by androidx.compose.runtime.saveable.rememberSaveable(word.id) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { showEditDialog = false },
             title = { Text(tr("Edytuj własne hasło", "Edit custom entry")) },

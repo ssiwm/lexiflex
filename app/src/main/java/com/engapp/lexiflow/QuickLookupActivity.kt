@@ -431,16 +431,18 @@ private fun QuickLookupOverlay(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
+                                val isUs = viewModel.settings.collectAsStateWithLifecycle().value.accent.equals("US", ignoreCase = true)
+                                val accentCode = if (isUs) "US" else "UK"
                                 SpeakerPill(
-                                    label = "🇬🇧 UK",
-                                    phonetic = localMatch.phoneticUk,
-                                    onClick = { viewModel.speak(localMatch.term, "UK", entry = localMatch) }
+                                    label = if (isUs) "🇺🇸 US" else "🇬🇧 UK",
+                                    phonetic = if (isUs) localMatch.phoneticUs.ifBlank { localMatch.phoneticUk } else localMatch.phoneticUk,
+                                    onClick = { viewModel.speak(localMatch.term, accentCode, entry = localMatch) }
                                 )
                                 Surface(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(12.dp))
                                         .clickable {
-                                            viewModel.speak(localMatch.term, "UK", entry = localMatch, slow = true)
+                                            viewModel.speak(localMatch.term, accentCode, entry = localMatch, slow = true)
                                         },
                                     color = (if (isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = if (lc.isDark) 0.2f else 0.12f),
                                     shape = RoundedCornerShape(12.dp)
@@ -482,7 +484,7 @@ private fun QuickLookupOverlay(
                                     exampleIndex = safeIdx,
                                     exampleCount = localExamples.size,
                                     onNextExample = { exampleIdx = (safeIdx + 1) % localExamples.size },
-                                    onSpeak = { viewModel.speak(activeEx.sentence, "UK") }
+                                    onSpeak = { viewModel.speak(activeEx.sentence) }
                                 )
                             }
 
@@ -510,7 +512,7 @@ private fun QuickLookupOverlay(
                                 }
                             }
 
-                            val collocs = localMatch.collocations().take(3)
+                            val collocs = remember(localMatch.collocationsJson) { localMatch.collocations().take(3) }
                             if (collocs.isNotEmpty()) {
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -518,7 +520,7 @@ private fun QuickLookupOverlay(
                                 ) {
                                     collocs.forEach { c ->
                                         Surface(
-                                            modifier = Modifier.clickable { viewModel.speak(c, "UK") },
+                                            modifier = Modifier.clickable { viewModel.speak(c) },
                                             color = lc.elevated,
                                             shape = RoundedCornerShape(10.dp)
                                         ) {
@@ -628,7 +630,7 @@ private fun QuickLookupOverlay(
                                         sentence = aiEx.sentence,
                                         targetTerm = ai.term,
                                         contextLabel = aiEx.contextLabel,
-                                        onSpeak = { viewModel.speak(aiEx.sentence, "UK") }
+                                        onSpeak = { viewModel.speak(aiEx.sentence) }
                                     )
                                 }
                                 GradientPillButton(
@@ -647,9 +649,9 @@ private fun QuickLookupOverlay(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     SpeakerPill(
-                                        label = "🇬🇧 UK",
+                                        label = tr("Wymowa", "Pronounce"),
                                         phonetic = dict.phonetic,
-                                        onClick = { viewModel.speak(dict.term, "UK") }
+                                        onClick = { viewModel.speak(dict.term) }
                                     )
                                     Text(dict.partOfSpeech, style = MaterialTheme.typography.labelMedium, color = lc.accentCyan)
                                 }
@@ -660,7 +662,7 @@ private fun QuickLookupOverlay(
                                         sentence = dictEx.sentence,
                                         targetTerm = dict.term,
                                         contextLabel = dictEx.contextLabel,
-                                        onSpeak = { viewModel.speak(dictEx.sentence, "UK") }
+                                        onSpeak = { viewModel.speak(dictEx.sentence) }
                                     )
                                 }
                                 OutlinedTextField(

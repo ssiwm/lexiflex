@@ -614,7 +614,8 @@ fun LearnScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(tr("TRYB AUDIO • ${commuteState.stage.label(lang).uppercase()}", "AUDIO COMMUTE • ${commuteState.stage.label(lang).uppercase()}"), style = MaterialTheme.typography.labelSmall, color = lc.accentCyan, fontWeight = FontWeight.Bold)
-                            Text("${activeWord.term} (${activeWord.phoneticUk})", style = MaterialTheme.typography.bodyMedium, color = lc.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            val activeWordPhonetic = if (settings.accent.equals("US", ignoreCase = true)) activeWord.phoneticUs.ifBlank { activeWord.phoneticUk } else activeWord.phoneticUk
+                            Text("${activeWord.term} ($activeWordPhonetic)", style = MaterialTheme.typography.bodyMedium, color = lc.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         IconButton(onClick = { viewModel.commuteTogglePlayPause() }) {
                             Icon(
@@ -908,16 +909,17 @@ fun LearnScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
+                            val isUsSpot = settings.accent.equals("US", ignoreCase = true)
                             SpeakerPill(
-                                label = "🇬🇧 UK",
-                                phonetic = spotlight.phoneticUk,
-                                onClick = { viewModel.speak(spotlight.term, "UK", entry = spotlight) }
+                                label = if (isUsSpot) "🇺🇸 US" else "🇬🇧 UK",
+                                phonetic = if (isUsSpot) spotlight.phoneticUs.ifBlank { spotlight.phoneticUk } else spotlight.phoneticUk,
+                                onClick = { viewModel.speak(spotlight.term, entry = spotlight) }
                             )
                             Surface(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(if (isApple) 999.dp else 12.dp))
                                     .clickable {
-                                        viewModel.speak(spotlight.term, "UK", entry = spotlight, slow = true)
+                                        viewModel.speak(spotlight.term, entry = spotlight, slow = true)
                                     },
                                 color = if (isApple) lc.elevated else BrandPurple.copy(alpha = if (lc.isDark) 0.2f else 0.12f),
                                 shape = RoundedCornerShape(if (isApple) 999.dp else 12.dp)
@@ -928,7 +930,7 @@ fun LearnScreen(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     val slowTint = if (isApple) AppleSystemColors.blueTint() else lc.accentPurple
-                                    Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolne UK", "Slow UK"), tint = slowTint, modifier = Modifier.size(15.dp))
+                                    Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolno 0.7×", "Slow 0.7×"), tint = slowTint, modifier = Modifier.size(15.dp))
                                     Text("0.7×", style = MaterialTheme.typography.labelMedium, color = slowTint)
                                 }
                             }
@@ -951,7 +953,7 @@ fun LearnScreen(
                                     Surface(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(if (isApple) 999.dp else 10.dp))
-                                            .clickable { viewModel.speak(c, "UK") },
+                                            .clickable { viewModel.speak(c) },
                                         color = lc.elevated.copy(alpha = if (isApple) 0.72f else 1f),
                                         shape = RoundedCornerShape(if (isApple) 999.dp else 10.dp)
                                     ) {
@@ -991,10 +993,10 @@ fun LearnScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     IconButton(
-                                        onClick = { viewModel.speak(ex.sentence, "UK") },
-                                        modifier = Modifier.size(30.dp)
+                                        onClick = { viewModel.speak(ex.sentence) },
+                                        modifier = Modifier.size(44.dp)
                                     ) {
-                                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Posłuchaj", "Listen"), tint = AppleSystemColors.blueTint(), modifier = Modifier.size(17.dp))
+                                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Posłuchaj", "Listen"), tint = AppleSystemColors.blueTint(), modifier = Modifier.size(18.dp))
                                     }
                                 }
                             } else {
@@ -1014,10 +1016,10 @@ fun LearnScreen(
                                             modifier = Modifier.weight(1f)
                                         )
                                         IconButton(
-                                            onClick = { viewModel.speak(ex.sentence, "UK") },
-                                            modifier = Modifier.size(30.dp)
+                                            onClick = { viewModel.speak(ex.sentence) },
+                                            modifier = Modifier.size(44.dp)
                                         ) {
-                                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Posłuchaj", "Listen"), tint = lc.accentCyan, modifier = Modifier.size(17.dp))
+                                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Posłuchaj", "Listen"), tint = lc.accentCyan, modifier = Modifier.size(18.dp))
                                         }
                                     }
                                 }

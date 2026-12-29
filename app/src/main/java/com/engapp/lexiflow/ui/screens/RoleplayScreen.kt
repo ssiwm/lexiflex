@@ -140,12 +140,15 @@ fun RoleplayScreen(
     val isDictating = speechState.activeSessionId == "roleplay" && speechState.isListening
     val dictationError = if (speechState.activeSessionId == "roleplay") speechState.errorMessage else null
 
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
+    val asrLocale = if (isUsAccent) "en-US" else "en-GB"
+
     val micPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
             micDeniedMessage = null
-            viewModel.startSpeechListening(sessionId = "roleplay", localeTag = "en-GB")
+            viewModel.startSpeechListening(sessionId = "roleplay", localeTag = asrLocale)
         } else {
             micDeniedMessage = lang.pick(
                 "Brak uprawnienia do mikrofonu — nie można włączyć dyktowania głosowego.",
@@ -162,7 +165,7 @@ fun RoleplayScreen(
         if (granted) {
             micDeniedMessage = null
             if (isDictating) viewModel.stopSpeechListening()
-            else viewModel.startSpeechListening(sessionId = "roleplay", localeTag = "en-GB")
+            else viewModel.startSpeechListening(sessionId = "roleplay", localeTag = asrLocale)
         } else {
             micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
@@ -602,10 +605,10 @@ fun RoleplayScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     IconButton(
-                                        onClick = { viewModel.speak(hintWord.term, "UK", entry = hintWord) },
+                                        onClick = { viewModel.speak(hintWord.term, entry = hintWord) },
                                         modifier = Modifier.size(44.dp)
                                     ) {
-                                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa UK", "Speak UK"), tint = lc.accentCyan, modifier = Modifier.size(16.dp))
+                                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa", "Pronunciation"), tint = lc.accentCyan, modifier = Modifier.size(16.dp))
                                     }
                                 }
                                 val hintCollocs = remember(hintWord.collocationsJson) { hintWord.collocations().take(3) }
@@ -654,13 +657,14 @@ fun RoleplayScreen(
                                             Text(scenario.roleTitle, style = MaterialTheme.typography.labelSmall, color = lc.accentCyan, fontWeight = FontWeight.Bold)
                                             Surface(
                                                 modifier = Modifier
-                                                    .size(28.dp)
-                                                    .clickable { viewModel.speak(msg.text, "UK") },
+                                                    .size(44.dp)
+                                                    .clip(CircleShape)
+                                                    .clickable { viewModel.speak(msg.text) },
                                                 color = (if (isApple) AppleSystemColors.blueTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.22f else 0.14f),
                                                 shape = CircleShape
                                             ) {
                                                 Box(contentAlignment = Alignment.Center) {
-                                                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Posłuchaj UK", "Listen UK"), tint = lc.accentCyan, modifier = Modifier.size(16.dp))
+                                                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Posłuchaj", "Listen"), tint = lc.accentCyan, modifier = Modifier.size(18.dp))
                                                 }
                                             }
                                         }
@@ -812,7 +816,7 @@ fun RoleplayScreen(
                                     if (isDictating) {
                                         Text(
                                             text = if (speechState.partialText.isNotBlank()) "“${speechState.partialText}”"
-                                            else tr("Słucham (en-GB)… mów teraz", "Listening (en-GB)… speak now"),
+                                            else tr("Słucham ($asrLocale)… mów teraz", "Listening ($asrLocale)… speak now"),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = lc.accentCyan,
                                             fontWeight = FontWeight.SemiBold,
@@ -956,10 +960,10 @@ fun RoleplayScreen(
     }
 
     if (showCustomDialog) {
-        var titleDraft by remember { mutableStateOf("") }
-        var roleDraft by remember { mutableStateOf("") }
-        var settingDraft by remember { mutableStateOf("") }
-        var registerDraft by remember { mutableStateOf("Executive") }
+        var titleDraft by rememberSaveable { mutableStateOf("") }
+        var roleDraft by rememberSaveable { mutableStateOf("") }
+        var settingDraft by rememberSaveable { mutableStateOf("") }
+        var registerDraft by rememberSaveable { mutableStateOf("Executive") }
         val registers = listOf("Executive", "Interview", "Academic", "Native UK", "Diplomacy")
         val suggestedWords = remember(toLearnEntries, allEntries, activeBand) {
             (toLearnEntries + allEntries)
@@ -968,7 +972,10 @@ fun RoleplayScreen(
                 .ifEmpty { (toLearnEntries + allEntries).distinctBy { it.id } }
                 .take(12)
         }
-        var selectedMissionIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
+        var selectedMissionIdsCsv by rememberSaveable { mutableStateOf("") }
+        val selectedMissionIds = remember(selectedMissionIdsCsv) {
+            selectedMissionIdsCsv.split(',').mapNotNull { it.toLongOrNull() }.toSet()
+        }
 
         AlertDialog(
             onDismissRequest = { showCustomDialog = false },
@@ -1038,11 +1045,12 @@ fun RoleplayScreen(
                                 FilterChip(
                                     selected = isSel,
                                     onClick = {
-                                        selectedMissionIds = when {
+                                        val next = when {
                                             isSel -> selectedMissionIds - w.id
                                             selectedMissionIds.size < 4 -> selectedMissionIds + w.id
                                             else -> selectedMissionIds
                                         }
+                                        selectedMissionIdsCsv = next.joinToString(",")
                                     },
                                     label = { Text(w.term, style = MaterialTheme.typography.labelSmall, maxLines = 1) }
                                 )

@@ -20,8 +20,8 @@ android {
         applicationId = "com.engapp.lexiflow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 51
-        versionName = "1.48.0"
+        versionCode = 52
+        versionName = "1.48.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -137,6 +137,13 @@ kotlin {
 
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+// Prevent concurrent KSP debug/release writes to the same Room schema JSON on Windows
+tasks.configureEach {
+    if (name == "kspReleaseKotlin") {
+        mustRunAfter("kspDebugKotlin")
+    }
 }
 
 dependencies {

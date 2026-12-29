@@ -87,6 +87,8 @@ fun PolishTrapsQuizScreen(
     onOpenWord: (Long) -> Unit
 ) {
     val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val totalTraps = remember(allEntries) { allEntries.count { it.polishTrap.isNotBlank() } }
     val lang = LocalAppLang.current
@@ -442,9 +444,9 @@ fun PolishTrapsQuizScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 SpeakerPill(
-                                    label = "🇬🇧 UK",
-                                    phonetic = current.target.phoneticUk,
-                                    onClick = { viewModel.speak(current.target.term, "UK", entry = current.target) }
+                                    label = if (isUsAccent) "🇺🇸 US" else "🇬🇧 UK",
+                                    phonetic = if (isUsAccent) current.target.phoneticUs.ifBlank { current.target.phoneticUk } else current.target.phoneticUk,
+                                    onClick = { viewModel.speak(current.target.term, entry = current.target) }
                                 )
                                 OutlinedButton(
                                     onClick = { onOpenWord(current.target.id) },

@@ -372,4 +372,39 @@ class QuizArenaEngineTest {
             )
         }
     }
+
+    @Test
+    fun maskTargetInMetaphorProtectsStopwordsAndMasksIdiomKeywords() {
+        val phrasalMasked = QuizArenaEngine.maskTargetInMetaphor("A calendar pushed off until next week.", "put off")
+        assertTrue("Short preposition 'off' must NOT be blanked: $phrasalMasked", phrasalMasked.contains("off"))
+        assertFalse("Expected no blank placeholder for lone preposition: $phrasalMasked", phrasalMasked.contains("________"))
+
+        val giveInMasked = QuizArenaEngine.maskTargetInMetaphor("A climber resting in a quiet hut.", "give in")
+        assertTrue("Stopword 'in' must NOT be blanked: $giveInMasked", giveInMasked.contains(" in "))
+
+        val idiomMasked = QuizArenaEngine.maskTargetInMetaphor("A lamp glowing through the midnight fog.", "burn the midnight oil")
+        assertFalse("Idiom keyword 'midnight' should be masked: $idiomMasked", idiomMasked.contains("midnight", ignoreCase = true))
+        assertTrue("Expected blank placeholder for idiom keyword: $idiomMasked", idiomMasked.contains("________"))
+    }
+
+    @Test
+    fun synonymsRegisterProducesUniqueQuestionsAndSmallPoolDailyChallengeIsSafe() {
+        val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.SYNONYMS_REGISTER, samplePool, samplePool, count = 10, seed = 42)
+        assertEquals(10, qs.size)
+        assertEquals(10, qs.map { it.entry.id }.toSet().size)
+        qs.forEach { q ->
+            assertEquals(4, q.options.size)
+            assertEquals(4, q.options.map { it.lowercase() }.toSet().size)
+            assertTrue(q.correctOption in q.options)
+        }
+
+        val smallPool = samplePool.take(6)
+        val daily = QuizArenaEngine.buildDailyChallengeQuestions(smallPool, allEntries = smallPool, daySeed = 13)
+        assertTrue("Daily challenge on small pool should return items", daily.isNotEmpty())
+        assertEquals(daily.size, daily.map { it.entry.id }.toSet().size)
+        daily.forEach { q ->
+            assertEquals(4, q.options.size)
+            assertTrue(q.correctOption in q.options)
+        }
+    }
 }

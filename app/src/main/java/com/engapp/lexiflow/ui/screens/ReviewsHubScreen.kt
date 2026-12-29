@@ -109,6 +109,7 @@ fun ReviewsHubScreen(
     onOpenSettings: () -> Unit = {}
 ) {
     val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val globalEntries by viewModel.allEntries.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val tracksRaw by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
@@ -376,7 +377,7 @@ fun ReviewsHubScreen(
                             modifier = Modifier.weight(1f).padding(end = 8.dp)
                         )
                         Text(
-                            text = "$total7dReviews",
+                            text = tr("Ostatnie 7d: $total7dReviews powt.", "Past 7d: $total7dReviews done"),
                             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                             color = if (isApple) AppleSystemColors.blueTint() else lc.accentCyan,
                             fontWeight = FontWeight.SemiBold,
@@ -457,8 +458,8 @@ fun ReviewsHubScreen(
 
         // 2b. 30-Day Heatmap, CEFR Mastery & Weakest Words
         item {
-            val analytics = remember(allEntries, studyLogs, todayEpoch, activeBand) {
-                ProgressAnalytics.compute(allEntries, studyLogs, todayEpoch, activeBand = activeBand)
+            val analytics = remember(globalEntries, studyLogs, todayEpoch, activeBand) {
+                ProgressAnalytics.compute(globalEntries, studyLogs, todayEpoch, activeBand = activeBand)
             }
             LearningAnalyticsCard(
                 summary = analytics,
@@ -813,7 +814,8 @@ private fun SmartDeckCard(
     val displayAccent = if (isApple) {
         when (accent) {
             BrandGold -> AppleSystemColors.orangeTint()
-            KnownGreen, BrandCyan, Color(0xFF06B6D4) -> AppleSystemColors.blueTint()
+            KnownGreen -> AppleSystemColors.greenTint()
+            BrandCyan, Color(0xFF06B6D4) -> AppleSystemColors.blueTint()
             RoseError -> AppleSystemColors.redTint()
             BrandPurple -> AppleSystemColors.indigoTint()
             else -> accent

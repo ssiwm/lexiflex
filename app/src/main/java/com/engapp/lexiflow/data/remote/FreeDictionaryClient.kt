@@ -119,7 +119,7 @@ class FreeDictionaryClient(
         }
     }
 
-    private suspend fun readCappedUtf8(stream: java.io.InputStream, maxBytes: Int): String {
+    internal suspend fun readCappedUtf8(stream: java.io.InputStream, maxBytes: Int): String {
         val out = ByteArrayOutputStream()
         val buf = ByteArray(8192)
         var total = 0
@@ -129,6 +129,9 @@ class FreeDictionaryClient(
             if (read <= 0) break
             out.write(buf, 0, read)
             total += read
+        }
+        if (total >= maxBytes && stream.read() != -1) {
+            throw java.io.IOException("Response exceeded maximum allowed size ($maxBytes bytes).")
         }
         return out.toString(StandardCharsets.UTF_8.name())
     }

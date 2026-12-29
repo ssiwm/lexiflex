@@ -36,7 +36,11 @@ object CustomEntryEditor {
     private val VALID_CEFR_LEVELS = setOf("B1", "B2", "B1/B2", "C1", "C2", "C1/C2")
 
     fun normalizeCefr(raw: String, fallback: String = "C1"): String {
-        val clean = raw.trim().uppercase()
+        val clean = raw.trim()
+            .uppercase()
+            .replace('–', '/')
+            .replace('-', '/')
+            .replace(Regex("\\s*/\\s*"), "/")
         return clean.takeIf { it in VALID_CEFR_LEVELS } ?: fallback
     }
 

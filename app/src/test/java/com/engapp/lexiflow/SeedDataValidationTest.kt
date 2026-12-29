@@ -102,8 +102,8 @@ class SeedDataValidationTest {
 
         assertEquals(1000, seenRanks.size)
         assertTrue("Expected >= 150 entries with polishTrap, got $trapCount", trapCount >= 150)
-        assertTrue("Expected >= 761 bespoke 1:1 artworks bundled, got $bespokeArtCount", bespokeArtCount >= 761)
-        assertEquals(17, com.engapp.lexiflow.data.local.SeedImporter.SEED_VERSION)
+        assertTrue("Expected >= 958 bespoke 1:1 artworks bundled, got $bespokeArtCount", bespokeArtCount >= 958)
+        assertEquals(18, com.engapp.lexiflow.data.local.SeedImporter.SEED_VERSION)
         assertEquals(1980, com.engapp.lexiflow.data.local.SeedImporter.MIN_EXPECTED_ENTRIES)
 
         expectedTracks.forEach { tid ->
@@ -213,5 +213,30 @@ class SeedDataValidationTest {
         assertFalse(com.engapp.lexiflow.data.local.SeedImporter.areAllSeedsValid(2, listOf(valid)))
         assertFalse(com.engapp.lexiflow.data.local.SeedImporter.areAllSeedsValid(2, listOf(valid, empty)))
         assertTrue(com.engapp.lexiflow.data.local.SeedImporter.areAllSeedsValid(2, listOf(valid, valid)))
+    }
+
+    @Test
+    fun allBundledArtKeysMatchRegexAndNoOrphanWebpFilesExist() {
+        fun locateAsset(name: String): File = listOf(
+            File("src/main/assets/$name"),
+            File("app/src/main/assets/$name")
+        ).firstOrNull { it.exists() } ?: error("Could not locate $name")
+
+        val c12Seed = Gson().fromJson(locateAsset("seed_c1_c2.json").readText(Charsets.UTF_8), SeedFile::class.java)
+        val b12Seed = Gson().fromJson(locateAsset("seed_b1_b2.json").readText(Charsets.UTF_8), SeedFile::class.java)
+        val artDir = File(locateAsset("seed_c1_c2.json").parentFile, "art")
+        val artKeyRegex = Regex("^[a-z0-9_]{1,64}$")
+
+        val referencedKeys = mutableSetOf<String>()
+        (c12Seed.entries + b12Seed.entries).forEach { entry ->
+            if (entry.artAssetKey.isNotBlank()) {
+                assertTrue("Invalid artAssetKey '${entry.artAssetKey}' on '${entry.term}'", artKeyRegex.matches(entry.artAssetKey))
+                referencedKeys.add(entry.artAssetKey)
+            }
+        }
+        val expectedBasenames = validScenes + referencedKeys
+        val webpFiles = artDir.listFiles { f -> f.isFile && f.extension.equals("webp", ignoreCase = true) }.orEmpty()
+        val orphanFiles = webpFiles.map { it.nameWithoutExtension }.filter { it !in expectedBasenames }
+        assertTrue("Orphan WebP files in assets/art/: $orphanFiles", orphanFiles.isEmpty())
     }
 }

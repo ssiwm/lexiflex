@@ -159,7 +159,7 @@ class CommuteSessionManager(
         }
         val allRaw = run {
             runCatching { repository.ensureSeeded() }
-            repository.allEntriesFlow.first()
+            repository.getAllEntriesOnce()
         }
         val activeBand = runCatching {
             repository.settingsFlow.first().profile.resolvedLevelBand()

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.engapp.lexiflow.AppContainer
+import com.engapp.lexiflow.commute.CommuteSessionManager
 import com.engapp.lexiflow.data.local.AppSettings
 import com.engapp.lexiflow.data.local.EntryType
 import com.engapp.lexiflow.data.local.ExampleSentence
@@ -14,6 +15,7 @@ import com.engapp.lexiflow.data.remote.DictionaryLookupResult
 import com.engapp.lexiflow.domain.BritishAudioPlayer
 import com.engapp.lexiflow.domain.LexiRepository
 import com.engapp.lexiflow.ui.i18n.AppLang
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +25,8 @@ import kotlinx.coroutines.launch
 
 class QuickLookupViewModel(
     private val repository: LexiRepository,
-    private val britishAudioPlayer: BritishAudioPlayer
+    private val britishAudioPlayer: BritishAudioPlayer,
+    private val commuteManager: CommuteSessionManager? = null
 ) : ViewModel() {
 
     val settings: StateFlow<AppSettings> = repository.settingsFlow
@@ -35,17 +38,23 @@ class QuickLookupViewModel(
     private val _lookupState = MutableStateFlow(LookupUiState())
     val lookupState: StateFlow<LookupUiState> = _lookupState.asStateFlow()
 
+    private var lookupJob: Job? = null
+    private var speakJob: Job? = null
+
     private fun lang(): AppLang = settings.value.resolvedLang()
 
     fun clearLookupState() {
+        lookupJob?.cancel()
+        lookupJob = null
         _lookupState.value = LookupUiState()
     }
 
     fun lookupOnline(term: String) {
         val clean = term.trim()
         if (clean.isEmpty()) return
+        lookupJob?.cancel()
         _lookupState.value = LookupUiState(isLoading = true)
-        viewModelScope.launch {
+        lookupJob = viewModelScope.launch {
             repository.lookupOnline(clean)
                 .onSuccess { dict ->
                     _lookupState.value = LookupUiState(isLoading = false, dictResult = dict)
@@ -62,9 +71,10 @@ class QuickLookupViewModel(
     fun enrichWithAi(term: String) {
         val clean = term.trim()
         if (clean.isEmpty()) return
+        lookupJob?.cancel()
         val current = _lookupState.value
         _lookupState.value = current.copy(isLoading = true, error = null)
-        viewModelScope.launch {
+        lookupJob = viewModelScope.launch {
             repository.enrichWithAi(clean)
                 .onSuccess { ai ->
                     _lookupState.value = _lookupState.value.copy(
@@ -90,15 +100,6 @@ class QuickLookupViewModel(
 
     private fun defaultCefrForActiveBand(): String =
         if (settings.value.profile.resolvedLevelBand() == LevelBand.B1_B2) "B2" else "C1"
-
-    private fun defaultTrackIdFor(entryType: String, cefr: String): String? {
-        val isB = cefr.contains("B", ignoreCase = true)
-        return when (entryType) {
-            EntryType.IDIOM -> if (isB) "b1b2_idioms" else "c1c2_idioms"
-            EntryType.PHRASAL_VERB -> if (isB) "b1b2_phrasals" else "c1c2_phrasals"
-            else -> null
-        }
-    }
 
     fun saveDictionaryResult(result: DictionaryLookupResult, polishTranslation: String, onSaved: (Long) -> Unit = {}) {
         viewModelScope.launch {
@@ -168,11 +169,17 @@ class QuickLookupViewModel(
         }
     }
 
-    fun speak(text: String, accent: String = "UK", slow: Boolean = false, entry: VocabEntryEntity? = null) {
+    fun speak(text: String, accent: String? = null, slow: Boolean = false, entry: VocabEntryEntity? = null) {
         val current = settings.value
-        val resolvedAccent = if (accent.equals("US", ignoreCase = true)) "US" else "UK"
+        val resolvedAccent = if ((accent ?: current.accent).equals("US", ignoreCase = true)) "US" else "UK"
         val voice = if (resolvedAccent == "US") current.usVoiceName else current.ukVoiceName
-        viewModelScope.launch {
+        speakJob?.cancel()
+        commuteManager?.let { cm ->
+            if (cm.state.value.isPlaying || cm.state.value.holdsAudioSession) {
+                cm.pause()
+            }
+        }
+        speakJob = viewModelScope.launch {
             britishAudioPlayer.speakWordOrPhrase(
                 entry = entry,
                 text = text,
@@ -186,12 +193,24 @@ class QuickLookupViewModel(
         }
     }
 
+    companion object {
+        internal fun defaultTrackIdFor(entryType: String, cefr: String): String {
+            val isB = cefr.contains("B", ignoreCase = true)
+            return when (entryType) {
+                EntryType.IDIOM -> if (isB) "b1_b2_idioms" else "native_idioms"
+                EntryType.PHRASAL_VERB -> if (isB) "b1_b2_phrasals" else "phrasal_mastery"
+                else -> if (isB) "b1_b2_core" else "cpe_core"
+            }
+        }
+    }
+
     class Factory(private val container: AppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             return QuickLookupViewModel(
                 repository = container.repository,
-                britishAudioPlayer = container.britishAudioPlayer
+                britishAudioPlayer = container.britishAudioPlayer,
+                commuteManager = container.commuteManager
             ) as T
         }
     }

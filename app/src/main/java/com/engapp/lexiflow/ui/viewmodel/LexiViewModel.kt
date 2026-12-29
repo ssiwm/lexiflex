@@ -177,8 +177,7 @@ class LexiViewModel(
     private val speechInputManager: SpeechInputManager,
     private val shadowingRecorder: ShadowingRecorder,
     private val customArtDirProvider: () -> java.io.File,
-    val feedbackEngine: FeedbackEngine,
-    private val isSecondaryActivity: Boolean = false
+    val feedbackEngine: FeedbackEngine
 ) : ViewModel() {
     private val articleWebFetcher: ArticleWebFetcher by lazy(articleWebFetcherProvider)
     private val customArtDir: java.io.File by lazy(customArtDirProvider)
@@ -1332,7 +1331,7 @@ class LexiViewModel(
             autoSpeakPartner = autoSpeak
         )
         if (autoSpeak) {
-            speak(scenario.openingLineEn, "UK")
+            speak(scenario.openingLineEn)
         }
     }
 
@@ -1453,7 +1452,7 @@ class LexiViewModel(
                     feedbackEngine.click()
                 }
                 if (_roleplayState.value.autoSpeakPartner) {
-                    speak(result.partnerReplyEn, "UK")
+                    speak(result.partnerReplyEn)
                 }
             } catch (ce: CancellationException) {
                 throw ce
@@ -1775,15 +1774,12 @@ class LexiViewModel(
     }
 
     override fun onCleared() {
-        if (!isSecondaryActivity) {
-            stopVoiceSession()
-        }
+        stopVoiceSession()
         super.onCleared()
     }
 
     class Factory(
-        private val container: AppContainer,
-        private val isSecondaryActivity: Boolean = false
+        private val container: AppContainer
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -1796,8 +1792,7 @@ class LexiViewModel(
                 container.speechInputManager,
                 container.shadowingRecorder,
                 { container.customArtDir },
-                container.feedbackEngine,
-                isSecondaryActivity = isSecondaryActivity
+                container.feedbackEngine
             ) as T
         }
     }

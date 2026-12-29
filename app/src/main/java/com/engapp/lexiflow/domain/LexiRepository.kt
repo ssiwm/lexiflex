@@ -79,7 +79,11 @@ class LexiRepository(
 
     val settingsFlow: Flow<AppSettings> = settingsStore.settingsFlow
     val allEntriesFlow: Flow<List<VocabEntryEntity>> = dao.observeAllEntries()
-        .shareIn(repoScope, SharingStarted.WhileSubscribed(5_000L), replay = 1)
+        .shareIn(repoScope, SharingStarted.WhileSubscribed(5_000L, replayExpirationMillis = 0L), replay = 1)
+
+    suspend fun getAllEntriesOnce(): List<VocabEntryEntity> = withContext(Dispatchers.IO) {
+        dao.getAllEntriesOnce()
+    }
     val toLearnFlow: Flow<List<VocabEntryEntity>> = dao.observeToLearnEntries()
     val unseenFlow: Flow<List<VocabEntryEntity>> = dao.observeUnseenEntries()
     val idiomsAndPhrasalsFlow: Flow<List<VocabEntryEntity>> = dao.observeIdiomsAndPhrasals()
@@ -481,11 +485,12 @@ class LexiRepository(
                 )
             }
             if (!trackId.isNullOrBlank()) {
-                val canAssign = existing == null ||
-                    existing.isCustom ||
-                    dao.getAllTracksOnce().firstOrNull { it.id == trackId }?.isBuiltIn == false
-                if (canAssign) {
-                    dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = id))
+                val targetTrack = dao.getAllTracksOnce().firstOrNull { it.id == trackId }
+                if (targetTrack != null) {
+                    val canAssign = existing == null || existing.isCustom || !targetTrack.isBuiltIn
+                    if (canAssign) {
+                        dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = id))
+                    }
                 }
             }
             id
@@ -935,8 +940,8 @@ class LexiRepository(
         val lang = initialSettings.resolvedLang()
         val activeBand = initialSettings.profile.resolvedLevelBand()
         val defaultCefr = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1"
-        val targetTrack = dao.getAllTracksOnce().firstOrNull { it.id == trackId }
-        val allowBuiltInLink = targetTrack != null && !targetTrack.isBuiltIn
+        val targetTrack = dao.getAllTracksOnce().firstOrNull { it.id == trackId } ?: return@withContext 0
+        val allowBuiltInLink = !targetTrack.isBuiltIn
 
         val terms = rawText
             .split(Regex("[\\n,;]+"))
@@ -1026,12 +1031,15 @@ class LexiRepository(
                     isCustom = true
                 )
                 val insertedId = dao.insertEntryIgnore(entry)
-                val savedId = if (insertedId > 0L) insertedId else dao.getEntryByTerm(item.term)?.id ?: 0L
-                if (savedId > 0L) {
-                    if (allowBuiltInLink) {
-                        dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = savedId))
-                    }
+                if (insertedId > 0L) {
+                    dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = insertedId))
                     importedCount++
+                } else {
+                    val found = dao.getEntryByTerm(item.term)
+                    if (found != null && (allowBuiltInLink || found.isCustom)) {
+                        dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = found.id))
+                        importedCount++
+                    }
                 }
             }
         }
@@ -1310,18 +1318,36 @@ class LexiRepository(
 
     suspend fun exportBackupV4(): BackupExportResult = withContext(Dispatchers.IO) {
         val currentSettings = settingsFlow.first()
-        database.withTransaction {
-            BackupCodec.buildBackupV4(
+        data class Snapshot(
+            val entries: List<VocabEntryEntity>,
+            val tracks: List<TrackEntity>,
+            val crossRefs: List<TrackWordCrossRef>,
+            val writing: List<WritingSubmissionEntity>,
+            val logs: List<StudyLogEntity>,
+            val articles: List<SavedArticleEntity>,
+            val roleplays: List<RoleplayHistoryEntity>
+        )
+        val snap = database.withTransaction {
+            Snapshot(
                 entries = dao.getAllEntriesOnce(),
                 tracks = dao.getAllTracksOnce(),
                 crossRefs = dao.getAllCrossRefsOnce(),
-                writingSubmissions = dao.getAllWritingSubmissionsOnce(),
-                studyLogs = dao.getAllStudyLogsOnce(),
-                settings = currentSettings,
-                savedArticles = dao.getAllSavedArticlesOnce(),
-                roleplayHistory = dao.getAllRoleplayHistoryOnce()
+                writing = dao.getAllWritingSubmissionsOnce(),
+                logs = dao.getAllStudyLogsOnce(),
+                articles = dao.getAllSavedArticlesOnce(),
+                roleplays = dao.getAllRoleplayHistoryOnce()
             )
         }
+        BackupCodec.buildBackupV4(
+            entries = snap.entries,
+            tracks = snap.tracks,
+            crossRefs = snap.crossRefs,
+            writingSubmissions = snap.writing,
+            studyLogs = snap.logs,
+            settings = currentSettings,
+            savedArticles = snap.articles,
+            roleplayHistory = snap.roleplays
+        )
     }
 
     suspend fun exportBackupJson(): String = exportBackupV4().json
@@ -1570,13 +1596,19 @@ class LexiRepository(
 
             var settingsRestored = false
             val mergedSettings = if (BackupCodec.preview(payload).hasSettings) {
-                runCatching {
-                    settingsStore.transformSettings { current ->
+                try {
+                    var candidateRestored = false
+                    val saved = settingsStore.transformSettings { current ->
                         val (next, restored) = BackupCodec.mergeSettings(current, payload)
-                        settingsRestored = restored
+                        candidateRestored = restored
                         if (restored) next else current
                     }
-                }.getOrElse {
+                    settingsRestored = candidateRestored
+                    saved
+                } catch (ce: kotlinx.coroutines.CancellationException) {
+                    throw ce
+                } catch (_: Throwable) {
+                    settingsRestored = false
                     settingsFlow.first()
                 }
             } else {

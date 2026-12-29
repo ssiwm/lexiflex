@@ -40,4 +40,23 @@ class AiServiceSecurityTest {
         assertFalse(encoded.contains("key%2Fwith%2Bchars123"))
         assertTrue(encoded.contains("[REDACTED]"))
     }
+
+    @Test
+    fun readCappedBytesAcceptsExactLimitAndRejectsOverflow() {
+        val service = AiService()
+        val exact = kotlinx.coroutines.runBlocking {
+            service.readCappedBytes(java.io.ByteArrayInputStream("12345678".toByteArray(Charsets.UTF_8)), 8)
+        }
+        assertEquals("12345678", String(exact!!, Charsets.UTF_8))
+
+        var threw = false
+        try {
+            kotlinx.coroutines.runBlocking {
+                service.readCappedBytes(java.io.ByteArrayInputStream("123456789".toByteArray(Charsets.UTF_8)), 8)
+            }
+        } catch (_: java.io.IOException) {
+            threw = true
+        }
+        assertTrue("Expected IOException when stream exceeds maxBytes by 1 byte", threw)
+    }
 }

@@ -197,7 +197,7 @@ fun TriageScreen(
         if (!initialWordHandled && initialWordId != null && initialWordId > 0L) return@LaunchedEffect
         val item = currentEntry ?: return@LaunchedEffect
         if (settings.autoSpeakOnSwipe) {
-            viewModel.speak(item.term, "UK", entry = item)
+            viewModel.speak(item.term, entry = item)
         }
         viewModel.autoGenerateArtIfNeeded(item.id)
     }
@@ -580,18 +580,19 @@ fun TriageScreen(
                                             modifier = Modifier.weight(1f)
                                         )
                                         IconButton(
-                                            onClick = { viewModel.speak(entry.term, "UK", entry = entry) },
+                                            onClick = { viewModel.speak(entry.term, entry = entry) },
                                             modifier = Modifier.size(44.dp)
                                         ) {
                                             Icon(
                                                 Icons.AutoMirrored.Filled.VolumeUp,
-                                                contentDescription = tr("Wymowa brytyjska UK", "Speak British UK"),
+                                                contentDescription = tr("Wymowa", "Pronunciation"),
                                                 tint = lc.textPrimary
                                             )
                                         }
                                     }
+                                    val triagePhonetic = if (settings.accent.equals("US", ignoreCase = true)) entry.phoneticUs.ifBlank { entry.phoneticUk } else entry.phoneticUk
                                     Text(
-                                        text = "${entry.phoneticUk}  ·  ${entry.registerTag}",
+                                        text = "$triagePhonetic  ·  ${entry.registerTag}",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = lc.textMuted
                                     )
@@ -626,7 +627,7 @@ fun TriageScreen(
                                             exampleIndex = safeIdx,
                                             exampleCount = entryExamples.size,
                                             onNextExample = { exampleIdx = (safeIdx + 1) % entryExamples.size },
-                                            onSpeak = { viewModel.speak(activeEx.sentence, "UK") }
+                                            onSpeak = { viewModel.speak(activeEx.sentence) }
                                         )
                                     }
                                     val collocs = remember(entry.collocationsJson) { entry.collocations().take(2) }

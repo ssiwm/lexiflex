@@ -63,4 +63,22 @@ class FreeDictionaryClientTest {
         val result = client.parseDictionaryJson("fallback", json)
         assertEquals("", result.audioUkUrl)
     }
+
+    @Test
+    fun readCappedUtf8AcceptsExactLimitAndRejectsOverflow() {
+        val exact = kotlinx.coroutines.runBlocking {
+            client.readCappedUtf8(java.io.ByteArrayInputStream("12345678".toByteArray(Charsets.UTF_8)), 8)
+        }
+        assertEquals("12345678", exact)
+
+        var threw = false
+        try {
+            kotlinx.coroutines.runBlocking {
+                client.readCappedUtf8(java.io.ByteArrayInputStream("123456789".toByteArray(Charsets.UTF_8)), 8)
+            }
+        } catch (_: java.io.IOException) {
+            threw = true
+        }
+        assertTrue("Expected IOException when stream exceeds maxBytes by 1 byte", threw)
+    }
 }

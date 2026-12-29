@@ -371,6 +371,7 @@ fun ArtStudioScreen(
                             if (toLearnMissing > 0) {
                                 OutlinedButton(
                                     onClick = { viewModel.startBatchArtGeneration(onlyToLearn = true, limit = 0) },
+                                    enabled = imageProviderReady,
                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                                     shape = RoundedCornerShape(if (isApple) 999.dp else 14.dp)
                                 ) {

@@ -321,7 +321,7 @@ fun IdiomQuizScreen(
                             sentence = idiomEx.sentence,
                             targetTerm = current.target.term,
                             contextLabel = idiomEx.contextLabel,
-                            onSpeak = { viewModel.speak(idiomEx.sentence, "UK") }
+                            onSpeak = { viewModel.speak(idiomEx.sentence) }
                         )
                     }
                     com.engapp.lexiflow.ui.components.ApplePrimaryButton(

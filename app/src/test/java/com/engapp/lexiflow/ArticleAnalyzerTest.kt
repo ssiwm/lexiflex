@@ -317,4 +317,22 @@ class ArticleAnalyzerTest {
         val matched = ArticleAnalyzer.analyzeArticle(prose, entries).uniqueMatchedEntries.map { it.term }.toSet()
         assertEquals(entries.map { it.term }.toSet(), matched)
     }
+
+    @Test
+    fun backwardSentenceScanStopsAtSentenceFinalAbbreviations() {
+        val sampleEntries = listOf(
+            VocabEntryEntity(id = 701, term = "surge", entryType = EntryType.WORD, definitionEn = "rise sharply", translationPl = "wzrosnąć")
+        )
+        val text1 = "Shares dipped at Acme Inc. The market surge surprised analysts."
+        val s1 = ArticleAnalyzer.analyzeArticle(text1, sampleEntries).sentenceByWordId[701L]
+        assertNotNull(s1)
+        assertFalse("Should not bleed into prior sentence ending with Inc.: $s1", s1!!.contains("Acme"))
+        assertTrue("Expected second sentence: $s1", s1.contains("The market surge"))
+
+        val text2 = "Rates rose in the U.S. Economists warned of a surge next quarter."
+        val s2 = ArticleAnalyzer.analyzeArticle(text2, sampleEntries).sentenceByWordId[701L]
+        assertNotNull(s2)
+        assertFalse("Should not bleed into prior sentence ending with U.S.: $s2", s2!!.contains("Rates rose"))
+        assertTrue("Expected second sentence: $s2", s2.contains("Economists warned"))
+    }
 }

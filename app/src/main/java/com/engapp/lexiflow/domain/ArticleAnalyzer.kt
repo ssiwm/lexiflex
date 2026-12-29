@@ -512,11 +512,20 @@ object ArticleAnalyzer {
                 if (isPrevBoundary) {
                     if (ch == '.') {
                         val beforeDot = text.substring(0, s - 1)
-                        val isTitleAbbrev = Regex("(?:^|[\\s(\\[“\"‘'])(?:Dr|Mr|Mrs|Ms|Prof|St|Inc|Ltd|vs|etc|e\\.g|i\\.e)$", RegexOption.IGNORE_CASE)
+                        var nextWordIdx = afterPunct
+                        while (nextWordIdx < text.length && text[nextWordIdx].isWhitespace()) {
+                            nextWordIdx++
+                        }
+                        val afterStartsCap = nextWordIdx < text.length && text[nextWordIdx].isUpperCase() &&
+                            (nextWordIdx + 1 >= text.length || text[nextWordIdx + 1] != '.')
+                        val isAlwaysAbbrev = Regex("(?:^|[\\s(\\[“\"‘'])(?:Dr|Mr|Mrs|Ms|Prof|St|vs|e\\.g|i\\.e)$", RegexOption.IGNORE_CASE)
                             .containsMatchIn(beforeDot)
+                        val isTrailingEndAbbrev = Regex("(?:^|[\\s(\\[“\"‘'])(?:Inc|Ltd|etc)$", RegexOption.IGNORE_CASE)
+                            .containsMatchIn(beforeDot) && !afterStartsCap
                         val isInitial = s >= 2 && text[s - 2].isUpperCase() &&
-                            (s - 2 == 0 || text[s - 3] in " .([")
-                        if (isTitleAbbrev || isInitial) {
+                            (s - 2 == 0 || text[s - 3] in " .([") &&
+                            !(s >= 3 && text[s - 3] == '.' && afterStartsCap)
+                        if (isAlwaysAbbrev || isTrailingEndAbbrev || isInitial) {
                             s--
                             continue
                         }

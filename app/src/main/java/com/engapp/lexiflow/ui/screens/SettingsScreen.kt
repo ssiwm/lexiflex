@@ -138,6 +138,7 @@ import com.engapp.lexiflow.domain.VoiceMetadataFormatter
 import com.engapp.lexiflow.reminder.ReminderScheduler
 import com.engapp.lexiflow.ui.components.ApplePrimaryButton
 import com.engapp.lexiflow.ui.components.AppleSystemColors
+import com.engapp.lexiflow.ui.components.CappedFontScale
 import com.engapp.lexiflow.ui.components.ExampleSentenceBox
 import com.engapp.lexiflow.ui.components.ProfileAvatar
 import com.engapp.lexiflow.ui.i18n.AppLang
@@ -205,9 +206,62 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    var draft by remember { mutableStateOf(persisted) }
-    var aiDirty by remember { mutableStateOf(false) }
-    var dirtyKeyProviders by remember { mutableStateOf(emptySet<AiProvider>()) }
+    var aiDirty by rememberSaveable { mutableStateOf(false) }
+    var savedAiProviderName by rememberSaveable { mutableStateOf(persisted.activeProvider.name) }
+    var savedGeminiKey by rememberSaveable { mutableStateOf(persisted.geminiApiKey) }
+    var savedGeminiModel by rememberSaveable { mutableStateOf(persisted.geminiModel) }
+    var savedClaudeKey by rememberSaveable { mutableStateOf(persisted.claudeApiKey) }
+    var savedClaudeModel by rememberSaveable { mutableStateOf(persisted.claudeModel) }
+    var savedOpenAiKey by rememberSaveable { mutableStateOf(persisted.openAiApiKey) }
+    var savedOpenAiModel by rememberSaveable { mutableStateOf(persisted.openAiModel) }
+    var savedCustomBaseUrl by rememberSaveable { mutableStateOf(persisted.customBaseUrl) }
+    var savedCustomKey by rememberSaveable { mutableStateOf(persisted.customApiKey) }
+    var savedCustomModel by rememberSaveable { mutableStateOf(persisted.customModel) }
+    var draft by remember {
+        mutableStateOf(
+            if (aiDirty) {
+                persisted.copy(
+                    activeProvider = AiProvider.entries.firstOrNull { it.name == savedAiProviderName } ?: persisted.activeProvider,
+                    geminiApiKey = savedGeminiKey,
+                    geminiModel = savedGeminiModel,
+                    claudeApiKey = savedClaudeKey,
+                    claudeModel = savedClaudeModel,
+                    openAiApiKey = savedOpenAiKey,
+                    openAiModel = savedOpenAiModel,
+                    customBaseUrl = savedCustomBaseUrl,
+                    customApiKey = savedCustomKey,
+                    customModel = savedCustomModel
+                )
+            } else {
+                persisted
+            }
+        )
+    }
+    var dirtyKeyProvidersCsv by rememberSaveable { mutableStateOf("") }
+    var dirtyKeyProviders by remember {
+        mutableStateOf(
+            dirtyKeyProvidersCsv.split(',').mapNotNull { name ->
+                AiProvider.entries.firstOrNull { it.name == name }
+            }.toSet()
+        )
+    }
+    LaunchedEffect(dirtyKeyProviders) {
+        dirtyKeyProvidersCsv = dirtyKeyProviders.joinToString(",") { it.name }
+    }
+    LaunchedEffect(draft, aiDirty) {
+        if (aiDirty) {
+            savedAiProviderName = draft.activeProvider.name
+            savedGeminiKey = draft.geminiApiKey
+            savedGeminiModel = draft.geminiModel
+            savedClaudeKey = draft.claudeApiKey
+            savedClaudeModel = draft.claudeModel
+            savedOpenAiKey = draft.openAiApiKey
+            savedOpenAiModel = draft.openAiModel
+            savedCustomBaseUrl = draft.customBaseUrl
+            savedCustomKey = draft.customApiKey
+            savedCustomModel = draft.customModel
+        }
+    }
     var aiEditVersion by remember { mutableIntStateOf(0) }
     var pendingSavedAi by remember { mutableStateOf<com.engapp.lexiflow.data.local.AppSettings?>(null) }
     LaunchedEffect(persisted) {
@@ -482,7 +536,6 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Learner Profile Card
-            val lvl = ProfileCatalog.levelByKey(persisted.profile.levelTarget)
             val goal = ProfileCatalog.goalByKey(persisted.profile.learningGoal)
             Card(
                 colors = CardDefaults.cardColors(containerColor = if (isApple) lc.card else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)),
@@ -630,12 +683,7 @@ fun SettingsScreen(
                             }
                         }
                     }
-                    val baseDensity = androidx.compose.ui.platform.LocalDensity.current
-                    val cappedDensity = androidx.compose.ui.unit.Density(
-                        density = baseDensity.density,
-                        fontScale = baseDensity.fontScale.coerceAtMost(1.15f)
-                    )
-                    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides cappedDensity) {
+                    CappedFontScale(maxScale = 1.15f) {
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             TextScalePreset.entries.forEachIndexed { idx, preset ->
                                 SegmentedButton(
@@ -915,12 +963,7 @@ fun SettingsScreen(
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(tr("Dostawca AI Coach (BYOK)", "AI Coach Provider (BYOK)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
 
-                    val aiSegDensity = androidx.compose.ui.platform.LocalDensity.current
-                    val aiSegCapped = androidx.compose.ui.unit.Density(
-                        density = aiSegDensity.density,
-                        fontScale = aiSegDensity.fontScale.coerceAtMost(1.15f)
-                    )
-                    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides aiSegCapped) {
+                    CappedFontScale(maxScale = 1.15f) {
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             AiProvider.entries.forEachIndexed { idx, provider ->
                                 SegmentedButton(
@@ -2353,10 +2396,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.48.0"
+                    val verName = pkgInfo?.versionName ?: "1.48.1"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 51L
+                    } ?: 52L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,
@@ -2596,13 +2639,8 @@ fun SettingsScreen(
             onDismissRequest = { showTimePicker = false },
             title = { Text(tr("Wybierz godzinę przypomnienia", "Choose reminder time")) },
             text = {
-                val baseDensity = androidx.compose.ui.platform.LocalDensity.current
-                val pickerDensity = androidx.compose.ui.unit.Density(
-                    density = baseDensity.density,
-                    fontScale = baseDensity.fontScale.coerceAtMost(1.15f)
-                )
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides pickerDensity) {
+                    CappedFontScale(maxScale = 1.15f) {
                         TimePicker(state = pickerState)
                     }
                 }

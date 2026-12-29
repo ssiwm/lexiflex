@@ -86,7 +86,7 @@ class AppContainer(application: Application) {
             val previousSig = lastReminderSignature
             val shouldSync = previousSig == null || sig != previousSig
             if (shouldSync) {
-                val effectiveReplace = replaceExisting && previousSig != null
+                val effectiveReplace = replaceExisting
                 runCatching {
                     ReminderScheduler.syncSchedule(
                         context = application,
@@ -147,13 +147,19 @@ class LexiFlowApp : Application() {
         container = AppContainer(this)
         appScope.launch {
             try {
-                container.repository.ensureSeeded()
                 container.syncReminderAndWidgetsFromLatest(this@LexiFlowApp, replaceExisting = false)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                // Keep app startup resilient if reminder scheduling encounters a transient error
+            }
+            try {
+                container.repository.ensureSeeded()
                 container.ttsSpeaker.warmUpAsync()
             } catch (ce: CancellationException) {
                 throw ce
             } catch (_: Throwable) {
-                // Keep app startup resilient if seeding or scheduling encounters a transient error
+                // Keep app startup resilient if seeding or TTS warmup encounters a transient error
             }
         }
     }

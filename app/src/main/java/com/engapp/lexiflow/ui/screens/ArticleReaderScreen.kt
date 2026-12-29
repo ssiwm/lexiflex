@@ -132,6 +132,8 @@ fun ArticleReaderScreen(
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
     val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val savedArticles by viewModel.savedArticles.collectAsStateWithLifecycle()
     val audioState by viewModel.articleAudioState.collectAsStateWithLifecycle()
@@ -160,7 +162,6 @@ fun ArticleReaderScreen(
 
     DisposableEffect(Unit) {
         onDispose {
-            onInitialConsumed()
             viewModel.stopArticleNarration()
         }
     }
@@ -168,12 +169,15 @@ fun ArticleReaderScreen(
     var consumedInitialUrl by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var consumedInitialText by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
 
-    // Auto-fetch if launched via ACTION_SEND URL (only once per distinct URL)
+    // Auto-fetch if launched via ACTION_SEND URL (allow re-sharing same URL after consumption)
     LaunchedEffect(initialUrl) {
-        if (!initialUrl.isNullOrBlank() && consumedInitialUrl != initialUrl) {
+        if (initialUrl.isNullOrBlank()) {
+            consumedInitialUrl = null
+        } else if (consumedInitialUrl != initialUrl) {
             consumedInitialUrl = initialUrl
             draftUrl = initialUrl
             viewModel.fetchArticleFromUrl(initialUrl)
+            onInitialConsumed()
         }
     }
 
@@ -192,14 +196,17 @@ fun ArticleReaderScreen(
         }
     }
 
-    // Auto-load incoming initial text (only once per distinct text)
+    // Auto-load incoming initial text (allow re-sharing same text after consumption)
     LaunchedEffect(initialText) {
-        if (!initialText.isNullOrBlank() && consumedInitialText != initialText) {
+        if (initialText.isNullOrBlank()) {
+            consumedInitialText = null
+        } else if (consumedInitialText != initialText) {
             consumedInitialText = initialText
             activeText = initialText
             draftText = initialText
             articleTitle = lang.pick("Udostępniony fragment", "Shared Selection")
             showInputPanel = false
+            onInitialConsumed()
         }
     }
 
@@ -208,42 +215,50 @@ fun ArticleReaderScreen(
     }
     val entryStateSignature = remember(activeEntries, activeBand) {
         Triple(activeBand.key, activeEntries.size, activeEntries.fold(0) { acc, e ->
-            val h = (e.id.hashCode() * 31 + e.knowledgeState.hashCode()) * 31 + e.isFavorite.hashCode()
-            acc * 31 + (h * 31 + e.examplesJson.hashCode())
+            acc * 31 + (e.id.hashCode() * 31 + e.knowledgeState.hashCode())
         })
     }
 
-    val analysis by androidx.compose.runtime.produceState<com.engapp.lexiflow.domain.ArticleAnalysisResult?>(
-        initialValue = null,
-        key1 = activeText,
-        key2 = entryStateSignature
-    ) {
-        value = if (activeText.isBlank() || activeEntries.isEmpty()) null
-        else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            ArticleAnalyzer.analyzeArticle(activeText, activeEntries)
-        }
-    }
-
-    val paragraphSpans by androidx.compose.runtime.produceState<List<List<com.engapp.lexiflow.domain.ArticleTokenSpan>>>(
-        initialValue = emptyList(),
+    val combinedAnalysis by androidx.compose.runtime.produceState<Pair<com.engapp.lexiflow.domain.ArticleAnalysisResult?, List<List<com.engapp.lexiflow.domain.ArticleTokenSpan>>>>(
+        initialValue = null to emptyList(),
         key1 = paragraphs,
         key2 = entryStateSignature
     ) {
-        value = if (paragraphs.isEmpty() || activeEntries.isEmpty()) emptyList()
-        else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            paragraphs.map { paraText ->
-                val pAnalysis = ArticleAnalyzer.analyzeArticle(paraText, activeEntries)
-                ArticleAnalyzer.tokenizeForDisplay(paraText, pAnalysis.matches)
+        value = if (paragraphs.isEmpty() || activeEntries.isEmpty()) {
+            null to emptyList()
+        } else {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                val allMatches = mutableListOf<com.engapp.lexiflow.domain.ArticleWordMatch>()
+                val spans = mutableListOf<List<com.engapp.lexiflow.domain.ArticleTokenSpan>>()
+                val sentenceByWordId = LinkedHashMap<Long, String>()
+                val uniqueById = LinkedHashMap<Long, com.engapp.lexiflow.data.local.VocabEntryEntity>()
+                for (paraText in paragraphs) {
+                    val pAnalysis = ArticleAnalyzer.analyzeArticle(paraText, activeEntries)
+                    spans.add(ArticleAnalyzer.tokenizeForDisplay(paraText, pAnalysis.matches))
+                    allMatches.addAll(pAnalysis.matches)
+                    pAnalysis.uniqueMatchedEntries.forEach { uniqueById.putIfAbsent(it.id, it) }
+                    pAnalysis.sentenceByWordId.forEach { (id, sent) -> sentenceByWordId.putIfAbsent(id, sent) }
+                }
+                val merged = com.engapp.lexiflow.domain.ArticleAnalysisResult(
+                    originalText = activeText,
+                    matches = allMatches,
+                    uniqueMatchedEntries = uniqueById.values.toList(),
+                    sentenceByWordId = sentenceByWordId
+                )
+                merged to spans
             }
         }
     }
+    val analysis = combinedAnalysis.first
+    val paragraphSpans = combinedAnalysis.second
 
     val savedArticleCounts by androidx.compose.runtime.produceState<Map<Long, Int>>(
         initialValue = emptyMap(),
-        key1 = savedArticles,
-        key2 = catalogIdSignature
+        key1 = showInputPanel,
+        key2 = savedArticles,
+        key3 = catalogIdSignature
     ) {
-        value = if (savedArticles.isEmpty() || activeEntries.isEmpty()) emptyMap()
+        value = if (!showInputPanel || savedArticles.isEmpty() || activeEntries.isEmpty()) emptyMap()
         else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             savedArticles.associate { art ->
                 art.id to ArticleAnalyzer.analyzeArticle(art.body, activeEntries).uniqueMatchedEntries.size
@@ -252,9 +267,9 @@ fun ArticleReaderScreen(
     }
 
     val matchedEntries = analysis?.uniqueMatchedEntries.orEmpty()
-    val unseenMatched = matchedEntries.filter { it.knowledgeState == KnowledgeState.UNSEEN }
-    val learningMatched = matchedEntries.filter { it.knowledgeState == KnowledgeState.TO_LEARN }
-    val knownMatched = matchedEntries.filter { it.knowledgeState == KnowledgeState.KNOWN }
+    val unseenMatched = remember(matchedEntries) { matchedEntries.filter { it.knowledgeState == KnowledgeState.UNSEEN } }
+    val learningMatched = remember(matchedEntries) { matchedEntries.filter { it.knowledgeState == KnowledgeState.TO_LEARN } }
+    val knownMatched = remember(matchedEntries) { matchedEntries.filter { it.knowledgeState == KnowledgeState.KNOWN } }
 
     val isApple = LexiTheme.isApple
     Scaffold(
@@ -998,8 +1013,8 @@ fun ArticleReaderScreen(
                             items(matchedEntries, key = { it.id }) { entry ->
                                 VocabListRow(
                                     entry = entry,
-                                    onSpeak = { viewModel.speak(entry.term, "UK", entry = entry) },
-                                    onSpeakSentence = { sentence -> viewModel.speak(sentence, "UK") },
+                                    onSpeak = { viewModel.speak(entry.term, entry = entry) },
+                                    onSpeakSentence = { sentence -> viewModel.speak(sentence) },
                                     onToggleFavorite = { viewModel.toggleFavorite(entry.id) },
                                     onToggleKnowledge = {
                                         viewModel.setKnowledgeState(entry.id, KnowledgeState.nextCycle(entry.knowledgeState))
@@ -1099,12 +1114,12 @@ fun ArticleReaderScreen(
 
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SpeakerPill(
-                            label = "🇬🇧 UK",
-                            phonetic = matched.phoneticUk,
-                            onClick = { viewModel.speak(matched.term, "UK", entry = matched) }
+                            label = if (isUsAccent) "🇺🇸 US" else "🇬🇧 UK",
+                            phonetic = if (isUsAccent) matched.phoneticUs.ifBlank { matched.phoneticUk } else matched.phoneticUk,
+                            onClick = { viewModel.speak(matched.term, entry = matched) }
                         )
                         Surface(
-                            modifier = Modifier.clickable { viewModel.speak(matched.term, "UK", entry = matched, slow = true) },
+                            modifier = Modifier.clickable { viewModel.speak(matched.term, entry = matched, slow = true) },
                             color = (if (LexiTheme.isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = if (lc.isDark) 0.2f else 0.12f),
                             shape = RoundedCornerShape(12.dp)
                         ) {
@@ -1140,7 +1155,7 @@ fun ArticleReaderScreen(
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             collocs.forEach { c ->
                                 Surface(
-                                    modifier = Modifier.clickable { viewModel.speak(c, "UK") },
+                                    modifier = Modifier.clickable { viewModel.speak(c) },
                                     color = lc.elevated,
                                     shape = RoundedCornerShape(10.dp)
                                 ) {
@@ -1277,9 +1292,9 @@ fun ArticleReaderScreen(
                     } ?: lookupState.dictResult?.let { dict ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             SpeakerPill(
-                                label = "🇬🇧 UK",
+                                label = if (isUsAccent) "🇺🇸 US" else "🇬🇧 UK",
                                 phonetic = dict.phonetic,
-                                onClick = { viewModel.speak(dict.term, "UK") }
+                                onClick = { viewModel.speak(dict.term) }
                             )
                             Text(dict.partOfSpeech, style = MaterialTheme.typography.labelMedium, color = lc.accentCyan)
                         }

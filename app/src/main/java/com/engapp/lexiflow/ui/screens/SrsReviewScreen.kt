@@ -316,10 +316,20 @@ fun SrsReviewScreen(
         resetCardState()
     }
 
+    var savedCardId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Long?>(null) }
+
+    LaunchedEffect(current?.id) {
+        val id = current?.id
+        if (id != null && savedCardId != null && savedCardId != id) {
+            resetCardState()
+        }
+        savedCardId = id
+    }
+
     LaunchedEffect(current?.id, activeStage, sessionState.answeredCount) {
         viewModel.stopVoiceSession()
         if (current != null && activeStage == PracticeMode.LISTENING) {
-            viewModel.speak(current.term, "UK", entry = current)
+            viewModel.speak(current.term, entry = current)
         }
     }
 
@@ -581,11 +591,13 @@ fun SrsReviewScreen(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
+                            val isUsSrs = settings.accent.equals("US", ignoreCase = true)
+                            val srsPhonetic = if (isUsSrs) current.phoneticUs.ifBlank { current.phoneticUk } else current.phoneticUk
                             Row(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
                                     .clickable {
-                                        viewModel.speak(current.term, "UK", entry = current)
+                                        viewModel.speak(current.term, entry = current)
                                     }
                                     .padding(horizontal = 4.dp, vertical = 2.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -593,12 +605,15 @@ fun SrsReviewScreen(
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = tr("Odsłuchaj po brytyjsku", "Speak British UK"),
+                                    contentDescription = tr("Odsłuchaj wymowę", "Listen to pronunciation"),
                                     tint = lc.textSecondary,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = if (hideWrittenTerm) tr("Dotknij, aby odsłuchać UK", "Tap to hear UK") else current.phoneticUk,
+                                    text = if (hideWrittenTerm) {
+                                        if (isUsSrs) tr("Dotknij, aby odsłuchać US", "Tap to hear US")
+                                        else tr("Dotknij, aby odsłuchać UK", "Tap to hear UK")
+                                    } else srsPhonetic,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = lc.textSecondary,
                                     maxLines = 1,
@@ -609,7 +624,7 @@ fun SrsReviewScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton(
                                 onClick = { viewModel.cycleTextScale() },
-                                modifier = Modifier.size(40.dp)
+                                modifier = Modifier.size(44.dp)
                             ) {
                                 Icon(
                                     Icons.Default.FormatSize,
@@ -618,10 +633,10 @@ fun SrsReviewScreen(
                                 )
                             }
                             IconButton(
-                                onClick = { viewModel.speak(current.term, "UK", entry = current, slow = true) },
-                                modifier = Modifier.size(40.dp)
+                                onClick = { viewModel.speak(current.term, entry = current, slow = true) },
+                                modifier = Modifier.size(44.dp)
                             ) {
-                                Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolne UK 0.7x", "Slow UK 0.7x"), tint = lc.accentCyan)
+                                Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolno 0.7x", "Slow 0.7x"), tint = lc.accentCyan)
                             }
                         }
                     }
@@ -877,10 +892,11 @@ fun SrsReviewScreen(
                                     if (!(effectiveStage == PracticeMode.ACTIVE_RECALL && !spellingSubmitted)) {
                                         Surface(
                                             modifier = Modifier
-                                                .size(34.dp)
+                                                .size(44.dp)
+                                                .clip(CircleShape)
                                                 .clickable {
                                                     val phrase = if (effectiveStage == PracticeMode.LISTENING) current.term else activeExample?.sentence ?: current.term
-                                                    viewModel.speak(phrase, "UK", entry = if (effectiveStage == PracticeMode.LISTENING || activeExample == null) current else null)
+                                                    viewModel.speak(phrase, entry = if (effectiveStage == PracticeMode.LISTENING || activeExample == null) current else null)
                                                 },
                                             color = if (LexiTheme.isApple) AppleSystemColors.BlueFill else BrandCyan,
                                             shape = CircleShape
@@ -888,9 +904,9 @@ fun SrsReviewScreen(
                                             Box(contentAlignment = Alignment.Center) {
                                                 Icon(
                                                     Icons.AutoMirrored.Filled.VolumeUp,
-                                                    contentDescription = tr("Posłuchaj brytyjskiego angielskiego", "Hear UK English"),
+                                                    contentDescription = tr("Odsłuchaj wymowę", "Listen to pronunciation"),
                                                     tint = if (LexiTheme.isApple) Color.White else Color(0xFF06252B),
-                                                    modifier = Modifier.size(19.dp)
+                                                    modifier = Modifier.size(20.dp)
                                                 )
                                             }
                                         }
@@ -961,7 +977,7 @@ fun SrsReviewScreen(
                                                         selectedOption = opt
                                                         imageRevealed = true
                                                         showRatingRow = true
-                                                        viewModel.speak(current.term, "UK", entry = current)
+                                                        viewModel.speak(current.term, entry = current)
                                                     },
                                                 color = bg,
                                                 shape = RoundedCornerShape(12.dp),
@@ -1032,7 +1048,7 @@ fun SrsReviewScreen(
                                                         selectedOption = opt
                                                         imageRevealed = true
                                                         showRatingRow = true
-                                                        viewModel.speak(collocQ.correctCollocation, "UK")
+                                                        viewModel.speak(collocQ.correctCollocation)
                                                     },
                                                 color = bg,
                                                 shape = RoundedCornerShape(12.dp),
@@ -1068,7 +1084,7 @@ fun SrsReviewScreen(
                                             exampleIndex = safeExampleIdx,
                                             exampleCount = allExamples.size,
                                             onNextExample = { exampleIdx = (safeExampleIdx + 1) % allExamples.size },
-                                            onSpeak = { viewModel.speak(activeExample.sentence, "UK") }
+                                            onSpeak = { viewModel.speak(activeExample.sentence) }
                                         )
                                     }
                                 }
@@ -1130,9 +1146,10 @@ fun SrsReviewScreen(
                                             shape = RoundedCornerShape(12.dp),
                                             modifier = Modifier.fillMaxWidth()
                                         ) {
+                                            val dispPh = if (settings.accent.equals("US", ignoreCase = true)) current.phoneticUs.ifBlank { current.phoneticUk } else current.phoneticUk
                                             Text(
-                                                text = if (spellingCorrect) tr("Bez błędu! ${current.term} (${current.phoneticUk})", "Spot on! ${current.term} (${current.phoneticUk})")
-                                                else tr("Poprawna pisownia: ${current.term} (${current.phoneticUk})", "Correct spelling: ${current.term} (${current.phoneticUk})"),
+                                                text = if (spellingCorrect) tr("Bez błędu! ${current.term} ($dispPh)", "Spot on! ${current.term} ($dispPh)")
+                                                else tr("Poprawna pisownia: ${current.term} ($dispPh)", "Correct spelling: ${current.term} ($dispPh)"),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 color = if (spellingCorrect) (if (LexiTheme.isApple) okCol else lc.accentGreenText) else (if (LexiTheme.isApple) errCol else lc.accentRoseText),
@@ -1148,7 +1165,7 @@ fun SrsReviewScreen(
                                                 exampleIndex = safeExampleIdx,
                                                 exampleCount = allExamples.size,
                                                 onNextExample = { exampleIdx = (safeExampleIdx + 1) % allExamples.size },
-                                                onSpeak = { viewModel.speak(activeExample.sentence, "UK") }
+                                                onSpeak = { viewModel.speak(activeExample.sentence) }
                                             )
                                         }
                                     }
@@ -1164,7 +1181,7 @@ fun SrsReviewScreen(
                                         spellingSubmitted = true
                                         imageRevealed = true
                                         showRatingRow = true
-                                        viewModel.speak(current.term, "UK", entry = current)
+                                        viewModel.speak(current.term, entry = current)
                                     }
 
                                     Text(
@@ -1305,7 +1322,7 @@ fun SrsReviewScreen(
                                                 spellingSubmitted = true
                                                 imageRevealed = true
                                                 showRatingRow = true
-                                                viewModel.speak(current.term, "UK", entry = current)
+                                                viewModel.speak(current.term, entry = current)
                                             }
                                         ) {
                                             Text(
@@ -1326,9 +1343,11 @@ fun SrsReviewScreen(
                                         ) {
                                             Text(
                                                 text = if (spellingCorrect) {
-                                                    tr("Świetnie! ${current.term} (${current.phoneticUk})", "Spot on! ${current.term} (${current.phoneticUk})")
+                                                    val dispPh = if (settings.accent.equals("US", ignoreCase = true)) current.phoneticUs.ifBlank { current.phoneticUk } else current.phoneticUk
+                                                    tr("Świetnie! ${current.term} ($dispPh)", "Spot on! ${current.term} ($dispPh)")
                                                 } else {
-                                                    tr("Poprawna odpowiedź: ${current.term} (${current.phoneticUk})", "Correct answer: ${current.term} (${current.phoneticUk})")
+                                                    val dispPh = if (settings.accent.equals("US", ignoreCase = true)) current.phoneticUs.ifBlank { current.phoneticUk } else current.phoneticUk
+                                                    tr("Poprawna odpowiedź: ${current.term} ($dispPh)", "Correct answer: ${current.term} ($dispPh)")
                                                 },
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.Bold,
@@ -1345,7 +1364,7 @@ fun SrsReviewScreen(
                                                 exampleIndex = safeExampleIdx,
                                                 exampleCount = allExamples.size,
                                                 onNextExample = { exampleIdx = (safeExampleIdx + 1) % allExamples.size },
-                                                onSpeak = { viewModel.speak(activeExample.sentence, "UK") }
+                                                onSpeak = { viewModel.speak(activeExample.sentence) }
                                             )
                                         }
                                     }
@@ -1361,9 +1380,11 @@ fun SrsReviewScreen(
                                         color = lc.textMuted,
                                         textAlign = TextAlign.Center
                                     )
-                                    if (current.phoneticUk.isNotBlank()) {
+                                    val isUsSpk = settings.accent.equals("US", ignoreCase = true)
+                                    val spkPhonetic = if (isUsSpk) current.phoneticUs.ifBlank { current.phoneticUk } else current.phoneticUk
+                                    if (spkPhonetic.isNotBlank()) {
                                         Text(
-                                            text = "🇬🇧 ${current.phoneticUk}",
+                                            text = "${if (isUsSpk) "🇺🇸" else "🇬🇧"} $spkPhonetic",
                                             style = MaterialTheme.typography.labelLarge,
                                             color = lc.accentCyan,
                                             fontWeight = FontWeight.SemiBold
@@ -1409,7 +1430,7 @@ fun SrsReviewScreen(
                                             exampleIndex = safeExampleIdx,
                                             exampleCount = allExamples.size,
                                             onNextExample = { exampleIdx = (safeExampleIdx + 1) % allExamples.size },
-                                            onSpeak = { viewModel.speak(activeExample.sentence, "UK") }
+                                            onSpeak = { viewModel.speak(activeExample.sentence) }
                                         )
                                     }
                                     if (showPolish) {
@@ -1434,7 +1455,7 @@ fun SrsReviewScreen(
                                 ) {
                                     collocs.forEach { c ->
                                         Surface(
-                                            modifier = Modifier.clickable { viewModel.speak(c, "UK") },
+                                            modifier = Modifier.clickable { viewModel.speak(c) },
                                             color = lc.elevated,
                                             shape = RoundedCornerShape(10.dp)
                                         ) {

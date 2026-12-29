@@ -210,8 +210,8 @@ fun QuizArenaScreen(
         }
     }
 
-    val mcqQuestions by produceState<List<com.engapp.lexiflow.domain.ArenaMcqQuestion>>(
-        initialValue = emptyList(),
+    val mcqQuestions by produceState<List<com.engapp.lexiflow.domain.ArenaMcqQuestion>?>(
+        initialValue = null,
         key1 = activeMode,
         key2 = effectivePool to effectiveAll,
         key3 = sessionSeed to lang
@@ -233,8 +233,8 @@ fun QuizArenaScreen(
         }
     }
 
-    val matchRounds by produceState<List<com.engapp.lexiflow.domain.MatchPairsRound>>(
-        initialValue = emptyList(),
+    val matchRounds by produceState<List<com.engapp.lexiflow.domain.MatchPairsRound>?>(
+        initialValue = null,
         key1 = activeMode,
         key2 = effectivePool to effectiveAll,
         key3 = sessionSeed
@@ -314,8 +314,9 @@ fun QuizArenaScreen(
     }
 
     // 60s Blitz / 90s Daily Challenge countdown timer
-    LaunchedEffect(activeMode, sessionSeed, finished) {
-        if ((activeMode == QuizMode.BLITZ_60S || activeMode == QuizMode.DAILY_CHALLENGE) && !finished) {
+    val mcqReady = !mcqQuestions.isNullOrEmpty()
+    LaunchedEffect(activeMode, sessionSeed, finished, mcqReady) {
+        if ((activeMode == QuizMode.BLITZ_60S || activeMode == QuizMode.DAILY_CHALLENGE) && !finished && mcqReady) {
             val active = activeMode ?: return@LaunchedEffect
             while (secondsLeft > 0) {
                 delay(1000L)
@@ -326,11 +327,12 @@ fun QuizArenaScreen(
     }
 
     // 60s Blitz auto-advance after answering
-    LaunchedEffect(selectedOption, activeMode, qIndex, finished) {
-        if (activeMode == QuizMode.BLITZ_60S && selectedOption != null && !finished) {
+    LaunchedEffect(selectedOption, activeMode, qIndex, finished, mcqReady) {
+        val loaded = mcqQuestions
+        if (activeMode == QuizMode.BLITZ_60S && selectedOption != null && !finished && loaded != null && loaded.isNotEmpty()) {
             delay(420L)
             selectedOption = null
-            if (qIndex + 1 < mcqQuestions.size) {
+            if (qIndex + 1 < loaded.size) {
                 qIndex++
             } else {
                 finalizeSession(QuizMode.BLITZ_60S, correctCount, correctCount, maxStreak)
@@ -789,13 +791,13 @@ fun QuizArenaScreen(
             }
         } else if (finished) {
             // === SUMMARY VIEW ===
-            val totalPairs = matchRounds.sumOf { it.pairs.size }.coerceAtLeast(1)
+            val totalPairs = matchRounds.orEmpty().sumOf { it.pairs.size }.coerceAtLeast(1)
             val totalForAccuracy = if (mode == QuizMode.MATCH_PAIRS) totalPairs + matchMistakes else answeredCount
             val accuracy = if (totalForAccuracy == 0) 0 else ((correctCount * 100) / totalForAccuracy).coerceIn(0, 100)
             val displayScore = if (mode == QuizMode.MATCH_PAIRS) (totalPairs - matchMistakes).coerceIn(0, totalPairs) else correctCount
             val maxScoreLabel = if (mode == QuizMode.BLITZ_60S) tr("$displayScore trafień", "$displayScore correct")
             else if (mode == QuizMode.MATCH_PAIRS) "$displayScore / $totalPairs"
-            else "$displayScore / ${mcqQuestions.size.coerceAtLeast(1)}"
+            else "$displayScore / ${mcqQuestions.orEmpty().size.coerceAtLeast(1)}"
             val missedEntries = remember(missedWordIds.toList(), allEntries) {
                 val map = allEntries.associateBy { it.id }
                 missedWordIds.distinct().mapNotNull { map[it] }
@@ -914,6 +916,22 @@ fun QuizArenaScreen(
             }
         } else if (mode == QuizMode.MATCH_PAIRS) {
             // === MATCH PAIRS RUNNER ===
+            val loadedRounds = matchRounds
+            if (loadedRounds == null) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    androidx.compose.material3.CircularProgressIndicator()
+                }
+            } else if (loadedRounds.isEmpty()) {
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    OutlinedButton(onClick = { activeMode = null }, shape = RoundedCornerShape(14.dp)) {
+                        Text(tr("Wróć do Centrum Quizów", "Back to Quiz Arena"))
+                    }
+                }
+            } else {
+            val matchRounds = loadedRounds
             val round = matchRounds.getOrNull(roundIdx)
             Column(
                 modifier = Modifier
@@ -946,7 +964,7 @@ fun QuizArenaScreen(
                     }
                 }
 
-                val totalPairs = matchRounds.sumOf { it.pairs.size }.coerceAtLeast(1)
+                val totalPairs = matchRounds.orEmpty().sumOf { it.pairs.size }.coerceAtLeast(1)
                 val completedPairs = matchRounds.take(roundIdx).sumOf { it.pairs.size } + matchedInRound.size
                 val progress = if (matchRounds.isNotEmpty()) {
                     (completedPairs.toFloat() / totalPairs.toFloat()).coerceIn(0f, 1f)
@@ -990,7 +1008,7 @@ fun QuizArenaScreen(
                                     onClick = {
                                         if (!matched) {
                                             selectedTermId = item.wordId
-                                            viewModel.speak(item.term, "UK")
+                                            viewModel.speak(item.term)
                                         }
                                     }
                                 )
@@ -1025,7 +1043,7 @@ fun QuizArenaScreen(
                                                     matchedInRound.clear()
                                                     roundIdx++
                                                 } else {
-                                                    val totalPairs = matchRounds.sumOf { it.pairs.size }.coerceAtLeast(1)
+                                                    val totalPairs = matchRounds.orEmpty().sumOf { it.pairs.size }.coerceAtLeast(1)
                                                     val finalScore = (totalPairs - matchMistakes).coerceIn(0, totalPairs)
                                                     finalizeSession(QuizMode.MATCH_PAIRS, finalScore, finalScore, maxStreak)
                                                 }
@@ -1045,8 +1063,16 @@ fun QuizArenaScreen(
                     }
                 }
             }
+            }
         } else {
             // === MCQ & 60s BLITZ RUNNER ===
+            val loadedMcq = mcqQuestions
+            if (loadedMcq == null) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    androidx.compose.material3.CircularProgressIndicator()
+                }
+            } else {
+            val mcqQuestions = loadedMcq
             val q = mcqQuestions.getOrNull(qIndex)
             LaunchedEffect(mode, qIndex, mcqQuestions.size, finished) {
                 if (!finished && mcqQuestions.isNotEmpty() && qIndex >= mcqQuestions.size) {
@@ -1187,10 +1213,10 @@ fun QuizArenaScreen(
                                     }
                                     if (q.speakText != null) {
                                         IconButton(
-                                            onClick = { viewModel.speak(q.speakText, "UK", entry = q.entry) },
-                                            modifier = Modifier.size(34.dp)
+                                            onClick = { viewModel.speak(q.speakText, entry = q.entry) },
+                                            modifier = Modifier.size(44.dp)
                                         ) {
-                                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa UK", "UK pronunciation"), tint = lc.accentCyan)
+                                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Wymowa", "Pronunciation"), tint = lc.accentCyan)
                                         }
                                     } else if (q.showImage && q.entry.visualMetaphor.isNotBlank()) {
                                         Surface(
@@ -1312,8 +1338,8 @@ fun QuizArenaScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     IconButton(
-                                        onClick = { viewModel.speak(q.entry.term, "UK", entry = q.entry) },
-                                        modifier = Modifier.size(32.dp)
+                                        onClick = { viewModel.speak(q.entry.term, entry = q.entry) },
+                                        modifier = Modifier.size(44.dp)
                                     ) {
                                         Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Odsłuchaj", "Listen"), tint = lc.accentCyan)
                                     }
@@ -1327,7 +1353,7 @@ fun QuizArenaScreen(
                                     sentence = qEx.sentence,
                                     targetTerm = q.entry.term,
                                     contextLabel = qEx.contextLabel,
-                                    onSpeak = { viewModel.speak(qEx.sentence, "UK") }
+                                    onSpeak = { viewModel.speak(qEx.sentence) }
                                 )
                             }
                             GradientPillButton(
@@ -1346,6 +1372,7 @@ fun QuizArenaScreen(
                         }
                     }
                 }
+            }
             }
         }
     }

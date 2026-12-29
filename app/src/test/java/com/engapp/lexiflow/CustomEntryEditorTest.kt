@@ -165,4 +165,13 @@ class CustomEntryEditorTest {
         val edited = CustomEntryEditor.applyEdit(b1Entry, draft.copy(cefrLevel = "b2"))
         assertEquals("B2", edited.cefrLevel)
     }
+
+    @Test
+    fun normalizeCefrHandlesDashesSpacesAndFallback() {
+        assertEquals("B1/B2", CustomEntryEditor.normalizeCefr("B1–B2"))
+        assertEquals("C1/C2", CustomEntryEditor.normalizeCefr("C1-C2"))
+        assertEquals("C1/C2", CustomEntryEditor.normalizeCefr("C1 / C2"))
+        assertEquals("B1/B2", CustomEntryEditor.normalizeCefr("b1/b2"))
+        assertEquals("C1", CustomEntryEditor.normalizeCefr("unknown", fallback = "C1"))
+    }
 }

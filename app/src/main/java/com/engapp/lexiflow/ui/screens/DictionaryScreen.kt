@@ -604,7 +604,7 @@ fun VocabListRow(
                             ) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = tr("Odsłuchaj przykład UK", "Listen to example UK"),
+                                    contentDescription = tr("Odsłuchaj przykład", "Listen to example"),
                                     tint = if (isApple) AppleSystemColors.blueTint() else lc.accentCyan,
                                     modifier = Modifier.size(15.dp)
                                 )

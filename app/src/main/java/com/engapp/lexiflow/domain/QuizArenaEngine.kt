@@ -166,10 +166,16 @@ object QuizArenaEngine {
                 (poolUnique + poolRest + fallback).distinctBy { it.id }
             }
             QuizMode.SYNONYMS_REGISTER -> {
-                val poolSyn = pool.asSequence().filter { it.synonyms().isNotEmpty() }.toList().shuffled(rng)
-                val poolRest = pool.filter { item -> poolSyn.none { it.id == item.id } }.shuffled(rng)
+                val shuffledPool = pool.shuffled(rng)
+                val poolSyn = shuffledPool.asSequence().filter { it.synonyms().isNotEmpty() }.take(count).toList()
+                val synIds = poolSyn.map { it.id }.toSet()
+                val poolRest = if (poolSyn.size < count) shuffledPool.filter { it.id !in synIds } else emptyList()
                 val fallback = if (pool.size < count) {
-                    (safeAll.asSequence().filter { it.synonyms().isNotEmpty() }.toList().shuffled(rng) + safeAll.shuffled(rng))
+                    val shuffledAll = safeAll.shuffled(rng)
+                    val need = count - pool.size
+                    val allSyn = shuffledAll.asSequence().filter { it.synonyms().isNotEmpty() }.take(need).toList()
+                    val allSynIds = allSyn.map { it.id }.toSet()
+                    allSyn + shuffledAll.asSequence().filter { it.id !in allSynIds }.take(need).toList()
                 } else emptyList()
                 (poolSyn + poolRest + fallback).distinctBy { it.id }
             }
@@ -232,11 +238,11 @@ object QuizArenaEngine {
         val targetSource = if (pool.size >= 4) pool else distractorSource
         val trapPool = targetSource.shuffled(rng).asSequence().filter { it.polishTrap.isNotBlank() }.take(3).toList()
         val artPool = targetSource.shuffled(rng).asSequence().filter { it.hasUniqueArt() }.take(3).toList()
-        val synPool = targetSource.shuffled(rng).asSequence().filter { it.synonyms().isNotEmpty() }.take(3).toList()
+        val synPool = targetSource.shuffled(rng).asSequence().filter { it.synonyms().isNotEmpty() }.take(4).toList()
         val allCatalogTerms = safeAll.map { it.term.trim().lowercase() }.toSet()
         val upgradePool = targetSource.shuffled(rng).asSequence()
             .filter { extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it) }
-            .take(3)
+            .take(5)
             .toList()
         val basePool = (pool.shuffled(rng) + if (pool.size < 5) safeAll.shuffled(rng) else emptyList()).distinctBy { it.id }
 
@@ -280,7 +286,7 @@ object QuizArenaEngine {
         }
         // 5. Upgrade B2 -> C2
         pickNext(upgradePool)?.let { entry ->
-            buildUpgradeB2C2Question(entry, distractorSource, daySeed + 53, rng, lang)?.let(questions::add)
+            buildUpgradeB2C2Question(entry, distractorSource, daySeed + 53, rng, lang, allCatalogTerms)?.let(questions::add)
         }
         // Backfill if any slot returned null
         var safety = 0
@@ -609,18 +615,51 @@ object QuizArenaEngine {
     internal fun maskTargetInMetaphor(metaphor: String, term: String): String {
         val cleanTerm = term.trim()
         if (metaphor.isBlank() || cleanTerm.isBlank()) return metaphor
-        val ranges = findHighlightRanges(metaphor, cleanTerm)
+        val stopwords = setOf(
+            "a", "an", "the", "to", "of", "in", "on", "at", "by", "for", "up", "it",
+            "out", "off", "from", "into", "over", "down", "with", "under", "about",
+            "around", "through", "across", "back", "away", "as", "all", "and", "or",
+            "is", "be", "not", "your", "my", "its", "his", "her", "our", "their",
+            "one's", "someone's", "someone", "something", "yourself", "oneself"
+        )
+        val isMultiWord = cleanTerm.contains(' ')
         var masked = metaphor
-        if (ranges.isNotEmpty()) {
+        val exactRx = wholeTermRegex(cleanTerm)
+        if (exactRx.containsMatchIn(masked)) {
+            masked = exactRx.replace(masked, "________")
+        } else if (!isMultiWord) {
+            val ranges = findHighlightRanges(masked, cleanTerm)
             for (r in ranges.sortedByDescending { it.first }) {
                 val s = r.first.coerceIn(0, masked.length)
                 val e = (r.last + 1).coerceIn(s, masked.length)
                 if (e > s) masked = masked.substring(0, s) + "________" + masked.substring(e)
             }
-        }
-        val exactRx = wholeTermRegex(cleanTerm)
-        if (exactRx.containsMatchIn(masked)) {
-            masked = exactRx.replace(masked, "________")
+        } else {
+            // For multi-word terms, never blank lone prepositions/stopwords (e.g. "on" in "on purpose")
+            val contentRanges = findHighlightRanges(masked, cleanTerm).filter { r ->
+                val s = r.first.coerceIn(0, masked.length)
+                val e = (r.last + 1).coerceIn(s, masked.length)
+                val matchedText = masked.substring(s, e).trim().lowercase().replace('’', '\'')
+                matchedText.length >= 3 && matchedText !in stopwords
+            }
+            if (contentRanges.isNotEmpty()) {
+                for (r in contentRanges.sortedByDescending { it.first }) {
+                    val s = r.first.coerceIn(0, masked.length)
+                    val e = (r.last + 1).coerceIn(s, masked.length)
+                    if (e > s) masked = masked.substring(0, s) + "________" + masked.substring(e)
+                }
+            }
+            // Also mask any verbatim distinctive (>=4 chars, non-stopword) idiom tokens
+            val distinctiveTokens = cleanTerm.lowercase().replace('’', '\'')
+                .split(Regex("[\\s-]+"))
+                .filter { it.length >= 4 && it !in stopwords }
+                .distinct()
+            for (tok in distinctiveTokens) {
+                val rx = wholeTermRegex(tok)
+                if (rx.containsMatchIn(masked)) {
+                    masked = rx.replace(masked, "________")
+                }
+            }
         }
         return masked
     }

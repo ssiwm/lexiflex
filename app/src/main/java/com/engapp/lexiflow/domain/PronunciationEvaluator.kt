@@ -262,17 +262,16 @@ object PronunciationEvaluator {
             )
         }
 
-        var best: PronunciationResult? = null
-        for (hyp in cleanHypotheses) {
-            val candidate = scoreSingleHypothesis(expectedUnits, hyp, targetTerm)
-            if (best == null ||
-                candidate.scorePercent > best.scorePercent ||
+        var best = scoreSingleHypothesis(expectedUnits, cleanHypotheses.first(), targetTerm)
+        for (i in 1 until cleanHypotheses.size) {
+            val candidate = scoreSingleHypothesis(expectedUnits, cleanHypotheses[i], targetTerm)
+            if (candidate.scorePercent > best.scorePercent ||
                 (candidate.scorePercent == best.scorePercent && candidate.matchedTargetTerm && !best.matchedTargetTerm)
             ) {
                 best = candidate
             }
         }
-        return best!!
+        return best
     }
 
     private fun scoreSingleHypothesis(

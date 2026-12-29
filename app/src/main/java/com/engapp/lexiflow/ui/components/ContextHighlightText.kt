@@ -375,7 +375,7 @@ fun ExampleSentenceBox(
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.AutoMirrored.Filled.VolumeUp,
-                                        contentDescription = tr("Odsłuchaj przykład po brytyjsku", "Listen to example in UK English"),
+                                        contentDescription = tr("Odsłuchaj przykład", "Listen to example"),
                                         tint = lc.accentCyan,
                                         modifier = Modifier.size(16.dp)
                                     )

@@ -79,7 +79,6 @@ import com.engapp.lexiflow.ui.theme.BrandPurple
 import com.engapp.lexiflow.ui.theme.KnownGreen
 import com.engapp.lexiflow.ui.theme.LexiTheme
 import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
-import com.engapp.lexiflow.widget.LexiFlowWidgetProvider
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -93,10 +92,9 @@ fun ProfileScreen(
     val persistedSettings by viewModel.persistedSettings.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val tracks by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
-    val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
     val studyLogs by viewModel.studyLogs.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
-    val context = LocalContext.current
     val lc = LexiTheme.colors
 
     var seededFromStore by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(persistedSettings != null) }
@@ -128,7 +126,6 @@ fun ProfileScreen(
     var draftAccent by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(persistedSettings?.accent ?: "UK") }
     var draftPointGoal by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(persistedSettings?.dailyPointGoal ?: 150) }
     var step by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(1) }
-    var savedBanner by remember { mutableStateOf(false) }
 
     LaunchedEffect(draftProfile) {
         draftDisplayName = draftProfile.displayName
@@ -164,7 +161,6 @@ fun ProfileScreen(
             current.add(trackId)
         }
         draftProfile = draftProfile.copy(focusTrackIds = current)
-        savedBanner = false
     }
 
     BackHandler(enabled = isOnboarding && step > 1) {
@@ -386,7 +382,6 @@ fun ProfileScreen(
                         value = draftProfile.displayName,
                         onValueChange = {
                             draftProfile = draftProfile.copy(displayName = it.take(ProfileCatalog.MAX_NAME_LENGTH))
-                            savedBanner = false
                         },
                         label = { Text(tr("Twoje imię lub nick", "Your name or nickname")) },
                         placeholder = { Text(tr("np. Michał", "e.g. Alex")) },
@@ -422,7 +417,6 @@ fun ProfileScreen(
                                             role = Role.RadioButton,
                                             onClick = {
                                                 draftProfile = draftProfile.copy(avatarColorKey = pal.key)
-                                                savedBanner = false
                                             }
                                         )
                                         .semantics {
@@ -455,7 +449,6 @@ fun ProfileScreen(
                                 Surface(
                                     modifier = Modifier.clickable {
                                         draftProfile = draftProfile.copy(avatarId = opt.id)
-                                        savedBanner = false
                                     },
                                     color = if (selected) (if (LexiTheme.isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = if (lc.isDark) 0.28f else 0.12f) else lc.card,
                                     shape = RoundedCornerShape(14.dp),
@@ -531,7 +524,6 @@ fun ProfileScreen(
                                             learningGoal = goal.key,
                                             focusTrackIds = ProfileCatalog.suggestedTrackIdsFor(goal.key, band)
                                         )
-                                        savedBanner = false
                                     },
                                 colors = CardDefaults.cardColors(
                                     containerColor = if (selected) selAccent.copy(alpha = if (lc.isDark) 0.16f else 0.10f) else lc.card
@@ -650,7 +642,6 @@ fun ProfileScreen(
                                             activeLevelBand = newBand.key,
                                             focusTrackIds = nextTracks
                                         )
-                                        savedBanner = false
                                     },
                                 colors = CardDefaults.cardColors(
                                     containerColor = if (selected) lvlAccent.copy(alpha = if (lc.isDark) 0.16f else 0.10f) else lc.card
@@ -696,7 +687,6 @@ fun ProfileScreen(
                                     activeLevelBand = newBand.key,
                                     focusTrackIds = ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, newBand)
                                 )
-                                savedBanner = false
                             }
                         )
                     }
@@ -706,12 +696,12 @@ fun ProfileScreen(
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             FilterChip(
                                 selected = draftAccent == "UK",
-                                onClick = { draftAccent = "UK"; savedBanner = false },
+                                onClick = { draftAccent = "UK" },
                                 label = { Text(tr("🇬🇧 Brytyjski (UK)", "🇬🇧 British (UK)")) }
                             )
                             FilterChip(
                                 selected = draftAccent == "US",
-                                onClick = { draftAccent = "US"; savedBanner = false },
+                                onClick = { draftAccent = "US" },
                                 label = { Text(tr("🇺🇸 Amerykański (US)", "🇺🇸 American (US)")) }
                             )
                         }
@@ -727,7 +717,7 @@ fun ProfileScreen(
                             ).forEach { (pts, lbl) ->
                                 FilterChip(
                                     selected = draftPointGoal == pts,
-                                    onClick = { draftPointGoal = pts; savedBanner = false },
+                                    onClick = { draftPointGoal = pts },
                                     label = { Text(lbl) }
                                 )
                             }
@@ -742,31 +732,11 @@ fun ProfileScreen(
                                     selected = draftProfile.preferredPracticeMode == mode.name,
                                     onClick = {
                                         draftProfile = draftProfile.copy(preferredPracticeMode = mode.name)
-                                        savedBanner = false
                                     },
                                     label = { Text(mode.label(lang), style = MaterialTheme.typography.labelSmall) }
                                 )
                             }
                         }
-                    }
-                }
-
-                if (savedBanner) {
-                    val okCol = if (LexiTheme.isApple) AppleSystemColors.greenTint() else KnownGreen
-                    Surface(
-                        color = okCol.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, okCol.copy(alpha = 0.5f)),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = tr("Profil zapisany!", "Profile saved!"),
-                            color = lc.accentGreenText,
-                            fontWeight = FontWeight.Bold,
-                            style = MaterialTheme.typography.labelLarge,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(10.dp)
-                        )
                     }
                 }
 

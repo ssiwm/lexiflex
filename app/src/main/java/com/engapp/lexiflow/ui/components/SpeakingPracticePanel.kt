@@ -90,6 +90,10 @@ fun SpeakingPracticePanel(
 ) {
     val speechState by viewModel.speechInputState.collectAsStateWithLifecycle()
     val shadowingState by viewModel.shadowingState.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
+    val accentCode = if (isUsAccent) "US" else "UK"
+    val asrLocale = if (isUsAccent) "en-US" else "en-GB"
     val context = LocalContext.current
     val lang = LocalAppLang.current
     val lc = LexiTheme.colors
@@ -120,7 +124,7 @@ fun SpeakingPracticePanel(
         if (granted) {
             permissionDeniedMsg = null
             when (action) {
-                PendingVoiceAction.ASR -> viewModel.startSpeechListening(sessionId, localeTag = "en-GB")
+                PendingVoiceAction.ASR -> viewModel.startSpeechListening(sessionId, localeTag = asrLocale)
                 PendingVoiceAction.SHADOWING -> viewModel.toggleShadowingRecording(ownerKey)
                 null -> Unit
             }
@@ -142,7 +146,7 @@ fun SpeakingPracticePanel(
             when (action) {
                 PendingVoiceAction.ASR -> {
                     if (isAsrActiveHere) viewModel.stopSpeechListening()
-                    else viewModel.startSpeechListening(sessionId, localeTag = "en-GB")
+                    else viewModel.startSpeechListening(sessionId, localeTag = asrLocale)
                 }
                 PendingVoiceAction.SHADOWING -> viewModel.toggleShadowingRecording(ownerKey)
             }
@@ -505,14 +509,14 @@ fun SpeakingPracticePanel(
             ) {
                 ShadowingActionPill(
                     icon = Icons.AutoMirrored.Filled.VolumeUp,
-                    label = tr("Wzorzec UK", "Native UK"),
+                    label = if (isUsAccent) tr("Wzorzec US", "Native US") else tr("Wzorzec UK", "Native UK"),
                     accent = lc.accentCyan,
                     enabled = !isRecordingHere,
                     onClick = {
                         viewModel.stopVoiceSession()
                         viewModel.speak(
                             text = activeText,
-                            accentOverride = "UK",
+                            accentOverride = accentCode,
                             entry = if (targetMode == 0) entry else null,
                             slow = false
                         )
@@ -527,7 +531,7 @@ fun SpeakingPracticePanel(
                         viewModel.stopVoiceSession()
                         viewModel.speak(
                             text = activeText,
-                            accentOverride = "UK",
+                            accentOverride = accentCode,
                             entry = if (targetMode == 0) entry else null,
                             slow = true
                         )

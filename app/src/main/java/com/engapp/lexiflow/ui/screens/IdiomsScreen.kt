@@ -74,6 +74,8 @@ fun IdiomsScreen(
     onStartQuiz: () -> Unit
 ) {
     val rawItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isUsAccent = settings.accent.equals("US", ignoreCase = true)
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val allItems = remember(rawItems, activeBand) {
         rawItems.filter { activeBand.matchesEntry(it) }.ifEmpty { rawItems }
@@ -218,12 +220,12 @@ fun IdiomsScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     IconButton(
-                                        onClick = { viewModel.speak(item.term, "UK", entry = item) },
+                                        onClick = { viewModel.speak(item.term, entry = item) },
                                         modifier = Modifier.size(44.dp)
                                     ) {
                                         Icon(
                                             Icons.AutoMirrored.Filled.VolumeUp,
-                                            contentDescription = tr("Wymowa brytyjska UK", "Speak British UK"),
+                                            contentDescription = tr("Wymowa", "Pronunciation"),
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -235,9 +237,10 @@ fun IdiomsScreen(
                                         }
                                     )
                                 }
-                                if (item.phoneticUk.isNotBlank()) {
+                                val itemPhonetic = if (isUsAccent) item.phoneticUs.ifBlank { item.phoneticUk } else item.phoneticUk
+                                if (itemPhonetic.isNotBlank()) {
                                     Text(
-                                        text = "🇬🇧 ${item.phoneticUk}",
+                                        text = "${if (isUsAccent) "🇺🇸" else "🇬🇧"} $itemPhonetic",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )

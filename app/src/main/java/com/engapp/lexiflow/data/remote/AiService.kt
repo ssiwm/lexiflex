@@ -428,7 +428,7 @@ class AiService(
             msg.contains("HTTP 429") || msg.contains("HTTP 500") || msg.contains("HTTP 502") ||
             msg.contains("HTTP 503") || msg.contains("HTTP 504") ||
             msg.contains("not found", ignoreCase = true)
-        if (!canFallback) throw imagenResult.exceptionOrNull()!!
+        if (!canFallback) throw imagenResult.exceptionOrNull() ?: error("Image generation failed.")
 
         return callGeminiFlashImage(apiKey, prompt)
     }
@@ -716,7 +716,7 @@ class AiService(
         return String(bytes, StandardCharsets.UTF_8)
     }
 
-    private suspend fun readCappedBytes(stream: InputStream?, maxBytes: Int): ByteArray? {
+    internal suspend fun readCappedBytes(stream: InputStream?, maxBytes: Int): ByteArray? {
         if (stream == null) return null
         stream.use { input ->
             val out = ByteArrayOutputStream()
