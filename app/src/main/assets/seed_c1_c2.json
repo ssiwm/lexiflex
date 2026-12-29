@@ -29250,7 +29250,7 @@
       "visualScene": "seed",
       "visualMetaphor": "A lush untrimmed glass conservatory where vibrant varied wildflowers and winding brass-green vines flourish freely without pruning shears in sight.",
       "imagePrompt": "Pixar and DreamWorks style 3D animated scene inside a bright sunlit Victorian glass conservatory filled with joyfully wild blooming lavender, sunflowers, and climbing emerald ivy growing freely over warm cobblestone paths with shiny silver pruning shears resting untouched on a wooden bench, breezy carefree golden morning light, lush botanical realism, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_laissez_faire",
       "frequencyRank": 592
     },
     {
@@ -33453,7 +33453,7 @@
       "visualScene": "seed",
       "visualMetaphor": "Warm cupped hands cradling a glowing golden sapling sprouting tiny blossoms in the snow.",
       "imagePrompt": "DreamWorks-style 3D tender miniature scene, a pair of gentle carved wooden hands cupping a soft glowing golden sprout pushing bravely through glistening blue winter snow, gentle warm amber illumination radiating upward, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_benevolence",
       "frequencyRank": 676
     },
     {
@@ -33504,7 +33504,7 @@
       "visualScene": "hourglass",
       "visualMetaphor": "An ornate glass hourglass whose bottom chamber stands emptied, only a pale wisp of dust inside.",
       "imagePrompt": "DreamWorks-style 3D melancholic still life, a delicate antique brass hourglass resting on weathered grey linen, both glass bulbs empty save for faint silver dust drifting in a shaft of cool morning window light, serene minimalist mood, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_bereft",
       "frequencyRank": 677
     },
     {
@@ -33958,7 +33958,7 @@
       "visualScene": "wave",
       "visualMetaphor": "A playful weathervane spinning wildly between sunlit cloud, raindrop, and lightning bolt silhouettes.",
       "imagePrompt": "DreamWorks-style 3D whimsical rooftop scene, a gleaming antique copper weathervane caught in swirling gusty ribbons of warm sunlight and sudden indigo raindrops against shifting dusk clouds, dynamic cinematic motion blur, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_capricious",
       "frequencyRank": 686
     },
     {
@@ -34110,7 +34110,7 @@
       "visualScene": "mountain",
       "visualMetaphor": "Energetic glowing lantern-bearer striding joyfully past a sunlit milestone",
       "imagePrompt": "A spirited cheerful hiker wearing a cozy mustard backpack striding briskly up a winding golden sunlit hill past a quiet carved mossy stone marker toward a sparkling radiant sunrise mountain ridge bathed in warm amber rays — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_go_the_extra_mile",
       "frequencyRank": 689
     },
     {
@@ -34160,7 +34160,7 @@
       "visualScene": "wave",
       "visualMetaphor": "A tiny umbrella-holding penguin standing calmly under a swirling shower of bright red megaphone arrows",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a composed stylized badger minister in a neat pin-striped suit holding up a small black umbrella as a dramatic flurry of whistling glowing orange paper darts rains down around him from shadowed gallery balconies, dry deadpan British humour, crisp rim lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_come_in_for",
       "frequencyRank": 690
     },
     {
@@ -34211,7 +34211,7 @@
       "visualScene": "knot",
       "visualMetaphor": "Five glossy wooden chess pieces huddled tightly inside a glowing golden chalk circle, turning their backs outward.",
       "imagePrompt": "Pixar-style 3D overhead miniature scene, five polished glossy black chess pawns huddled tightly inside a warm golden velvet rope circle on a sunlit marble floor while a lone pale wooden pawn stands shyly outside the loop, crisp soft shadows, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_clique",
       "frequencyRank": 691
     },
     {
@@ -34363,7 +34363,7 @@
       "visualScene": "spark",
       "visualMetaphor": "Playful miniature paper glider trailing vivid golden-orange sparks",
       "imagePrompt": "A dramatic cartoon toy wooden biplane spinning comically downward through soft twilight indigo clouds trailing whimsical glowing bright amber and ruby sparkling ribbons of fireworks above harmless calm fluffy cushions below — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_go_down_in_flames",
       "frequencyRank": 694
     },
     {
@@ -34616,7 +34616,7 @@
       "visualScene": "gears",
       "visualMetaphor": "Sleepy clockwork puppet stamping papers smoothly with drooping eyes",
       "imagePrompt": "A subdued cool-toned studio desk where a tired charming miniature wind-up wooden mannequin wearing spectacles stiffly tilts a teacup and stamps blank papers beneath a slowly rotating brass wall clock key — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_go_through_the_motions",
       "frequencyRank": 699
     },
     {
@@ -34869,7 +34869,7 @@
       "visualScene": "gears",
       "visualMetaphor": "Golden oil droplet gleaming warmly over intricate spinning brass gears",
       "imagePrompt": "A luminous vintage brass oilcan tipping one radiant sparkling amber-gold droplet directly onto an intricate gleaming network of interlocking bronze clockwork gears, bursting gentle sparkles of smooth effortless golden motion — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_grease_the_wheels",
       "frequencyRank": 704
     },
     {
@@ -34919,7 +34919,7 @@
       "visualScene": "gears",
       "visualMetaphor": "Two ornate bronze clockwork rings meshing smoothly together and lighting up with warm gold energy",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a thoughtful stylized otter scholar tilting a glowing emerald prism gear smoothly forward until its teeth click cleanly into a hovering sapphire gear presented by a smiling owl mentor, showering delicate golden sparks across a sunlit glass atrium, crisp tactile precision, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_engage_with",
       "frequencyRank": 705
     },
     {
@@ -35021,7 +35021,7 @@
       "visualScene": "mist",
       "visualMetaphor": "A small downcast wooden marionette sitting on a rainy windowsill watching grey clouds drift past.",
       "imagePrompt": "Pixar-style 3D quiet rainy afternoon scene, a gentle stylized wooden bird figurine perched drooping on a damp painted windowsill gazing down at rain streaks on glass, muted teal and slate tones with one faint pale reflection, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_despondent",
       "frequencyRank": 707
     },
     {
@@ -35072,7 +35072,7 @@
       "visualScene": "seed",
       "visualMetaphor": "A shy curled fern frond peeking tentatively from beneath mossy bark toward gentle sunlight.",
       "imagePrompt": "Pixar-style 3D peaceful forest macro scene, a delicate tightly curled pale-green fern sprout hesitating softly in the shelter of velvet moss as a warm sunbeam filters gently through tall leaves, dreamy shallow depth of field, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_diffident",
       "frequencyRank": 708
     },
     {
@@ -35274,7 +35274,7 @@
       "visualScene": "prism",
       "visualMetaphor": "A jeweller’s clear glass prism separating muddy grey glare into pure crisp bands of amber, sapphire, and emerald.",
       "imagePrompt": "Pixar-style 3D sunlit studio table render, a sparkling faceted crystal prism cleanly splitting a hazy beam of pale dust-filled light into sharp radiant jewel-toned ribbons over dark polished walnut wood, ultra-crisp optical refraction, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_discernment",
       "frequencyRank": 712
     },
     {
@@ -35325,7 +35325,7 @@
       "visualScene": "lens",
       "visualMetaphor": "A sparkling rose-tinted monocle slipping gently off a stand to reveal a plain honest stone room behind it.",
       "imagePrompt": "DreamWorks-style 3D poetic interior render, a pair of rose-tinted gold-rimmed spectacles resting folded on a bare wooden table while a neat crisp overcast sunlit room stretches candidly behind them, subtle dust motes in pale daylight, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_disillusioned",
       "frequencyRank": 713
     },
     {
@@ -35476,7 +35476,7 @@
       "visualScene": "balance",
       "visualMetaphor": "A sneering brass scale tipping sharply upward to make a tiny glowing diamond look lighter than a pebble.",
       "imagePrompt": "Pixar-style 3D studio still life, an antique brass balance scale tilting sharply downward under a dull heavy grey pebble while a tiny radiant sapphire diamond sits ridiculously elevated on the high pan, subtle crisp lighting on slate, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_disparage",
       "frequencyRank": 716
     },
     {
@@ -35527,7 +35527,7 @@
       "visualScene": "radar",
       "visualMetaphor": "Concentric faint amber ripples quivering silently across an otherwise mirror-still teacup.",
       "imagePrompt": "Pixar-style 3D minimalist morning scene, a delicate white bone-china teacup filled with dark tea resting on a linen cloth as tiny subtle concentric ripples vibrate gently across its glossy surface under pale window light, quiet suspenseful mood, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_disquiet",
       "frequencyRank": 717
     },
     {
@@ -35728,7 +35728,7 @@
       "visualScene": "mountain",
       "visualMetaphor": "A colossal brass chess queen casting a stark towering shadow over tiny ducking wooden pawns.",
       "imagePrompt": "Pixar-style 3D moody boardroom diorama, an oversized gleaming dark-bronze chess queen towering aggressively over a cluster of tiny timid carved wooden pawns huddled inside her long sharp shadow under harsh overhead spotlighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_domineering",
       "frequencyRank": 721
     },
     {
@@ -35879,7 +35879,7 @@
       "visualScene": "anchor",
       "visualMetaphor": "Grumpy hedgehog nervously balancing one bright glowing wood chip on tweed",
       "imagePrompt": "A proud prickly little cartoon hedgehog wearing a tailored vintage waistcoat marching sternly down a sunny cobblestone street carefully balancing one comically oversized gleaming sharp oak wood chip stubbornly perched on his left shoulder — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_have_a_chip_on_one_s_shoulder",
       "frequencyRank": 724
     },
     {
@@ -35929,7 +35929,7 @@
       "visualScene": "key",
       "visualMetaphor": "Warm golden bell chimes rippling cleanly through a thick frosted glass wall until a startled figure looks up",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a patient stylized robin tapping gently on a thick glowing ice-frosted dome housing a stubborn tiny badger wearing earmuffs, sending luminous warm amber sound ripples slipping delicately through a glowing crack until the badger suddenly removes one earmuff with a bright dawning smile, heartfelt cinematic glow, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_get_through_to",
       "frequencyRank": 725
     },
     {
@@ -35979,7 +35979,7 @@
       "visualScene": "key",
       "visualMetaphor": "A soaring gilded velvet rope guarded by a tiny monocled peacock holding a single jewelled key.",
       "imagePrompt": "Pixar-style 3D satirical gallery entrance, a tiny pompous peacock wearing a gleaming brass monocle standing on a plush crimson carpet behind a tall velvet rope clutching an oversized jewel-studded golden key, soft chandelier glow, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_elitist",
       "frequencyRank": 726
     },
     {
@@ -36181,7 +36181,7 @@
       "visualScene": "compass",
       "visualMetaphor": "Arranging glowing glass chess tiles into razor-straight symmetrical lanes across a dark oak map table",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a composed stylized owl strategist spreading neatly aligned glowing wooden miniature bridges, brass markers, and amber crystal blocks crisply across a sweeping slate-blue table map under warm pendant light, immaculate clear architectural symmetry, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_lay_out",
       "frequencyRank": 730
     },
     {
@@ -36637,7 +36637,7 @@
       "visualScene": "mist",
       "visualMetaphor": "Dreamy young inventor strolling happily with shoulders tucked in cottony skies",
       "imagePrompt": "A serene sunlit cobblestone lane lined with warm cozy bookshops where a joyful tall giraffe-like dreamer wearing tiny round spectacles strolls serenely with his entire smiling head gently cradled inside a soft sparkling golden-tinted fluffy cloud — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_head_in_the_clouds",
       "frequencyRank": 739
     },
     {
@@ -36687,7 +36687,7 @@
       "visualScene": "lens",
       "visualMetaphor": "Hovering glowing stained-glass shards snapping smoothly together to reveal a vivid hidden landscape",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a concentrated stylized badger detective using tiny tweezers to snap the last luminous sapphire stained-glass puzzle shard cleanly into a floating circular mosaic map hovering above a warm wooden desk, golden light beaming right through the newly completed image, crisp atmospheric dust, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_piece_together",
       "frequencyRank": 740
     },
     {
@@ -36890,7 +36890,7 @@
       "visualScene": "spark",
       "visualMetaphor": "Comically startled cartoon boss leaping gracefully toward floating plaster stars",
       "imagePrompt": "A bright cozy boardroom where a surprised cartoon tabby-cat manager clutching a fluttering invoice leaps hilariously skyward surrounded by swirling pink steam puffs, gently bumping the sunlit white coffered ceiling tiles — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_hit_the_ceiling",
       "frequencyRank": 744
     },
     {
@@ -36940,7 +36940,7 @@
       "visualScene": "lens",
       "visualMetaphor": "Leaning close beneath a warm green banker’s lamp with a huge brass magnifying glass over glowing rolled maps",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a deeply absorbed stylized owl scholar perched on tall books leaning closely under a warm glowing emerald banker’s lamp holding a wide gleaming brass magnifying glass inches above an ornate antique sea chart glowing faintly with delicate amber contour lines, rich midnight library warmth, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_pore_over",
       "frequencyRank": 745
     },
     {
@@ -37093,7 +37093,7 @@
       "visualScene": "mountain",
       "visualMetaphor": "A gnarled ancient pine tree standing calmly rooted on a cliffside lashed by fierce silver rain.",
       "imagePrompt": "DreamWorks-style 3D majestic stormy peak, a solitary sculpted bonsai-like ancient pine gripping dark granite with unwavering roots as gusts of silver rain sweep dramatically past against a brightening gold break in the clouds, inspiring cinematic atmosphere, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_fortitude",
       "frequencyRank": 748
     },
     {
@@ -37244,7 +37244,7 @@
       "visualScene": "spark",
       "visualMetaphor": "Soap bubbles shimmering brightly above a solemn dusty oak desk strewn with discarded quill pens.",
       "imagePrompt": "Pixar-style 3D playful sunlit study, iridescent shimmering pastel soap bubbles floating airily out of a tiny gilded flute above a serious dark antique oak writing desk, whimsical playful contrast between airy glow and heavy wood, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_frivolous",
       "frequencyRank": 751
     },
     {
@@ -37446,7 +37446,7 @@
       "visualScene": "lens",
       "visualMetaphor": "A tiny magnifying glass conjuring giant dramatic glowing dragon shadows behind a tiny harmless teapot",
       "imagePrompt": "Pixar DreamWorks 3D illustration of an anxious wide-eyed stylized mouse peering through an absurdly oversized swirling magnifying glass at an ordinary harmless blue porcelain teacup whose magnified shadow balloons dramatically across the wall into a huge mysterious glowing dragon silhouette, whimsical humorous studio lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_read_into",
       "frequencyRank": 755
     },
     {
@@ -37599,7 +37599,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A grinning porcelain fox rubbing its paws smugly above a tiny overturned wooden chess king.",
       "imagePrompt": "Pixar-style 3D playful evening tabletop, a mischievous neatly dressed fox leaning smugly over a wooden chessboard with half-closed laughing eyes and clasped paws resting beside a fallen white chess king, warm golden spotlight from above, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_gloat",
       "frequencyRank": 758
     },
     {
@@ -38105,7 +38105,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A tumbled tarnished brass crown resting upside down in a rainy puddle under grey spotlight.",
       "imagePrompt": "DreamWorks-style 3D dramatic twilight courtyard, a slightly dented tarnished golden crown lying upside down half-submerged in a glistening cobblestone puddle as grey rain ripples across its reflection, sparse autumn leaves drifting nearby, moody theatrical light, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_ignominy",
       "frequencyRank": 768
     },
     {
@@ -38155,7 +38155,7 @@
       "visualScene": "megaphone",
       "visualMetaphor": "Crowd of thrilled office critters leaping toward a sparkling parade float",
       "imagePrompt": "A vibrant whimsical golden brass-decorated vintage musical parade wagon rolling merrily down a confetti-filled sunlit street bursting with shiny tubas and glowing lanterns as eager tiny animals leap gleefully aboard — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_jump_on_the_bandwagon",
       "frequencyRank": 769
     },
     {
@@ -38205,7 +38205,7 @@
       "visualScene": "megaphone",
       "visualMetaphor": "A puffed-up pigeon perched on a soapbox blasting shimmering red musical clouds out of a brass horn",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a comically passionate stylized plump robin wearing a tweed flat cap standing atop a wooden park soapbox enthusiastically puffing into an enormous gleaming brass gramophone horn emitting swirling ribbons of harmless glowing orange steam while two amused teacup-holding pigeons raise one eyebrow politely, crisp London park daylight, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_sound_off",
       "frequencyRank": 770
     },
     {
@@ -38256,7 +38256,7 @@
       "visualScene": "anchor",
       "visualMetaphor": "A serene wooden lotus lantern floating peacefully upright inside a swirling glass vortex of water.",
       "imagePrompt": "DreamWorks-style 3D serene miniature ocean scene, a delicate glowing warm paper lantern sailing effortlessly upright on a glassy calm spot at the very eye of gentle swirling sapphire waves around it, peaceful golden glow, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_imperturbable",
       "frequencyRank": 771
     },
     {
@@ -38307,7 +38307,7 @@
       "visualScene": "spark",
       "visualMetaphor": "A leaping crimson paper frog vaulting headfirst off a mossy stone straight toward misty unknown rapids.",
       "imagePrompt": "Pixar-style 3D dynamic sunlit riverbank, an exuberant little tree frog soaring eagerly mid-leap off a wet mossy pebble into sparkling flying droplets above swirling bright white rapids, energetic joyful motion blur, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_impetuous",
       "frequencyRank": 772
     },
     {
@@ -38509,7 +38509,7 @@
       "visualScene": "megaphone",
       "visualMetaphor": "A puffing plump porcelain teapot tilting its lid upright like an outraged eyebrow, spouting bright steam.",
       "imagePrompt": "Pixar-style 3D cosy sunlit kitchen table, an adorable plump crimson ceramic teapot puffed up with indignation tilting its shiny silver lid high while dramatic curls of white steam rise steeply above a single spilled sugar cube, vibrant crisp light, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_indignation",
       "frequencyRank": 776
     },
     {
@@ -38711,7 +38711,7 @@
       "visualScene": "lantern",
       "visualMetaphor": "A sly fox dangling a glittering tiny velvet fishing lure casually beside a gleaming golden promotion key",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a suave smiling stylized red fox in a waistcoat casually pretending to inspect a bookshelf while covertly casting a delicate glowing brass fishing line arching smoothly toward a shiny floating golden ribbon trophy perched on an oblivious owl director’s desk, warm British office comedy lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_angle_for",
       "frequencyRank": 780
     },
     {
@@ -39116,7 +39116,7 @@
       "visualScene": "spark",
       "visualMetaphor": "A grumpy badger wearing reading spectacles surrounded by sizzling tiny amber lightning sparks above a spilt tea saucer.",
       "imagePrompt": "Pixar-style 3D witty vintage library, a charmingly irritable elderly badger in a tweed waistcoat scowling sideways over half-moon glasses while tiny comic golden sparks pop softly above a knocked-over quill holder, rich warm wood tones, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_irascible",
       "frequencyRank": 788
     },
     {
@@ -39166,7 +39166,7 @@
       "visualScene": "anchor",
       "visualMetaphor": "Seasoned owl sailor gracefully pointing out glowing colour-coded sailing lines",
       "imagePrompt": "A breezy sunlit wooden sailing-ship deck where a kind wise old sailor owl wearing a striped navy jumper cheerfully gestures along neatly coiled glowing golden hemp rigging ropes for a bright eager young duckling apprentice — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_know_the_ropes",
       "frequencyRank": 789
     },
     {
@@ -39216,7 +39216,7 @@
       "visualScene": "balance",
       "visualMetaphor": "Holding two glowing crystal orbs of amber and sapphire calmly over gleaming golden balance pans",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a thoughtful stylized owl strategist balancing a glowing sapphire house figurine on one raised scale pan against a gleaming golden city spire on the other inside a calm sunlit arched observatory, warm dust motes suspended in balanced golden harmony, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_weigh_up",
       "frequencyRank": 790
     },
     {
@@ -39267,7 +39267,7 @@
       "visualScene": "hourglass",
       "visualMetaphor": "A droopy vintage theatre curtain sagging faintly behind a pile of worn golden confetti ribbons.",
       "imagePrompt": "Pixar-style 3D quiet post-show backstage dressing room, a weary glowing theatrical mask resting beside faded metallic paper streamers and an empty espresso cup under dim warm vanity bulbs, softly nostalgic slightly tired atmosphere, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_jaded",
       "frequencyRank": 791
     },
     {
@@ -39722,7 +39722,7 @@
       "visualScene": "prism",
       "visualMetaphor": "Glowing crimson lightning sparks fizzing tightly inside a trembling corked glass bottle on a quiet shelf",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a composed stylized penguin holding a stoic polite smile while gently clutching behind his back a trembling translucent glass bottle swirling with bright crackling orange-red storm sparks rattling its tight wooden cork, subtle warm-cool contrast inside a serene pastel sitting room, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_bottle_up",
       "frequencyRank": 800
     },
     {
@@ -39773,7 +39773,7 @@
       "visualScene": "mountain",
       "visualMetaphor": "A scowling hedgehog closing ornate iron garden shutters against a bright smiling crowd of lanterns down the lane.",
       "imagePrompt": "Pixar-style 3D quirky twilight hillside cottage, a grumpy tiny hedgehog wearing a quilted dressing gown peeking suspiciously out of a circular wooden door while closing a heavy brass latch against warm glowing village lights far down the cobbled path, charming dry humour, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_misanthrope",
       "frequencyRank": 801
     },
     {
@@ -39925,7 +39925,7 @@
       "visualScene": "sword",
       "visualMetaphor": "Crisp glowing golden trench drawn boldly across warm wind-swept dunes",
       "imagePrompt": "A sweeping golden-hour desert dune bathed in rich amber light where a resolute antique bronze cane draws one razor-crisp glowing turquoise shadow line across pristine swirling warm rippled sand — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_a_line_in_the_sand",
       "frequencyRank": 804
     },
     {
@@ -39975,7 +39975,7 @@
       "visualScene": "spark",
       "visualMetaphor": "A cheerful golden brass spring toy springing brightly upward from a tiny soft dent into sunlit clouds",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a plucky stylized squirrel leaping joyfully upward on a shimmering golden elastic trampoline arc right out of a tiny dusty slate-blue crater back into radiant sparkling amber dawn sky, tiny floating blossom petals trailing behind, uplifting buoyant motion, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_bounce_back",
       "frequencyRank": 805
     },
     {
@@ -40381,7 +40381,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A grumpy round wooden owl crossing its wings tightly and pouting sideways beside an overturned saucer.",
       "imagePrompt": "Pixar-style 3D whimsical cosy nursery, a plump miniature owl wearing a tiny knit vest dramatically folding its wings and puffing its cheeks facing away from a perfectly fine saucer of golden berries, crisp warm daylight, charming comedic mood, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_petulant",
       "frequencyRank": 813
     },
     {
@@ -40431,7 +40431,7 @@
       "visualScene": "sword",
       "visualMetaphor": "Two spirited carved bronze stags bracing majestically across mossy mist",
       "imagePrompt": "Two handsome energetic stylized forest stags wearing glowing warm amber and twilight teal fur bracing playfully antler-to-antler across a sunlit misty autumn clearing scattering bright swirling crimson maple leaves — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_lock_horns",
       "frequencyRank": 814
     },
     {
@@ -40481,7 +40481,7 @@
       "visualScene": "sword",
       "visualMetaphor": "Tossing a heavy dusty grey cloak effortlessly aside while striding toward radiant open sunlight",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a resolute stylized swallow-tailed aristocrat briskly shrugging off a tattered faded grey velvet cloak to float behind in cool dusk mist while stepping boldly forward toward a sweeping sunlit golden cliff horizon, heroic cinematic contrast, rich fabric motion, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_cast_aside",
       "frequencyRank": 815
     },
     {
@@ -40785,7 +40785,7 @@
       "visualScene": "shield",
       "visualMetaphor": "A dainty velvet gloved hand nervously shielding a classical cherub statue’s stone eyes with a tiny lacy fan.",
       "imagePrompt": "Pixar-style 3D witty museum gallery corner, a blushing miniature teacup lady holding a delicate pink lace hand-fan modestly in front of a cheerful playful little terracotta cherub figurine perched on a marble column, warm museum light, charming dry humour, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_prudish",
       "frequencyRank": 821
     },
     {
@@ -40887,7 +40887,7 @@
       "visualScene": "anchor",
       "visualMetaphor": "A bewildered little white wooden goat tied with a heavy paper tag while pointing shadow hands aim toward it.",
       "imagePrompt": "DreamWorks-style 3D poetic town square miniature, a tiny innocent snowy ceramic goat standing puzzled beneath a warm golden beam while oversized silhouetted wooden pointers around a misty plaza all tilt dramatically inward toward it, subtle compassionate mood, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_scapegoat",
       "frequencyRank": 823
     },
     {
@@ -40937,7 +40937,7 @@
       "visualScene": "mountain",
       "visualMetaphor": "Tiny surprised mole peeking beside an absurdly colossal glowing snow peak",
       "imagePrompt": "A lush sunny cottage lawn where an adorable bewildered velvety black mole wearing tiny spectacles peers up in comic shock as a single tiny garden dirt mound magically sprouts upward into a towering snow-capped pastel mountain peak — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_make_a_mountain_out_of_a_molehill",
       "frequencyRank": 824
     },
     {
@@ -40987,7 +40987,7 @@
       "visualScene": "anchor",
       "visualMetaphor": "A lone wet sparrow clutching tightly to a glowing golden autumn leaf swaying in brisk wind",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a tiny poignant stylized koala in a patched scarf hugging a single fading glowing amber antique clock tightly against his chest while misty swirling autumn winds sweep glossy modern floating silver discs calmly past behind him, rich emotional depth and bokeh, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_cling_to",
       "frequencyRank": 825
     },
     {
@@ -41038,7 +41038,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A sleek black cat stifling a tiny wicked smile behind its paw while a fancy gilded soufflé collapses softly nearby.",
       "imagePrompt": "Pixar-style 3D witty Parisian-inspired café table, a gleaming tuxedo cat politely covering its giggling snout with a neat white paw as a rival’s towering elaborate pink dessert topples comically off a fancy plate right across the tablecloth, warm soft sunlight, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_schadenfreude",
       "frequencyRank": 826
     },
     {
@@ -41240,7 +41240,7 @@
       "visualScene": "key",
       "visualMetaphor": "Plucking one shimmering rare emerald compass nestled inside a deep mossy hollow among endless grey stones",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a delighted stylized badger collector gently cradling a solitary luminous aquamarine antique glass acorn just discovered nestled inside a dusty velvet drawer brimming with plain ordinary pebbles, soft magical dust beam piercing a cosy antique shop, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_come_by",
       "frequencyRank": 830
     },
     {
@@ -41291,7 +41291,7 @@
       "visualScene": "anchor",
       "visualMetaphor": "A calm wooden captain standing peacefully upright gripping a brass helm while silver rain streams past.",
       "imagePrompt": "DreamWorks-style 3D serene miniature ocean deck, a sturdy calm wooden lighthouse keeper in a bright yellow raincoat standing quietly unwavering on wet glistening planks as brisk sapphire sea spray arcs dramatically behind him toward a golden horizon break, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_stoic",
       "frequencyRank": 831
     },
     {
@@ -41999,7 +41999,7 @@
       "visualScene": "wave",
       "visualMetaphor": "Tall roaring turquoise storm waves gently settling into glass-flat silver twilight ripples",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a roaring swirling bronze campfire gradually softening into tranquil glowing lavender embers drifting gently upward beneath a serene twilight sky while peaceful little rabbits relax beside it, soft soothing dusk warmth and quiet harmony, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_die_down",
       "frequencyRank": 845
     },
     {
@@ -42048,7 +42048,7 @@
       "visualScene": "quill",
       "visualMetaphor": "A golden quill trimming excess parchment into a crisp volume",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a meticulous bespectacled owl librarian standing beside a warm oak desk, using gleaming brass shears to neatly fold and trim a towering glowing parchment ribbon into a compact, jewel-bound hardcover book while soft golden dust motes float in cosy library lamplight, rich wood grain and tactile paper textures, cinematic depth of field, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_abridge",
       "frequencyRank": 846
     },
     {
@@ -42196,7 +42196,7 @@
       "visualScene": "quill",
       "visualMetaphor": "Dashing fountain pen sketching shimmering musical sparks off a crisp linen cuff",
       "imagePrompt": "A warm golden-lit auditorium stage where a charming smiling owl orator gesturing dynamically wears a crisp gleaming white starched shirt cuff shimmering softly with playful floating glowing blue ink doodles and sparkling stars — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_off_the_cuff",
       "frequencyRank": 849
     },
     {
@@ -42589,7 +42589,7 @@
       "visualScene": "lantern",
       "visualMetaphor": "A solitary lantern floating gently down a misty river",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a single warm amber paper lantern drifting slowly along a serene, silver-misted autumn river under weeping willow branches at dusk, fallen golden leaves trailing behind it like silent memories, gentle melancholy beauty, cinematic reflections and painterly 3D lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_elegy",
       "frequencyRank": 857
     },
     {
@@ -42638,7 +42638,7 @@
       "visualScene": "quill",
       "visualMetaphor": "A stream of golden fireflies flowing effortlessly from a nib",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a slender pearl-handled fountain pen suspended gracefully above a grand auditorium podium, emitting a silky ribbon of shimmering amber musical light arcs that mesmerise an audience of woodland silhouettes bathed in warm golden radiance, refined composition, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_eloquence",
       "frequencyRank": 858
     },
     {
@@ -42885,7 +42885,7 @@
       "visualScene": "compass",
       "visualMetaphor": "A golden spiral emblem woven repeatedly across a tapestry",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a richly woven emerald velvet tapestry floating across a candlelit gallery, where a recurring luminous golden swallow emblem repeats in graceful rhythmic symmetry along borders, corners, and central silk folds, sumptuous textile detail, warm theatrical rim lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_motif",
       "frequencyRank": 863
     },
     {
@@ -42935,7 +42935,7 @@
       "visualScene": "balance",
       "visualMetaphor": "Puzzled scholar balancing politely between twin giant curved glowing brass horns",
       "imagePrompt": "A whimsical sunlit marble classical courtyard where a thoughtful cartoon owl wearing academic spectacles sits suspended nervously midway between two grand symmetrical glowing polished brass ornate curved bull horns flanking twin stone doorways — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_on_the_horns_of_a_dilemma",
       "frequencyRank": 864
     },
     {
@@ -43081,7 +43081,7 @@
       "visualScene": "megaphone",
       "visualMetaphor": "Golden chimes and brass trumpets saluting a sunlit dawn",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of joyful woodland musicians standing atop a sunlit stone amphitheatre raising gleaming golden French horns and shimmering brass bells towards a radiant sunrise sky filled with swirling ribbons of warm apricot clouds and glowing laurel petals, exuberant majestic lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_paean",
       "frequencyRank": 867
     },
     {
@@ -43130,7 +43130,7 @@
       "visualScene": "lens",
       "visualMetaphor": "Translucent eras showing faintly beneath fresh ink strokes",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a warm amber-lit antique vellum sheet resting under a jeweller’s glowing brass magnifying glass; glowing golden geometric spirals and delicate silver frescoes shimmer faintly beneath fresh deep-indigo ink brushstrokes, layered depth conveying ancient history beneath the present, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_palimpsest",
       "frequencyRank": 868
     },
     {
@@ -43327,7 +43327,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A porcelain masquerade painted in lovingly borrowed brushstrokes",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of an eccentric painter chameleon standing before a velvet easel, combining glittering mosaic fragments of a Victorian clock, a Renaissance cherub wing, and a classic noir fedora lamp into one playfully stitched, dazzlingly cohesive miniature sculpture, bright atelier light, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_pastiche",
       "frequencyRank": 872
     },
     {
@@ -43376,7 +43376,7 @@
       "visualScene": "sword",
       "visualMetaphor": "A crisp tiny acorn holding the dense heart of a whole oak",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a sleek brass pocket compass and a single gleaming polished golden acorn resting on a dark slate slab, glowing with concentrated fiery amber energy inside its compact shell while pale dry husks scatter softly away around it, crisp dramatic studio lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_pithy",
       "frequencyRank": 873
     },
     {
@@ -43622,7 +43622,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A gilded mirror reflecting an inflated wig as a tiny balloon",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a theatrical royal peacock strutting pompously before a playful curved silver funhouse mirror on a velvety British cabaret stage; the mirror slyly reflects him wearing an absurdly oversized puffball wig and holding a tiny squeaky toy sceptre, warm witty spotlights, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_satire",
       "frequencyRank": 878
     },
     {
@@ -43672,7 +43672,7 @@
       "visualScene": "wave",
       "visualMetaphor": "Tiny duckling wearing arm-floaties paddling nervously over deep shimmering blue",
       "imagePrompt": "A cute wide-eyed little hedgehog wearing striped bright red inflatable arm-floaties nervously bobbing upward amidst sparkling deep sapphire pool waves far above tiled pool mosaics stretching whimsically down below — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_out_of_one_s_depth",
       "frequencyRank": 879
     },
     {
@@ -43820,7 +43820,7 @@
       "visualScene": "mask",
       "visualMetaphor": "Two theatre masks smiling and weeping in a single glance",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a charismatic clown wearing a single hand-painted porcelain theatre mask whose left side smiles warmly in golden candlelight while a single glistening pearl teardrop rolls down the softly lit cobalt-blue right cheek amid falling paper confetti and rain, poignant artistic staging, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_tragicomic",
       "frequencyRank": 882
     },
     {
@@ -43919,7 +43919,7 @@
       "visualScene": "compass",
       "visualMetaphor": "Confident red-scarf fox gliding smoothly in a glowing wooden cedar canoe",
       "imagePrompt": "A serene golden-hour misty lake mirroring towering pine silhouettes as an independent cheerful young fox wearing a crisp red neckerchief peacefully steers a gleaming handcrafted varnished cedar canoe onward with crisp silver water ripples — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_paddle_one_s_own_canoe",
       "frequencyRank": 884
     },
     {
@@ -44460,7 +44460,7 @@
       "visualScene": "mist",
       "visualMetaphor": "A bright lively cobblestone lane gradually narrowing into scattered faint glowing pebbles vanishing softly in meadow grass",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a charming glowing winding amber flagstone footpath winding peacefully down from a sunlit mossy hill, gradually thinning into fainter spaced pebbles before fading gracefully away into soft undulating teal misty moorland grass at golden twilight, serene atmospheric stillness, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_peter_out",
       "frequencyRank": 895
     },
     {
@@ -44556,7 +44556,7 @@
       "visualScene": "mist",
       "visualMetaphor": "Gossamer silk veils backlit by pale silver morning light",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of tall arched French windows opening onto a pastel dawn terrace as whisper-thin, pearlescent ivory silk curtains float weightlessly inward in the morning breeze, morning sunlight glowing luminously straight through their delicate gossamer weave, ethereal fragile beauty, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_diaphanous",
       "frequencyRank": 897
     },
     {
@@ -44605,7 +44605,7 @@
       "visualScene": "prism",
       "visualMetaphor": "A jewelled porcelain teacup catching pure morning light",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a masterfully painted eggshell-thin porcelain teacup adorned with tiny cobalt blossoms and hairline gold filigree resting beside a single dewy white camellia petal on pale dove silk, immaculate delicate subsurface radiance and breathtaking artisanal precision, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_exquisite",
       "frequencyRank": 898
     },
     {
@@ -45048,7 +45048,7 @@
       "visualScene": "lantern",
       "visualMetaphor": "A pearl-glowing moon lantern illuminating midnight water",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a serene glowing pearl-white orb resting gently on velvety midnight moss beside reflective forest water, radiating cool soft silver-blue and warm cream luminescence outward onto tiny ferns and drifting fireflies, transcendent tranquil clarity, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_luminous",
       "frequencyRank": 907
     },
     {
@@ -45096,7 +45096,7 @@
       "visualScene": "wave",
       "visualMetaphor": "Golden liquid honey gliding smoothly over harp strings",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of warm glistening amber honey pouring in an impossibly smooth, velvety translucent ribbon across the glowing brass strings of a miniature harp resting on sunlit linen, releasing golden shimmering harmonic rings into the cosy air, rich tactile sweetness and warm lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_mellifluous",
       "frequencyRank": 908
     },
     {
@@ -45244,7 +45244,7 @@
       "visualScene": "prism",
       "visualMetaphor": "Emerald velvet, gleaming brass, and chandelier crystal",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a lavish candlelit drawing room overflowing with plush tufted emerald velvet sofas, cascading amber crystal chandeliers, gleaming gilt-framed mirrors, marble fireplaces, and polished silver tea trays reflecting warm glowing firelight, extraordinary richness and material sheen, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_opulent",
       "frequencyRank": 911
     },
     {
@@ -45292,7 +45292,7 @@
       "visualScene": "key",
       "visualMetaphor": "A curling golden skeleton key carved like miniature vines",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of an extraordinarily intricate antique golden skeleton key resting on deep sapphire velvet, its handle sculpted into tiny swirling acanthus leaves, filigree blossoms, miniature spiral gears, and delicate glowing ruby beads catching bright workshop spotlighting, ultra-crisp sculptural detail, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_ornate",
       "frequencyRank": 912
     },
     {
@@ -45341,7 +45341,7 @@
       "visualScene": "shield",
       "visualMetaphor": "Aged copper domed with luminous verdigris and bronze sheen",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a handsome weathered antique copper rooftop dome and ornate lion-head door knocker glowing gently in warm afternoon sun, showing rich painterly layers of seafoam-green verdigris patina contrasting softly with burnished warm golden bronze edges worn bright by centuries of touch, tactile museum beauty, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_patina",
       "frequencyRank": 913
     },
     {
@@ -45538,7 +45538,7 @@
       "visualScene": "wave",
       "visualMetaphor": "A bronze cathedral bell sending deep golden rings through fog",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a colossal polished bronze cathedral bell swinging gently inside an open gothic stone belfry at misty twilight, sending huge velvety translucent golden acoustic rings rippling serenely outwards over slumbering tiled rooftops, majestic atmospheric awe, rich metallic texture, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_sonorous",
       "frequencyRank": 917
     },
     {
@@ -45586,7 +45586,7 @@
       "visualScene": "prism",
       "visualMetaphor": "A glistening candlelit banquet draped in burgundy velvet",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a glowing antique mahogany table draped in thick crushed burgundy velvet, loaded with glistening glazed figs, velvet peaches, crystal goblets catching amber candlelight, golden honeycomb, and silver candleholders in dramatic warm Renaissance richness, luscious sensory textures, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_sumptuous",
       "frequencyRank": 918
     },
     {
@@ -45783,7 +45783,7 @@
       "visualScene": "wave",
       "visualMetaphor": "Different coloured light waves rising from cello, horn, and flute",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of three miniature instruments—a warm mahogany cello, a silvery wooden flute, and a gleaming amber brass horn—resting together in a softly lit conservatory while each emits its own unmistakably textured ribbon of glowing colour: velvet crimson silk, misty pale silver, and sparkling liquid gold, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_timbre",
       "frequencyRank": 922
     },
     {
@@ -46029,7 +46029,7 @@
       "visualScene": "mist",
       "visualMetaphor": "Lone hawthorn bent sideways across pewter winter moorland",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a solitary windswept stone cottage and gnarled hawthorn tree resting on vast rolling slate-grey moorland under sweeping overcast pewter clouds and silver coastal drizzle, tiny amber pinpoint of hearthlight glowing inside one mullioned window for dramatic emotional contrast, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_bleak",
       "frequencyRank": 927
     },
     {
@@ -46077,7 +46077,7 @@
       "visualScene": "anchor",
       "visualMetaphor": "A single empty pier bench facing pale fogbound breakers",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a weathered wooden pier stretching out into quiet silver-grey winter fog with a solitary empty painted bench under a dimming pearl sky, gentle tide ripples lapping quietly around mossy barnacled pilings, deep cinematic stillness and aching solitude, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_desolate",
       "frequencyRank": 928
     },
     {
@@ -46127,7 +46127,7 @@
       "visualScene": "balance",
       "visualMetaphor": "Flustered accountant juggling shiny gold coins between twin overflowing ceramic jars",
       "imagePrompt": "A warm candlelit treasury desk where a flustered tiny owl accountant wearing crooked spectacles anxiously scoops shimmering glowing golden coins out of one ornate blue ceramic jar labeled with a tiny star to hastily patch an identical emptying amber jar — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_rob_peter_to_pay_paul",
       "frequencyRank": 929
     },
     {
@@ -46177,7 +46177,7 @@
       "visualScene": "spark",
       "visualMetaphor": "Shimmering golden glitter floating gently across from one joyful dancing fox’s scarf onto a serious owl’s dark tweed sleeve",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a radiant cheerful stylized red fox chatting merrily beside a formerly stiff grey badger on a wooden park bench as delicate shimmering golden sunlight sparkles drift softly from the fox’s warm amber scarf onto the badger’s charcoal sleeve, turning the badger’s eyebrows into a soft charmed smile, tender warm storytelling, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_rub_off_on",
       "frequencyRank": 930
     },
     {
@@ -46226,7 +46226,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A tiny monocled badger raising one sly eyebrow over tea",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a dignified miniature tweed-clad badger perched beside a vintage porcelain teacup in a sunlit mahogany drawing room, adjusting a tiny gold monocle with one slyly arched eyebrow and a barely perceptible amused smirk as a cheeky mouse hides inside the sugar bowl, warm witty charm, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_droll",
       "frequencyRank": 931
     },
     {
@@ -46275,7 +46275,7 @@
       "visualScene": "spark",
       "visualMetaphor": "Golden champagne sparkles erupting joyfully from a cork",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of an exuberant smiling robin bouncing joyfully atop a popped brass fountain spout as effervescent golden bubbles, rosy petals, and sparkling iridescent droplets cascade merrily into warm afternoon sunshine, vibrant buoyant energy, richly polished 3D animation style, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_ebullient",
       "frequencyRank": 932
     },
     {
@@ -46324,7 +46324,7 @@
       "visualScene": "mist",
       "visualMetaphor": "A steaming porcelain teacup blooming with golden childhood shapes",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a warm amber teacup resting on a rainy wooden windowsill while curling translucent wisps of fragrant steam blossom softly upward into glowing golden silhouettes of bicycles, coastal sailboats, and paper kites drifting lazily across twilight glass, deeply tender nostalgic mood, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_evocative",
       "frequencyRank": 933
     },
     {
@@ -46424,7 +46424,7 @@
       "visualScene": "wave",
       "visualMetaphor": "One glowing golden origami salmon leaping upstream straight against an endless turquoise river of grey paper boats",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a sleek luminous crimson wooden sailboat gliding serenely upstream through a sweeping dark sapphire current crowded with dozens of pale uniform grey paper boats drifting downstream, crisp overhead twilight composition highlighting bold contrast and quiet conviction, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_run_counter_to",
       "frequencyRank": 935
     },
     {
@@ -46473,7 +46473,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A cheeky jester balancing a rubber duck on solemn scales",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a formal mahogany conference table where solemn brass chess pieces stand around a serious golden hourglass while a playful winking wooden squirrel jester sneaks a bright yellow squeaky rubber duck wearing tiny glasses right onto the chairman’s velvet cushion, warm comic tension, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_facetious",
       "frequencyRank": 936
     },
     {
@@ -46768,7 +46768,7 @@
       "visualScene": "wave",
       "visualMetaphor": "A lazy silk hammock swaying gently above sunlit reeds",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a contented golden cat stretched blissfully asleep inside a woven linen hammock strung gently between Mediterranean olive trees on a warm hazy afternoon, slow curling amber sunbeams flickering across lazily swaying cypress leaves and a half-full glass of lemonade, serene sluggish beauty, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_languid",
       "frequencyRank": 942
     },
     {
@@ -46817,7 +46817,7 @@
       "visualScene": "bridge",
       "visualMetaphor": "An arched stone doorway glowing between dawn gold and night blue",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a solitary traveller silhouette pausing peacefully beneath a graceful ancient stone archway on a quiet ridge: behind lies deep starry indigo twilight with cool floating fireflies, straight ahead stretches warm amber morning meadow mist, suspended threshold magic, richly painterly lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_liminal",
       "frequencyRank": 943
     },
     {
@@ -47015,7 +47015,7 @@
       "visualScene": "mist",
       "visualMetaphor": "A drooping basset hound sighing beneath dark weeping rain clouds",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of an endearingly droopy-eared basset hound wearing a tiny damp wool scarf, sitting dramatically beside a dripping Victorian brass umbrella stand under a comical miniature dark rain cloud inside a warm cosy hallway, gently humorous gloom with rich velvet fur detail, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_lugubrious",
       "frequencyRank": 947
     },
     {
@@ -47064,7 +47064,7 @@
       "visualScene": "lantern",
       "visualMetaphor": "A crooked iron lantern flickering over sculpted Gothic gargoyles",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a stylishly spooky twilight courtyard framed by curling wrought-iron gates, whimsical mossy stone gargoyles wearing jaunty shadows, purple autumn mist, and a single bobbing amber antique lantern illuminating playful scurrying silhouettes of raven and black cat, charming Gothic artistry, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_macabre",
       "frequencyRank": 948
     },
     {
@@ -47114,7 +47114,7 @@
       "visualScene": "shield",
       "visualMetaphor": "Dramatic vintage crimson London double-decker glowing warmly above surprised tiny toys",
       "imagePrompt": "A glowing rainy twilight London street lit by warm amber streetlamps where a gleaming charming vintage cherry-red double-decker bus pauses cheerfully right behind a startled betrayed toy penguin gesturing dramatically with outstretched flippers on the wet cobbles — Pixar DreamWorks 3D animated film still, lush volumetric lighting, expressive cinematic composition, rich tactile textures, shallow depth of field, vibrant color grading, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_throw_someone_under_the_bus",
       "frequencyRank": 949
     },
     {
@@ -47213,7 +47213,7 @@
       "visualScene": "mist",
       "visualMetaphor": "Soggy paper hearts dissolving gently beneath excessive rain",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a theatrical melodramatic teddy bear sitting dramatically under a spotlight clutching an absurdly giant lace handkerchief while sparkling over-the-top fountains of cartoonish glossy teardrops pool comically around his velvet paws beside a tiny half-empty teacup, sly witty atmosphere, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_maudlin",
       "frequencyRank": 951
     },
     {
@@ -47261,7 +47261,7 @@
       "visualScene": "hourglass",
       "visualMetaphor": "A quiet silhouette resting chin on hand by rainy dusk glass",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a thoughtful young violinist resting gently against a wide wooden window seat inside a dusky blue attic room, gazing out past glistening diagonal raindrops sliding over warm windowpanes towards golden twinkling village rooftops below, hushed tender cinematic lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_pensive",
       "frequencyRank": 952
     },
     {
@@ -47309,7 +47309,7 @@
       "visualScene": "wave",
       "visualMetaphor": "A solitary shorebird note echoing across pale amber marshland",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a delicate long-billed curlew standing alone on a silvery reed-lined tidal flat at cool sunset, lifting its head as a fragile, pale violet-gold acoustic ripple floats gently out across quiet glassy inlet water into soft evening mist, tender melancholy beauty, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_plaintive",
       "frequencyRank": 953
     },
     {
