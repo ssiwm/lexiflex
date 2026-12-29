@@ -1137,28 +1137,48 @@ class LexiRepository(
         out.toByteArray()
     }.getOrNull()
 
+    data class AudioWarmupResult(
+        val cached: Int,
+        val processed: Int,
+        val totalCandidates: Int
+    )
+
     suspend fun preCacheUkAudioBatch(
         audioPlayer: BritishAudioPlayer,
         limit: Int = 40,
-        onProgress: (cached: Int, total: Int, term: String) -> Unit = { _, _, _ -> }
-    ): Int = withContext(Dispatchers.IO) {
+        onlyToLearn: Boolean = false,
+        onProgress: (cached: Int, processed: Int, total: Int, term: String) -> Unit = { _, _, _, _ -> }
+    ): AudioWarmupResult = withContext(Dispatchers.IO) {
         val activeBand = settingsFlow.first().profile.resolvedLevelBand()
         val all = dao.getAllEntriesOnce()
         val scoped = all.filter { activeBand.matchesEntry(it) }.ifEmpty { all }
-        val candidates = scoped
+        val basePool = if (onlyToLearn) {
+            scoped.filter { it.knowledgeState == KnowledgeState.TO_LEARN }
+        } else {
+            scoped
+        }
+        val candidates = basePool
             .filter { !it.term.contains(' ') && it.term.length <= 32 }
             .sortedWith(
-                compareBy<VocabEntryEntity> {
-                    if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
-                }.thenBy { it.frequencyRank }.thenBy { it.id }
+                if (onlyToLearn) {
+                    compareBy<VocabEntryEntity> { it.srsNextReviewAt }
+                        .thenBy { it.frequencyRank }
+                        .thenBy { it.id }
+                } else {
+                    compareBy<VocabEntryEntity> {
+                        if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
+                    }.thenBy { it.frequencyRank }.thenBy { it.id }
+                }
             )
             .take(limit)
         var cached = 0
+        var processed = 0
         candidates.forEach { entry ->
             if (audioPlayer.warmUpUkAudio(entry)) cached++
-            onProgress(cached, candidates.size, entry.term)
+            processed++
+            onProgress(cached, processed, candidates.size, entry.term)
         }
-        cached
+        AudioWarmupResult(cached = cached, processed = processed, totalCandidates = candidates.size)
     }
 
     suspend fun testAiConnection(settings: AppSettings): Result<String> =

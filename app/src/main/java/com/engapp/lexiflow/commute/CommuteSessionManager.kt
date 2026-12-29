@@ -57,9 +57,12 @@ enum class CommuteStage(val label: String) {
     SPEAKING_EXAMPLE("Context Sentence"),
     TRANSITION("Next word...");
 
-    fun label(lang: AppLang): String = when (this) {
+    fun label(lang: AppLang, accent: String = "UK"): String = when (this) {
         IDLE -> lang.pick("Gotowy", "Ready")
-        SPEAKING_TERM -> lang.pick("Odsłuch (UK)", "Listening (UK)")
+        SPEAKING_TERM -> {
+            val tag = if (accent.equals("US", ignoreCase = true)) "US" else "UK"
+            lang.pick("Odsłuch ($tag)", "Listening ($tag)")
+        }
         RECALL_PAUSE -> lang.pick("Przypomnij sobie...", "Recall in your head...")
         SPEAKING_MEANING -> lang.pick("Znaczenie i niuans", "Meaning & Nuance")
         SPEAKING_EXAMPLE -> lang.pick("Zdanie w kontekście", "Context Sentence")
@@ -118,6 +121,7 @@ class CommuteSessionManager(
     private var startJob: Job? = null
     private var sleepTimerJob: Job? = null
     private var loadSeq: Long = 0L
+    private var lastCommuteUkVoice: String = ""
 
     var onNotificationUpdate: ((CommuteUiState) -> Unit)? = null
     var onSessionStarting: (() -> Unit)? = null
@@ -459,27 +463,42 @@ class CommuteSessionManager(
                         val cfg = _state.value.config
                         val appSettings = repository.settingsFlow.first()
 
-                        // 1. Speak UK term (optionally repeated twice)
+                        val targetAccent = if (appSettings.accent.equals("US", ignoreCase = true)) "US" else "UK"
+                        val cardVoiceName = when {
+                            targetAccent == "US" -> appSettings.usVoiceName
+                            appSettings.randomizeUkVoice && appSettings.ukVoiceName.isBlank() -> {
+                                ttsSpeaker.pickNextUkVoiceName(lastCommuteUkVoice).also {
+                                    if (it.isNotBlank()) lastCommuteUkVoice = it
+                                }
+                            }
+                            else -> appSettings.ukVoiceName
+                        }
+                        val cardRandomize = cardVoiceName.isBlank() && targetAccent == "UK" && appSettings.randomizeUkVoice
+                        val useNativeUkMp3 = targetAccent == "UK" && appSettings.preferNativeUkAudio
+
+                        // 1. Speak term (optionally repeated twice)
                         updateStage(CommuteStage.SPEAKING_TERM, current.term)
                         britishAudioPlayer.speakAndAwait(
                             entry = current,
                             text = current.term,
-                            accent = "UK",
+                            accent = targetAccent,
                             speechRate = cfg.speechRate,
-                            preferNativeUkMp3 = appSettings.preferNativeUkAudio,
-                            preferredUkVoiceName = appSettings.ukVoiceName,
-                            manageAudioFocus = false
+                            preferNativeUkMp3 = useNativeUkMp3,
+                            preferredUkVoiceName = cardVoiceName,
+                            manageAudioFocus = false,
+                            randomizeUkVoice = cardRandomize
                         )
                         if (cfg.repeatTermTwice) {
                             delay(550L)
                             britishAudioPlayer.speakAndAwait(
                                 entry = current,
                                 text = current.term,
-                                accent = "UK",
+                                accent = targetAccent,
                                 speechRate = cfg.speechRate,
-                                preferNativeUkMp3 = appSettings.preferNativeUkAudio,
-                                preferredUkVoiceName = appSettings.ukVoiceName,
-                                manageAudioFocus = false
+                                preferNativeUkMp3 = useNativeUkMp3,
+                                preferredUkVoiceName = cardVoiceName,
+                                manageAudioFocus = false,
+                                randomizeUkVoice = cardRandomize
                             )
                         }
 
@@ -505,11 +524,12 @@ class CommuteSessionManager(
                         britishAudioPlayer.speakAndAwait(
                             entry = null,
                             text = current.definitionEn,
-                            accent = "UK",
+                            accent = targetAccent,
                             speechRate = cfg.speechRate,
                             preferNativeUkMp3 = false,
-                            preferredUkVoiceName = appSettings.ukVoiceName,
-                            manageAudioFocus = false
+                            preferredUkVoiceName = cardVoiceName,
+                            manageAudioFocus = false,
+                            randomizeUkVoice = cardRandomize
                         )
                         if (cfg.speakPolish && current.translationPl.isNotBlank()) {
                             updateStage(CommuteStage.SPEAKING_MEANING, current.translationPl)
@@ -517,6 +537,7 @@ class CommuteSessionManager(
                                 text = current.translationPl.replace(";", ","),
                                 accent = "PL",
                                 speechRate = cfg.speechRate,
+                                preferredUkVoiceName = appSettings.plVoiceName,
                                 manageAudioFocus = false
                             )
                         }
@@ -528,11 +549,12 @@ class CommuteSessionManager(
                             britishAudioPlayer.speakAndAwait(
                                 entry = null,
                                 text = example,
-                                accent = "UK",
+                                accent = targetAccent,
                                 speechRate = cfg.speechRate,
                                 preferNativeUkMp3 = false,
-                                preferredUkVoiceName = appSettings.ukVoiceName,
-                                manageAudioFocus = false
+                                preferredUkVoiceName = cardVoiceName,
+                                manageAudioFocus = false,
+                                randomizeUkVoice = cardRandomize
                             )
                         }
 

@@ -314,7 +314,8 @@ class ShadowingRecorder(
         slow: Boolean,
         preferNativeUkMp3: Boolean,
         preferredUkVoiceName: String,
-        lang: AppLang = AppLang.PL
+        lang: AppLang = AppLang.PL,
+        randomizeUkVoice: Boolean = false
     ) {
         if (!_state.value.hasRecording || _state.value.recordingOwnerKey != ownerKey || !recordingFile.exists()) {
             _state.update {
@@ -343,7 +344,8 @@ class ShadowingRecorder(
                     slow = slow,
                     preferNativeUkMp3 = preferNativeUkMp3,
                     preferredUkVoiceName = preferredUkVoiceName,
-                    manageAudioFocus = true
+                    manageAudioFocus = true,
+                    randomizeUkVoice = randomizeUkVoice
                 )
                 delay(450L)
                 if (isActive && recorderToken.get() == myRecToken) {

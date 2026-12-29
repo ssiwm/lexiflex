@@ -95,6 +95,7 @@ fun AudioCommuteScreen(
     onOpenWord: (Long) -> Unit
 ) {
     val state by viewModel.commuteState.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
     val tracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     var showModeMenu by remember { mutableStateOf(false) }
@@ -354,7 +355,7 @@ fun AudioCommuteScreen(
                             } else if (state.isPaused) {
                                 tr("PAUZA", "PAUSED")
                             } else {
-                                state.stage.label(lang).uppercase()
+                                state.stage.label(lang, settings.accent).uppercase()
                             }
                             Row(
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),

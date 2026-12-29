@@ -32,11 +32,17 @@ import okhttp3.Response
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.coroutineContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+
+data class AudioCacheStats(
+    val fileCount: Int = 0,
+    val totalBytes: Long = 0L
+)
 
 /**
  * Plays authentic British English (en-GB) dictionary MP3 recordings when available
@@ -80,6 +86,7 @@ class BritishAudioPlayer(
     private val focusLock = Any()
     private val playbackToken = AtomicLong(0L)
     private val stopSeq = AtomicLong(0L)
+    private val cacheGeneration = AtomicLong(0L)
     private var activePlayer: MediaPlayer? = null
     private var activePlayerToken: Long = 0L
     private var activeDeferred: CompletableDeferred<Unit>? = null
@@ -96,19 +103,32 @@ class BritishAudioPlayer(
         speechRate: Float = 0.95f,
         slow: Boolean = false,
         preferNativeUkMp3: Boolean = true,
-        preferredUkVoiceName: String = ""
+        preferredUkVoiceName: String = "",
+        randomizeUkVoice: Boolean = false
     ) {
         val cleanText = text.trim()
         if (cleanText.isEmpty()) return
         val myStopSeq = stopSeq.get()
 
-        if (accent.equals("US", ignoreCase = true)) {
+        if (accent.equals("US", ignoreCase = true) || accent.equals("PL", ignoreCase = true)) {
             stopMediaPlayer()
             ttsSpeaker.awaitReady()
             if (stopSeq.get() != myStopSeq) return
-            val rate = if (slow) 0.72f else speechRate
-            ttsSpeaker.speak(cleanText, "US", rate, preferredUkVoiceName)
-            _lastPlaybackSource.value = if (slow) "US Voice (0.72× en-US)" else "US Voice (en-US)"
+            val isUs = accent.equals("US", ignoreCase = true)
+            val rate = if (slow && isUs) 0.72f else speechRate
+            val speedSuffix = if (slow && isUs) " (0.72×)" else ""
+            ttsSpeaker.speak(
+                text = cleanText,
+                accent = accent,
+                speechRate = rate,
+                preferredUkVoiceName = preferredUkVoiceName,
+                randomizeUkVoice = false,
+                onVoiceResolved = { resolvedLabel ->
+                    if (stopSeq.get() == myStopSeq) {
+                        _lastPlaybackSource.value = resolvedLabel + speedSuffix
+                    }
+                }
+            )
             return
         }
 
@@ -118,9 +138,11 @@ class BritishAudioPlayer(
             if (stopSeq.get() != myStopSeq) return
             if (mp3File != null) {
                 ttsSpeaker.stop()
-                when (playFile(mp3File, if (slow) 0.78f else 1.0f, expectedStopSeq = myStopSeq)) {
+                val mp3Speed = if (slow) 0.78f else speechRate.coerceIn(0.75f, 1.25f)
+                val appliedSpeedRef = java.util.concurrent.atomic.AtomicReference(mp3Speed)
+                when (playFile(mp3File, mp3Speed, expectedStopSeq = myStopSeq, appliedSpeedOut = appliedSpeedRef)) {
                     PlayOutcome.PLAYED -> {
-                        _lastPlaybackSource.value = if (slow) "UK Native Audio (0.78×)" else "UK Native Audio (en-GB)"
+                        _lastPlaybackSource.value = "UK Native MP3 (${String.format(Locale.US, "%.2f", appliedSpeedRef.get())}×)"
                         return
                     }
                     PlayOutcome.SUPERSEDED -> return
@@ -132,12 +154,16 @@ class BritishAudioPlayer(
         stopMediaPlayer()
         ttsSpeaker.awaitReady()
         if (stopSeq.get() != myStopSeq) return
+        val speedSuffix = if (slow) " (0.72×)" else ""
+        val onResolved: (String) -> Unit = { resolvedLabel ->
+            if (stopSeq.get() == myStopSeq) {
+                _lastPlaybackSource.value = resolvedLabel + speedSuffix
+            }
+        }
         if (slow) {
-            ttsSpeaker.speakSlowUk(cleanText, preferredUkVoiceName)
-            _lastPlaybackSource.value = "UK Voice (0.72× en-GB)"
+            ttsSpeaker.speakSlowUk(cleanText, preferredUkVoiceName, randomizeUkVoice = randomizeUkVoice, onVoiceResolved = onResolved)
         } else {
-            ttsSpeaker.speak(cleanText, "UK", speechRate, preferredUkVoiceName)
-            _lastPlaybackSource.value = "UK Voice (en-GB)"
+            ttsSpeaker.speak(cleanText, "UK", speechRate, preferredUkVoiceName, randomizeUkVoice = randomizeUkVoice, onVoiceResolved = onResolved)
         }
     }
 
@@ -150,7 +176,8 @@ class BritishAudioPlayer(
         preferNativeUkMp3: Boolean = true,
         preferredUkVoiceName: String = "",
         manageAudioFocus: Boolean = true,
-        allowNetworkFetch: Boolean = true
+        allowNetworkFetch: Boolean = true,
+        randomizeUkVoice: Boolean = false
     ) {
         val cleanText = text.trim()
         if (cleanText.isEmpty()) return
@@ -159,13 +186,21 @@ class BritishAudioPlayer(
         if (accent.equals("PL", ignoreCase = true) || accent.equals("US", ignoreCase = true)) {
             stopMediaPlayer()
             if (stopSeq.get() != myStopSeq) return
-            val rate = if (slow && accent.equals("US", ignoreCase = true)) 0.72f else speechRate
+            val isUs = accent.equals("US", ignoreCase = true)
+            val rate = if (slow && isUs) 0.72f else speechRate
+            val speedSuffix = if (slow && isUs) " (0.72×)" else ""
             ttsSpeaker.speakAndAwait(
                 text = cleanText,
                 accent = accent,
                 speechRate = rate,
                 preferredUkVoiceName = preferredUkVoiceName,
-                manageAudioFocus = manageAudioFocus
+                manageAudioFocus = manageAudioFocus,
+                randomizeUkVoice = false,
+                onVoiceResolved = { resolvedLabel ->
+                    if (stopSeq.get() == myStopSeq) {
+                        _lastPlaybackSource.value = resolvedLabel + speedSuffix
+                    }
+                }
             )
             return
         }
@@ -176,9 +211,11 @@ class BritishAudioPlayer(
             if (stopSeq.get() != myStopSeq) return
             if (mp3File != null) {
                 ttsSpeaker.stop()
-                when (playFileAndAwait(mp3File, if (slow) 0.78f else 1.0f, manageAudioFocus, expectedStopSeq = myStopSeq)) {
+                val mp3Speed = if (slow) 0.78f else speechRate.coerceIn(0.75f, 1.25f)
+                val appliedSpeedRef = java.util.concurrent.atomic.AtomicReference(mp3Speed)
+                when (playFileAndAwait(mp3File, mp3Speed, manageAudioFocus, expectedStopSeq = myStopSeq, appliedSpeedOut = appliedSpeedRef)) {
                     PlayOutcome.PLAYED -> {
-                        _lastPlaybackSource.value = if (slow) "UK Native Audio (0.78×)" else "UK Native Audio (en-GB)"
+                        _lastPlaybackSource.value = "UK Native MP3 (${String.format(Locale.US, "%.2f", appliedSpeedRef.get())}×)"
                         return
                     }
                     PlayOutcome.SUPERSEDED -> return
@@ -190,14 +227,43 @@ class BritishAudioPlayer(
         stopMediaPlayer()
         if (stopSeq.get() != myStopSeq) return
         val rate = if (slow) 0.72f else speechRate
-        _lastPlaybackSource.value = if (slow) "UK Voice (0.72× en-GB)" else "UK Voice (en-GB)"
+        val speedSuffix = if (slow) " (0.72×)" else ""
         ttsSpeaker.speakAndAwait(
             text = cleanText,
             accent = "UK",
             speechRate = rate,
             preferredUkVoiceName = preferredUkVoiceName,
-            manageAudioFocus = manageAudioFocus
+            manageAudioFocus = manageAudioFocus,
+            randomizeUkVoice = randomizeUkVoice,
+            onVoiceResolved = { resolvedLabel ->
+                if (stopSeq.get() == myStopSeq) {
+                    _lastPlaybackSource.value = resolvedLabel + speedSuffix
+                }
+            }
         )
+    }
+
+    suspend fun getCacheStats(): AudioCacheStats = withContext(Dispatchers.IO) {
+        val files = cacheDir.listFiles { f -> f.isFile && f.name.endsWith(".mp3") }.orEmpty()
+        var total = 0L
+        for (f in files) {
+            total += f.length().coerceAtLeast(0L)
+        }
+        AudioCacheStats(fileCount = files.size, totalBytes = total)
+    }
+
+    suspend fun clearAudioCache(): Int = withContext(Dispatchers.IO) {
+        stopSeq.incrementAndGet()
+        cacheGeneration.incrementAndGet()
+        stopMediaPlayer()
+        val files = cacheDir.listFiles { f -> f.isFile && (f.name.endsWith(".mp3") || f.name.endsWith(".tmp")) }.orEmpty()
+        var removed = 0
+        for (f in files) {
+            if (runCatching { f.delete() }.getOrDefault(false)) {
+                if (f.name.endsWith(".mp3")) removed++
+            }
+        }
+        removed
     }
 
     fun stop() {
@@ -217,6 +283,7 @@ class BritishAudioPlayer(
         word: String,
         allowNetworkFetch: Boolean = true
     ): File? = withContext(Dispatchers.IO) {
+        val startCacheGen = cacheGeneration.get()
         val key = sha256Short(word.lowercase())
         val cached = File(cacheDir, "$key.mp3")
         if (cached.exists() && cached.length() > 1_024L && !looksLikeHtmlFile(cached)) {
@@ -282,14 +349,16 @@ class BritishAudioPlayer(
                     if (bytes.size < 1_024 || looksLikeHtmlBytes(bytes)) return@withContext null
                     val tmp = File(cacheDir, "$key.${System.nanoTime()}.tmp")
                     try {
+                        if (cacheGeneration.get() != startCacheGen) return@withContext null
                         tmp.writeBytes(bytes)
+                        if (cacheGeneration.get() != startCacheGen) return@withContext null
                         if (!tmp.renameTo(cached)) {
                             tmp.copyTo(cached, overwrite = true)
                         }
                     } finally {
                         runCatching { if (tmp.exists()) tmp.delete() }
                     }
-                    cached
+                    if (cacheGeneration.get() != startCacheGen) null else cached
                 }
             } finally {
                 cancelHandle.dispose()
@@ -379,7 +448,12 @@ class BritishAudioPlayer(
         runCatching { audioManager?.abandonAudioFocusRequest(req) }
     }
 
-    private suspend fun playFile(file: File, speed: Float, expectedStopSeq: Long = stopSeq.get()): PlayOutcome = withContext(Dispatchers.IO) {
+    private suspend fun playFile(
+        file: File,
+        speed: Float,
+        expectedStopSeq: Long = stopSeq.get(),
+        appliedSpeedOut: java.util.concurrent.atomic.AtomicReference<Float>? = null
+    ): PlayOutcome = withContext(Dispatchers.IO) {
         if (stopSeq.get() != expectedStopSeq) return@withContext PlayOutcome.SUPERSEDED
         val token = playbackToken.incrementAndGet()
         var createdPlayer: MediaPlayer? = null
@@ -470,13 +544,21 @@ class BritishAudioPlayer(
                     }
                     false
                 } else {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && speed != 1.0f) {
-                        runCatching {
-                            player.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.6f, 1.4f))
-                        }.onFailure {
-                            player.start()
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && kotlin.math.abs(speed - 1.0f) > 0.01f) {
+                        val applied = runCatching {
+                            player.playbackParams = PlaybackParams()
+                                .setSpeed(speed.coerceIn(0.6f, 1.4f))
+                                .setPitch(1.0f)
+                            if (!player.isPlaying) player.start()
+                        }.isSuccess
+                        if (applied) {
+                            appliedSpeedOut?.set(speed.coerceIn(0.6f, 1.4f))
+                        } else {
+                            appliedSpeedOut?.set(1.0f)
+                            runCatching { player.start() }
                         }
                     } else {
+                        appliedSpeedOut?.set(1.0f)
                         player.start()
                     }
                     true
@@ -538,7 +620,8 @@ class BritishAudioPlayer(
         file: File,
         speed: Float,
         manageAudioFocus: Boolean,
-        expectedStopSeq: Long = stopSeq.get()
+        expectedStopSeq: Long = stopSeq.get(),
+        appliedSpeedOut: java.util.concurrent.atomic.AtomicReference<Float>? = null
     ): PlayOutcome {
         val done = CompletableDeferred<Unit>()
         val failed = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -647,13 +730,21 @@ class BritishAudioPlayer(
                             }
                             false
                         } else {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && speed != 1.0f) {
-                                runCatching {
-                                    player.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.6f, 1.4f))
-                                }.onFailure {
-                                    player.start()
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && kotlin.math.abs(speed - 1.0f) > 0.01f) {
+                                val applied = runCatching {
+                                    player.playbackParams = PlaybackParams()
+                                        .setSpeed(speed.coerceIn(0.6f, 1.4f))
+                                        .setPitch(1.0f)
+                                    if (!player.isPlaying) player.start()
+                                }.isSuccess
+                                if (applied) {
+                                    appliedSpeedOut?.set(speed.coerceIn(0.6f, 1.4f))
+                                } else {
+                                    appliedSpeedOut?.set(1.0f)
+                                    runCatching { player.start() }
                                 }
                             } else {
+                                appliedSpeedOut?.set(1.0f)
                                 player.start()
                             }
                             true

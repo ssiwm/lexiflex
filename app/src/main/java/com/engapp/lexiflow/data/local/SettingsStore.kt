@@ -76,6 +76,9 @@ data class AppSettings(
     val accent: String = "UK",
     val speechRate: Float = 0.95f,
     val ukVoiceName: String = "",
+    val usVoiceName: String = "",
+    val plVoiceName: String = "",
+    val randomizeUkVoice: Boolean = false,
     val preferNativeUkAudio: Boolean = true,
     val themeMode: String = "DARK",
     val uiStyle: String = UiStyle.APPLE_GLASS.key,
@@ -303,6 +306,9 @@ class SettingsStore(private val context: Context) {
         val ACCENT = stringPreferencesKey("accent")
         val SPEECH_RATE = floatPreferencesKey("speech_rate")
         val UK_VOICE_NAME = stringPreferencesKey("uk_voice_name")
+        val US_VOICE_NAME = stringPreferencesKey("us_voice_name")
+        val PL_VOICE_NAME = stringPreferencesKey("pl_voice_name")
+        val RANDOMIZE_UK_VOICE = booleanPreferencesKey("randomize_uk_voice")
         val PREFER_NATIVE_UK_AUDIO = booleanPreferencesKey("prefer_native_uk_audio")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val UI_STYLE = stringPreferencesKey("ui_style")
@@ -356,6 +362,9 @@ class SettingsStore(private val context: Context) {
             accent = prefs[Keys.ACCENT] ?: "UK",
             speechRate = prefs[Keys.SPEECH_RATE] ?: 0.95f,
             ukVoiceName = prefs[Keys.UK_VOICE_NAME].orEmpty(),
+            usVoiceName = prefs[Keys.US_VOICE_NAME].orEmpty(),
+            plVoiceName = prefs[Keys.PL_VOICE_NAME].orEmpty(),
+            randomizeUkVoice = prefs[Keys.RANDOMIZE_UK_VOICE] ?: false,
             preferNativeUkAudio = prefs[Keys.PREFER_NATIVE_UK_AUDIO] ?: true,
             themeMode = prefs[Keys.THEME_MODE] ?: "DARK",
             uiStyle = UiStyle.fromKey(prefs[Keys.UI_STYLE]).key,
@@ -578,6 +587,9 @@ class SettingsStore(private val context: Context) {
             prefs[Keys.ACCENT] = updated.accent
             prefs[Keys.SPEECH_RATE] = updated.speechRate.coerceIn(0.6f, 1.4f)
             prefs[Keys.UK_VOICE_NAME] = updated.ukVoiceName
+            prefs[Keys.US_VOICE_NAME] = updated.usVoiceName
+            prefs[Keys.PL_VOICE_NAME] = updated.plVoiceName
+            prefs[Keys.RANDOMIZE_UK_VOICE] = updated.randomizeUkVoice
             prefs[Keys.PREFER_NATIVE_UK_AUDIO] = updated.preferNativeUkAudio
             prefs[Keys.THEME_MODE] = updated.themeMode
             prefs[Keys.UI_STYLE] = UiStyle.fromKey(updated.uiStyle).key

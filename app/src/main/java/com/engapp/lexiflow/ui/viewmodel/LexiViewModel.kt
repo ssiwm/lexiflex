@@ -27,6 +27,7 @@ import com.engapp.lexiflow.data.remote.ArticleWebFetcher
 import com.engapp.lexiflow.data.remote.DictionaryLookupResult
 import com.engapp.lexiflow.data.remote.WritingEvaluation
 import com.engapp.lexiflow.domain.ArticleWordMatch
+import com.engapp.lexiflow.domain.AudioCacheStats
 import com.engapp.lexiflow.domain.BackupExportResult
 import com.engapp.lexiflow.domain.BackupRestoreSummary
 import com.engapp.lexiflow.domain.BritishAudioPlayer
@@ -116,7 +117,9 @@ data class ArtBatchState(
 data class AudioWarmupState(
     val isRunning: Boolean = false,
     val cached: Int = 0,
+    val processed: Int = 0,
     val total: Int = 0,
+    val mode: String = "",
     val message: String? = null
 )
 
@@ -185,7 +188,35 @@ class LexiViewModel(
     val shadowingState: StateFlow<ShadowingState> = shadowingRecorder.state
 
     val availableUkVoices: StateFlow<List<VoiceOption>> = ttsSpeaker.availableUkVoices
+    val availableUsVoices: StateFlow<List<VoiceOption>> = ttsSpeaker.availableUsVoices
+    val availablePlVoices: StateFlow<List<VoiceOption>> = ttsSpeaker.availablePlVoices
+    val activeTtsEnginePackage: StateFlow<String> = ttsSpeaker.activeEnginePackage
+    val activeTtsEngineLabel: StateFlow<String> = ttsSpeaker.activeEngineLabel
     val lastPlaybackSource: StateFlow<String?> = britishAudioPlayer.lastPlaybackSource
+    private val _audioCacheStats = MutableStateFlow(AudioCacheStats())
+    val audioCacheStats: StateFlow<AudioCacheStats> = _audioCacheStats.asStateFlow()
+
+    fun refreshTtsVoices() = ttsSpeaker.refreshVoices()
+
+    fun refreshAudioCacheStats() {
+        viewModelScope.launch {
+            _audioCacheStats.value = britishAudioPlayer.getCacheStats()
+        }
+    }
+
+    fun clearUkAudioCache() {
+        viewModelScope.launch {
+            val removed = britishAudioPlayer.clearAudioCache()
+            _audioCacheStats.value = britishAudioPlayer.getCacheStats()
+            _audioWarmupState.value = AudioWarmupState(
+                isRunning = false,
+                message = lang().pick(
+                    "Usunięto $removed plików MP3 z pamięci podręcznej.",
+                    "Cleared $removed cached MP3 files."
+                )
+            )
+        }
+    }
 
     val persistedSettings: StateFlow<AppSettings?> = repository.settingsFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -347,14 +378,22 @@ class LexiViewModel(
         entry: VocabEntryEntity? = null,
         slow: Boolean = false,
         speechRateOverride: Float? = null,
-        ukVoiceOverride: String? = null
+        ukVoiceOverride: String? = null,
+        voiceOverride: String? = null,
+        randomizeOverride: Boolean? = null
     ) {
         pauseCommuteIfActive()
         stopArticleNarration()
         val current = settings.value
         val targetAccent = accentOverride ?: current.accent
         val rate = speechRateOverride ?: current.speechRate
-        val voice = ukVoiceOverride ?: current.ukVoiceName
+        val resolvedVoice = voiceOverride ?: ukVoiceOverride ?: when {
+            targetAccent.equals("US", ignoreCase = true) -> current.usVoiceName
+            targetAccent.equals("PL", ignoreCase = true) -> current.plVoiceName
+            else -> current.ukVoiceName
+        }
+        val shouldRandomize = randomizeOverride
+            ?: (targetAccent.equals("UK", ignoreCase = true) && voiceOverride == null && ukVoiceOverride == null && current.randomizeUkVoice)
         speakJob?.cancel()
         speakJob = viewModelScope.launch {
             britishAudioPlayer.speakWordOrPhrase(
@@ -364,7 +403,8 @@ class LexiViewModel(
                 speechRate = rate,
                 slow = slow,
                 preferNativeUkMp3 = current.preferNativeUkAudio,
-                preferredUkVoiceName = voice
+                preferredUkVoiceName = resolvedVoice,
+                randomizeUkVoice = shouldRandomize
             )
         }
     }
@@ -862,36 +902,61 @@ class LexiViewModel(
         _artBatchState.value = _artBatchState.value.copy(isRunning = false, currentTerm = "")
     }
 
-    fun warmUpBritishAudio(limit: Int = 40) {
+    fun warmUpBritishAudio(limit: Int = 40, onlyToLearn: Boolean = false) {
         if (_audioWarmupState.value.isRunning) return
-        _audioWarmupState.value = AudioWarmupState(isRunning = true, total = limit)
+        val mode = if (onlyToLearn) "TO_LEARN" else "TOP"
+        _audioWarmupState.value = AudioWarmupState(isRunning = true, total = limit, mode = mode)
         viewModelScope.launch {
+            var lastTotal = limit
             try {
-                val cached = repository.preCacheUkAudioBatch(britishAudioPlayer, limit) { c, t, term ->
+                val result = repository.preCacheUkAudioBatch(
+                    audioPlayer = britishAudioPlayer,
+                    limit = limit,
+                    onlyToLearn = onlyToLearn
+                ) { c, p, t, term ->
+                    lastTotal = t
                     _audioWarmupState.value = AudioWarmupState(
                         isRunning = true,
                         cached = c,
+                        processed = p,
                         total = t,
+                        mode = mode,
                         message = lang().pick("Buforowanie: $term", "Caching: $term")
                     )
                 }
+                lastTotal = result.totalCandidates
                 _audioWarmupState.value = AudioWarmupState(
                     isRunning = false,
-                    cached = cached,
-                    total = limit,
-                    message = lang().pick(
-                        "Zapisano offline $cached brytyjskich nagrań MP3.",
-                        "Cached $cached native British MP3 recordings offline."
-                    )
+                    cached = result.cached,
+                    processed = result.processed,
+                    total = result.totalCandidates,
+                    mode = "",
+                    message = when {
+                        result.totalCandidates == 0 && onlyToLearn -> lang().pick(
+                            "Brak pojedynczych słówek w kolejce „Do nauki”.",
+                            "No single-word items in your 'To Learn' queue."
+                        )
+                        result.cached == 0 && result.totalCandidates > 0 -> lang().pick(
+                            "Nie znaleziono nagrań MP3 dla ${result.totalCandidates} sprawdzonych słówek (brak sieci lub niedostępne w słowniku).",
+                            "No MP3 recordings available for the ${result.totalCandidates} checked words (offline or unavailable)."
+                        )
+                        else -> lang().pick(
+                            "Zapisano offline ${result.cached} z ${result.totalCandidates} brytyjskich nagrań MP3.",
+                            "Cached ${result.cached} of ${result.totalCandidates} native British MP3 recordings offline."
+                        )
+                    }
                 )
             } catch (ce: CancellationException) {
                 throw ce
             } catch (t: Throwable) {
                 _audioWarmupState.value = AudioWarmupState(
                     isRunning = false,
-                    total = limit,
+                    total = lastTotal,
+                    mode = "",
                     message = t.message ?: lang().pick("Błąd buforowania audio.", "Audio caching failed.")
                 )
+            } finally {
+                _audioCacheStats.value = britishAudioPlayer.getCacheStats()
             }
         }
     }
@@ -1476,17 +1541,21 @@ class LexiViewModel(
         speakJob?.cancel()
         speakJob = null
         val current = settings.value
+        val targetAccent = if (current.accent.equals("US", ignoreCase = true)) "US" else "UK"
+        val resolvedVoice = if (targetAccent == "US") current.usVoiceName else current.ukVoiceName
+        val shouldRandomize = targetAccent == "UK" && current.randomizeUkVoice && current.ukVoiceName.isBlank()
         speechInputManager.cancel()
         shadowingRecorder.compareWithNative(
             ownerKey = ownerKey,
             entry = entry,
             text = text,
-            accent = "UK",
+            accent = targetAccent,
             speechRate = current.speechRate,
             slow = slow,
-            preferNativeUkMp3 = current.preferNativeUkAudio,
-            preferredUkVoiceName = current.ukVoiceName,
-            lang = current.resolvedLang()
+            preferNativeUkMp3 = targetAccent == "UK" && current.preferNativeUkAudio,
+            preferredUkVoiceName = resolvedVoice,
+            lang = current.resolvedLang(),
+            randomizeUkVoice = shouldRandomize
         )
     }
 
@@ -1605,15 +1674,18 @@ class LexiViewModel(
                         totalParagraphs = paragraphs.size,
                         speed = clampedSpeed
                     )
+                    val articleAccent = if (appSettings.accent.equals("US", ignoreCase = true)) "US" else "UK"
+                    val articleVoice = if (articleAccent == "US") appSettings.usVoiceName else appSettings.ukVoiceName
                     britishAudioPlayer.speakAndAwait(
                         entry = null,
                         text = text,
-                        accent = "UK",
+                        accent = articleAccent,
                         speechRate = clampedSpeed,
                         slow = false,
                         preferNativeUkMp3 = false,
-                        preferredUkVoiceName = appSettings.ukVoiceName,
-                        manageAudioFocus = true
+                        preferredUkVoiceName = articleVoice,
+                        manageAudioFocus = true,
+                        randomizeUkVoice = (articleAccent == "UK" && appSettings.randomizeUkVoice && appSettings.ukVoiceName.isBlank())
                     )
                     if (idx < paragraphs.lastIndex) {
                         kotlinx.coroutines.delay(350L)

@@ -772,4 +772,39 @@ class BackupCodecTest {
         assertTrue(legacyApplied)
         assertEquals("C1_C2", legacyRestored.profile.activeLevelBand)
     }
+
+    @Test
+    fun voiceSettingsRoundTripAndPreserveCurrentOnLegacyBackup() {
+        val custom = AppSettings(
+            accent = "US",
+            ukVoiceName = "en-gb-x-gba-local",
+            usVoiceName = "en-us-x-tpd-local",
+            plVoiceName = "pl-pl-x-oda-local",
+            randomizeUkVoice = true
+        )
+        val exported = BackupCodec.buildBackupV4(
+            entries = emptyList(),
+            tracks = emptyList(),
+            crossRefs = emptyList(),
+            writingSubmissions = emptyList(),
+            studyLogs = emptyList(),
+            settings = custom,
+            exportedAt = 1_798_500_000_000L
+        )
+        val parsed = BackupCodec.parseAndValidate(exported.json).getOrThrow()
+        val (restored, applied) = BackupCodec.mergeSettings(AppSettings(), parsed)
+        assertTrue(applied)
+        assertEquals("en-gb-x-gba-local", restored.ukVoiceName)
+        assertEquals("en-us-x-tpd-local", restored.usVoiceName)
+        assertEquals("pl-pl-x-oda-local", restored.plVoiceName)
+        assertTrue(restored.randomizeUkVoice)
+
+        val legacyJson = """{"version":4,"exportedAt":123,"settings":{"accent":"UK","ukVoiceName":"en-gb-x-gbb-local"}}"""
+        val legacyParsed = BackupCodec.parseAndValidate(legacyJson).getOrThrow()
+        val (mergedLegacy, _) = BackupCodec.mergeSettings(custom, legacyParsed)
+        assertEquals("en-gb-x-gbb-local", mergedLegacy.ukVoiceName)
+        assertEquals("en-us-x-tpd-local", mergedLegacy.usVoiceName)
+        assertEquals("pl-pl-x-oda-local", mergedLegacy.plVoiceName)
+        assertTrue(mergedLegacy.randomizeUkVoice)
+    }
 }
