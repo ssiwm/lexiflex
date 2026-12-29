@@ -24,11 +24,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -44,9 +49,11 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
@@ -66,8 +73,11 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -80,8 +90,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -93,12 +105,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -217,6 +233,8 @@ fun SettingsScreen(
     var widgetPinMessage by remember { mutableStateOf<String?>(null) }
     var csvFeedback by remember { mutableStateOf<String?>(null) }
     var showTimePicker by remember { mutableStateOf(false) }
+    var voiceSheetAccent by remember { mutableStateOf<String?>(null) }
+    var ttsSettingsError by remember { mutableStateOf<String?>(null) }
     var reminderFeedback by remember { mutableStateOf<ReminderFeedbackKind?>(null) }
     var pendingPermissionAction by remember { mutableStateOf<String?>(null) }
 
@@ -1082,22 +1100,17 @@ fun SettingsScreen(
             }
 
             // TTS Pronunciation section
-            // Pronunciation & Voice Studio Card
+            // Pronunciation & Voices Card (Compact Dropdown + Side-by-Side Listen + Grouped Bottom Sheet)
             val isUsAccent = draft.accent.equals("US", ignoreCase = true)
             val activeVoices = if (isUsAccent) usVoices else ukVoices
             val selectedVoiceName = if (isUsAccent) draft.usVoiceName else draft.ukVoiceName
-            var showAllAccentVoices by remember(isUsAccent) { mutableStateOf(false) }
-            var showPlVoices by remember { mutableStateOf(false) }
-            var ttsSettingsError by remember { mutableStateOf<String?>(null) }
-            val visibleAccentVoices = remember(activeVoices, showAllAccentVoices, selectedVoiceName) {
-                if (showAllAccentVoices) {
-                    activeVoices
-                } else {
-                    val base = activeVoices.take(4)
-                    val selected = activeVoices.firstOrNull { it.name == selectedVoiceName }
-                    if (selected != null && base.none { it.name == selected.name }) base + selected else base
-                }
+            val selectedVoiceOption = remember(activeVoices, selectedVoiceName) {
+                activeVoices.firstOrNull { it.name == selectedVoiceName }
             }
+            val selectedPlOption = remember(plVoices, draft.plVoiceName) {
+                plVoices.firstOrNull { it.name == draft.plVoiceName }
+            }
+            var showMoreVoiceTools by remember { mutableStateOf(false) }
             val canRotateUk = remember(ukVoices) {
                 val offlineCount = ukVoices.count { it.isOffline }
                 offlineCount >= 2 || (offlineCount == 0 && ukVoices.size >= 2)
@@ -1126,51 +1139,74 @@ fun SettingsScreen(
                     ttsSettingsError = null
                 }
             }
+            val silkBrush = remember(isApple, draft.applePalette) {
+                if (isApple && ApplePalette.fromKey(draft.applePalette) == ApplePalette.NEON_CRIMSON) {
+                    Brush.linearGradient(listOf(Color(0xFFE11D62), Color(0xFF9333EA)))
+                } else if (isApple) {
+                    Brush.linearGradient(listOf(Color(0xFF0A84FF), Color(0xFF5E5CE6)))
+                } else {
+                    Brush.linearGradient(listOf(Color(0xFFE11D62), Color(0xFF7C3AED)))
+                }
+            }
+            val rateLocale = if (lang == AppLang.PL) java.util.Locale.forLanguageTag("pl-PL") else java.util.Locale.UK
+            val voiceTitle = when {
+                !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank() ->
+                    tr("Losowy głos UK", "Random UK voice")
+                selectedVoiceOption != null -> selectedVoiceOption.displayName
+                isUsAccent -> tr("Auto (najlepszy US)", "Auto Best US")
+                else -> tr("Auto (najlepszy UK)", "Auto Best UK")
+            }
+            val voiceSubtitle = when {
+                !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank() -> {
+                    val offlineCnt = ukVoices.count { it.isOffline }.takeIf { it > 0 } ?: ukVoices.size
+                    tr("Rotacja $offlineCnt głosów", "Rotating $offlineCnt voices")
+                }
+                selectedVoiceOption != null -> selectedVoiceOption.subtitle(lang)
+                activeVoices.isNotEmpty() -> tr("Automatyczny wybór offline HD", "Auto offline HD selection")
+                else -> tr("Brak głosów — otwórz „Więcej”", "No voices — open 'More'")
+            }
+
             Card(
                 colors = CardDefaults.cardColors(containerColor = lc.card),
-                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                shape = RoundedCornerShape(if (isApple) 22.dp else 18.dp),
                 border = if (isApple) AppleSystemColors.subtleCardBorder() else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
             ) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    // Header: Title + Engine + Accent Pill
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.Top
                     ) {
-                        Text(
-                            if (isUsAccent) {
-                                tr("Wymowa i lektorzy (US / en-US)", "Pronunciation & Voices (US / en-US)")
-                            } else {
-                                tr("Wymowa i lektorzy (UK / en-GB)", "Pronunciation & Voices (UK / en-GB)")
-                            },
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                tr("Wymowa i lektorzy", "Pronunciation & Voices"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = lc.textPrimary
+                            )
                             Text(
                                 tr("Silnik: $ttsEngineLabel", "Engine: $ttsEngineLabel"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.align(Alignment.CenterVertically)
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
-                            if (!lastPlaybackSource.isNullOrBlank()) {
-                                Surface(
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                                    shape = RoundedCornerShape(999.dp),
-                                    border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f))
-                                ) {
-                                    Text(
-                                        text = lastPlaybackSource.orEmpty(),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                    )
-                                }
-                            }
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Surface(
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                            shape = RoundedCornerShape(999.dp),
+                            border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.30f))
+                        ) {
+                            Text(
+                                text = if (isUsAccent) "US · en-US" else "UK · en-GB",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
                         }
                     }
 
@@ -1183,8 +1219,8 @@ fun SettingsScreen(
                         ) {
                             Text(
                                 text = tr(
-                                    "Wskazówka: wykryto Samsung TTS. Dla bardziej naturalnych głosów brytyjskich HD ustaw „Usługi mowy Google” w ustawieniach Androida.",
-                                    "Tip: Samsung TTS detected. For more natural HD British voices, switch to Google Speech Services in Android settings."
+                                    "Wskazówka: wykryto Samsung TTS. Dla naturalnych głosów brytyjskich HD przełącz silnik na „Usługi mowy Google” w Więcej → Ustawienia Androida.",
+                                    "Tip: Samsung TTS detected. For natural HD British voices, switch to Google Speech Services in More → Android settings."
                                 ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -1193,352 +1229,311 @@ fun SettingsScreen(
                         }
                     }
 
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    // Apple-style 2-segment Accent Switch
+                    val segBaseDensity = LocalDensity.current
+                    Surface(
+                        color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(0.5.dp, lc.border.copy(alpha = 0.45f)),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        listOf(
-                            "UK" to tr("🇬🇧 Brytyjski (UK)", "🇬🇧 British (UK)"),
-                            "US" to tr("🇺🇸 Amerykański (US)", "🇺🇸 American (US)")
-                        ).forEach { (code, label) ->
-                            FilterChip(
-                                selected = draft.accent.equals(code, ignoreCase = true),
-                                onClick = {
-                                    draft = draft.copy(accent = code)
-                                    viewModel.updateSettingsField { it.copy(accent = code) }
-                                },
-                                label = { Text(label, maxLines = 1) }
-                            )
-                        }
-                    }
-
-                    if (activeVoices.isNotEmpty()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                if (isUsAccent) {
-                                    tr(
-                                        "Amerykańskie głosy (${activeVoices.size} zainstalowanych) — dotknij, aby odsłuchać",
-                                        "American voices (${activeVoices.size} installed) — tap to preview"
-                                    )
-                                } else {
-                                    tr(
-                                        "Brytyjskie głosy (${activeVoices.size} zainstalowanych) — dotknij, aby odsłuchać",
-                                        "British voices (${activeVoices.size} installed) — tap to preview"
-                                    )
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                FilterChip(
-                                    selected = selectedVoiceName.isBlank() && (isUsAccent || !draft.randomizeUkVoice),
-                                    onClick = {
-                                        if (isUsAccent) {
-                                            draft = draft.copy(usVoiceName = "")
-                                            viewModel.updateSettingsField { it.copy(usVoiceName = "") }
-                                            viewModel.speak(samplePhraseEn, "US", speechRateOverride = draft.speechRate, voiceOverride = "", randomizeOverride = false)
-                                        } else {
-                                            draft = draft.copy(ukVoiceName = "", randomizeUkVoice = false)
-                                            viewModel.updateSettingsField { it.copy(ukVoiceName = "", randomizeUkVoice = false) }
-                                            viewModel.speak(samplePhraseEn, "UK", speechRateOverride = draft.speechRate, voiceOverride = "", randomizeOverride = false)
-                                        }
-                                    },
-                                    leadingIcon = {
-                                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    },
-                                    label = {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .selectableGroup()
+                                .padding(3.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            listOf(
+                                "UK" to tr("🇬🇧 Brytyjski (UK)", "🇬🇧 British (UK)"),
+                                "US" to tr("🇺🇸 Amerykański (US)", "🇺🇸 American (US)")
+                            ).forEach { (code, label) ->
+                                val sel = draft.accent.equals(code, ignoreCase = true)
+                                Surface(
+                                    color = if (sel) lc.card else Color.Transparent,
+                                    shape = RoundedCornerShape(9.dp),
+                                    border = if (sel) BorderStroke(0.5.dp, lc.borderStrong.copy(alpha = 0.45f)) else null,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(9.dp))
+                                        .selectable(
+                                            selected = sel,
+                                            role = Role.RadioButton,
+                                            onClick = {
+                                                draft = draft.copy(accent = code)
+                                                viewModel.updateSettingsField { it.copy(accent = code) }
+                                            }
+                                        )
+                                ) {
+                                    CompositionLocalProvider(
+                                        LocalDensity provides Density(
+                                            density = segBaseDensity.density,
+                                            fontScale = segBaseDensity.fontScale.coerceAtMost(1.20f)
+                                        )
+                                    ) {
                                         Text(
-                                            if (isUsAccent) tr("Auto (najlepszy US)", "Auto Best US") else tr("Auto (najlepszy UK)", "Auto Best UK"),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            maxLines = 1
+                                            text = label,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = if (sel) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (sel) lc.textPrimary else lc.textMuted,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(vertical = 8.dp, horizontal = 8.dp),
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                         )
                                     }
-                                )
-                                visibleAccentVoices.forEach { voice ->
-                                    val isSelected = selectedVoiceName == voice.name && (isUsAccent || !draft.randomizeUkVoice)
-                                    FilterChip(
-                                        selected = isSelected,
-                                        onClick = {
-                                            if (isUsAccent) {
-                                                draft = draft.copy(usVoiceName = voice.name)
-                                                viewModel.updateSettingsField { it.copy(usVoiceName = voice.name) }
-                                                viewModel.speak(samplePhraseEn, "US", speechRateOverride = draft.speechRate, voiceOverride = voice.name, randomizeOverride = false)
-                                            } else {
-                                                draft = draft.copy(ukVoiceName = voice.name, randomizeUkVoice = false)
-                                                viewModel.updateSettingsField { it.copy(ukVoiceName = voice.name, randomizeUkVoice = false) }
-                                                viewModel.speak(samplePhraseEn, "UK", speechRateOverride = draft.speechRate, voiceOverride = voice.name, randomizeOverride = false)
-                                            }
-                                        },
-                                        leadingIcon = if (isSelected) {
-                                            { Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(14.dp)) }
-                                        } else null,
-                                        label = { Text(voice.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                                    )
                                 }
                             }
-                            if (activeVoices.size > 4) {
-                                TextButton(
-                                    onClick = { showAllAccentVoices = !showAllAccentVoices },
-                                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp)
-                                ) {
-                                    Icon(
-                                        if (showAllAccentVoices) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        if (showAllAccentVoices) tr("Zwiń listę głosów", "Show fewer voices")
-                                        else tr("Pokaż wszystkie (${activeVoices.size})", "Show all (${activeVoices.size})"),
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                }
-                            }
-                        }
-                    } else {
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = tr(
-                                    "Nie wykryto jeszcze głosów ${if (isUsAccent) "en-US" else "en-GB"} na urządzeniu. Zainstaluj bezpłatne dane głosowe w ustawieniach Androida, a następnie odśwież listę.",
-                                    "No ${if (isUsAccent) "en-US" else "en-GB"} voices detected yet. Install free voice data in Android settings, then tap Refresh."
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(10.dp)
-                            )
                         }
                     }
 
-                    if (!isUsAccent && canRotateUk) {
+                    // CORE: Dropdown Trigger + Side-by-Side Listen (▶) + Slow (0.7×)
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            Text(
+                                tr("Głos lektora", "Narrator voice"),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (!lastPlaybackSource.isNullOrBlank()) {
+                                Text(
+                                    text = lastPlaybackSource.orEmpty(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(start = 8.dp)
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            // Dropdown Trigger
+                            Surface(
+                                color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                shape = RoundedCornerShape(16.dp),
+                                border = BorderStroke(1.dp, lc.border.copy(alpha = 0.55f)),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 56.dp)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .clickable { voiceSheetAccent = if (isUsAccent) "US" else "UK" }
                             ) {
-                                Icon(Icons.Default.Shuffle, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
-                                Column {
-                                    Text(
-                                        tr("Losuj lektora UK między kartami", "Rotate UK voices across cards"),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                    Text(
-                                        tr("Oswaja różne brytyjskie barwy głosu offline", "Helps train your ear on varied UK accents"),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = voiceTitle,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = lc.textPrimary,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Text(
+                                            text = voiceSubtitle,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Icon(
+                                        imageVector = Icons.Default.KeyboardArrowDown,
+                                        contentDescription = tr("Rozwiń listę głosów", "Open voice list"),
+                                        tint = lc.textMuted
                                     )
                                 }
                             }
-                            Switch(
-                                checked = draft.randomizeUkVoice,
-                                onCheckedChange = { enabled ->
-                                    draft = draft.copy(
-                                        randomizeUkVoice = enabled,
-                                        ukVoiceName = if (enabled) "" else draft.ukVoiceName
-                                    )
-                                    viewModel.updateSettingsField {
-                                        it.copy(
-                                            randomizeUkVoice = enabled,
-                                            ukVoiceName = if (enabled) "" else it.ukVoiceName
+
+                            // Primary Side-by-Side Listen Button (▶)
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .size(width = 48.dp, height = 56.dp)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(silkBrush)
+                                    .clickable {
+                                        val accentCode = if (isUsAccent) "US" else "UK"
+                                        val voice = if (isUsAccent) draft.usVoiceName else draft.ukVoiceName
+                                        viewModel.speak(
+                                            text = samplePhraseEn,
+                                            accentOverride = accentCode,
+                                            speechRateOverride = draft.speechRate,
+                                            voiceOverride = voice.takeIf { it.isNotBlank() || isUsAccent || !draft.randomizeUkVoice },
+                                            randomizeOverride = !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank()
+                                        )
+                                    }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.PlayArrow,
+                                    contentDescription = if (isUsAccent) tr("Odsłuchaj próbkę US", "Preview US voice") else tr("Odsłuchaj próbkę UK", "Preview UK voice"),
+                                    tint = Color.White,
+                                    modifier = Modifier.size(26.dp)
+                                )
+                            }
+
+                            // Compact Slow Preview Button (0.7×)
+                            Surface(
+                                color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                shape = RoundedCornerShape(16.dp),
+                                border = BorderStroke(1.dp, lc.border.copy(alpha = 0.55f)),
+                                modifier = Modifier
+                                    .heightIn(min = 56.dp)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .clickable {
+                                        val accentCode = if (isUsAccent) "US" else "UK"
+                                        val voice = if (isUsAccent) draft.usVoiceName else draft.ukVoiceName
+                                        viewModel.speak(
+                                            text = samplePhraseEn,
+                                            accentOverride = accentCode,
+                                            slow = true,
+                                            speechRateOverride = draft.speechRate,
+                                            voiceOverride = voice.takeIf { it.isNotBlank() || isUsAccent || !draft.randomizeUkVoice },
+                                            randomizeOverride = !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank()
+                                        )
+                                    }
+                            ) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.padding(horizontal = 10.dp)
+                                ) {
+                                    CompositionLocalProvider(
+                                        LocalDensity provides Density(
+                                            density = segBaseDensity.density,
+                                            fontScale = segBaseDensity.fontScale.coerceAtMost(1.15f)
+                                        )
+                                    ) {
+                                        Text(
+                                            text = "0.7×",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = lc.textPrimary,
+                                            maxLines = 1
                                         )
                                     }
                                 }
+                            }
+                        }
+
+                        if (activeVoices.isEmpty()) {
+                            Text(
+                                text = tr(
+                                    "Nie wykryto głosów ${if (isUsAccent) "en-US" else "en-GB"}. Rozwiń „Więcej” poniżej, aby pobrać darmowe dane głosowe.",
+                                    "No ${if (isUsAccent) "en-US" else "en-GB"} voices detected. Open 'More' below to install free voice data."
+                                ),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
 
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = openSystemTtsSettings,
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(tr("Zainstaluj / zmień głosy", "Manage Android voices"), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        OutlinedButton(
-                            onClick = { viewModel.refreshTtsVoices() },
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(tr("Odśwież", "Refresh"), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                    ttsSettingsError?.let { msg ->
-                        Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                    }
-
-                    if (plVoices.isNotEmpty()) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f))
+                    // Compact Speech Rate Slider
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable { showPlVoices = !showPlVoices }
-                                .padding(vertical = 4.dp),
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    tr("Polski lektor (Audio Commute)", "Polish voice (Audio Commute)"),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Medium
-                                )
-                                val activePlLabel = plVoices.firstOrNull { it.name == draft.plVoiceName }?.label
-                                    ?: tr("Auto (najlepszy PL)", "Auto Best PL")
-                                Text(
-                                    "$activePlLabel • ${plVoices.size} ${tr("dostępnych", "available")}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Icon(
-                                if (showPlVoices) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                contentDescription = null
+                            Text(
+                                tr("Tempo mowy", "Speech rate"),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                "${String.format(rateLocale, "%.2f", draft.speechRate)}×",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = lc.textPrimary
                             )
                         }
-                        if (showPlVoices) {
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                FilterChip(
-                                    selected = draft.plVoiceName.isBlank(),
-                                    onClick = {
-                                        draft = draft.copy(plVoiceName = "")
-                                        viewModel.updateSettingsField { it.copy(plVoiceName = "") }
-                                        viewModel.speak(
-                                            "To brzmi jak naturalny polski lektor w trybie Audio Commute.",
-                                            "PL",
-                                            speechRateOverride = draft.speechRate,
-                                            voiceOverride = "",
-                                            randomizeOverride = false
-                                        )
-                                    },
-                                    label = { Text(tr("Auto (najlepszy PL)", "Auto Best PL"), style = MaterialTheme.typography.labelSmall, maxLines = 1) }
-                                )
-                                plVoices.forEach { voice ->
-                                    val selectedPl = draft.plVoiceName == voice.name
-                                    FilterChip(
-                                        selected = selectedPl,
-                                        onClick = {
-                                            draft = draft.copy(plVoiceName = voice.name)
-                                            viewModel.updateSettingsField { it.copy(plVoiceName = voice.name) }
-                                            viewModel.speak(
-                                                "To brzmi jak naturalny polski lektor w trybie Audio Commute.",
-                                                "PL",
-                                                speechRateOverride = draft.speechRate,
-                                                voiceOverride = voice.name,
-                                                randomizeOverride = false
-                                            )
-                                        },
-                                        leadingIcon = if (selectedPl) {
-                                            { Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(14.dp)) }
-                                        } else null,
-                                        label = { Text(voice.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                                    )
-                                }
-                            }
-                        }
+                        Slider(
+                            value = draft.speechRate,
+                            onValueChange = { draft = draft.copy(speechRate = it) },
+                            onValueChangeFinished = {
+                                val rate = draft.speechRate
+                                viewModel.updateSettingsField { it.copy(speechRate = rate) }
+                            },
+                            valueRange = 0.70f..1.25f
+                        )
                     }
 
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f))
 
-                    val rateLocale = if (lang == AppLang.PL) java.util.Locale.forLanguageTag("pl-PL") else java.util.Locale.UK
-                    Text(
-                        tr(
-                            "Tempo mowy: ${String.format(rateLocale, "%.2f", draft.speechRate)}×",
-                            "Speech rate: ${String.format(rateLocale, "%.2f", draft.speechRate)}×"
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Slider(
-                        value = draft.speechRate,
-                        onValueChange = { draft = draft.copy(speechRate = it) },
-                        onValueChangeFinished = {
-                            val rate = draft.speechRate
-                            viewModel.updateSettingsField { it.copy(speechRate = rate) }
-                        },
-                        valueRange = 0.70f..1.25f
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = {
-                                val rate = draft.speechRate
-                                val accentCode = if (isUsAccent) "US" else "UK"
-                                val voice = if (isUsAccent) draft.usVoiceName else draft.ukVoiceName
-                                viewModel.speak(
-                                    samplePhraseEn,
-                                    accentCode,
-                                    speechRateOverride = rate,
-                                    voiceOverride = voice.takeIf { it.isNotBlank() || isUsAccent || !draft.randomizeUkVoice },
-                                    randomizeOverride = !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank()
-                                )
-                            },
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(if (isUsAccent) "Test US" else "Test UK", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        OutlinedButton(
-                            onClick = {
-                                val rate = draft.speechRate
-                                val accentCode = if (isUsAccent) "US" else "UK"
-                                val voice = if (isUsAccent) draft.usVoiceName else draft.ukVoiceName
-                                viewModel.speak(
-                                    samplePhraseEn,
-                                    accentCode,
-                                    slow = true,
-                                    speechRateOverride = rate,
-                                    voiceOverride = voice.takeIf { it.isNotBlank() || isUsAccent || !draft.randomizeUkVoice },
-                                    randomizeOverride = !isUsAccent && draft.randomizeUkVoice && draft.ukVoiceName.isBlank()
-                                )
-                            },
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text(tr("Test wolno 0.72×", "Test Slow 0.72×"), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-
+                    // Apple-style Inset Toggle Rows
+                    val cacheMb = String.format(rateLocale, "%.2f", audioCacheStats.totalBytes / (1024.0 * 1024.0))
                     if (!isUsAccent) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f))
+                        if (canRotateUk) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                                    Text(
+                                        tr("Losuj lektora UK", "Rotate UK voice"),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = lc.textPrimary
+                                    )
+                                    Text(
+                                        tr("Zmienia głos między kartami", "Varies British accents across cards"),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Switch(
+                                    checked = draft.randomizeUkVoice,
+                                    onCheckedChange = { enabled ->
+                                        draft = draft.copy(
+                                            randomizeUkVoice = enabled,
+                                            ukVoiceName = if (enabled) "" else draft.ukVoiceName
+                                        )
+                                        viewModel.updateSettingsField {
+                                            it.copy(
+                                                randomizeUkVoice = enabled,
+                                                ukVoiceName = if (enabled) "" else it.ukVoiceName
+                                            )
+                                        }
+                                    }
+                                )
+                            }
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.14f))
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                                 Text(
-                                    tr("Preferuj oryginalne MP3 UK", "Prefer Native UK MP3 Recording"),
+                                    tr("Oryginalne MP3 UK", "Native UK MP3"),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Medium
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = lc.textPrimary
                                 )
                                 Text(
                                     tr(
-                                        "Pojedyncze słowa: nagranie słownikowe MP3 (z tempem z suwaka). Zdania, idiomy i artykuły: wybrany lektor TTS.",
-                                        "Single words: dictionary MP3 (follows speech rate). Sentences, idioms & articles: selected TTS voice."
+                                        "Pojedyncze słowa · ${audioCacheStats.fileCount} MP3 ($cacheMb MB)",
+                                        "Single words · ${audioCacheStats.fileCount} MP3 ($cacheMb MB)"
                                     ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1552,80 +1547,228 @@ fun SettingsScreen(
                                 }
                             )
                         }
-                        val cacheMb = String.format(rateLocale, "%.2f", audioCacheStats.totalBytes / (1024.0 * 1024.0))
-                        Text(
-                            tr(
-                                "Zapisano offline: ${audioCacheStats.fileCount} MP3 · $cacheMb MB",
-                                "Cached offline: ${audioCacheStats.fileCount} MP3 · $cacheMb MB"
-                            ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                    } else {
+                        Surface(
+                            color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            OutlinedButton(
-                                onClick = { viewModel.warmUpBritishAudio(limit = 40, onlyToLearn = false) },
-                                enabled = !audioWarmup.isRunning,
-                                shape = RoundedCornerShape(12.dp)
+                            Text(
+                                tr(
+                                    "W trybie US wszystkie słowa i zdania używają wybranego głosu TTS (nagrania MP3 są tylko dla UK).",
+                                    "US mode uses your selected TTS voice for all words and sentences (MP3 recordings are UK-only)."
+                                ),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
+                            )
+                        }
+                    }
+
+                    // Polish Voice Compact Dropdown + Side-by-Side Listen (Audio Commute)
+                    if (plVoices.isNotEmpty()) {
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.14f))
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                tr("Polski lektor (Audio Commute)", "Polish voice (Audio Commute)"),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                if (audioWarmup.isRunning && audioWarmup.mode == "TOP") {
-                                    CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-                                    Spacer(modifier = Modifier.width(6.dp))
+                                Surface(
+                                    color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                    shape = RoundedCornerShape(13.dp),
+                                    border = BorderStroke(1.dp, lc.border.copy(alpha = 0.50f)),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 44.dp)
+                                        .clip(RoundedCornerShape(13.dp))
+                                        .clickable { voiceSheetAccent = "PL" }
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = selectedPlOption?.displayName ?: tr("Auto (najlepszy PL)", "Auto Best PL"),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = lc.textPrimary,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        Icon(
+                                            imageVector = Icons.Default.KeyboardArrowDown,
+                                            contentDescription = tr("Wybierz polski głos", "Choose Polish voice"),
+                                            tint = lc.textMuted,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    }
                                 }
-                                Text(
-                                    if (audioWarmup.isRunning && audioWarmup.mode == "TOP") {
-                                        tr("Pobieranie (${audioWarmup.processed}/${audioWarmup.total})...", "Caching (${audioWarmup.processed}/${audioWarmup.total})...")
-                                    } else {
-                                        tr("Pobierz Top 40", "Cache Top 40")
-                                    },
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                Surface(
+                                    color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                    shape = RoundedCornerShape(13.dp),
+                                    border = BorderStroke(1.dp, lc.border.copy(alpha = 0.50f)),
+                                    modifier = Modifier
+                                        .size(44.dp)
+                                        .clip(RoundedCornerShape(13.dp))
+                                        .clickable {
+                                            viewModel.speak(
+                                                text = "To brzmi jak naturalny polski lektor w trybie Audio Commute.",
+                                                accentOverride = "PL",
+                                                speechRateOverride = draft.speechRate,
+                                                voiceOverride = draft.plVoiceName,
+                                                randomizeOverride = false
+                                            )
+                                        }
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(
+                                            imageVector = Icons.Default.PlayArrow,
+                                            contentDescription = tr("Odsłuchaj polski głos", "Preview Polish voice"),
+                                            tint = lc.textPrimary,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    }
+                                }
                             }
-                            OutlinedButton(
-                                onClick = { viewModel.warmUpBritishAudio(limit = 60, onlyToLearn = true) },
-                                enabled = !audioWarmup.isRunning,
-                                shape = RoundedCornerShape(12.dp)
+                        }
+                    }
+
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f))
+
+                    // Collapsed Advanced Disclosure ("Więcej: Cache MP3 i głosy Androida")
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { showMoreVoiceTools = !showMoreVoiceTools }
+                            .padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            tr("Więcej: Cache MP3 i głosy Androida", "More: MP3 cache & Android voices"),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Icon(
+                            imageVector = if (showMoreVoiceTools) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                            contentDescription = null,
+                            tint = lc.textMuted
+                        )
+                    }
+
+                    if (showMoreVoiceTools) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (!isUsAccent) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    OutlinedButton(
+                                        onClick = { viewModel.warmUpBritishAudio(limit = 40, onlyToLearn = false) },
+                                        enabled = !audioWarmup.isRunning,
+                                        shape = RoundedCornerShape(12.dp),
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        if (audioWarmup.isRunning && audioWarmup.mode == "TOP") {
+                                            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                        }
+                                        Text(
+                                            if (audioWarmup.isRunning && audioWarmup.mode == "TOP") {
+                                                "${audioWarmup.processed}/${audioWarmup.total}"
+                                            } else {
+                                                tr("Pobierz Top 40", "Cache Top 40")
+                                            },
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    OutlinedButton(
+                                        onClick = { viewModel.warmUpBritishAudio(limit = 60, onlyToLearn = true) },
+                                        enabled = !audioWarmup.isRunning,
+                                        shape = RoundedCornerShape(12.dp),
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        if (audioWarmup.isRunning && audioWarmup.mode == "TO_LEARN") {
+                                            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                        }
+                                        Text(
+                                            if (audioWarmup.isRunning && audioWarmup.mode == "TO_LEARN") {
+                                                "${audioWarmup.processed}/${audioWarmup.total}"
+                                            } else {
+                                                tr("„Do nauki”", "To Learn")
+                                            },
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                if (audioWarmup.isRunning && audioWarmup.mode == "TO_LEARN") {
-                                    CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-                                    Spacer(modifier = Modifier.width(6.dp))
+                                OutlinedButton(
+                                    onClick = openSystemTtsSettings,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(15.dp))
+                                    Spacer(modifier = Modifier.width(5.dp))
+                                    Text(tr("Ustawienia TTS", "Android TTS"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                Text(
-                                    if (audioWarmup.isRunning && audioWarmup.mode == "TO_LEARN") {
-                                        tr("Pobieranie (${audioWarmup.processed}/${audioWarmup.total})...", "Caching (${audioWarmup.processed}/${audioWarmup.total})...")
-                                    } else {
-                                        tr("Pobierz „Do nauki”", "Cache To Learn")
-                                    },
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                OutlinedButton(
+                                    onClick = { viewModel.refreshTtsVoices() },
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
+                                    Spacer(modifier = Modifier.width(5.dp))
+                                    Text(tr("Odśwież", "Refresh"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
                             }
-                            if (audioCacheStats.fileCount > 0) {
+                            if (!isUsAccent && audioCacheStats.fileCount > 0) {
                                 TextButton(
                                     onClick = { viewModel.clearUkAudioCache() },
-                                    enabled = !audioWarmup.isRunning
+                                    enabled = !audioWarmup.isRunning,
+                                    modifier = Modifier.align(Alignment.CenterHorizontally)
                                 ) {
                                     Icon(Icons.Default.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(tr("Wyczyść cache", "Clear cache"), maxLines = 1)
+                                    Text(
+                                        tr(
+                                            "Wyczyść cache (${audioCacheStats.fileCount} MP3 · $cacheMb MB)",
+                                            "Clear cache (${audioCacheStats.fileCount} MP3 · $cacheMb MB)"
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                 }
                             }
+                            audioWarmup.message?.let { msg ->
+                                Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                            }
+                            ttsSettingsError?.let { msg ->
+                                Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                            }
                         }
-                        audioWarmup.message?.let { msg ->
-                            Text(msg, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
-                        }
-                    } else {
-                        Text(
-                            tr(
-                                "Tryb US używa wybranego amerykańskiego głosu TTS dla wszystkich słówek i zdań (nagrania słownikowe MP3 są tylko dla UK).",
-                                "US mode uses the selected American TTS voice for all words and sentences (dictionary MP3s are UK-only)."
-                            ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                     }
                 }
             }
@@ -2141,10 +2284,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.45.0"
+                    val verName = pkgInfo?.versionName ?: "1.46.0"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 45L
+                    } ?: 46L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,
@@ -2415,6 +2558,330 @@ fun SettingsScreen(
                 }
             }
         )
+    }
+
+    val sheetAccent = voiceSheetAccent
+    if (sheetAccent != null) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val sheetVoices = when (sheetAccent) {
+            "US" -> usVoices
+            "PL" -> plVoices
+            else -> ukVoices
+        }
+        val offlineSheetVoices = remember(sheetVoices) { sheetVoices.filter { it.isOffline } }
+        val onlineSheetVoices = remember(sheetVoices) { sheetVoices.filterNot { it.isOffline } }
+        val currentSheetSelectedName = when (sheetAccent) {
+            "US" -> draft.usVoiceName
+            "PL" -> draft.plVoiceName
+            else -> draft.ukVoiceName
+        }
+        val sheetSampleText = when (sheetAccent) {
+            "PL" -> "To brzmi jak naturalny polski lektor w trybie Audio Commute."
+            "US" -> if (activeBand == LevelBand.B1_B2) {
+                "Let's practice your everyday American pronunciation."
+            } else {
+                "Her pragmatic argument quickly resolved the scheduling bottleneck."
+            }
+            else -> if (activeBand == LevelBand.B1_B2) {
+                "Good afternoon — let's practise your British pronunciation."
+            } else {
+                "Her cogent argument took the wind out of the proposal's sails."
+            }
+        }
+        val sheetTitle = when (sheetAccent) {
+            "US" -> tr("Wybierz głos amerykański (en-US)", "Choose American voice (en-US)")
+            "PL" -> tr("Wybierz polski głos (pl-PL)", "Choose Polish voice (pl-PL)")
+            else -> tr("Wybierz głos brytyjski (en-GB)", "Choose British voice (en-GB)")
+        }
+        val selectSheetVoice: (String) -> Unit = { chosenName ->
+            when (sheetAccent) {
+                "US" -> {
+                    draft = draft.copy(usVoiceName = chosenName)
+                    viewModel.updateSettingsField { it.copy(usVoiceName = chosenName) }
+                }
+                "PL" -> {
+                    draft = draft.copy(plVoiceName = chosenName)
+                    viewModel.updateSettingsField { it.copy(plVoiceName = chosenName) }
+                }
+                else -> {
+                    draft = draft.copy(ukVoiceName = chosenName, randomizeUkVoice = false)
+                    viewModel.updateSettingsField { it.copy(ukVoiceName = chosenName, randomizeUkVoice = false) }
+                }
+            }
+        }
+        val previewSheetVoice: (String) -> Unit = { chosenName ->
+            viewModel.speak(
+                text = sheetSampleText,
+                accentOverride = sheetAccent,
+                speechRateOverride = draft.speechRate,
+                voiceOverride = chosenName,
+                randomizeOverride = false
+            )
+        }
+
+        ModalBottomSheet(
+            onDismissRequest = { voiceSheetAccent = null },
+            sheetState = sheetState,
+            containerColor = lc.card,
+            shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = sheetTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = lc.textPrimary
+                    )
+                    Text(
+                        text = tr("Dotknij ▶, aby odsłuchać bez zamykania listy", "Tap ▶ to preview without closing the list"),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f))
+
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 420.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    item(key = "header_auto") {
+                        Text(
+                            text = tr("AUTOMATYCZNIE", "AUTOMATIC"),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                        )
+                    }
+                    item(key = "voice_auto") {
+                        val isAutoSel = currentSheetSelectedName.isBlank() &&
+                            (sheetAccent != "UK" || !draft.randomizeUkVoice)
+                        VoicePickerRow(
+                            title = when (sheetAccent) {
+                                "US" -> tr("Auto (najlepszy US)", "Auto Best US")
+                                "PL" -> tr("Auto (najlepszy PL)", "Auto Best PL")
+                                else -> tr("Auto (najlepszy UK)", "Auto Best UK")
+                            },
+                            subtitle = tr("Offline HD · automatyczny wybór", "Offline HD · automatic selection"),
+                            selected = isAutoSel,
+                            isApple = isApple,
+                            onSelect = { selectSheetVoice("") },
+                            onPreview = { previewSheetVoice("") }
+                        )
+                    }
+
+                    if (offlineSheetVoices.isNotEmpty()) {
+                        item(key = "header_offline") {
+                            Text(
+                                text = tr("OFFLINE (ZALECANE)", "OFFLINE (RECOMMENDED)"),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 2.dp)
+                            )
+                        }
+                        items(offlineSheetVoices, key = { "off_${it.name}" }) { voice ->
+                            val isSel = currentSheetSelectedName == voice.name &&
+                                (sheetAccent != "UK" || !draft.randomizeUkVoice)
+                            VoicePickerRow(
+                                title = voice.displayName,
+                                subtitle = voice.subtitle(lang),
+                                selected = isSel,
+                                isApple = isApple,
+                                onSelect = { selectSheetVoice(voice.name) },
+                                onPreview = { previewSheetVoice(voice.name) }
+                            )
+                        }
+                    }
+
+                    if (onlineSheetVoices.isNotEmpty()) {
+                        item(key = "header_online") {
+                            Text(
+                                text = tr("ONLINE (WYMAGA SIECI)", "ONLINE (REQUIRES NETWORK)"),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 2.dp)
+                            )
+                        }
+                        items(onlineSheetVoices, key = { "on_${it.name}" }) { voice ->
+                            val isSel = currentSheetSelectedName == voice.name &&
+                                (sheetAccent != "UK" || !draft.randomizeUkVoice)
+                            VoicePickerRow(
+                                title = voice.displayName,
+                                subtitle = voice.subtitle(lang),
+                                selected = isSel,
+                                isApple = isApple,
+                                onSelect = { selectSheetVoice(voice.name) },
+                                onPreview = { previewSheetVoice(voice.name) }
+                            )
+                        }
+                    }
+
+                    if (sheetVoices.isEmpty()) {
+                        item(key = "empty_voices") {
+                            Surface(
+                                color = lc.elevated,
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = tr(
+                                            "Nie wykryto jeszcze zainstalowanych głosów dla tego języka.",
+                                            "No installed voices detected for this language yet."
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    OutlinedButton(
+                                        onClick = {
+                                            voiceSheetAccent = null
+                                            val opened = runCatching {
+                                                context.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                            }.isSuccess
+                                            if (!opened) {
+                                                val fallbackOpened = runCatching {
+                                                    context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                                }.isSuccess
+                                                if (!fallbackOpened) {
+                                                    ttsSettingsError = lang.pick(
+                                                        "Nie udało się otworzyć systemowych ustawień TTS na tym urządzeniu.",
+                                                        "Could not open system TTS settings on this device."
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        shape = RoundedCornerShape(12.dp)
+                                    ) {
+                                        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(tr("Zainstaluj głosy w Androidzie", "Install voices in Android"))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                SettingsPrimaryButton(
+                    onClick = { voiceSheetAccent = null },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(tr("Gotowe", "Done"))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VoicePickerRow(
+    title: String,
+    subtitle: String,
+    selected: Boolean,
+    isApple: Boolean,
+    onSelect: () -> Unit,
+    onPreview: () -> Unit
+) {
+    val lc = LexiTheme.colors
+    val rowBg = if (selected) {
+        MaterialTheme.colorScheme.primary.copy(alpha = if (lc.isDark) 0.18f else 0.10f)
+    } else if (isApple) {
+        lc.elevated.copy(alpha = 0.55f)
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+    }
+    val rowBorder = if (selected) {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f))
+    } else {
+        BorderStroke(0.5.dp, lc.border.copy(alpha = 0.25f))
+    }
+
+    Surface(
+        color = rowBg,
+        shape = RoundedCornerShape(14.dp),
+        border = rowBorder,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .selectable(
+                        selected = selected,
+                        role = Role.RadioButton,
+                        onClick = onSelect
+                    )
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                RadioButton(
+                    selected = selected,
+                    onClick = null,
+                    colors = RadioButtonDefaults.colors(
+                        selectedColor = MaterialTheme.colorScheme.primary,
+                        unselectedColor = lc.textMuted
+                    )
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                        color = lc.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            Surface(
+                color = if (selected) MaterialTheme.colorScheme.primary else lc.elevated,
+                shape = CircleShape,
+                border = if (selected) null else BorderStroke(0.5.dp, lc.border.copy(alpha = 0.55f)),
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onPreview)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = tr("Odsłuchaj $title", "Preview $title"),
+                        tint = if (selected) Color.White else lc.textPrimary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
     }
 }
 

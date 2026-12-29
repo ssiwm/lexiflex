@@ -3,6 +3,7 @@ package com.engapp.lexiflow
 import android.speech.tts.Voice
 import com.engapp.lexiflow.domain.VoiceGender
 import com.engapp.lexiflow.domain.VoiceMetadataFormatter
+import com.engapp.lexiflow.ui.i18n.AppLang
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,6 +21,9 @@ class VoiceMetadataFormatterTest {
             index = 0
         )
         assertEquals("♀ Emma (HD, Offline)", emma.label)
+        assertEquals("♀ Emma", emma.displayName)
+        assertEquals("HD · Offline · żeński", emma.subtitle(AppLang.PL))
+        assertEquals("HD · Offline · female", emma.subtitle(AppLang.EN))
         assertEquals(VoiceGender.FEMALE, emma.gender)
         assertEquals("HD", emma.qualityLabel)
         assertTrue(emma.isOffline)
@@ -33,6 +37,8 @@ class VoiceMetadataFormatterTest {
             index = 1
         )
         assertEquals("♂ Oliver (High, Online)", oliver.label)
+        assertEquals("♂ Oliver", oliver.displayName)
+        assertEquals("High · Online · męski", oliver.subtitle(AppLang.PL))
         assertEquals(VoiceGender.MALE, oliver.gender)
         assertFalse(oliver.isOffline)
 
@@ -77,6 +83,8 @@ class VoiceMetadataFormatterTest {
             index = 0
         )
         assertEquals("US Voice 1 (High, Online)", unk.label)
+        assertEquals("US Voice 1", unk.displayName)
+        assertEquals("High · Online", unk.subtitle(AppLang.PL))
         assertEquals(VoiceGender.UNKNOWN, unk.gender)
     }
 

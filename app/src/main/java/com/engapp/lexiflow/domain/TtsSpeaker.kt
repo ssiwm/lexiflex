@@ -7,6 +7,7 @@ import android.media.AudioManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
+import com.engapp.lexiflow.ui.i18n.AppLang
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -31,8 +32,19 @@ data class VoiceOption(
     val isOffline: Boolean,
     val qualityLabel: String = "Std",
     val gender: VoiceGender = VoiceGender.UNKNOWN,
-    val accent: String = "UK"
-)
+    val accent: String = "UK",
+    val displayName: String = label
+) {
+    fun subtitle(lang: AppLang): String {
+        val mode = if (isOffline) "Offline" else "Online"
+        val genderSuffix = when (gender) {
+            VoiceGender.FEMALE -> lang.pick(" · żeński", " · female")
+            VoiceGender.MALE -> lang.pick(" · męski", " · male")
+            VoiceGender.UNKNOWN -> ""
+        }
+        return "$qualityLabel · $mode$genderSuffix"
+    }
+}
 
 object VoiceMetadataFormatter {
     private data class KnownVoice(val displayName: String, val gender: VoiceGender)
@@ -96,25 +108,16 @@ object VoiceMetadataFormatter {
             else -> "UK Voice"
         }
         val friendlyName = known?.displayName ?: "$fallbackPrefix ${index + 1}"
-        val label = buildString {
-            if (genderBadge.isNotEmpty()) {
-                append(genderBadge)
-                append(' ')
-            }
-            append(friendlyName)
-            append(" (")
-            append(qLabel)
-            append(", ")
-            append(mode)
-            append(')')
-        }
+        val displayName = if (genderBadge.isNotEmpty()) "$genderBadge $friendlyName" else friendlyName
+        val label = "$displayName ($qLabel, $mode)"
         return VoiceOption(
             name = rawName,
             label = label,
             isOffline = !isNetworkRequired,
             qualityLabel = qLabel,
             gender = gender,
-            accent = normAccent
+            accent = normAccent,
+            displayName = displayName
         )
     }
 
