@@ -1,7 +1,7 @@
-# Google Play Console Compliance & Launch Checklist — LexiFlow C1–C2
+# Google Play Console Compliance & Launch Checklist — LexiFlow B1–C2
 
-**App:** LexiFlow C1–C2 (`com.engapp.lexiflow`)  
-**Release:** `v1.41.0` (`versionCode = 41`, `minSdk = 26`, `targetSdk = 36`)  
+**App:** LexiFlow B1–C2 (`com.engapp.lexiflow`)  
+**Release:** `v1.43.0` (`versionCode = 43`, `minSdk = 26`, `targetSdk = 36`)  
 **Privacy Policy URL:** `https://ssiwm.github.io/lexiflex/privacy-policy.html`  
 **Support / Issues URL:** `https://github.com/ssiwm/lexiflex/issues`  
 **Support Email (replace before submission):** `[YOUR_SUPPORT_EMAIL]`
@@ -55,11 +55,11 @@ Navigate to **Play Console → App content → Foreground service permissions**.
 - **Can the user stop it easily?** **Yes** — from the Audio Commute screen, the persistent notification/MediaSession stop/dismiss action, and automatically after 5 minutes of paused idle time.
 
 ### Copy-Paste Justification Text
-> LexiFlow C1–C2 includes a hands-free **Audio Commute** learning mode that plays spoken British English vocabulary, phonetics, definitions, and example sentences sequentially while the screen is off or the user is commuting. `AudioCommuteService` uses the `mediaPlayback` foreground service type with a `MediaSession` and media-style notification providing Play/Pause, Previous, Next, Mark Known, Mark Hard, and Stop controls. Playback is strictly user-initiated, holds a partial wake lock only during active playback (with a 30-minute safety cap), and automatically stops when the user dismisses/stops playback or after 5 minutes while paused.
+> LexiFlow B1–C2 includes a hands-free **Audio Commute** learning mode that plays spoken British English vocabulary, phonetics, definitions, and example sentences sequentially while the screen is off or the user is commuting. `AudioCommuteService` uses the `mediaPlayback` foreground service type with a `MediaSession` and media-style notification providing Play/Pause, Previous, Next, Mark Known, Mark Hard, and Stop controls. Playback is strictly user-initiated, holds a partial wake lock only during active playback (with a 30-minute safety cap), and automatically stops when the user dismisses/stops playback or after 5 minutes while paused.
 
 ### 20-Second Demo Video Script (for Play Console Upload)
 Record your device screen (portrait, no audio secrets/API keys visible) and upload as an unlisted YouTube video or direct file per Play Console instructions:
-- **0:00–0:04:** Open LexiFlow C1–C2 → navigate to **Audio Commute** screen.
+- **0:00–0:04:** Open LexiFlow B1–C2 → navigate to **Audio Commute** screen.
 - **0:04–0:08:** Tap **Start / Play** so the British English vocabulary audio session begins.
 - **0:08–0:13:** Pull down the Android notification shade (and/or lock the screen) showing the ongoing **LexiFlow Audio Commute** media notification with artwork, term title, and `Prev / Pause / Next / Known / Hard` buttons.
 - **0:13–0:17:** Tap **Next** and **Pause** from the notification shade to confirm live MediaSession control.
@@ -72,7 +72,7 @@ Record your device screen (portrait, no audio secrets/API keys visible) and uplo
 Navigate to **Play Console → App content → AI-generated content** (if prompted):
 - **Does the app contain or generate AI content?** **Optional / User-initiated (BYOK only).**
 - **Copy-paste explanation:**
-  > All bundled curriculum content (1,000 C1–C2 entries, 761 bespoke entry illustrations, and 24 thematic scene backgrounds = 785 bundled WebP artworks) is static and pre-packaged offline. Optional AI features (Writing Lab feedback, Roleplay coaching, dictionary enrichment, extra example sentences, and Art Studio illustrations) work **only** when the user manually configures their own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint). LexiFlow does not provide shared/free AI endpoints, does not generate unmoderated public feeds, and does not allow users to publish AI output to other users. All outputs remain private and local on the user's device. Users can report any app issues via `https://github.com/ssiwm/lexiflex/issues`.
+  > All bundled curriculum content (2,000 B1–C2 entries, 761 bespoke entry illustrations, and 24 thematic scene backgrounds = 785 bundled WebP artworks) is static and pre-packaged offline. Optional AI features (Writing Lab feedback, Roleplay coaching, dictionary enrichment, extra example sentences, and Art Studio illustrations) work **only** when the user manually configures their own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint). LexiFlow does not provide shared/free AI endpoints, does not generate unmoderated public feeds, and does not allow users to publish AI output to other users. All outputs remain private and local on the user's device. Users can report any app issues via `https://github.com/ssiwm/lexiflex/issues`.
 
 ---
 
@@ -99,7 +99,7 @@ Navigate to **Play Console → App content → AI-generated content** (if prompt
 ## 6. App Access & Ads & Financial Features
 
 - **App Access:** Select **"All functionality is available without special access."**
-  - *Optional reviewer note:* All core offline features (1,000 C1–C2 entries, SRS reviews, quizzes, idioms, Polish Traps, Audio Commute, Shadowing, Quick Lookup, and Article Reader with pasted text) work immediately with no account or login. Optional AI features require the user's own BYOK API key.
+  - *Optional reviewer note:* All core offline features (2,000 B1–C2 entries, SRS reviews, quizzes, idioms, Polish Traps, Audio Commute, Shadowing, Quick Lookup, and Article Reader with pasted text) work immediately with no account or login. Optional AI features require the user's own BYOK API key.
 - **Ads Declaration:** **No, my app does not contain ads.**
 - **News Apps:** **No.**
 - **COVID-19 / Health / Government / Financial Features:** **None / No.**
@@ -161,7 +161,7 @@ For personal Google Play developer accounts created after **November 13, 2023**:
 
 ## 10. Internal Testing → Pre-Launch Report Checklist
 
-Before promoting `v1.41.0 (build 41)` beyond Internal Testing:
+Before promoting `v1.43.0 (build 43)` beyond Internal Testing:
 - [ ] Privacy Policy live at `https://ssiwm.github.io/lexiflex/privacy-policy.html` (EN & PL).
 - [ ] `[YOUR_SUPPORT_EMAIL]` replaced with a real monitored email in Play Console.
 - [ ] Store listing PL & EN pasted and double-checked (`<= 30 / <= 80 / <= 4000 / <= 500` chars).
@@ -174,7 +174,7 @@ Before promoting `v1.41.0 (build 41)` beyond Internal Testing:
   - [ ] No unintended permissions or cleartext HTTP warnings.
   - [ ] `AudioCommuteService` starts, shows notification, and stops cleanly on Android 14–16.
   - [ ] `RECORD_AUDIO` denial path handled gracefully without crash.
-  - [ ] Fresh install seeds all 1,000 C1–C2 entries and 761 bespoke entry illustrations + 24 scene backgrounds (785 bundled WebP artworks) properly.
+  - [ ] Fresh install seeds all 2,000 B1–C2 entries and 761 bespoke entry illustrations + 24 scene backgrounds (785 bundled WebP artworks) properly.
   - [ ] Settings → Privacy Policy link opens the browser without crash.
   - [ ] R8 release build preserves JSON backup export/import, widget updates, reminders, and dictionary lookup.
 - [ ] Data Safety, Foreground Service (`mediaPlayback` + demo video), Content Rating (IARC), Target Audience (13+), Ads (No), and App Access forms submitted and marked green.

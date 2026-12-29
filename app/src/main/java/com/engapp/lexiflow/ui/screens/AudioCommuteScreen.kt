@@ -96,7 +96,7 @@ fun AudioCommuteScreen(
 ) {
     val state by viewModel.commuteState.collectAsStateWithLifecycle()
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
-    val tracks by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
+    val tracks by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     var showModeMenu by remember { mutableStateOf(false) }
     var showTrackMenu by remember { mutableStateOf(false) }
     val lang = LocalAppLang.current

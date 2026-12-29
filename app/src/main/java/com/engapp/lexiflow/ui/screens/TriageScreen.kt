@@ -99,6 +99,7 @@ fun TriageScreen(
     onOpenArtStudio: () -> Unit
 ) {
     val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val artStatus by viewModel.customArtState.collectAsStateWithLifecycle()
@@ -147,18 +148,18 @@ fun TriageScreen(
         }
     }
 
-    LaunchedEffect(initialWordId, displayedEntries.size) {
+    LaunchedEffect(initialWordId, displayedEntries.size, activeBand) {
         if (!initialWordHandled && initialWordId != null && initialWordId > 0L && displayedEntries.isNotEmpty()) {
             val idx = displayedEntries.indexOfFirst { it.id == initialWordId }
             if (idx >= 0) {
                 selectedRangeIdx = idx / 100
                 pagerState.scrollToPage(idx)
-                initialWordHandled = true
             }
+            initialWordHandled = true
         }
     }
 
-    LaunchedEffect(displayedEntries.size) {
+    LaunchedEffect(displayedEntries.size, activeBand) {
         val clamped = TriageHelper.clampPage(pagerState.currentPage, displayedEntries.size)
         if (clamped != pagerState.currentPage) {
             pagerState.scrollToPage(clamped)
@@ -172,12 +173,13 @@ fun TriageScreen(
 
     LaunchedEffect(pendingScrollWordId, displayedEntries) {
         val targetId = pendingScrollWordId ?: return@LaunchedEffect
+        if (displayedEntries.isEmpty()) return@LaunchedEffect
         val idx = displayedEntries.indexOfFirst { it.id == targetId }
         if (idx >= 0) {
             selectedRangeIdx = idx / 100
             pagerState.scrollToPage(idx)
-            pendingScrollWordId = null
         }
+        pendingScrollWordId = null
     }
 
     val currentEntry = displayedEntries.getOrNull(pagerState.currentPage)
@@ -812,8 +814,17 @@ fun TriageScreen(
                             ranges.forEachIndexed { idx, (s, e) ->
                                 val slice = displayedEntries.subList(s, e)
                                 val covered = slice.count { it.knowledgeState != KnowledgeState.UNSEEN }
+                                val spanTag = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.ALL) {
+                                    val hasB = slice.any { it.cefrLevel.contains("B", ignoreCase = true) }
+                                    val hasC = slice.any { it.cefrLevel.contains("C", ignoreCase = true) }
+                                    when {
+                                        hasB && hasC -> " • B1–C2"
+                                        hasB -> " • B1–B2"
+                                        else -> " • C1–C2"
+                                    }
+                                } else ""
                                 DropdownMenuItem(
-                                    text = { Text(tr("Zakres ${s + 1} - $e  ($covered/${e - s})", "Range ${s + 1} - $e  ($covered/${e - s})")) },
+                                    text = { Text(tr("Zakres ${s + 1} - $e$spanTag  ($covered/${e - s})", "Range ${s + 1} - $e$spanTag  ($covered/${e - s})")) },
                                     onClick = {
                                         selectedRangeIdx = idx
                                         showRangeMenu = false

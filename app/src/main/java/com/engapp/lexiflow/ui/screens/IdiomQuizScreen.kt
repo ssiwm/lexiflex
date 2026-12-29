@@ -82,7 +82,7 @@ fun IdiomQuizScreen(
     }
 
     val roundSeed = androidx.compose.runtime.saveable.rememberSaveable { kotlin.random.Random.nextInt() }
-    val questions = remember(items.size, roundSeed) {
+    val questions = remember(items.size, activeBand, roundSeed) {
         if (items.size < 4) emptyList()
         else {
             val rng = kotlin.random.Random(roundSeed)
@@ -161,8 +161,8 @@ fun IdiomQuizScreen(
                     title = tr("Wynik quizu: $score / ${questions.size}", "Quiz Score: $score / ${questions.size}"),
                     message = if (missed.isEmpty()) {
                         tr(
-                            "Bezbłędna intuicja C2! Każde wyrażenie dopasowane idealnie.",
-                            "Flawless C2 intuition! Every expression matched accurately."
+                            "Bezbłędna intuicja! Każde wyrażenie dopasowane idealnie.",
+                            "Flawless intuition! Every expression matched accurately."
                         )
                     } else {
                         tr(

@@ -149,30 +149,36 @@ object QuizArenaEngine {
         val baseCandidates = when (mode) {
             QuizMode.VISUAL_3D -> {
                 val poolUnique = pool.filter { it.hasUniqueArt() }.shuffled(rng)
-                val otherUnique = safeAll.filter { it.hasUniqueArt() }.shuffled(rng)
-                val rest = pool.filterNot { it.hasUniqueArt() }.shuffled(rng)
-                (poolUnique + otherUnique + rest + safeAll.shuffled(rng)).distinctBy { it.id }
+                val poolRest = pool.filterNot { it.hasUniqueArt() }.shuffled(rng)
+                val fallback = if (pool.size < count) {
+                    (safeAll.filter { it.hasUniqueArt() }.shuffled(rng) + safeAll.shuffled(rng))
+                } else emptyList()
+                (poolUnique + poolRest + fallback).distinctBy { it.id }
             }
             QuizMode.SYNONYMS_REGISTER -> {
                 val poolSyn = pool.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
-                val allSyn = safeAll.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
-                val rest = (pool.shuffled(rng) + safeAll.shuffled(rng))
-                (poolSyn + allSyn + rest).distinctBy { it.id }
+                val poolRest = pool.filter { it.synonyms().isEmpty() }.shuffled(rng)
+                val fallback = if (pool.size < count) {
+                    (safeAll.filter { it.synonyms().isNotEmpty() }.shuffled(rng) + safeAll.shuffled(rng))
+                } else emptyList()
+                (poolSyn + poolRest + fallback).distinctBy { it.id }
             }
             QuizMode.UPGRADE_B2_C2 -> {
                 val allCatalogTerms = safeAll.map { it.term.trim().lowercase() }.toSet()
-                val withContrast = (pool + safeAll).distinctBy { it.id }.filter {
+                val poolWithContrast = pool.filter {
                     extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it)
                 }.shuffled(rng)
-                val withSynAndEx = (pool + safeAll).distinctBy { it.id }.filter {
+                val poolWithSynAndEx = pool.filter {
                     it.synonyms().isNotEmpty() && hasMaskableExample(it)
                 }.shuffled(rng)
-                val rest = (pool.shuffled(rng) + safeAll.shuffled(rng))
-                (withContrast + withSynAndEx + rest).distinctBy { it.id }
+                val poolRest = pool.shuffled(rng)
+                val fallback = if (pool.size < count) safeAll.shuffled(rng) else emptyList()
+                (poolWithContrast + poolWithSynAndEx + poolRest + fallback).distinctBy { it.id }
             }
             else -> {
                 val shuffledPool = pool.shuffled(rng)
-                (shuffledPool + safeAll.shuffled(rng)).distinctBy { it.id }
+                val fallback = if (pool.size < count) safeAll.shuffled(rng) else emptyList()
+                (shuffledPool + fallback).distinctBy { it.id }
             }
         }
 
@@ -207,13 +213,13 @@ object QuizArenaEngine {
         val rng = Random(daySeed * 97 + 13)
         val distractorSource = (pool + safeAll).distinctBy { it.id }
 
-        // Prioritise Polish traps, due/to-learn words, unique 3D art, and high-frequency C1-C2 items
-        val trapPool = distractorSource.filter { it.polishTrap.isNotBlank() }.shuffled(rng)
-        val artPool = distractorSource.filter { it.hasUniqueArt() }.shuffled(rng)
-        val synPool = distractorSource.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
+        val targetSource = if (pool.size >= 4) pool else distractorSource
+        val trapPool = targetSource.filter { it.polishTrap.isNotBlank() }.shuffled(rng)
+        val artPool = targetSource.filter { it.hasUniqueArt() }.shuffled(rng)
+        val synPool = targetSource.filter { it.synonyms().isNotEmpty() }.shuffled(rng)
         val allCatalogTerms = safeAll.map { it.term.trim().lowercase() }.toSet()
-        val upgradePool = distractorSource.filter { extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it) }.shuffled(rng)
-        val basePool = (pool.shuffled(rng) + safeAll.shuffled(rng)).distinctBy { it.id }
+        val upgradePool = targetSource.filter { extractNuanceB2Phrase(it, allCatalogTerms) != null && hasMaskableExample(it) }.shuffled(rng)
+        val basePool = (pool.shuffled(rng) + if (pool.size < 5) safeAll.shuffled(rng) else emptyList()).distinctBy { it.id }
 
         val chosenIds = mutableSetOf<Long>()
         fun pickNext(primary: List<VocabEntryEntity>): VocabEntryEntity? =
@@ -287,7 +293,11 @@ object QuizArenaEngine {
             )
         } else {
             val distractors = source
-                .filter { it.id != entry.id && !it.term.equals(entry.term, ignoreCase = true) }
+                .filter {
+                    it.id != entry.id &&
+                        !it.term.equals(entry.term, ignoreCase = true) &&
+                        !it.translationPl.equals(entry.translationPl, ignoreCase = true)
+                }
                 .shuffled(rng)
                 .map { it.term }
                 .distinctBy { it.lowercase() }
@@ -344,7 +354,17 @@ object QuizArenaEngine {
         rng: Random,
         lang: AppLang
     ): ArenaMcqQuestion? {
-        val ownSyns = entry.synonyms().map { it.trim() }.filter { it.isNotBlank() }
+        val termLow = entry.term.trim().lowercase()
+        val ownSyns = entry.synonyms()
+            .map { it.trim() }
+            .filter {
+                val low = it.lowercase()
+                it.isNotBlank() &&
+                    low != termLow &&
+                    !low.contains(termLow) &&
+                    !termLow.contains(low) &&
+                    !sharesFiveCharStem(termLow, low)
+            }
         if (ownSyns.isEmpty()) return buildBlitzQuestion(entry, source, 1, rng)
         val targetSyn = ownSyns[idx % ownSyns.size]
         val forbidden = (ownSyns + entry.term).map { it.lowercase() }.toSet()
@@ -412,7 +432,7 @@ object QuizArenaEngine {
             if (cloze != null) {
                 return ArenaMcqQuestion(
                     entry = entry,
-                    badge = "CPE CLOZE • ${entry.cefrLevel}",
+                    badge = "${if (entry.cefrLevel.contains("B", ignoreCase = true)) "B2" else "CPE"} CLOZE • ${entry.cefrLevel}",
                     promptTitle = cloze.maskedSentence,
                     promptSubtitle = "${cloze.contextLabel} • ${entry.translationPl}",
                     showImage = false,
@@ -462,7 +482,7 @@ object QuizArenaEngine {
     }
 
     private val NUANCE_B2_REGEX = Regex(
-        "(?:than|replace|instead of|over)\\s+(?:[a-z]+\\s+)?(?:\u2018([^\u2019]{2,36})\u2019|'([^']{2,36})')",
+        "(?:than|replace|instead of|over)\\s+(?:[a-z]+\\s+)?(?:\u2018([^\u2019]{2,36})\u2019|'([^']+(?:'[a-z]+[^']*)*)'(?![a-z]))",
         RegexOption.IGNORE_CASE
     )
 
@@ -473,9 +493,10 @@ object QuizArenaEngine {
         val m = NUANCE_B2_REGEX.find(entry.nuanceNote) ?: return null
         val prefixBefore = entry.nuanceNote.substring((m.range.first - 24).coerceAtLeast(0), m.range.first).lowercase()
         val matchLead = m.value.substringBefore('\u2018').substringBefore('\'').lowercase()
-        val blockedPrefixes = listOf("less ", "severe ", "american ", "british ", "formal ", "informal ")
+        val blockedPrefixes = listOf("less ", "severe ", "american ", "british ", "formal ", "informal ", "polish ")
         if (blockedPrefixes.any { prefixBefore.contains(it) || matchLead.contains(it) }) return null
         val candidate = (m.groupValues.getOrNull(1).orEmpty().ifBlank { m.groupValues.getOrNull(2).orEmpty() }).trim()
+        if (candidate.contains("...") || candidate.contains("…") || candidate.contains('/')) return null
         val words = candidate.split(Regex("\\s+")).filter { it.isNotBlank() }
         if (words.isEmpty() || words.size > 3) return null
         val danglingPreps = setOf("of", "to", "for", "in", "with", "on", "at", "by")

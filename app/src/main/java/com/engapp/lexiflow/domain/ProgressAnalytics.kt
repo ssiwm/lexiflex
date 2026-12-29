@@ -33,6 +33,8 @@ data class LearningAnalyticsSummary(
     val activeDaysLast30: Int,
     val totalReviewsLast30: Int,
     val totalPointsLast30: Int,
+    val b1: CefrProgress = CefrProgress("B1", 0, 0, 0, 0),
+    val b2: CefrProgress = CefrProgress("B2", 0, 0, 0, 0),
     val c1: CefrProgress,
     val c2: CefrProgress,
     val masteryPercent: Int,
@@ -74,6 +76,10 @@ object ProgressAnalytics {
         val totalReviews30 = heatmap.sumOf { it.reviewsDone }
         val totalPoints30 = heatmap.sumOf { it.pointsEarned }
 
+        val b2Entries = entries.filter { it.cefrLevel.contains("B2", ignoreCase = true) }
+        val b1Entries = entries.filter {
+            it.cefrLevel.contains("B1", ignoreCase = true) && !it.cefrLevel.contains("B2", ignoreCase = true)
+        }
         val c2Entries = entries.filter { it.cefrLevel.contains("C2", ignoreCase = true) }
         val c1Entries = entries.filter {
             it.cefrLevel.contains("C1", ignoreCase = true) && !it.cefrLevel.contains("C2", ignoreCase = true)
@@ -123,6 +129,8 @@ object ProgressAnalytics {
             activeDaysLast30 = activeDays,
             totalReviewsLast30 = totalReviews30,
             totalPointsLast30 = totalPoints30,
+            b1 = buildCefrProgress("B1", b1Entries),
+            b2 = buildCefrProgress("B2", b2Entries),
             c1 = buildCefrProgress("C1", c1Entries),
             c2 = buildCefrProgress("C2", c2Entries),
             masteryPercent = masteryPct,

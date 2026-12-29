@@ -1375,7 +1375,7 @@ fun WordDetailScreen(
                         modifier = Modifier.fillMaxWidth()
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf("C1", "C2").forEach { lvl ->
+                        listOf("B1", "B2", "C1", "C2").forEach { lvl ->
                             FilterChip(
                                 selected = draft.cefrLevel == lvl,
                                 onClick = { draft = draft.copy(cefrLevel = lvl) },

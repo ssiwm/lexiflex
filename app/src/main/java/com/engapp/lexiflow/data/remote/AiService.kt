@@ -89,16 +89,15 @@ class AiService(
         }
     }
 
-    private fun levelProfileHint(settings: AppSettings): String {
-        val band = settings.profile.resolvedLevelBand()
-        return when {
-            settings.profile.levelTarget == "B1_TO_B2" || band == com.engapp.lexiflow.data.local.LevelBand.B1_B2 ->
+    private fun levelProfileHint(settings: AppSettings): String =
+        when (settings.profile.resolvedLevelBand()) {
+            com.engapp.lexiflow.data.local.LevelBand.B1_B2 ->
                 "B1-B2 (upper-intermediate British English)"
-            settings.profile.levelTarget == "B2_TO_C1" || band == com.engapp.lexiflow.data.local.LevelBand.ALL ->
-                "B2-C1 (upper-intermediate to advanced British English)"
-            else -> "C1-C2 (advanced British English)"
+            com.engapp.lexiflow.data.local.LevelBand.ALL ->
+                "B1-C2 (upper-intermediate to advanced British English)"
+            com.engapp.lexiflow.data.local.LevelBand.C1_C2 ->
+                "C1-C2 (advanced British English)"
         }
-    }
 
     suspend fun evaluateSentence(
         targetTerm: String,
@@ -213,8 +212,8 @@ class AiService(
             return@withContext Result.failure(
                 IllegalStateException(
                     lang.pick(
-                        "Skonfiguruj klucz API AI w Ustawieniach, aby generować nowe przykłady C1–C2.",
-                        "Configure an AI API key in Settings to generate fresh C1–C2 examples."
+                        "Skonfiguruj klucz API AI w Ustawieniach, aby generować nowe przykłady zdań.",
+                        "Configure an AI API key in Settings to generate fresh example sentences."
                     )
                 )
             )

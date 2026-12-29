@@ -431,7 +431,9 @@ fun DictionaryScreen(
     }
 
     if (showAddDialog) {
+        val defaultCefr = if (settings.profile.resolvedLevelBand() == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1"
         AddCustomWordDialog(
+            defaultCefr = defaultCefr,
             onDismiss = { showAddDialog = false },
             onSave = { term, pos, cefr, reg, type, defEn, pl, ex, nuance ->
                 viewModel.addCustomWord(term, pos, cefr, reg, type, defEn, pl, ex, nuance) { id ->
@@ -655,12 +657,13 @@ fun VocabListRow(
 
 @Composable
 private fun AddCustomWordDialog(
+    defaultCefr: String = "C1",
     onDismiss: () -> Unit,
     onSave: (String, String, String, String, String, String, String, String, String) -> Unit
 ) {
     var term by remember { mutableStateOf("") }
     var pos by remember { mutableStateOf("verb") }
-    var cefr by remember { mutableStateOf("C1") }
+    var cefr by remember(defaultCefr) { mutableStateOf(defaultCefr) }
     var reg by remember { mutableStateOf("Formal") }
     var entryType by remember { mutableStateOf(EntryType.WORD) }
     var defEn by remember { mutableStateOf("") }
@@ -690,7 +693,7 @@ private fun AddCustomWordDialog(
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("C1", "C2").forEach { lvl ->
+                    listOf("B1", "B2", "C1", "C2").forEach { lvl ->
                         FilterChip(selected = cefr == lvl, onClick = { cefr = lvl }, label = { Text(lvl) })
                     }
                 }

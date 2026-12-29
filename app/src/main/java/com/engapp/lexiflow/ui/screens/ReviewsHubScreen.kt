@@ -108,9 +108,10 @@ fun ReviewsHubScreen(
     onOpenQuizArena: () -> Unit = {},
     onOpenSettings: () -> Unit = {}
 ) {
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
-    val tracksRaw by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
+    val tracksRaw by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     val studyLogs by viewModel.studyLogs.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
@@ -527,7 +528,7 @@ fun ReviewsHubScreen(
                 ) {
                     SmartDeckCard(
                         title = ReviewDeckType.IDIOMS_PHRASALS.title(lang),
-                        subtitle = tr("Powtórka B1–C2", "B1–C2 drill"),
+                        subtitle = tr("Powtórka ${activeBand.badge}", "${activeBand.badge} drill"),
                         badge = "$idiomsTotal",
                         icon = Icons.Default.Forum,
                         accent = BrandPurple,

@@ -153,4 +153,19 @@ class PolishTrapsQuizEngineTest {
         val trapToTermTerms = qs.filter { it.style == TrapQuestionStyle.TRAP_TO_TERM }.map { it.target.term }.toSet()
         assertTrue("Leaky traps must not produce TRAP_TO_TERM questions: $trapToTermTerms", trapToTermTerms.isEmpty())
     }
+
+    @Test
+    fun r8_masksIpaAcronymsHyphenSplitsAndNotMisspellings() {
+        val queueMasked = PolishTrapsQuizEngine.maskTargetInTrap("Pronounced /kjuː/ in British English.", "queue")
+        assertFalse("IPA must be masked: $queueMasked", queueMasked.contains("kjuː"))
+
+        val cvMasked = PolishTrapsQuizEngine.maskTargetInTrap("In the UK send CVs, not resumes.", "CV")
+        assertFalse("Short acronym plural CVs must be masked: $cvMasked", cvMasked.contains("CVs"))
+
+        val refundMasked = PolishTrapsQuizEngine.maskTargetInTrap("Noun RE-fund vs verb re-FUND.", "refund")
+        assertFalse("Hyphen split must be masked: $refundMasked", refundMasked.contains("RE-fund", ignoreCase = true))
+
+        val detMasked = PolishTrapsQuizEngine.maskTargetInTrap("Write it carefully, NOT 'determinated'.", "determined")
+        assertFalse("Unstarred NOT misspelling must be masked: $detMasked", detMasked.contains("determinated", ignoreCase = true))
+    }
 }

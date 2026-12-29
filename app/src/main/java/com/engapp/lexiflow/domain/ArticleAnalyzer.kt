@@ -127,7 +127,13 @@ object ArticleAnalyzer {
         "send" to listOf("sent", "sends", "sending"),
         "spell" to listOf("spelt", "spelled", "spells", "spelling"),
         "split" to listOf("splits", "splitting"),
-        "light" to listOf("lit", "lights", "lighting")
+        "light" to listOf("lit", "lights", "lighting"),
+        "sleep" to listOf("slept", "sleeps", "sleeping"),
+        "lie" to listOf("lay", "lain", "lies", "lying"),
+        "speed" to listOf("sped", "speeds", "speeding"),
+        "spill" to listOf("spilt", "spilled", "spills", "spilling"),
+        "dig" to listOf("dug", "digs", "digging"),
+        "be" to listOf("am", "is", "are", "was", "were", "been", "being", "isn't", "aren't", "wasn't", "weren't")
     )
 
     private val commonStopwords: Set<String> = setOf(
@@ -799,7 +805,10 @@ object ArticleAnalyzer {
         val parts = tokens.mapIndexed { idx, token ->
             val low = token.lowercase().replace('’', '\'')
             when {
-                low == "one's" || low == "someone's" -> "(?:my|your|his|her|its|our|their|one['’]s|[A-Za-z]+['’]s)"
+                low == "one's" || low == "someone's" || low == "your" || low == "my" || low == "its" ->
+                    "(?:my|your|his|her|its|our|their|one['’]s|[A-Za-z]+['’]s)"
+                low == "yourself" || low == "oneself" ->
+                    "(?:myself|yourself|himself|herself|itself|ourselves|yourselves|themselves|oneself)"
                 low == "someone" || low == "something" -> "[A-Za-z'’-]+(?:\\s+[A-Za-z'’-]+){0,2}"
                 idx == 0 -> firstWordPattern(low)
                 else -> low.split('\'').joinToString("['’]") { Regex.escape(it) }

@@ -161,6 +161,8 @@ class SeedImporter(
                         existing.copy(
                             phoneticUk = entry.phoneticUk.ifBlank { existing.phoneticUk },
                             phoneticUs = entry.phoneticUs.ifBlank { existing.phoneticUs },
+                            partOfSpeech = entry.partOfSpeech.ifBlank { existing.partOfSpeech },
+                            entryType = entry.entryType.ifBlank { existing.entryType },
                             cefrLevel = entry.cefrLevel.ifBlank { existing.cefrLevel },
                             registerTag = entry.registerTag.ifBlank { existing.registerTag },
                             definitionEn = entry.definitionEn.ifBlank { existing.definitionEn },
@@ -210,7 +212,7 @@ class SeedImporter(
     }
 
     companion object {
-        const val SEED_VERSION = 15
+        const val SEED_VERSION = 16
         const val MIN_EXPECTED_ENTRIES = 1980
         val SEED_FILES = listOf("seed_c1_c2.json", "seed_b1_b2.json")
         private const val KEY_SEED_VERSION = "seed_catalog_version"

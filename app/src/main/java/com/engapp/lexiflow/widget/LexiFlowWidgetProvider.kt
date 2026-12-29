@@ -110,15 +110,18 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                         } catch (_: Throwable) {
                         }
                         val dao = app.container.database.dao()
+                        val settings = app.container.settingsStore.settingsFlow.first()
                         val entry = if (wordId > 0L) dao.getEntryById(wordId) else {
                             val prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                            val activeBand = settings.profile.resolvedLevelBand()
+                            val all = dao.getAllEntriesOnce()
+                            val scoped = all.filter { activeBand.matchesEntry(it) }.ifEmpty { all }
                             CommuteSessionManager.pickWidgetWord(
-                                dao.getAllEntriesOnce(),
+                                scoped,
                                 offset = prefs.getInt(KEY_OFFSET, 0)
                             )
                         }
                         if (entry != null && speakSeq.get() == mySeq) {
-                            val settings = app.container.settingsStore.settingsFlow.first()
                             app.container.britishAudioPlayer.speakAndAwait(
                                 entry = entry,
                                 text = entry.term,
@@ -298,6 +301,7 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     views.setTextColor(R.id.widget_btn_next, 0xFF141624.toInt())
                     views.setTextColor(R.id.widget_btn_practice, 0xFFFFFFFF.toInt())
                 }
+                views.setTextViewText(R.id.widget_brand, "LexiFlow ${activeBand.badge}")
                 views.setTextViewText(R.id.widget_due_badge, lang.pick("$dueCount do powt.", "$dueCount due"))
                 views.setTextViewText(R.id.widget_points_badge, lang.pick("$totalPoints pkt", "$totalPoints pts"))
                 views.setTextViewText(R.id.widget_btn_next, lang.pick("↻ Następne", "↻ Next"))

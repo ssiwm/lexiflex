@@ -502,10 +502,11 @@ class LexiRepository(
                         createdAt = now
                     )
                 )
+                val isB = enriched.cefrLevel.contains("B", ignoreCase = true)
                 val trackId = when (entryType) {
-                    EntryType.IDIOM -> "native_idioms"
-                    EntryType.PHRASAL_VERB -> "phrasal_mastery"
-                    else -> "cpe_core"
+                    EntryType.IDIOM -> if (isB) "b1_b2_idioms" else "native_idioms"
+                    EntryType.PHRASAL_VERB -> if (isB) "b1_b2_phrasals" else "phrasal_mastery"
+                    else -> if (isB) "b1_b2_core" else "cpe_core"
                 }
                 dao.insertCrossRef(TrackWordCrossRef(trackId = trackId, wordId = newId))
                 newId
@@ -894,10 +895,11 @@ class LexiRepository(
                 }
             }
 
+            val activeBand = settingsFlow.first().profile.resolvedLevelBand()
             addCustomWord(
                 term = term,
                 partOfSpeech = pos,
-                cefrLevel = "C1",
+                cefrLevel = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1",
                 registerTag = "Neutral",
                 entryType = if (term.contains(" ")) EntryType.PHRASAL_VERB else EntryType.WORD,
                 definitionEn = defEn,
@@ -1140,9 +1142,16 @@ class LexiRepository(
         limit: Int = 40,
         onProgress: (cached: Int, total: Int, term: String) -> Unit = { _, _, _ -> }
     ): Int = withContext(Dispatchers.IO) {
-        val candidates = dao.getAllEntriesOnce()
+        val activeBand = settingsFlow.first().profile.resolvedLevelBand()
+        val all = dao.getAllEntriesOnce()
+        val scoped = all.filter { activeBand.matchesEntry(it) }.ifEmpty { all }
+        val candidates = scoped
             .filter { !it.term.contains(' ') && it.term.length <= 32 }
-            .sortedBy { it.frequencyRank }
+            .sortedWith(
+                compareBy<VocabEntryEntity> {
+                    if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
+                }.thenBy { it.frequencyRank }.thenBy { it.id }
+            )
             .take(limit)
         var cached = 0
         candidates.forEach { entry ->

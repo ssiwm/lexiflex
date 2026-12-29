@@ -73,7 +73,9 @@ object DictionaryFilterEngine {
         return when (sort) {
             DictSort.ALPHA_AZ -> filtered.sortedBy { it.term.lowercase() }
             DictSort.FREQUENCY_RANK -> filtered.sortedWith(
-                compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.term.lowercase() }
+                compareBy<VocabEntryEntity> {
+                    if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
+                }.thenBy { it.frequencyRank }.thenBy { it.term.lowercase() }
             )
             DictSort.HARDEST_LAPSES -> filtered.sortedWith(
                 compareByDescending<VocabEntryEntity> { it.srsLapses }

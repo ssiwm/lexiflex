@@ -87,6 +87,7 @@ fun PolishTrapsQuizScreen(
     onOpenWord: (Long) -> Unit
 ) {
     val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val totalTraps = remember(allEntries) { allEntries.count { it.polishTrap.isNotBlank() } }
     val lang = LocalAppLang.current
     val lc = LexiTheme.colors
@@ -94,7 +95,7 @@ fun PolishTrapsQuizScreen(
     var selectedCategory by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(TrapQuizCategory.ALL) }
     var roundSeed by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(1) }
 
-    val questions = remember(allEntries.size, selectedCategory, roundSeed, lang) {
+    val questions = remember(allEntries.size, activeBand, selectedCategory, roundSeed, lang) {
         PolishTrapsQuizEngine.generateSession(allEntries, selectedCategory, count = 10, seed = roundSeed, lang = lang)
     }
 
@@ -182,8 +183,8 @@ fun PolishTrapsQuizScreen(
                 EmptyStateCard(
                     title = tr("Przygotowuję quiz pułapek", "Preparing Polish Traps quiz"),
                     message = tr(
-                        "Ładuję ponad 600 ostrzeżeń o fałszywych przyjaciołach, przyimkach i brytyjskich idiomach...",
-                        "Loading 600+ false friends, prepositions, and UK idiom warnings..."
+                        "Ładuję ostrzeżenia o fałszywych przyjaciołach, przyimkach i brytyjskich idiomach...",
+                        "Loading false friends, prepositions, and UK idiom warnings..."
                     )
                 )
             } else if (current == null) {

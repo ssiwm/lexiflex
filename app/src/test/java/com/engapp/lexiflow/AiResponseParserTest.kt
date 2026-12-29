@@ -153,4 +153,13 @@ class AiResponseParserTest {
         assertEquals(9, eval.scoreGrammar)
         assertEquals("Clean.", eval.correctedSentence)
     }
+
+    @Test
+    fun r8_parseWordEnrichmentPreservesB1AndB2Levels() {
+        val raw = """{"term":"sensible","phoneticUk":"/ˈsen.sə.bəl/","phoneticUs":"/ˈsen.sə.bəl/","partOfSpeech":"adjective","cefrLevel":"b2","registerTag":"Neutral","definitionEn":"Practical.","translationPl":"rozsądny","nuanceNote":"n","collocations":[],"examples":[],"synonyms":[],"etymology":"e"}"""
+        val parsed = AiResponseParser.parseWordEnrichment(raw, "sensible")
+        assertEquals("B2", parsed.cefrLevel)
+        val b1 = AiResponseParser.parseWordEnrichment(raw.replace("\"b2\"", "\"B1\""), "sensible")
+        assertEquals("B1", b1.cefrLevel)
+    }
 }

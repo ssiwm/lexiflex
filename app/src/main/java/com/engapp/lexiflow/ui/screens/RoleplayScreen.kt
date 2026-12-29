@@ -297,7 +297,7 @@ fun RoleplayScreen(
                                 )
                                 if (!isApple) {
                                     Text(
-                                        text = if (settings.hasActiveKey()) tr("Pełny dialog na żywo + ulepszenia C2 + feedback.", "Full live dialogue + C2 polish + examiner feedback.")
+                                        text = if (settings.hasActiveKey()) tr("Pełny dialog na żywo + ulepszenia stylu + feedback.", "Full live dialogue + style polish + coach feedback.")
                                         else tr(
                                             "Działa offline ze śledzeniem słów misji! Dodaj klucz AI w Ustawieniach dla dynamicznych odpowiedzi LLM.",
                                             "Works offline with mission tracking! Add an AI key in Settings for dynamic LLM replies."
@@ -703,7 +703,7 @@ fun RoleplayScreen(
                                             Text(msg.microFeedbackPl, style = MaterialTheme.typography.labelSmall, color = lc.textSecondary)
                                             if (msg.c2Upgrade.isNotBlank()) {
                                                 Text(
-                                                    "C2: “${msg.c2Upgrade}”",
+                                                    "${scenario.levelBand}: “${msg.c2Upgrade}”",
                                                     style = MaterialTheme.typography.labelSmall.copy(fontStyle = FontStyle.Italic),
                                                     color = lc.accentViolet
                                                 )
@@ -952,9 +952,13 @@ fun RoleplayScreen(
         var roleDraft by remember { mutableStateOf("") }
         var settingDraft by remember { mutableStateOf("") }
         var registerDraft by remember { mutableStateOf("Executive") }
-        val registers = listOf("Executive", "Interview", "Academic C2", "Native UK", "Diplomacy")
-        val suggestedWords = remember(toLearnEntries, allEntries) {
-            (toLearnEntries + allEntries).distinctBy { it.id }.take(12)
+        val registers = listOf("Executive", "Interview", "Academic", "Native UK", "Diplomacy")
+        val suggestedWords = remember(toLearnEntries, allEntries, activeBand) {
+            (toLearnEntries + allEntries)
+                .filter { activeBand.matchesEntry(it) }
+                .distinctBy { it.id }
+                .ifEmpty { (toLearnEntries + allEntries).distinctBy { it.id } }
+                .take(12)
         }
         var selectedMissionIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
 
@@ -1044,7 +1048,7 @@ fun RoleplayScreen(
                     onClick = {
                         val chosenWords = suggestedWords.filter { it.id in selectedMissionIds }
                         viewModel.startCustomRoleplaySession(
-                            title = titleDraft.ifBlank { lang.pick("Własna rozmowa C2", "Custom C2 Dialogue") },
+                            title = titleDraft.ifBlank { lang.pick("Własna rozmowa ${activeBand.badge}", "Custom ${activeBand.badge} Dialogue") },
                             roleTitle = roleDraft.ifBlank { lang.pick("Brytyjski rozmówca", "British Partner") },
                             registerBadge = registerDraft,
                             setting = settingDraft,

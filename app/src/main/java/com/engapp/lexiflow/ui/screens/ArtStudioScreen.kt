@@ -75,7 +75,7 @@ fun ArtStudioScreen(
     onBack: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
-    val entries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val entries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val batchState by viewModel.artBatchState.collectAsStateWithLifecycle()
 

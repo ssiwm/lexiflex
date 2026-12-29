@@ -389,7 +389,11 @@ object PronunciationEvaluator {
         )
     }
 
-    private val placeholderTokens = setOf("ones", "someones", "someone", "something", "sb", "sth")
+    private val placeholderTokens = setOf(
+        "ones", "someones", "someone", "something", "sb", "sth",
+        "your", "my", "his", "her", "its", "our", "their",
+        "yourself", "myself", "himself", "herself", "itself", "ourselves", "yourselves", "themselves", "oneself"
+    )
 
     private fun checkTargetTermMatch(
         targetTerm: String?,

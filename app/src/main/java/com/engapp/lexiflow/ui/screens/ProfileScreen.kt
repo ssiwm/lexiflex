@@ -92,7 +92,7 @@ fun ProfileScreen(
     val persistedSettings by viewModel.persistedSettings.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val tracks by viewModel.tracksWithProgress.collectAsStateWithLifecycle()
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val studyLogs by viewModel.studyLogs.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
     val context = LocalContext.current
@@ -271,7 +271,7 @@ fun ProfileScreen(
                                     color = lc.textPrimary
                                 )
                                 Text(
-                                    text = "${lvl.badge} • ${goal.title(lang)}",
+                                    text = "${draftProfile.resolvedLevelBand().badge} • ${goal.title(lang)}",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = lc.accentCyan,
                                     fontWeight = FontWeight.SemiBold
@@ -478,8 +478,8 @@ fun ProfileScreen(
                     }
                 }
 
-                // SECTION 2: Learning Goal & Priority Tracks
-                if (!isOnboarding || step == 2) {
+                // SECTION 2: Learning Goal & Priority Tracks (shown as Step 3 in onboarding, after Level selection)
+                if (!isOnboarding || step == 3) {
                     if (isOnboarding) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
@@ -582,8 +582,8 @@ fun ProfileScreen(
                     }
                 }
 
-                // SECTION 3: Level Target, Accent, Daily Goal & Default Review Mode
-                if (!isOnboarding || step == 3) {
+                // SECTION 3: Level Target, Accent, Daily Goal & Default Review Mode (shown as Step 2 in onboarding)
+                if (!isOnboarding || step == 2) {
                     if (isOnboarding) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
@@ -621,11 +621,20 @@ fun ProfileScreen(
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(16.dp))
                                     .clickable {
+                                        val prevBand = draftProfile.resolvedLevelBand()
                                         val newBand = LevelBand.defaultForLevelTarget(lvl.key)
+                                        val prevSuggested = ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, prevBand)
+                                        val nextTracks = if (draftProfile.focusTrackIds.isEmpty() || draftProfile.focusTrackIds == prevSuggested) {
+                                            ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, newBand)
+                                        } else {
+                                            draftProfile.focusTrackIds.filter { tid ->
+                                                tracks.any { it.track.id == tid && newBand.matchesTrack(it.track) }
+                                            }.ifEmpty { ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, newBand) }
+                                        }
                                         draftProfile = draftProfile.copy(
                                             levelTarget = lvl.key,
                                             activeLevelBand = newBand.key,
-                                            focusTrackIds = ProfileCatalog.suggestedTrackIdsFor(draftProfile.learningGoal, newBand)
+                                            focusTrackIds = nextTracks
                                         )
                                         savedBanner = false
                                     },

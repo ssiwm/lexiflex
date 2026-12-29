@@ -157,10 +157,17 @@ fun LearningAnalyticsCard(
                 )
             }
 
-            // CEFR C1 vs C2 progress bars
+            // CEFR progress bars (render only bands present in active catalog)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                CefrMasteryRow(summary.c1, if (isApple) AppleSystemColors.blueTint() else BrandCyan)
-                CefrMasteryRow(summary.c2, if (isApple) AppleSystemColors.indigoTint() else BrandPurple)
+                val bands = listOf(
+                    summary.b1 to (if (isApple) AppleSystemColors.greenTint() else Color(0xFF10B981)),
+                    summary.b2 to (if (isApple) AppleSystemColors.blueTint() else BrandCyan),
+                    summary.c1 to (if (isApple) AppleSystemColors.indigoTint() else Color(0xFF6366F1)),
+                    summary.c2 to (if (isApple) AppleSystemColors.orangeTint() else BrandPurple)
+                ).filter { it.first.total > 0 }
+                bands.forEach { (progress, color) ->
+                    CefrMasteryRow(progress, color)
+                }
             }
 
             // Weakest words

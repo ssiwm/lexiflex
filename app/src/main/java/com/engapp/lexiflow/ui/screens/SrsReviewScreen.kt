@@ -120,6 +120,8 @@ fun SrsReviewScreen(
     onPracticeWriting: (Long) -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val activeEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val allCrossRefsOrNull by viewModel.allCrossRefsOrNull.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -128,8 +130,8 @@ fun SrsReviewScreen(
 
     val deckType = remember(deckKey) { ReviewDeckType.fromKey(deckKey) }
     val crossRefsReady = trackId.isBlank() || allCrossRefsOrNull != null
-    val sessionCacheKey = remember(initialModeKey, deckKey, sessionLimit, trackId) {
-        "$initialModeKey|$deckKey|$sessionLimit|$trackId"
+    val sessionCacheKey = remember(initialModeKey, deckKey, sessionLimit, trackId, activeBand) {
+        "$initialModeKey|$deckKey|$sessionLimit|$trackId|${activeBand.key}"
     }
     val restoredCache = remember(sessionCacheKey) {
         viewModel.activeSrsCache?.takeIf { it.key == sessionCacheKey }
@@ -142,23 +144,24 @@ fun SrsReviewScreen(
 
     var sessionSeed by remember { mutableIntStateOf(0) }
     var reconciledCache by remember(sessionCacheKey) { mutableStateOf(false) }
-    var initialQueueState by remember(deckType, sessionLimit, trackId, sessionSeed) {
+    var initialQueueState by remember(deckType, sessionLimit, trackId, activeBand, sessionSeed) {
         mutableStateOf<List<com.engapp.lexiflow.data.local.VocabEntryEntity>?>(
             if (sessionSeed == 0) restoredCache?.initialQueue else null
         )
     }
-    LaunchedEffect(allEntries, crossRefsReady, deckType, sessionLimit, trackId, sessionSeed) {
+    LaunchedEffect(allEntries, activeEntries, crossRefsReady, deckType, sessionLimit, trackId, activeBand, sessionSeed) {
+        val queueSource = if (trackId.isBlank()) activeEntries.ifEmpty { allEntries } else allEntries
         if (sessionSeed == 0 && restoredCache != null && !reconciledCache && allEntries.isNotEmpty()) {
             val liveById = allEntries.associateBy { it.id }
             val liveInit = restoredCache.initialQueue.mapNotNull { liveById[it.id] }
             initialQueueState = liveInit
             reconciledCache = true
-        } else if (initialQueueState == null && allEntries.isNotEmpty() && crossRefsReady) {
+        } else if (initialQueueState == null && queueSource.isNotEmpty() && crossRefsReady) {
             val ids = if (trackId.isBlank()) null
             else allCrossRefsOrNull.orEmpty().filter { it.trackId == trackId }.map { it.wordId }.toSet()
             initialQueueState = ReviewPlanner.buildReviewQueue(
                 deckType = deckType,
-                allEntries = allEntries,
+                allEntries = queueSource,
                 sessionLimit = sessionLimit,
                 nowMillis = System.currentTimeMillis(),
                 trackWordIds = ids

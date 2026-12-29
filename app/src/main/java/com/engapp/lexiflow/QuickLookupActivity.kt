@@ -306,8 +306,8 @@ private fun QuickLookupOverlay(
                             val matched = articleAnalysis?.uniqueMatchedEntries.orEmpty()
                             Text(
                                 text = tr(
-                                    "Znaleziono ${matched.size} haseł C1–C2 w katalogu LexiFlow",
-                                    "Found ${matched.size} C1–C2 item(s) in your LexiFlow catalog"
+                                    "Znaleziono ${matched.size} haseł w katalogu LexiFlow",
+                                    "Found ${matched.size} item(s) in your LexiFlow catalog"
                                 ),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,

@@ -19,7 +19,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="LexiFlow C1–C2"
+            android:text="LexiFlow B1–C2"
             android:textColor="#FF5CA8"
             android:textSize="11sp"
             android:textStyle="bold" />

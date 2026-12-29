@@ -138,9 +138,7 @@ fun LearnScreen(
     val tracks = remember(tracksRaw, settings.profile.focusTrackIds) {
         ProfileCatalog.prioritizeTracks(tracksRaw, settings.profile.focusTrackIds)
     }
-    val levelBadge = remember(settings.profile.levelTarget) {
-        ProfileCatalog.levelByKey(settings.profile.levelTarget).badge
-    }
+    val levelBadge = remember(activeBand) { activeBand.badge }
 
     val uncoveredCount = stats.known + stats.toLearn
     val knownFrac = if (stats.total > 0) stats.known.toFloat() / stats.total else 0f
@@ -516,7 +514,8 @@ fun LearnScreen(
                                 text = if (dailyDone) {
                                     tr("Świetna robota! Możesz zagrać ponownie dla treningu.", "Great work! Replay anytime for extra practice.")
                                 } else {
-                                    tr("5 mieszanych pytań w 90 s: pułapka, 3D, Cloze, synonim, B2→C2", "5 mixed questions in 90s: trap, 3D, Cloze, synonym, B2→C2")
+                                    val upgradeTag = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "A2→B2" else "B2→C2"
+                                    tr("5 mieszanych pytań w 90 s: pułapka, 3D, Cloze, synonim, $upgradeTag", "5 mixed questions in 90s: trap, 3D, Cloze, synonym, $upgradeTag")
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = lc.textPrimary,

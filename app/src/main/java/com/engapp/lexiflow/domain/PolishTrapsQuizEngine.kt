@@ -74,7 +74,12 @@ object PolishTrapsQuizEngine {
         var result = trapText
         val cleanTerm = term.trim()
 
-        // 1. Mask exact term (Unicode word-boundary safe)
+        // 1. Mask IPA phonetic transcriptions like /dɪˈvaɪz/ or /kjuː/
+        result = Regex("/[^/\\s]{2,}/").replace(result) { m ->
+            if (m.value.any { ch -> ch in "ˈˌɪʊəɛæɒɔʌɑɜːŋʃʒθðʤʧɡ" }) "/________/" else m.value
+        }
+
+        // 2. Mask exact term (Unicode word-boundary safe)
         result = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(cleanTerm)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
             .replace(result, "________")
 
@@ -92,8 +97,10 @@ object PolishTrapsQuizEngine {
                 val patternParts = tokens.mapIndexed { idx, tok ->
                     val low = tok.lowercase().replace('’', '\'')
                     when {
-                        low == "one's" || low == "someone's" ->
+                        low == "one's" || low == "someone's" || low == "your" || low == "my" || low == "its" ->
                             "(?:my|your|his|her|its|our|their|one['’]s|[\\p{L}]+(?:'s|’s))"
+                        low == "yourself" || low == "oneself" ->
+                            "(?:myself|yourself|himself|herself|itself|ourselves|yourselves|themselves|oneself)"
                         low == "someone" || low == "something" ->
                             "(?:[\\p{L}'’\\-]+(?:\\s+[\\p{L}'’\\-]+){0,2})?"
                         idx == 0 && low.length >= 2 -> {
@@ -283,9 +290,9 @@ object PolishTrapsQuizEngine {
                 val collapsed = m.value.lowercase().replace(Regex("[\\s-]"), "")
                 if (collapsed == lowCoreNoHyph) "________" else m.value
             }
-            // Mask asterisk-marked misspellings (e.g. *‘disilusioned’, *‘irrascible’) within Levenshtein <= 2
+            // Mask asterisk-marked misspellings (e.g. *‘disilusioned’, *‘irrascible’) and NOT 'determinated' within Levenshtein <= 2
             if (low.length >= 5) {
-                val starredQuotedRx = Regex("(\\*\\s*[‘'\"])([\\p{L}]{4,})([’'\"])")
+                val starredQuotedRx = Regex("((?:\\*|\\bNOT)\\s*[‘'\"])([\\p{L}]{4,})([’'\"])", RegexOption.IGNORE_CASE)
                 result = starredQuotedRx.replace(result) { m ->
                     val candidate = m.groupValues[2].lowercase()
                     if (levenshtein(candidate, low) <= 2) {
@@ -295,6 +302,25 @@ object PolishTrapsQuizEngine {
                     }
                 }
             }
+            // Mask stress-hyphenated splits (RE-fund / re-FUND / de-VEL-op) and spaced compound splits (take away / back up)
+            if (low.length >= 5 && !low.contains('-')) {
+                val splitAlts = (2..low.length - 2).joinToString("|") { k ->
+                    "${Regex.escape(low.substring(0, k))}[\\s-]+${Regex.escape(low.substring(k))}"
+                }
+                runCatching {
+                    Regex("(?<![\\p{L}\\p{N}])(?:$splitAlts)(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+                }.getOrNull()?.let { rx ->
+                    result = rx.replace(result, "________")
+                }
+                val multiSyllableHyphenRx = Regex("(?<![\\p{L}\\p{N}])\\p{L}+(?:-\\p{L}+){2,}(?![\\p{L}\\p{N}])")
+                result = multiSyllableHyphenRx.replace(result) { m ->
+                    if (m.value.replace("-", "").lowercase() == low) "________" else m.value
+                }
+            }
+        } else if (core.length in 2..3 && core.all { it.isLetter() && it.isUpperCase() }) {
+            // Short uppercase acronyms (e.g. CV -> CVs, CV's)
+            result = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(core)}(?:s|['’]s)?(?![\\p{L}\\p{N}])")
+                .replace(result, "________")
         }
 
         // Collapse consecutive blanks while preserving trailing punctuation

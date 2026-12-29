@@ -466,12 +466,26 @@ class LexiViewModel(
         }
     }
 
+    private fun defaultTrackIdFor(entryType: String, cefrLevel: String): String {
+        val isB = cefrLevel.contains("B", ignoreCase = true) ||
+            (!cefrLevel.contains("C", ignoreCase = true) && activeLevelBand.value == com.engapp.lexiflow.data.local.LevelBand.B1_B2)
+        return when (entryType) {
+            EntryType.IDIOM -> if (isB) "b1_b2_idioms" else "native_idioms"
+            EntryType.PHRASAL_VERB -> if (isB) "b1_b2_phrasals" else "phrasal_mastery"
+            else -> if (isB) "b1_b2_core" else "cpe_core"
+        }
+    }
+
+    private fun defaultCefrForActiveBand(): String =
+        if (activeLevelBand.value == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1"
+
     fun saveDictionaryResult(result: DictionaryLookupResult, translationPl: String, onSaved: (Long) -> Unit = {}) {
         viewModelScope.launch {
+            val cefr = defaultCefrForActiveBand()
             val id = repository.addCustomWord(
                 term = result.term,
                 partOfSpeech = result.partOfSpeech,
-                cefrLevel = "C1",
+                cefrLevel = cefr,
                 registerTag = "Neutral",
                 entryType = EntryType.WORD,
                 definitionEn = result.definitionEn,
@@ -482,7 +496,7 @@ class LexiViewModel(
                 examples = result.examples,
                 synonyms = result.synonyms,
                 addToSrs = true,
-                trackId = "cpe_core"
+                trackId = defaultTrackIdFor(EntryType.WORD, cefr)
             )
             _lookupState.value = _lookupState.value.copy(savedWordId = id)
             onSaved(id)
@@ -573,12 +587,14 @@ class LexiViewModel(
             val examples = if (articleSentence.isNotBlank()) {
                 listOf(ExampleSentence("Article", articleSentence.trim()))
             } else emptyList()
+            val entryType = if (term.trim().contains(' ')) EntryType.PHRASAL_VERB else EntryType.WORD
+            val cefr = defaultCefrForActiveBand()
             val id = repository.addCustomWord(
                 term = term.trim(),
                 partOfSpeech = partOfSpeech.ifBlank { "word" },
-                cefrLevel = "C1",
+                cefrLevel = cefr,
                 registerTag = "Article",
-                entryType = if (term.trim().contains(' ')) EntryType.PHRASAL_VERB else EntryType.WORD,
+                entryType = entryType,
                 definitionEn = defEn.ifBlank { lang().pick("Dodano z Czytnika artykułów.", "Added from Article Reader.") },
                 translationPl = translationPl.ifBlank { lang().pick("(do uzupełnienia)", "(to be added)") },
                 phoneticUk = phoneticUk,
@@ -586,7 +602,7 @@ class LexiViewModel(
                 audioUkUrl = audioUkUrl,
                 examples = examples,
                 addToSrs = true,
-                trackId = "cpe_core"
+                trackId = defaultTrackIdFor(entryType, cefr)
             )
             onSaved(id)
         }
@@ -618,11 +634,7 @@ class LexiViewModel(
                 nuanceNote = nuanceNote,
                 examples = examples,
                 addToSrs = true,
-                trackId = when (entryType) {
-                    EntryType.IDIOM -> "native_idioms"
-                    EntryType.PHRASAL_VERB -> "phrasal_mastery"
-                    else -> "cpe_core"
-                }
+                trackId = defaultTrackIdFor(entryType, cefrLevel)
             )
             onDone(id)
         }
@@ -768,12 +780,17 @@ class LexiViewModel(
             )
             return
         }
-        val candidates = allEntries.value
+        val scopedPool = activeEntries.value.ifEmpty { allEntries.value }
+        val candidates = scopedPool
             .filter { e ->
                 e.artAssetKey.isBlank() && e.customImagePath.isBlank() &&
                     (!onlyToLearn || e.knowledgeState == com.engapp.lexiflow.data.local.KnowledgeState.TO_LEARN)
             }
-            .sortedBy { it.frequencyRank }
+            .sortedWith(
+                compareBy<VocabEntryEntity> {
+                    if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
+                }.thenBy { it.frequencyRank }.thenBy { it.id }
+            )
             .let { list -> if (limit > 0) list.take(limit) else list }
 
         if (candidates.isEmpty()) {
@@ -869,9 +886,12 @@ class LexiViewModel(
 
     fun setActiveLevelBand(band: com.engapp.lexiflow.data.local.LevelBand) {
         viewModelScope.launch {
+            clearActiveSrsCache()
             repository.setActiveLevelBand(band)
-            if (!commuteState.value.isPlaying) {
-                commuteManager.loadPlaylist(commuteState.value.config.playlistMode, commuteState.value.config.selectedTrackId)
+            if (!commuteState.value.isPlaying || commuteState.value.isPaused) {
+                val trackId = commuteState.value.config.selectedTrackId
+                    ?.takeIf { tid -> tracksWithProgress.value.any { it.track.id == tid && band.matchesTrack(it.track) } }
+                commuteManager.loadPlaylist(commuteState.value.config.playlistMode, trackId)
             }
         }
     }
@@ -1032,7 +1052,9 @@ class LexiViewModel(
         dailyPointGoal: Int? = null,
         appLanguage: String? = null
     ) {
+        val prevBand = activeLevelBand.value
         val cleanProfile = ProfileCatalog.sanitizeProfile(profile)
+        val newBand = cleanProfile.resolvedLevelBand()
         viewModelScope.launch {
             repository.transformSettings { current ->
                 current.copy(
@@ -1041,6 +1063,14 @@ class LexiViewModel(
                     dailyPointGoal = dailyPointGoal ?: current.dailyPointGoal,
                     appLanguage = appLanguage ?: current.appLanguage
                 )
+            }
+            if (newBand != prevBand) {
+                clearActiveSrsCache()
+                if (!commuteState.value.isPlaying || commuteState.value.isPaused) {
+                    val trackId = commuteState.value.config.selectedTrackId
+                        ?.takeIf { tid -> tracksWithProgress.value.any { it.track.id == tid && newBand.matchesTrack(it.track) } }
+                    commuteManager.loadPlaylist(commuteState.value.config.playlistMode, trackId)
+                }
             }
         }
     }

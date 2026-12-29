@@ -86,8 +86,12 @@ fun WritingLabScreen(
     onOpenSettings: () -> Unit,
     onOpenRoleplay: () -> Unit = {}
 ) {
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
-    val toLearnEntries by viewModel.toLearnEntries.collectAsStateWithLifecycle()
+    val allEntries by viewModel.activeEntries.collectAsStateWithLifecycle()
+    val toLearnEntriesRaw by viewModel.toLearnEntries.collectAsStateWithLifecycle()
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val toLearnEntries = remember(toLearnEntriesRaw, activeBand) {
+        toLearnEntriesRaw.filter { activeBand.matchesEntry(it) }
+    }
     val history by viewModel.writingHistory.collectAsStateWithLifecycle()
     val writingState by viewModel.writingState.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -221,7 +225,7 @@ fun WritingLabScreen(
                     ) {
                         val modes = listOf(
                             false to tr("Wybrane słowo", "Target Word"),
-                            true to tr("Wolne pisanie", "Free C2")
+                            true to tr("Wolne pisanie", "Free Writing")
                         )
                         val segBaseDensity = androidx.compose.ui.platform.LocalDensity.current
                         val segCappedDensity = androidx.compose.ui.unit.Density(
@@ -486,12 +490,12 @@ fun WritingLabScreen(
                                 verticalAlignment = Alignment.Top
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(tr("ULEPSZENIE C2 (NATIVE)", "C2 NATIVE UPGRADE"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                                    Text(tr("ULEPSZONA WERSJA (NATIVE)", "POLISHED NATIVE UPGRADE"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(eval.c2UpgradeSentence, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                                 }
                                 IconButton(onClick = { viewModel.speak(eval.c2UpgradeSentence) }, modifier = Modifier.size(32.dp)) {
-                                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Odsłuchaj wersję C2", "Listen to C2 upgrade"), tint = MaterialTheme.colorScheme.secondary)
+                                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = tr("Odsłuchaj ulepszoną wersję", "Listen to polished upgrade"), tint = MaterialTheme.colorScheme.secondary)
                                 }
                             }
                         }
@@ -555,7 +559,7 @@ fun WritingLabScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = sub.targetTerm.ifBlank { tr("Wolne pisanie C2", "Free C2 Writing") },
+                                text = sub.targetTerm.ifBlank { tr("Wolne pisanie", "Free Writing") },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold,
@@ -582,7 +586,7 @@ fun WritingLabScreen(
                         Text(sub.userSentence, style = MaterialTheme.typography.bodyMedium, maxLines = if (expanded) 10 else 2)
                         if (expanded) {
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text("C2: ${sub.c2UpgradeSentence}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Medium)
+                            Text(tr("Ulepszenie: ", "Upgrade: ") + sub.c2UpgradeSentence, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Medium)
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(sub.feedbackPl, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }

@@ -197,23 +197,34 @@ fun WordIllustrationImage(
     contentDescription: String? = null
 ) {
     val context = LocalContext.current
-    val initialCached = androidx.compose.runtime.remember(customImagePath, artAssetKey, visualScene) {
+    val sceneKey = visualScene.trim().lowercase().ifBlank { "prism" }
+    val exactCached = androidx.compose.runtime.remember(customImagePath, artAssetKey, sceneKey) {
         if (customImagePath.isBlank()) {
-            (artAssetKey.takeIf { it.isNotBlank() }?.let { ArtworkBitmapCache.get("asset:$it") })
-                ?: ArtworkBitmapCache.get("asset:${visualScene.trim().lowercase().ifBlank { "prism" }}")
+            if (artAssetKey.isNotBlank()) {
+                ArtworkBitmapCache.get("asset:$artAssetKey")
+            } else {
+                ArtworkBitmapCache.get("asset:$sceneKey")
+            }
+        } else {
+            null
+        }
+    }
+    val scenePlaceholder = androidx.compose.runtime.remember(customImagePath, artAssetKey, sceneKey) {
+        if (customImagePath.isBlank() && artAssetKey.isNotBlank() && exactCached == null) {
+            ArtworkBitmapCache.get("asset:$sceneKey")
         } else {
             null
         }
     }
     val bitmap by produceState<ImageBitmap?>(
-        initialValue = initialCached,
+        initialValue = exactCached ?: scenePlaceholder,
         key1 = customImagePath,
         key2 = artAssetKey,
-        key3 = visualScene
+        key3 = sceneKey
     ) {
-        value = initialCached
-        if (initialCached == null || customImagePath.isNotBlank()) {
-            value = loadEntryBitmap(context, customImagePath, artAssetKey, visualScene)
+        value = exactCached ?: scenePlaceholder
+        if (exactCached == null || customImagePath.isNotBlank()) {
+            value = loadEntryBitmap(context, customImagePath, artAssetKey, sceneKey)
         }
     }
 

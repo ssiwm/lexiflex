@@ -8,9 +8,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -113,12 +117,17 @@ fun LevelBandSelector(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .selectableGroup()
                 .padding(3.dp),
             horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             bands.forEach { band ->
                 val selected = band == activeBand
-                val accent = if (isApple) AppleSystemColors.blueTint() else lc.accentPurple
+                val accent = when {
+                    isApple -> AppleSystemColors.blueTint()
+                    lc.isDark -> Color(0xFF7C3AED)
+                    else -> lc.accentPurple
+                }
                 val bgColor = when {
                     selected && isApple -> lc.card
                     selected -> accent
@@ -133,7 +142,11 @@ fun LevelBandSelector(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(9.dp))
-                        .clickable { onSelect(band) },
+                        .selectable(
+                            selected = selected,
+                            role = Role.RadioButton,
+                            onClick = { onSelect(band) }
+                        ),
                     color = bgColor,
                     shape = RoundedCornerShape(9.dp),
                     border = if (selected && isApple) BorderStroke(0.5.dp, lc.borderStrong.copy(alpha = 0.45f)) else null
@@ -142,13 +155,14 @@ fun LevelBandSelector(
                         text = when (band) {
                             com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B1–B2"
                             com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C1–C2"
-                            com.engapp.lexiflow.data.local.LevelBand.ALL -> tr("B1–C2 (2000)", "All B1–C2")
+                            com.engapp.lexiflow.data.local.LevelBand.ALL -> tr("B1–C2", "All B1–C2")
                         },
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                         color = fgColor,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
                     )
                 }

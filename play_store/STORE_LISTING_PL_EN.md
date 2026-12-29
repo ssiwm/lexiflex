@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.42.0 / build 42**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.43.0 / build 43**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,703** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.42.0`) | **468** | 500 | OK |
+| `en-GB` | Release Notes (`v1.43.0`) | **479** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.42.0`) | **474** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.43.0`) | **477** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.42.0` (`versionCode = 42`) |
+| **Version** | `1.43.0` (`versionCode = 43`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -70,11 +70,11 @@ Local Shadowing & Speaking Practice
 Record short voice takes (up to 12 seconds) directly on your device and play them back side-by-side against the British model pronunciation. Optional voice-to-text input uses Android's system SpeechRecognizer for roleplay and speaking drills—your recordings never leave your device via LexiFlow.
 
 Article Reader & Quick Lookup
-Paste or share any public HTTPS article link (or raw text) to read and extract C1–C2 vocabulary directly into your library. Highlight a word anywhere on Android and look it up instantly with the translucent LexiFlow Quick Lookup overlay.
+Paste or share any public HTTPS article link (or raw text) to read and extract B1–C2 vocabulary directly into your library. Highlight a word anywhere on Android and look it up instantly with the translucent LexiFlow Quick Lookup overlay.
 
 Optional BYOK AI Coaching (Your Own API Key)
 Want deeper writing or roleplay feedback? Connect your own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint) directly on your device:
-- Writing Lab: C1–C2 grammar, naturalness, and register critique with polished rewrites.
+- Writing Lab: B1–C2 grammar, naturalness, and register critique with polished rewrites.
 - Roleplay Studio: interactive British scenarios with mission expressions and coaching notes.
 - AI Enrichment & Extra Examples: expand custom words and generate fresh contextual sentences.
 - Bespoke 3D illustrations in Art Studio (Gemini or OpenAI keys).
@@ -92,10 +92,10 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.42.0 (build 42)` (limit: 500 chars)
+### Release Notes — `v1.43.0 (build 43)` (limit: 500 chars)
 ```text
 • Added full B1–B2 pack: 1,000 new curated entries (600 words, 200 idioms, 200 phrasal verbs) across 10 new tracks — 2,000 unique B1–C2 entries total!
-• Instant 3-way level switcher (B1–B2 | C1–C2 | All B1–C2) across Today, Tracks, Triage, Quizzes, Audio Commute & Widget.
+• Level switcher (B1–B2 | C1–C2 | All B1–C2) in Settings & Onboarding scoping Home, Tracks, Triage, Quizzes, Audio Commute & Widget.
 • New A2→B2 Upgrade mode, 6 offline B1–B2 micro-articles, 4 B1–B2 British roleplay scenarios, and level-aware AI coaching.
 • Dictionary gains B1 & B2 filter chips; zero database migration needed.
 ```
@@ -135,11 +135,11 @@ Lokalny Shadowing i ćwiczenie wymowy
 Nagrywaj krótkie próbki głosowe (do 12 sekund) bezpośrednio na urządzeniu i porównuj je z brytyjskim wzorcem. Opcjonalne dyktowanie w ćwiczeniach mówienia korzysta z systemowego rozpoznawania mowy Androida — LexiFlow nigdy nie wysyła Twoich nagrań na żadne serwery.
 
 Czytnik artykułów i szybkie wyszukiwanie
-Wklej lub udostępnij publiczny link HTTPS do artykułu (albo sam tekst), aby od razu wyłapywać słownictwo C1–C2 i dodawać je do nauki. Zaznacz dowolne słowo w innej aplikacji i sprawdź je w lekkim oknie szybkiego podglądu LexiFlow.
+Wklej lub udostępnij publiczny link HTTPS do artykułu (albo sam tekst), aby od razu wyłapywać słownictwo B1–C2 i dodawać je do nauki. Zaznacz dowolne słowo w innej aplikacji i sprawdź je w lekkim oknie szybkiego podglądu LexiFlow.
 
 Opcjonalny trener AI (model BYOK — własny klucz API)
 Potrzebujesz głębszej analizy stylu i dialogów? Podłącz własny klucz API (Gemini, Claude, OpenAI lub własny publiczny adres HTTPS kompatybilny z OpenAI):
-- Writing Lab: ocena gramatyki, naturalności i rejestru C1–C2 z poprawioną wersją zdania.
+- Writing Lab: ocena gramatyki, naturalności i rejestru B1–C2 z poprawioną wersją zdania.
 - Roleplay Studio: realistyczne brytyjskie scenki z listą wyrażeń misji i krótkim feedbackiem.
 - Wzbogacanie AI i nowe przykłady: rozbudowa własnych haseł oraz świeże zdania kontekstowe.
 - Generowanie grafik 3D w Art Studio (klucze Gemini lub OpenAI).
@@ -157,10 +157,10 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.42.0 (build 42)` (limit: 500 znaków)
+### Informacje o wersji — `v1.43.0 (build 43)` (limit: 500 znaków)
 ```text
 • Dodano pełny pakiet B1–B2: 1000 nowych haseł (600 słów, 200 idiomów, 200 czasowników frazowych) w 10 nowych ścieżkach — łącznie 2000 unikalnych haseł B1–C2!
-• Szybki przełącznik poziomu (B1–B2 | C1–C2 | B1–C2) na ekranie głównym, w Ścieżkach, Mapie wiedzy, Quizach, Audio Commute i widżecie.
+• Przełącznik poziomu (B1–B2 | C1–C2 | B1–C2) w Ustawieniach i onboardingu filtrujący Naukę, Ścieżki, Mapę wiedzy, Quizy, Audio i widżet.
 • Nowy tryb Upgrade A2→B2, 6 mikro-artykułów B1–B2 offline, 4 scenariusze Roleplay B1–B2 i coaching AI dopasowany do poziomu.
 • Filtry B1 i B2 w Słowniku; bez migracji bazy danych.
 ```

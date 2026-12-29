@@ -149,4 +149,20 @@ class CustomEntryEditorTest {
         assertNotNull(afterCustomRemove)
         assertEquals(1, afterCustomRemove!!.examples().size)
     }
+
+    @Test
+    fun r8_preservesB1AndB2LevelsInEditorRoundTrip() {
+        val b1Entry = VocabEntryEntity(
+            id = 55,
+            term = "sensible",
+            cefrLevel = "B1",
+            definitionEn = "Practical.",
+            translationPl = "rozsądny",
+            isCustom = true
+        )
+        val draft = CustomEntryEditor.fromEntity(b1Entry)
+        assertEquals("B1", draft.cefrLevel)
+        val edited = CustomEntryEditor.applyEdit(b1Entry, draft.copy(cefrLevel = "b2"))
+        assertEquals("B2", edited.cefrLevel)
+    }
 }

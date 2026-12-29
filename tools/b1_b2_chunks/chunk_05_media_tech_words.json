@@ -321,10 +321,9 @@
       }
     ],
     "synonyms": [
-      "web browser",
-      "viewer",
-      "client",
-      "navigator"
+      "internet client",
+      "web navigator",
+      "viewer"
     ],
     "etymology": "From the verb browse ('to look casually through shops or books'), adapted for navigating hypertext pages in 1990.",
     "trackIds": [
@@ -492,11 +491,10 @@
     "translationPl": "plik cookie; ciasteczko (internetowe)",
     "nuanceNote": "In British English the baked snack is normally called a 'biscuit' (except soft American-style cookies), whereas 'cookie' online is universal across UK and US English.",
     "collocations": [
-      "accept cookies",
-      "reject cookies",
-      "essential cookies",
-      "third-party cookies",
-      "clear cookies"
+      "accept a cookie",
+      "cookie banner",
+      "browser cookies",
+      "third-party cookies"
     ],
     "examples": [
       {
@@ -3764,11 +3762,10 @@
     "translationPl": "napisy (filmowe); podtytuł",
     "nuanceNote": "More natural than 'text under the movie'; for English-language learners, watching British dramas with English subtitles is far more effective than translated ones.",
     "collocations": [
-      "English subtitles",
+      "English subtitle",
+      "subtitle track",
       "turn on subtitles",
-      "watch with subtitles",
-      "read subtitles",
-      "auto-generated subtitles"
+      "read the subtitles"
     ],
     "examples": [
       {
@@ -3883,10 +3880,9 @@
       }
     ],
     "synonyms": [
-      "carbon dioxide",
       "CO2",
-      "greenhouse gas",
-      "emissions"
+      "soot",
+      "greenhouse gas"
     ],
     "etymology": "From French carbone, derived from Latin carbo ('charcoal'), named by Antoine Lavoisier in 1789.",
     "trackIds": [
@@ -4054,11 +4050,10 @@
     "translationPl": "emisja (spalin, gazów)",
     "nuanceNote": "More formal and precise than 'smoke' or 'fumes' in news reports, science essays, and government targets; usually plural ('cut emissions').",
     "collocations": [
-      "carbon emissions",
-      "reduce emissions",
-      "zero emissions",
-      "harmful emissions",
-      "exhaust emissions"
+      "zero emission",
+      "emission target",
+      "cut carbon emissions",
+      "vehicle emissions"
     ],
     "examples": [
       {

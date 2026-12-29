@@ -143,6 +143,7 @@ class CommuteSessionManager(
     ) {
         val mySeq = ++loadSeq
         val wasPlaying = _state.value.isPlaying && !_state.value.isPaused
+        val hadPendingStart = startJob?.isActive == true
         if (cancelStartJob) {
             startJob?.cancel()
             startJob = null
@@ -157,27 +158,35 @@ class CommuteSessionManager(
         val activeBand = runCatching {
             repository.settingsFlow.first().profile.resolvedLevelBand()
         }.getOrDefault(com.engapp.lexiflow.data.local.LevelBand.C1_C2)
-        val all = if (mode == CommutePlaylistMode.BY_TRACK) {
-            allRaw
-        } else {
-            allRaw.filter { activeBand.matchesEntry(it) }.ifEmpty { allRaw }
-        }
+        val tracks = if (mode == CommutePlaylistMode.BY_TRACK) {
+            runCatching { repository.tracksWithProgressFlow.first() }.getOrDefault(emptyList())
+        } else emptyList()
         val crossRefs = if (mode == CommutePlaylistMode.BY_TRACK) {
             repository.allCrossRefsFlow.first()
         } else {
             emptyList()
         }
         if (mySeq != loadSeq) return
-        val effectiveTrackId = trackId ?: if (mode == CommutePlaylistMode.BY_TRACK) {
-            crossRefs.firstOrNull()?.trackId
+        val effectiveTrackId = if (mode == CommutePlaylistMode.BY_TRACK) {
+            val requestedValid = trackId?.takeIf { tid -> tracks.any { it.track.id == tid && activeBand.matchesTrack(it.track) } }
+            requestedValid
+                ?: tracks.firstOrNull { activeBand.matchesTrack(it.track) }?.track?.id
+                ?: crossRefs.firstOrNull()?.trackId
         } else null
-        val list = buildPlaylist(
-            mode = mode,
-            allEntries = all,
-            seed = (System.currentTimeMillis() and 0x7FFFFFFFL).toInt(),
-            trackId = effectiveTrackId,
-            crossRefs = crossRefs
-        )
+        val all = if (mode == CommutePlaylistMode.BY_TRACK) {
+            allRaw
+        } else {
+            allRaw.filter { activeBand.matchesEntry(it) }.ifEmpty { allRaw }
+        }
+        val list = kotlinx.coroutines.withContext(Dispatchers.Default) {
+            buildPlaylist(
+                mode = mode,
+                allEntries = all,
+                seed = (System.currentTimeMillis() and 0x7FFFFFFFL).toInt(),
+                trackId = effectiveTrackId,
+                crossRefs = crossRefs
+            )
+        }
         if (list.isEmpty()) {
             abandonAudioFocus()
             _state.value = _state.value.copy(
@@ -200,7 +209,7 @@ class CommuteSessionManager(
             lastActionBadge = ""
         )
         notifyService()
-        if (wasPlaying && _state.value.isPlaying && !_state.value.isPaused) {
+        if ((wasPlaying || hadPendingStart) && _state.value.isPlaying && !_state.value.isPaused) {
             restartLoopAtCurrent()
         }
     }
@@ -647,11 +656,14 @@ class CommuteSessionManager(
             crossRefs: List<TrackWordCrossRef> = emptyList()
         ): List<VocabEntryEntity> {
             if (allEntries.isEmpty()) return emptyList()
+            val tierOrder = compareBy<VocabEntryEntity> {
+                if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
+            }.thenBy { it.frequencyRank }.thenBy { it.id }
             return when (mode) {
                 CommutePlaylistMode.TO_LEARN -> {
                     val toLearn = allEntries.filter { it.knowledgeState == KnowledgeState.TO_LEARN }
                     if (toLearn.isEmpty()) {
-                        allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id }).take(30)
+                        allEntries.sortedWith(tierOrder).take(30)
                     } else {
                         val due = toLearn.filter { it.srsNextReviewAt <= nowMillis }.sortedBy { it.srsNextReviewAt }
                         val later = toLearn.filter { it.srsNextReviewAt > nowMillis }.sortedBy { it.srsNextReviewAt }
@@ -673,16 +685,16 @@ class CommuteSessionManager(
                     val ids = if (trackId.isNullOrBlank()) emptySet()
                     else crossRefs.filter { it.trackId == trackId }.map { it.wordId }.toSet()
                     val filtered = if (ids.isEmpty()) emptyList() else allEntries.filter { it.id in ids }
-                    if (filtered.isNotEmpty()) filtered.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
-                    else allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id }).take(30)
+                    if (filtered.isNotEmpty()) filtered.sortedWith(tierOrder)
+                    else allEntries.sortedWith(tierOrder).take(30)
                 }
                 CommutePlaylistMode.BAND_1 -> {
-                    allEntries.sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id }).take(100)
+                    allEntries.sortedWith(tierOrder).take(100)
                 }
                 CommutePlaylistMode.IDIOMS_PHRASALS -> {
                     allEntries
                         .filter { it.entryType == EntryType.IDIOM || it.entryType == EntryType.PHRASAL_VERB }
-                        .sortedWith(compareBy<VocabEntryEntity> { it.frequencyRank }.thenBy { it.id })
+                        .sortedWith(tierOrder)
                 }
                 CommutePlaylistMode.ALL_SHUFFLE -> {
                     allEntries.shuffled(Random(seed))

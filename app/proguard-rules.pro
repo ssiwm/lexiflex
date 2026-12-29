@@ -1,4 +1,4 @@
-# LexiFlow C1-C2 ProGuard / R8 Full Mode Rules
+# LexiFlow B1-C2 ProGuard / R8 Full Mode Rules
 
 # Preserve generic signatures, annotations, and inner/enclosing class metadata
 # required by Gson reflection, TypeToken, and Kotlin metadata in R8 full mode.

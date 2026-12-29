@@ -92,4 +92,22 @@ class ProgressAnalyticsTest {
         )
         assertEquals(3, com.engapp.lexiflow.domain.LexiRepository.calculateStreak(logs, today))
     }
+
+    @Test
+    fun r8_computesB1AndB2BandProgressCleanly() {
+        val today = 20_400L
+        val entries = listOf(
+            VocabEntryEntity(id = 1, term = "actually", cefrLevel = "B1", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.KNOWN),
+            VocabEntryEntity(id = 2, term = "advice", cefrLevel = "B1", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.TO_LEARN),
+            VocabEntryEntity(id = 3, term = "sensible", cefrLevel = "B2", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.KNOWN),
+            VocabEntryEntity(id = 4, term = "commute", cefrLevel = "B1/B2", definitionEn = "d", translationPl = "t", knowledgeState = KnowledgeState.UNSEEN)
+        )
+        val summary = ProgressAnalytics.compute(entries, emptyList(), todayEpochDay = today)
+        assertEquals(2, summary.b1.total)
+        assertEquals(1, summary.b1.known)
+        assertEquals(2, summary.b2.total)
+        assertEquals(1, summary.b2.known)
+        assertEquals(0, summary.c1.total)
+        assertEquals(0, summary.c2.total)
+    }
 }

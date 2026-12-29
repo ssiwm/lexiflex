@@ -51,7 +51,8 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
     // 2. Strip articles / placeholders for idioms & phrasal verbs
     val core = cleanTarget
         .replace(Regex("^(a|an|the|to)\\s+", RegexOption.IGNORE_CASE), "")
-        .replace(Regex("\\b(one's|someone's|someone|something)\\b", RegexOption.IGNORE_CASE), " ")
+        .replace(Regex("\\b(one's|someone's|someone|something|yourself|oneself)\\b", RegexOption.IGNORE_CASE), " ")
+        .replace(Regex("\\b(your|my|its)\\b", RegexOption.IGNORE_CASE), " ")
         .replace(Regex("\\s+"), " ")
         .trim()
 
@@ -91,7 +92,7 @@ fun findHighlightRanges(sentence: String, targetTerm: String): List<IntRange> {
             "around", "through", "across", "back", "away", "as", "all", "and", "or",
             "is", "be", "not"
         )
-        val nonInflectingHeads = highlightStopwords - "back"
+        val nonInflectingHeads = highlightStopwords - "back" - "be"
         val first = words.first()
         val firstLow = first.lowercase()
         val contentTokens = words.drop(1).filter { it.length >= 2 && it.lowercase() !in highlightStopwords }

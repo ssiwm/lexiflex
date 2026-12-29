@@ -64,7 +64,9 @@ class DailyReminderWorker(
                 return Result.success()
             } else {
                 val dao = app.container.database.dao()
-                val entries = dao.getAllEntriesOnce()
+                val allEntries = dao.getAllEntriesOnce()
+                val activeBand = settings.profile.resolvedLevelBand()
+                val entries = allEntries.filter { activeBand.matchesEntry(it) }.ifEmpty { allEntries }
                 val logs = dao.getAllStudyLogsOnce()
                 val now = System.currentTimeMillis()
                 val dueEntries = entries

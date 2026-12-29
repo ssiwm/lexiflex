@@ -272,4 +272,40 @@ class QuizArenaEngineTest {
         val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.UPGRADE_B2_C2, bPool, bPool, count = 4, seed = 7)
         assertTrue(qs.all { it.badge.startsWith("A2 → B") })
     }
+
+    @Test
+    fun r8_apostrophePolishAndEllipsisNuanceGuardsAndNoTargetLeak() {
+        val takeTime = makeEntry(id = 401, term = "take your time", pl = "nie śpiesz się", level = "B1", syns = listOf("go slowly")).copy(
+            nuanceNote = "More polite than 'don't hurry' in British cafés."
+        )
+        assertEquals("don't hurry", QuizArenaEngine.extractSimpleB2Phrase(takeTime))
+
+        val interview = makeEntry(id = 402, term = "interview", pl = "rozmowa", level = "B1", syns = listOf("meeting")).copy(
+            nuanceNote = "Wider than Polish 'interwencja / wywiad'."
+        )
+        assertEquals("meeting", QuizArenaEngine.extractSimpleB2Phrase(interview))
+
+        val unlessEntry = makeEntry(id = 403, term = "unless", pl = "chyba że", level = "B1", syns = listOf("except when")).copy(
+            nuanceNote = "More concise than 'if ... not'."
+        )
+        assertEquals("except when", QuizArenaEngine.extractSimpleB2Phrase(unlessEntry))
+
+        // Daily challenge with 5+ B1-B2 pool must NEVER leak C1-C2 entries from allEntries
+        val bOnly = (1..8).map { idx ->
+            makeEntry(id = 500L + idx, term = "bword$idx", pl = "znaczenie$idx", level = "B1", syns = listOf("alt$idx")).copy(
+                polishTrap = "Trap $idx",
+                examplesJson = encodeExamples(listOf(ExampleSentence("Daily", "Using bword$idx naturally.")))
+            )
+        }
+        val cOnly = (1..8).map { idx ->
+            makeEntry(id = 600L + idx, term = "cword$idx", pl = "cmeaning$idx", level = "C2", syns = listOf("calt$idx")).copy(
+                polishTrap = "CTrap $idx",
+                artAssetKey = "art_cword$idx",
+                examplesJson = encodeExamples(listOf(ExampleSentence("Essay", "Using cword$idx sharply.")))
+            )
+        }
+        val daily = QuizArenaEngine.buildDailyChallengeQuestions(pool = bOnly, allEntries = bOnly + cOnly, daySeed = 777)
+        assertEquals(5, daily.size)
+        assertTrue("Daily challenge must stay inside B1-B2 pool", daily.all { it.entry.cefrLevel == "B1" })
+    }
 }

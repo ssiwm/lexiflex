@@ -186,8 +186,8 @@ object AiResponseParser {
             phoneticUk = obj.stringOrDefault("phoneticUk", ""),
             phoneticUs = obj.stringOrDefault("phoneticUs", ""),
             partOfSpeech = obj.stringOrDefault("partOfSpeech", "noun"),
-            cefrLevel = obj.stringOrDefault("cefrLevel", "C1").let {
-                if (it in setOf("C1", "C2", "C1/C2")) it else "C1"
+            cefrLevel = obj.stringOrDefault("cefrLevel", "C1").trim().uppercase().let {
+                if (it in setOf("B1", "B2", "B1/B2", "C1", "C2", "C1/C2")) it else "C1"
             },
             registerTag = obj.stringOrDefault("registerTag", "Formal"),
             definitionEn = obj.stringOrDefault("definitionEn", ""),
@@ -239,8 +239,8 @@ object AiResponseParser {
                 microFeedbackPl = obj.stringOrDefault(
                     "microFeedbackPl",
                     lang.pick(
-                        "Dobra odpowiedź — utrzymuj naturalny rejestr C1–C2.",
-                        "Solid reply — keep maintaining a natural C1–C2 register."
+                        "Dobra odpowiedź — utrzymuj naturalny rejestr i dokładne kolokacje.",
+                        "Solid reply — keep maintaining a natural register and accurate collocations."
                     )
                 ),
                 c2RewriteSuggestion = obj.stringOrDefault("c2RewriteSuggestion", ""),
@@ -354,15 +354,15 @@ object AiResponseParser {
         if (words.size < 8) {
             notes.add(
                 lang.pick(
-                    "Na poziomie C1–C2 warto rozbudować kontekst zdania (min. 8–12 słów), aby pokazać kolokacje.",
-                    "At C1–C2 level, try adding more context (8–12+ words) to showcase natural collocations."
+                    "Warto rozbudować kontekst zdania (min. 8–12 słów), aby pokazać naturalne kolokacje.",
+                    "Try adding more context (8–12+ words) to showcase natural collocations."
                 )
             )
         }
         notes.add(
             lang.pick(
-                "Skonfiguruj Gemini, Claude lub OpenAI w Ustawieniach, aby otrzymywać pełną korektę stylistyczną i wersję C2 Native.",
-                "Configure Gemini, Claude, or OpenAI in Settings for full stylistic feedback and a C2 native upgrade."
+                "Skonfiguruj Gemini, Claude lub OpenAI w Ustawieniach, aby otrzymywać pełną korektę stylistyczną i ulepszoną wersję zdania.",
+                "Configure Gemini, Claude, or OpenAI in Settings for full stylistic feedback and a polished rewrite."
             )
         )
 

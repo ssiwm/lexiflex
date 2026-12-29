@@ -227,8 +227,14 @@ fun QuizArenaScreen(
         activeMode = mode
     }
 
-    LaunchedEffect(autoStartDaily, allEntries.size, autoDailyConsumed) {
-        if (autoStartDaily && !autoDailyConsumed && activeMode == null && allEntries.size >= 4) {
+    LaunchedEffect(uniqueArtTotal) {
+        if (selectedScope == QuizScope.UNIQUE_ART && uniqueArtTotal < 4) {
+            selectedScope = QuizScope.ALL
+        }
+    }
+
+    LaunchedEffect(autoStartDaily, activeEntries.size, autoDailyConsumed) {
+        if (autoStartDaily && !autoDailyConsumed && activeMode == null && activeEntries.size >= 4) {
             autoDailyConsumed = true
             startMode(QuizMode.DAILY_CHALLENGE)
         }
@@ -357,13 +363,15 @@ fun QuizArenaScreen(
                                 .horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            QuizScope.entries.forEach { scope ->
-                                FilterChip(
-                                    selected = selectedScope == scope,
-                                    onClick = { selectedScope = scope },
-                                    label = { Text(scope.label(lang), style = MaterialTheme.typography.labelSmall) }
-                                )
-                            }
+                            QuizScope.entries
+                                .filter { it != QuizScope.UNIQUE_ART || uniqueArtTotal >= 4 }
+                                .forEach { scope ->
+                                    FilterChip(
+                                        selected = selectedScope == scope,
+                                        onClick = { selectedScope = scope },
+                                        label = { Text(scope.label(lang), style = MaterialTheme.typography.labelSmall) }
+                                    )
+                                }
                         }
                         if (!isApple) {
                             Text(
@@ -550,8 +558,8 @@ fun QuizArenaScreen(
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             ArenaModeCard(
                                 title = QuizMode.VISUAL_3D.title(lang),
-                                subtitle = tr("Rozpoznaj po obrazku", "Identify by art"),
-                                badge = "$uniqueArtTotal 1:1",
+                                subtitle = if (uniqueArtTotal >= 4) tr("Rozpoznaj po obrazku", "Identify by art") else tr("Sceny 3D", "3D scenes"),
+                                badge = if (uniqueArtTotal >= 4) "$uniqueArtTotal 1:1" else "3D",
                                 record = tr("Rekord: ", "Best: ") + "${settings.bestScoreFor(QuizMode.VISUAL_3D.key)}/10",
                                 icon = Icons.Default.Palette,
                                 accent = BrandPurple,
@@ -751,7 +759,7 @@ fun QuizArenaScreen(
                         )
                     }
                 }
-                Text(mode.title(lang), style = MaterialTheme.typography.titleMedium, color = lc.accentCyan, fontWeight = FontWeight.Bold)
+                Text(mode.title(lang, activeBand), style = MaterialTheme.typography.titleMedium, color = lc.accentCyan, fontWeight = FontWeight.Bold)
                 Text(maxScoreLabel, style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.ExtraBold, color = lc.textPrimary)
                 Text(
                     text = tr(

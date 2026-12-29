@@ -818,8 +818,8 @@
       }
     ],
     "synonyms": [
-      "off by heart",
       "from memory",
+      "verbatim",
       "word for word"
     ],
     "etymology": "Dates back to the belief in medieval Europe that the heart, rather than the brain, was the seat of memory.",
@@ -4179,16 +4179,16 @@
     ],
     "examples": [
       {
-        "contextLabel": "Culture",
-        "sentence": "The singing was impressive, though opera has never really been my cup of tea."
+        "contextLabel": "Hobbies",
+        "sentence": "I gave ballroom dancing a try, but honestly it is not my cup of tea."
       },
       {
-        "contextLabel": "Social",
-        "sentence": "Crowded nightclubs aren't my cup of tea — I'd much rather sit in a quiet pub garden."
+        "contextLabel": "Media",
+        "sentence": "Loud superhero films are not my cup of tea — I prefer quiet British dramas."
       },
       {
-        "contextLabel": "Travel",
-        "sentence": "All-inclusive beach resorts aren't everyone's cup of tea; some prefer muddy hill walks."
+        "contextLabel": "Food",
+        "sentence": "Strong blue cheese is definitely not my cup of tea, though my brother loves it."
       }
     ],
     "synonyms": [

@@ -33,13 +33,18 @@ enum class EditValidationError {
 object CustomEntryEditor {
     val REMOVABLE_EXAMPLE_LABELS = setOf("Custom", "Article", "AI Context")
     private val VALID_ENTRY_TYPES = setOf(EntryType.WORD, EntryType.IDIOM, EntryType.PHRASAL_VERB)
-    private val VALID_CEFR_LEVELS = setOf("C1", "C2", "C1/C2")
+    private val VALID_CEFR_LEVELS = setOf("B1", "B2", "B1/B2", "C1", "C2", "C1/C2")
+
+    fun normalizeCefr(raw: String, fallback: String = "C1"): String {
+        val clean = raw.trim().uppercase()
+        return clean.takeIf { it in VALID_CEFR_LEVELS } ?: fallback
+    }
 
     fun fromEntity(entry: VocabEntryEntity): CustomWordEditDraft =
         CustomWordEditDraft(
             term = entry.term,
             partOfSpeech = entry.partOfSpeech,
-            cefrLevel = entry.cefrLevel.takeIf { it in VALID_CEFR_LEVELS } ?: "C1",
+            cefrLevel = normalizeCefr(entry.cefrLevel, "C1"),
             registerTag = entry.registerTag.ifBlank { "Neutral" },
             entryType = entry.entryType.takeIf { it in VALID_ENTRY_TYPES } ?: EntryType.WORD,
             phoneticUk = entry.phoneticUk,
@@ -78,7 +83,7 @@ object CustomEntryEditor {
         existing.copy(
             term = draft.term.trim(),
             partOfSpeech = draft.partOfSpeech.trim().ifBlank { "word" },
-            cefrLevel = draft.cefrLevel.trim().takeIf { it in VALID_CEFR_LEVELS } ?: "C1",
+            cefrLevel = normalizeCefr(draft.cefrLevel, existing.cefrLevel.takeIf { it.trim().uppercase() in VALID_CEFR_LEVELS } ?: "C1"),
             registerTag = draft.registerTag.trim().ifBlank { "Neutral" },
             entryType = draft.entryType.takeIf { it in VALID_ENTRY_TYPES } ?: EntryType.WORD,
             phoneticUk = draft.phoneticUk.trim(),

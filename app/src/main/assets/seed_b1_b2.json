@@ -4439,8 +4439,8 @@
         }
       ],
       "synonyms": [
-        "off by heart",
         "from memory",
+        "verbatim",
         "word for word"
       ],
       "etymology": "Dates back to the belief in medieval Europe that the heart, rather than the brain, was the seat of memory.",
@@ -6022,7 +6022,7 @@
         },
         {
           "contextLabel": "Family",
-          "sentence": "The children spent all afternoon dressing up in old hats and oversized scarves from the attic."
+          "sentence": "The children spent all afternoon dressing up in old hats and oversize scarves from the attic."
         },
         {
           "contextLabel": "Events",
@@ -12680,7 +12680,7 @@
         },
         {
           "contextLabel": "HR",
-          "sentence": "He opted for voluntary redundancy so he could retrain as a landscape gardener."
+          "sentence": "Two senior analysts were made redundant after the regional office closed in Leeds."
         },
         {
           "contextLabel": "Style",
@@ -14462,7 +14462,7 @@
       "entryType": "PHRASAL_VERB",
       "definitionEn": "To visit someone at their home casually; or for a sudden feeling to affect you.",
       "translationPl": "wpaść (do kogoś), przyjść w odwiedziny, ogarnąć (uczucie)",
-      "nuanceNote": "More welcoming and relaxed than 'visit my apartment' when inviting friends round for coffee, board games, or tea.",
+      "nuanceNote": "More welcoming and relaxed than 'visit my flat' when inviting friends round for coffee, board games, or tea.",
       "collocations": [
         "come over for tea",
         "come over tonight",
@@ -16267,11 +16267,10 @@
       "translationPl": "plik cookie; ciasteczko (internetowe)",
       "nuanceNote": "In British English the baked snack is normally called a 'biscuit' (except soft American-style cookies), whereas 'cookie' online is universal across UK and US English.",
       "collocations": [
-        "accept cookies",
-        "reject cookies",
-        "essential cookies",
-        "third-party cookies",
-        "clear cookies"
+        "accept a cookie",
+        "cookie banner",
+        "browser cookies",
+        "third-party cookies"
       ],
       "examples": [
         {
@@ -17689,11 +17688,10 @@
       "translationPl": "napisy (filmowe); podtytuł",
       "nuanceNote": "More natural than 'text under the movie'; for English-language learners, watching British dramas with English subtitles is far more effective than translated ones.",
       "collocations": [
-        "English subtitles",
+        "English subtitle",
+        "subtitle track",
         "turn on subtitles",
-        "watch with subtitles",
-        "read subtitles",
-        "auto-generated subtitles"
+        "read the subtitles"
       ],
       "examples": [
         {
@@ -20543,7 +20541,7 @@
       "visualMetaphor": "A small warm compliment dropped casually in conversation, brightening someone's face like sunlight.",
       "artAssetKey": "",
       "wordFamily": "compliment (n, v), complimentary (adj)",
-      "polishTrap": "Classic spelling trap: compliment (komplement / praise) uses an **i**; complement (uzupełnienie, as in 'cheese complements wine') uses an **e**. Note the verb collocates with pay: 'pay someone a compliment'.",
+      "polishTrap": "Classic spelling trap: compliment (komplement / praise) uses an i; complement (uzupełnienie, as in 'cheese complements wine') uses an e. Note the verb collocates with pay: 'pay someone a compliment'.",
       "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'compliment' (A small warm compliment dropped casually in conversation, brightening someone's face like sunlight). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 411
     },
@@ -22770,16 +22768,16 @@
       ],
       "examples": [
         {
-          "contextLabel": "Culture",
-          "sentence": "The singing was impressive, though opera has never really been my cup of tea."
+          "contextLabel": "Hobbies",
+          "sentence": "I gave ballroom dancing a try, but honestly it is not my cup of tea."
         },
         {
-          "contextLabel": "Social",
-          "sentence": "Crowded nightclubs aren't my cup of tea — I'd much rather sit in a quiet pub garden."
+          "contextLabel": "Media",
+          "sentence": "Loud superhero films are not my cup of tea — I prefer quiet British dramas."
         },
         {
-          "contextLabel": "Travel",
-          "sentence": "All-inclusive beach resorts aren't everyone's cup of tea; some prefer muddy hill walks."
+          "contextLabel": "Food",
+          "sentence": "Strong blue cheese is definitely not my cup of tea, though my brother loves it."
         }
       ],
       "synonyms": [
@@ -24207,9 +24205,9 @@
         }
       ],
       "synonyms": [
-        "teapot boiler",
-        "jug kettle",
-        "boiler"
+        "electric boiler",
+        "water heater",
+        "teapot"
       ],
       "etymology": "From Old English cetel, ultimately borrowed from Latin catillus (small deep dish or pot).",
       "trackIds": [
@@ -25685,8 +25683,8 @@
       ],
       "synonyms": [
         "power adaptor",
-        "battery charger",
-        "charging lead"
+        "charging lead",
+        "power brick"
       ],
       "etymology": "From charge (to load or fill with energy), via Old French chargier.",
       "trackIds": [
@@ -25986,7 +25984,7 @@
       "synonyms": [
         "steam press",
         "clothes press",
-        "pressing iron"
+        "garment steamer"
       ],
       "etymology": "From Old English iren (the dark grey metal), because early clothes irons were heavy heated blocks of forged iron.",
       "trackIds": [
@@ -27301,10 +27299,9 @@
       "translationPl": "złapać kogoś na błędzie, zaskoczyć, przyłapać",
       "nuanceNote": "More natural than 'trap' in British English when referring to tricky exam questions, hidden clauses, or sudden weather changes ('caught out by the rain').",
       "collocations": [
+        "catch out a candidate",
         "catch someone out",
         "easily caught out",
-        "caught out by the question",
-        "a trick to catch you out",
         "caught out by the rain"
       ],
       "examples": [
@@ -27453,7 +27450,7 @@
       "nuanceNote": "Essential London etiquette: on Underground escalators, always 'stand on the right' so commuters in a hurry can walk up on the left.",
       "collocations": [
         "take the escalator",
-        "stand on the right",
+        "escalator handrail",
         "steep escalator",
         "station escalator"
       ],
@@ -32495,7 +32492,7 @@
         },
         {
           "contextLabel": "Teamwork",
-          "sentence": "Effective delegation builds trust and gives junior colleagues room to grow genuinely confident."
+          "sentence": "Good team leads delegate smaller errands early so nobody feels overloaded on Friday."
         }
       ],
       "synonyms": [
@@ -33848,9 +33845,9 @@
         }
       ],
       "synonyms": [
-        "schedule",
-        "organise",
-        "outline"
+        "map in advance",
+        "structure",
+        "lay out"
       ],
       "etymology": "From French plan ('flat diagram, ground plot') combined with out ('spread clearly into view').",
       "trackIds": [
@@ -34798,9 +34795,9 @@
         }
       ],
       "synonyms": [
-        "early enough",
-        "with moments to spare",
-        "in time"
+        "at the last moment",
+        "barely soon enough",
+        "with seconds to spare"
       ],
       "etymology": "Everyday emphatic phrasing contrasting narrow timely arrival with being too late; later adopted in manufacturing as 'just-in-time delivery'.",
       "trackIds": [
@@ -35245,7 +35242,7 @@
         },
         {
           "contextLabel": "News",
-          "sentence": "Strong summer ticket sales nudged two regional theatres back into the black for the first time since 2020."
+          "sentence": "After a quiet spring, strong summer bookings finally put the guest house in the black."
         }
       ],
       "synonyms": [
@@ -35286,7 +35283,7 @@
       "examples": [
         {
           "contextLabel": "Personal Finance",
-          "sentence": "An unexpected car repair pushed my current account into the red two days before payday."
+          "sentence": "Two unexpected van repairs pushed the small florist briefly in the red last month."
         },
         {
           "contextLabel": "Business",
@@ -36238,7 +36235,7 @@
       "examples": [
         {
           "contextLabel": "Personal Finance",
-          "sentence": "Even putting aside thirty pounds a month helps you build a cushion for a rainy day."
+          "sentence": "Every month she transfers a hundred pounds to save for a rainy day."
         },
         {
           "contextLabel": "Freelancing",
@@ -36246,7 +36243,7 @@
         },
         {
           "contextLabel": "Home",
-          "sentence": "Our rainy-day fund paid for a replacement boiler within forty-eight hours without touching a credit card."
+          "sentence": "Our parents taught us to save for a rainy day before spending bonuses on holidays."
         }
       ],
       "synonyms": [
@@ -39107,10 +39104,9 @@
         }
       ],
       "synonyms": [
-        "web browser",
-        "viewer",
-        "client",
-        "navigator"
+        "internet client",
+        "web navigator",
+        "viewer"
       ],
       "etymology": "From the verb browse ('to look casually through shops or books'), adapted for navigating hypertext pages in 1990.",
       "trackIds": [
@@ -42849,7 +42845,7 @@
         },
         {
           "contextLabel": "Projects",
-          "sentence": "We added the freelance designer to the project channel to bring her straight into the loop."
+          "sentence": "Copy the design team on the final email so everyone stays in the loop."
         }
       ],
       "synonyms": [
@@ -43765,10 +43761,9 @@
         }
       ],
       "synonyms": [
-        "carbon dioxide",
         "CO2",
-        "greenhouse gas",
-        "emissions"
+        "soot",
+        "greenhouse gas"
       ],
       "etymology": "From French carbone, derived from Latin carbo ('charcoal'), named by Antoine Lavoisier in 1789.",
       "trackIds": [
@@ -43784,53 +43779,52 @@
       "frequencyRank": 876
     },
     {
-      "term": "take it for granted",
-      "phoneticUk": "/teɪk ɪt fə ˈɡrɑːntɪd/",
-      "phoneticUs": "/teɪk ɪt fər ˈɡræntɪd/",
+      "term": "have a word with",
+      "phoneticUk": "/hæv ə wɜːd wɪð/",
+      "phoneticUs": "/hæv ə wɜːrd wɪð/",
       "partOfSpeech": "idiom",
       "cefrLevel": "B1",
       "registerTag": "Neutral",
       "entryType": "IDIOM",
-      "definitionEn": "To expect something good to always be there without properly appreciating it, or to assume something is true without checking.",
-      "translationPl": "brać coś za pewnik, nie doceniać czegoś",
-      "nuanceNote": "More natural than 'not thank for something normal' when reflecting on health, clean water, or supportive colleagues.",
+      "definitionEn": "To speak briefly and privately with someone, usually to raise a concern or ask a favour.",
+      "translationPl": "zamienić z kimś słówko, porozmawiać na osobności",
+      "nuanceNote": "More polite and natural than 'talk seriously with' when raising a small issue at work or home.",
       "collocations": [
-        "never take it for granted",
-        "take someone for granted",
-        "take for granted that",
-        "easy to take for granted"
+        "have a word with your manager",
+        "have a quiet word with",
+        "need to have a word with",
+        "have a quick word with"
       ],
       "examples": [
         {
-          "contextLabel": "Gratitude",
-          "sentence": "Only after a burst water main cut off our street did we realise how much we take clean tap water for granted."
+          "contextLabel": "Work",
+          "sentence": "Could I have a word with you after the meeting about Friday's client handover?"
         },
         {
-          "contextLabel": "Relationships",
-          "sentence": "Long-term friendships fade quietly when one person starts taking the other's loyalty for granted."
+          "contextLabel": "School",
+          "sentence": "The head teacher asked to have a word with Sam about arriving late three mornings running."
         },
         {
-          "contextLabel": "Travel",
-          "sentence": "Do not take it for granted that small countryside shops will accept contactless cards."
+          "contextLabel": "Home",
+          "sentence": "I will have a word with the neighbour politely if the music carries on past midnight."
         }
       ],
       "synonyms": [
-        "undervalue",
-        "assume blindly",
-        "stop appreciating"
+        "speak briefly to",
+        "chat privately with",
+        "raise something with"
       ],
-      "etymology": "From the old legal/argumentative sense of 'grant' meaning concede or admit without needing proof; recorded since the 17th century.",
+      "etymology": "Common British spoken idiom recorded since the seventeenth century.",
       "trackIds": [
         "b1_b2_idioms",
-        "b1_b2_people_mind",
-        "b1_b2_core"
+        "b1_b2_work_career"
       ],
-      "visualScene": "key",
-      "visualMetaphor": "A glowing spare brass house key resting overlooked on a hallway tray beside everyday coats",
+      "visualScene": "lantern",
+      "visualMetaphor": "Two friendly office colleagues stepping quietly beside a sunlit window for a calm brief chat",
       "artAssetKey": "",
-      "wordFamily": "grant (v), granted (adj), take something for granted (idiom)",
-      "polishTrap": "Use the dummy 'it' before a 'that'-clause: say 'Never take it for granted that tickets remain available', not 'Never take for granted that...'.",
-      "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'take it for granted' (A glowing spare brass house key resting overlooked on a hallway tray beside everyday coats). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
+      "wordFamily": "have a word with (idiom) · having a quiet word",
+      "polishTrap": "Nie tłumacz dosłownie jako *‘mieć słowo z kimś’ — po polsku to ‘zamienić z kimś słówko’ / ‘porozmawiać chwilę na osobności’.",
+      "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'have a word with' (Two friendly office colleagues stepping quietly beside a sunlit window for a calm brief chat). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 877
     },
     {
@@ -44149,11 +44143,10 @@
       "translationPl": "emisja (spalin, gazów)",
       "nuanceNote": "More formal and precise than 'smoke' or 'fumes' in news reports, science essays, and government targets; usually plural ('cut emissions').",
       "collocations": [
-        "carbon emissions",
-        "reduce emissions",
-        "zero emissions",
-        "harmful emissions",
-        "exhaust emissions"
+        "zero emission",
+        "emission target",
+        "cut carbon emissions",
+        "vehicle emissions"
       ],
       "examples": [
         {
@@ -45859,7 +45852,7 @@
       "examples": [
         {
           "contextLabel": "Business",
-          "sentence": "Opening a second bookshop on a quiet side street was a calculated risk that eventually doubled our readership."
+          "sentence": "Opening a second café during winter meant taking a risk, yet locals filled every table."
         },
         {
           "contextLabel": "Health & Safety",
@@ -46830,53 +46823,52 @@
       "frequencyRank": 937
     },
     {
-      "term": "put oneself in someone's shoes",
-      "phoneticUk": "/pʊt wʌnˈself ɪn ˈsʌmwʌnz ʃuːz/",
-      "phoneticUs": "/pʊt wʌnˈself ɪn ˈsʌmwʌnz ʃuːz/",
+      "term": "cool as a cucumber",
+      "phoneticUk": "/kuːl æz ə ˈkjuːkʌmbə/",
+      "phoneticUs": "/kuːl æz ə ˈkjuːkʌmbər/",
       "partOfSpeech": "idiom",
-      "cefrLevel": "B1",
-      "registerTag": "Neutral",
+      "cefrLevel": "B2",
+      "registerTag": "Informal",
       "entryType": "IDIOM",
-      "definitionEn": "To imagine carefully how a situation feels from another person's perspective in order to understand them better.",
-      "translationPl": "postawić się na czyimś miejscu, wejść w czyjeś buty",
-      "nuanceNote": "More warm and empathetic than 'try to imagine their opinion' in counselling, customer service, and family talks.",
+      "definitionEn": "Very calm, relaxed, and in control, especially in a stressful or surprising situation.",
+      "translationPl": "spokojny jak oaza spokoju, opanowany mimo stresu",
+      "nuanceNote": "More vivid than 'very calm' when praising someone's composure during an interview, crisis, or live pitch.",
       "collocations": [
-        "put yourself in my shoes",
-        "try putting yourself in her shoes",
-        "hard to put oneself in their shoes",
-        "put yourself in the customer's shoes"
+        "stay cool as a cucumber",
+        "seem cool as a cucumber",
+        "remain cool as a cucumber",
+        "calm and cool as a cucumber"
       ],
       "examples": [
         {
-          "contextLabel": "Customer Care",
-          "sentence": "Before writing a stiff reply, put yourself in the passenger's shoes after a four-hour delay with two toddlers."
+          "contextLabel": "Work",
+          "sentence": "Even when the projector died mid-pitch, Elena stayed cool as a cucumber and finished effortlessly."
         },
         {
-          "contextLabel": "Friendship",
-          "sentence": "Try putting yourself in Sam's shoes — moving abroad alone is thrilling, yet lonely during the first month."
+          "contextLabel": "Travel",
+          "sentence": "Despite the missed connection at Paddington, Grandpa remained cool as a cucumber."
         },
         {
-          "contextLabel": "Management",
-          "sentence": "Effective leaders put themselves in junior staff's shoes before announcing sudden shift changes."
+          "contextLabel": "Exams",
+          "sentence": "He looked nervous outside the hall, yet inside the speaking test he was cool as a cucumber."
         }
       ],
       "synonyms": [
-        "empathise with",
-        "see from their angle",
-        "walk in their shoes"
+        "completely composed",
+        "unflappable",
+        "remarkably calm"
       ],
-      "etymology": "Traditional European metaphor picturing literally stepping into another person's boots to feel the stones along their road.",
+      "etymology": "Simile recorded in English poetry since the early 1700s, noting that cucumbers feel cool inside even on hot days.",
       "trackIds": [
         "b1_b2_idioms",
-        "b1_b2_people_mind",
-        "b1_b2_everyday_life"
+        "b1_b2_people_mind"
       ],
-      "visualScene": "bridge",
-      "visualMetaphor": "Two pairs of worn walking boots facing the same horizon across a quiet wooden footbridge",
+      "visualScene": "balance",
+      "visualMetaphor": "A cheerful traveller sipping iced tea calmly beneath a bright umbrella amid swirling comic clock gears",
       "artAssetKey": "",
-      "wordFamily": "shoe (n), put yourself in someone's shoes (idiom)",
-      "polishTrap": "Natural English uses 'put yourself in someone's shoes' (or 'place'), never 'put yourself on someone's place' (a direct translation from Polish 'na czyimś miejscu').",
-      "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'put oneself in someone's shoes' (Two pairs of worn walking boots facing the same horizon across a quiet wooden footbridge). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
+      "wordFamily": "cool as a cucumber (fixed idiom)",
+      "polishTrap": "Nie tłumacz dosłownie jako *‘zimny jak ogórek’ w znaczeniu obojętności — idiom oznacza pełny spokój i opanowanie w stresie.",
+      "imagePrompt": "Vibrant stylized 3D animated film illustration depicting the English concept 'cool as a cucumber' (A cheerful traveller sipping iced tea calmly beneath a bright umbrella amid swirling comic clock gears). Warm cinematic volumetric lighting, expressive stylized characters or charming objects, crisp depth of field, vivid saturated colors, clean 1:1 square framing, strictly no text, no letters, no words, no logos.",
       "frequencyRank": 938
     },
     {
