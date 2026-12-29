@@ -113,10 +113,10 @@ object ProfileCatalog {
         ),
         LearningGoalOption(
             key = "MEDIA_CULTURE",
-            title = "BBC, artykuły i kultura",
+            title = "Prasa, artykuły i kultura",
             subtitlePl = "Pewne rozumienie prasy, podcastów i debat",
             suggestedTrackIds = listOf("british_culture_media", "psychology_society", "native_idioms"),
-            titleEn = "BBC, Press & Culture",
+            titleEn = "Press, News & Culture",
             subtitleEn = "Effortless reading, podcasts & media debates"
         ),
         LearningGoalOption(

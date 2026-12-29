@@ -60,11 +60,11 @@ object RoleplayEngine {
         ),
         RoleplayScenario(
             id = "bbc_interview",
-            title = "BBC Radio 4 Interview",
+            title = "Live Broadcast Interview",
             roleTitle = "Political Journalist",
             registerBadge = "Journalistic",
-            settingPl = "Wywiad na żywo w Radio 4 o regulacji AI i odpowiedzialności firm. Zachowaj chłodną elokwencję pod presją trudnych pytań.",
-            settingEn = "Live Radio 4 interview on AI regulation and corporate accountability. Stay articulate and composed under tough questioning.",
+            settingPl = "Wywiad radiowy na żywo o regulacji AI i odpowiedzialności firm. Zachowaj chłodną elokwencję pod presją trudnych pytań.",
+            settingEn = "Live broadcast interview on AI regulation and corporate accountability. Stay articulate and composed under tough questioning.",
             openingLineEn = "Welcome to the programme. Critics say your new AI framework sounds polished on paper but leaves ordinary citizens exposed. Surely you're just buying time?",
             followUpPrompts = listOf(
                 "With respect, listeners have heard promises of oversight before. What happens the moment a major firm misses the deadline?",
@@ -88,11 +88,11 @@ object RoleplayEngine {
         ),
         RoleplayScenario(
             id = "oxford_tutorial",
-            title = "Oxford Tutorial Debate",
+            title = "University Tutorial Debate",
             roleTitle = "Socratic Don",
             registerBadge = "Academic C2",
-            settingPl = "Indywidualny tutorial na Oksfordzie — profesor bezlitośnie testuje założenia Twojej tezy. Odpowiadaj z precyzją logiczną C2.",
-            settingEn = "One-to-one Oxford tutorial — your tutor ruthlessly tests the premises of your argument. Respond with C2 logical precision.",
+            settingPl = "Indywidualny tutorial akademicki — profesor bezlitośnie testuje założenia Twojej tezy. Odpowiadaj z precyzją logiczną C2.",
+            settingEn = "One-to-one academic tutorial — your tutor ruthlessly tests the premises of your argument. Respond with C2 logical precision.",
             openingLineEn = "Do sit down. Your essay advances an intriguing thesis, yet paragraph three rests on a remarkably fragile assumption. Defend your premise before we move on.",
             followUpPrompts = listOf(
                 "You've sidestepped the counter-example rather gracefully. How would your framework accommodate evidence that plainly contradicts it?",

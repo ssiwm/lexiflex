@@ -198,7 +198,7 @@ fun TracksScreen(
                         value = title,
                         onValueChange = { title = it },
                         label = { Text(tr("Nazwa listy", "List title")) },
-                        placeholder = { Text(tr("np. Artykuły Economist, Rozmowy o pracę", "e.g. Economist Articles, Tech Interviews")) },
+                        placeholder = { Text(tr("np. Artykuły prasowe, Rozmowy o pracę", "e.g. Editorial Articles, Tech Interviews")) },
                         singleLine = true
                     )
                     OutlinedTextField(

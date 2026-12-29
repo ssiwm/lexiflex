@@ -56,8 +56,8 @@ enum class UiStyle(val key: String) {
     APPLE_GLASS("APPLE_GLASS");
 
     fun label(lang: AppLang): String = when (this) {
-        NEON -> lang.pick("WordUp Neon", "WordUp Neon")
-        APPLE_GLASS -> lang.pick("Apple Minimal", "Apple Minimal")
+        NEON -> lang.pick("Neon Pulse", "Neon Pulse")
+        APPLE_GLASS -> lang.pick("Glass Minimal", "Glass Minimal")
     }
 
     companion object {

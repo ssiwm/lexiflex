@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiFlow C1–C2 — British English Mastery</title>
+  <meta name="description" content="LexiFlow C1–C2: offline-first British English vocabulary, SRS reviews, Audio Commute, Shadowing, and optional BYOK AI coaching." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --bg: #f6f6f9;
+      --surface: #ffffff;
+      --text: #16141a;
+      --text-muted: #524d5c;
+      --border: #e0d8e4;
+      --accent: #e11d68;
+      --accent-2: #b91c3c;
+      --soft: #fce8f1;
+      --shadow: 0 12px 34px rgba(22, 16, 28, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0b10;
+        --surface: #17141c;
+        --text: #f5f3f7;
+        --text-muted: #b5aebf;
+        --border: #33293a;
+        --accent: #ff5ca8;
+        --accent-2: #e11d68;
+        --soft: #311322;
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 900px 460px at 20% 0%, rgba(225, 29, 104, 0.16), transparent 65%),
+        radial-gradient(ellipse 700px 400px at 85% 10%, rgba(168, 85, 247, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 18px 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      font-size: 1.06rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: rgba(225, 29, 104, 0.03);
+    }
+
+    .item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .item span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e11d68, #b91c3c);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 560px) {
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="card">
+      <span class="badge">Android &bull; v1.40.0 (build 40)</span>
+      <h1>LexiFlow C1–C2</h1>
+      <p class="subtitle">
+        British English Mastery — offline-first vocabulary, spaced repetition, Audio Commute,
+        local Shadowing, and optional BYOK AI coaching.
+      </p>
+
+      <div class="grid">
+        <div class="item">
+          <strong>1,000 Curated C1–C2 Entries</strong>
+          <span>Nuance notes, collocations, idioms, Polish traps, and 785 bespoke bundled illustrations.</span>
+        </div>
+        <div class="item">
+          <strong>100% Local-First Privacy</strong>
+          <span>No ads, no analytics SDKs, no accounts. Optional API keys encrypted with Android Keystore AES-256-GCM.</span>
+        </div>
+        <div class="item">
+          <strong>Hands-Free &amp; Speaking</strong>
+          <span>Audio Commute background listening with lock-screen controls plus local Shadowing comparison.</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./privacy-policy.html#en">Privacy Policy (EN)</a>
+        <a class="btn btn-secondary" href="./privacy-policy.html#pl">Polityka prywatności (PL)</a>
+        <a class="btn btn-secondary" href="https://github.com/ssiwm/lexiflex/issues" target="_blank" rel="noopener noreferrer">Support / Issues</a>
+      </div>
+    </article>
+
+    <footer>
+      Package: <code>com.engapp.lexiflow</code> &bull;
+      <a href="./privacy-policy.html">Privacy Policy</a>
+    </footer>
+  </main>
+</body>
+</html>

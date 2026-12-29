@@ -1,3 +1,6 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -17,16 +20,60 @@ android {
         applicationId = "com.engapp.lexiflow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 39
-        versionName = "1.39.0"
+        versionCode = 40
+        versionName = "1.40.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    val keystoreProperties = Properties()
+    val keystorePropertiesFile = rootProject.file("keystore.properties")
+    if (keystorePropertiesFile.isFile) {
+        keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+    }
+
+    fun signingValue(propKey: String, envKey: String): String? =
+        keystoreProperties.getProperty(propKey)?.trim()?.takeIf { it.isNotEmpty() }
+            ?: System.getenv(envKey)?.trim()?.takeIf { it.isNotEmpty() }
+
+    val releaseStoreFilePath = signingValue("storeFile", "LEXIFLOW_KEYSTORE_PATH")
+    val releaseStorePassword = signingValue("storePassword", "LEXIFLOW_KEYSTORE_PASSWORD")
+    val releaseKeyAlias = signingValue("keyAlias", "LEXIFLOW_KEY_ALIAS")
+    val releaseKeyPassword = signingValue("keyPassword", "LEXIFLOW_KEY_PASSWORD")
+    val releaseStoreFile = releaseStoreFilePath?.let { path ->
+        val candidate = File(path)
+        if (candidate.isAbsolute) candidate else rootProject.file(path)
+    }
+    val hasReleaseSigning = releaseStoreFile != null &&
+        releaseStoreFile.isFile &&
+        releaseStorePassword != null &&
+        releaseKeyAlias != null &&
+        releaseKeyPassword != null
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn(
+                    "LexiFlow release signing not configured (keystore.properties or LEXIFLOW_* env vars missing). " +
+                        "Falling back to debug signing for local R8 verification ONLY — unsigned for Play Store upload."
+                )
+                signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -521,7 +521,7 @@ fun ArticleReaderScreen(
                                 OutlinedTextField(
                                     value = draftUrl,
                                     onValueChange = { draftUrl = it },
-                                    placeholder = { Text("https://www.bbc.com/news/...") },
+                                    placeholder = { Text("https://example.com/article") },
                                     singleLine = true,
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(12.dp)
@@ -589,7 +589,7 @@ fun ArticleReaderScreen(
                             OutlinedTextField(
                                 value = draftText,
                                 onValueChange = { draftText = it },
-                                placeholder = { Text(tr("Wklej tekst z BBC, The Economist, FT lub książki...", "Paste text from BBC, The Economist, FT, or a book...")) },
+                                placeholder = { Text(tr("Wklej tekst z artykułu prasowego, eseju lub książki...", "Paste text from a news article, essay, or book...")) },
                                 minLines = 6,
                                 maxLines = 12,
                                 modifier = Modifier.fillMaxWidth(),

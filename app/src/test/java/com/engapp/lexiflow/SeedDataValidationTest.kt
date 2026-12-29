@@ -101,8 +101,8 @@ class SeedDataValidationTest {
 
         assertEquals(1000, seenRanks.size)
         assertTrue("Expected >= 150 entries with polishTrap, got $trapCount", trapCount >= 150)
-        assertTrue("Expected >= 560 bespoke 1:1 artworks bundled, got $bespokeArtCount", bespokeArtCount >= 560)
-        assertEquals(11, com.engapp.lexiflow.data.local.SeedImporter.SEED_VERSION)
+        assertTrue("Expected >= 761 bespoke 1:1 artworks bundled, got $bespokeArtCount", bespokeArtCount >= 761)
+        assertEquals(13, com.engapp.lexiflow.data.local.SeedImporter.SEED_VERSION)
 
         expectedTracks.forEach { tid ->
             val count = trackUsage[tid] ?: 0

@@ -190,7 +190,7 @@ class SeedImporter(
     }
 
     companion object {
-        const val SEED_VERSION = 11
+        const val SEED_VERSION = 13
         const val MIN_EXPECTED_ENTRIES = 990
         private const val KEY_SEED_VERSION = "seed_catalog_version"
     }

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiFlow C1–C2 — Privacy Policy / Polityka prywatności</title>
+  <meta name="description" content="Privacy Policy for LexiFlow C1–C2 Android app (com.engapp.lexiflow). 100% local-first, zero ads, zero trackers, optional BYOK AI." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --bg: #f6f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1eef4;
+      --text: #16141a;
+      --text-muted: #524d5c;
+      --border: #e0d8e4;
+      --accent: #b81862;
+      --accent-2: #b91c3c;
+      --accent-soft: #fce8f1;
+      --badge-bg: #efe9f8;
+      --badge-text: #5b21b6;
+      --link: #b81862;
+      --shadow: 0 8px 30px rgba(22, 16, 28, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0b10;
+        --surface: #17141c;
+        --surface-subtle: #201b27;
+        --text: #f5f3f7;
+        --text-muted: #b5aebf;
+        --border: #33293a;
+        --accent: #ff5ca8;
+        --accent-2: #e11d68;
+        --accent-soft: #311322;
+        --badge-bg: #291c3a;
+        --badge-text: #d8b4fe;
+        --link: #ff7ab6;
+        --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 900px 420px at 15% -5%, rgba(225, 29, 104, 0.14), transparent 65%),
+        radial-gradient(ellipse 700px 380px at 88% 0%, rgba(168, 85, 247, 0.10), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e11d68, #b91c3c);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    nav.lang-switch {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    nav.lang-switch a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    nav.lang-switch a:hover,
+    nav.lang-switch a:focus-visible,
+    nav.lang-switch a.active {
+      background: linear-gradient(135deg, #e11d68, #b91c3c);
+      color: #ffffff;
+      outline: none;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(225, 29, 104, 0.2);
+    }
+
+    .pill.alt {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-color: rgba(139, 92, 246, 0.2);
+    }
+
+    section.policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 26px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      scroll-margin-top: 16px;
+    }
+
+    section.policy-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    p {
+      margin: 8px 0 12px;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    a {
+      color: var(--link);
+      text-underline-offset: 3px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .callout {
+      background: var(--surface-subtle);
+      border-left: 4px solid #e11d68;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--link);
+      margin: 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 16px 12px 48px; }
+      header.hero, section.policy-card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <a class="brand" href="./index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>LexiFlow C1–C2</span>
+        </a>
+        <nav class="lang-switch" aria-label="Language switcher / Wybór języka">
+          <a href="#en" id="btn-en" class="active">English</a>
+          <a href="#pl" id="btn-pl">Polski</a>
+        </nav>
+      </div>
+      <h1>Privacy Policy / Polityka prywatności</h1>
+      <p class="meta">
+        App: <strong>LexiFlow C1–C2</strong> (<code>com.engapp.lexiflow</code>) &bull;
+        Version: <strong>1.40.0 (build 40)</strong> &bull;
+        Effective date: <strong>2026-12-29</strong>
+      </p>
+      <div class="highlights">
+        <span class="pill">100% Local-First</span>
+        <span class="pill">Zero Ads &amp; Zero Trackers</span>
+        <span class="pill alt">No User Accounts</span>
+        <span class="pill alt">Keystore AES-256-GCM (BYOK)</span>
+      </div>
+    </header>
+
+    <!-- ENGLISH SECTION -->
+    <section id="en" class="policy-card" lang="en" aria-labelledby="heading-en">
+      <h2 id="heading-en">
+        <span>Privacy Policy</span>
+        <span class="section-tag">English</span>
+      </h2>
+      <p>
+        LexiFlow C1–C2 is designed as a privacy-first, offline-capable English vocabulary and fluency trainer.
+        The developer does <strong>not</strong> operate any backend server, does <strong>not</strong> collect personal data,
+        and does <strong>not</strong> display ads or embed analytics/tracking SDKs.
+      </p>
+
+      <div class="callout">
+        <strong>Summary:</strong> Everything you learn, write, record, or save stays on your device.
+        Network requests occur only when you use optional features that require external services
+        (AI coaching with your own API key, online dictionary lookup/audio, or fetching a public HTTPS article URL you paste).
+      </div>
+
+      <h3>1. Data Stored Locally on Your Device</h3>
+      <ul>
+        <li><strong>Learning database (Room DB):</strong> Your vocabulary progress, SRS intervals, study logs, custom words, custom tracks, saved articles, Writing Lab submissions, and Roleplay history are stored strictly on your device in an internal SQLite database.</li>
+        <li><strong>Preferences (Jetpack DataStore):</strong> UI theme, language (PL/EN), daily goals, speech rate, reminder schedule, and profile display settings are stored locally in <code>lexiflow_settings.preferences_pb</code>.</li>
+        <li><strong>BYOK AI API keys:</strong> If you optionally enter your own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint), it is encrypted locally using <strong>Android Keystore AES-256-GCM</strong> (<code>AES/GCM/NoPadding</code>). The DataStore preferences file containing encrypted keys is explicitly <strong>excluded from Android cloud backup and device-to-device transfer</strong> (via <code>backup_rules.xml</code> and <code>data_extraction_rules.xml</code>). API keys are also redacted from in-app error messages and are never included in JSON backup exports.</li>
+        <li><strong>Manual JSON backups:</strong> When you choose to export a backup, LexiFlow creates a local JSON file shared via Android's system picker/FileProvider solely to the destination you select. API keys are omitted from backup files.</li>
+      </ul>
+
+      <h3>2. Zero Ads, Zero Trackers, Zero Accounts</h3>
+      <ul>
+        <li>No account registration, sign-in, or email collection is required or built into the app.</li>
+        <li>No advertising SDKs, behavioral analytics, crash-reporting trackers, device fingerprinting, or third-party telemetry libraries are included.</li>
+      </ul>
+
+      <h3>3. Optional User-Initiated Network Requests</h3>
+      <p>
+        LexiFlow enforces HTTPS-only traffic (<code>usesCleartextTraffic="false"</code>) and blocks requests to
+        <code>localhost</code>, private network ranges, and non-public IP addresses. Outgoing connections happen strictly in response to your actions:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Destination</th>
+              <th>What Is Sent &amp; Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>BYOK AI Features</strong><br />(Writing Lab, AI Enrichment, Roleplay, Extra Examples, 3D Art)</td>
+              <td>Your selected provider:<br />Google Gemini (<code>generativelanguage.googleapis.com</code>), Anthropic Claude (<code>api.anthropic.com</code>), OpenAI (<code>api.openai.com</code>), or your custom public <code>https://</code> endpoint.</td>
+              <td>Your own API key (in request header) and the prompt text/target term you submit. Sent directly from your device to the provider you chose — governed by that provider's privacy policy.</td>
+            </tr>
+            <tr>
+              <td><strong>Online Dictionary &amp; Native UK Audio</strong></td>
+              <td>Free Dictionary API (<code>api.dictionaryapi.dev</code>) and public HTTPS audio URLs returned by it (e.g., pronunciation MP3 files).</td>
+              <td>Only the single English word you look up or tap to pronounce when native UK audio lookup is enabled. Downloaded MP3 clips are cached locally in app cache (<code>cacheDir/uk_audio</code>) for offline replay.</td>
+            </tr>
+            <tr>
+              <td><strong>Article Reader URL Fetch</strong></td>
+              <td>Public <code>https://</code> article URLs explicitly pasted or shared by you.</td>
+              <td>Standard HTTPS GET request to download readable article text locally on your device. No cookies or credentials are attached.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. Device Permissions &amp; Why They Are Used</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Purpose in LexiFlow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>Used solely for the optional user-initiated requests listed in Section 3. Core offline learning works completely without internet.</td>
+            </tr>
+            <tr>
+              <td><code>RECORD_AUDIO</code></td>
+              <td>Used strictly for two optional speaking features: (1) local <strong>Shadowing</strong> voice takes (up to 12 seconds AAC, saved temporarily in <code>cacheDir/shadowing_take.m4a</code> for local playback comparison and deleted when cleared or released — never uploaded by LexiFlow); and (2) optional voice dictation via Android's system <code>SpeechRecognizer</code> service (uses your device's configured speech engine or offline <code>en-GB</code> pack if installed).</td>
+            </tr>
+            <tr>
+              <td><code>FOREGROUND_SERVICE</code> &amp;<br /><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td>
+              <td>Runs the <strong>Audio Commute</strong> hands-free listening session with lock-screen media controls (Play/Pause/Next/Prev/Known/Hard). Stops automatically when stopped by the user or after being paused idle for 5 minutes.</td>
+            </tr>
+            <tr>
+              <td><code>WAKE_LOCK</code></td>
+              <td>Holds a partial wake lock only while Audio Commute is actively playing audio (with an automatic 30-minute safety timeout) so playback does not stutter with the screen off.</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>Optional daily study reminders (scheduled locally via WorkManager) and the Audio Commute playback control notification.</td>
+            </tr>
+            <tr>
+              <td><code>VIBRATE</code></td>
+              <td>Optional tactile haptic feedback during reviews and quizzes (can be disabled in Settings).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5. Speech Recognition Note</h3>
+      <p>
+        When you tap the microphone for voice-to-text input (e.g., in Roleplay or speaking checks), LexiFlow delegates audio recognition to Android's system <code>SpeechRecognizer</code> intent. LexiFlow itself never receives, stores, or uploads that audio stream — it receives only the resulting text transcript. Whether your device's speech engine processes audio offline or online depends on your Android settings and installed language packs (we recommend downloading the offline <code>en-GB</code> pack for fully offline recognition).
+      </p>
+
+      <h3>6. Children's Privacy</h3>
+      <p>
+        LexiFlow C1–C2 is designed for advanced English learners aged 13 and older and does not knowingly collect personal information from children.
+      </p>
+
+      <h3>7. Data Deletion &amp; Control</h3>
+      <p>Because LexiFlow stores data locally without user accounts, you have immediate and complete control over your data:</p>
+      <ul>
+        <li><strong>Delete cached audio &amp; recordings:</strong> Clear the app's <em>Cache</em> in Android Settings &rarr; Apps &rarr; LexiFlow &rarr; Storage &rarr; Clear cache. (Temporary shadowing takes are also deleted when released.)</li>
+        <li><strong>Delete all local data &amp; API keys:</strong> Choose <em>Clear storage / Clear data</em> in Android Settings, or uninstall the app. This permanently removes the local Room database, DataStore preferences, encrypted API keys, cached UK audio, and any saved recordings.</li>
+        <li><strong>Remove Android cloud backup copies (if enabled on your device):</strong> Open your device's Google / Android Backup settings and delete the device backup containing LexiFlow app data. Note that encrypted API keys in <code>lexiflow_settings.preferences_pb</code> are never backed up.</li>
+        <li><strong>Delete manual JSON backups:</strong> Remove any exported <code>lexiflow_backup_*.json</code> files from wherever you saved them.</li>
+        <li><strong>Third-party services:</strong> Any prompts previously sent directly to your configured AI provider (Gemini, Claude, OpenAI, or custom endpoint) are governed by that provider's retention and deletion controls.</li>
+      </ul>
+
+      <h3>8. Changes &amp; Contact</h3>
+      <p>
+        If we update this privacy policy, we will publish the revised version on this page with an updated effective date.
+      </p>
+      <p>
+        Questions, privacy requests, or bug reports can be submitted via the public GitHub repository issue tracker:
+        <a href="https://github.com/ssiwm/lexiflex/issues" target="_blank" rel="noopener noreferrer">https://github.com/ssiwm/lexiflex/issues</a>.
+      </p>
+    </section>
+
+    <!-- POLISH SECTION -->
+    <section id="pl" class="policy-card" lang="pl" aria-labelledby="heading-pl">
+      <h2 id="heading-pl">
+        <span>Polityka prywatności</span>
+        <span class="section-tag">Polski</span>
+      </h2>
+      <p>
+        LexiFlow C1–C2 to aplikacja do nauki słownictwa i płynności w języku angielskim zaprojektowana w modelu
+        <em>local-first</em> (priorytet prywatności i pracy offline). Deweloper <strong>nie</strong> prowadzi własnego serwera
+        zaplecza, <strong>nie</strong> zbiera danych osobowych i <strong>nie</strong> umieszcza w aplikacji reklam ani pakietów
+        analitycznych/śledzących.
+      </p>
+
+      <div class="callout">
+        <strong>W skrócie:</strong> Twoje postępy, teksty, nagrania i ustawienia pozostają wyłącznie na Twoim urządzeniu.
+        Połączenia sieciowe są wykonywane tylko wtedy, gdy korzystasz z opcjonalnych funkcji zewnętrznych
+        (trener AI z własnym kluczem API, słownik/wymowa online lub pobranie wklejonego przez Ciebie publicznego linku HTTPS).
+      </div>
+
+      <h3>1. Dane przechowywane lokalnie na urządzeniu</h3>
+      <ul>
+        <li><strong>Baza nauki (Room DB):</strong> Postępy słownictwa, harmonogram powtórek SRS, dzienniki nauki, własne słówka i ścieżki, zapisane artykuły, odpowiedzi z Writing Lab oraz historia Roleplay są zapisywane wyłącznie lokalnie w bazie SQLite na urządzeniu.</li>
+        <li><strong>Ustawienia (Jetpack DataStore):</strong> Motyw, język aplikacji (PL/EN), cele dzienne, tempo mowy, harmonogram przypomnień i ustawienia profilu lokalnego zapisywane są w pliku <code>lexiflow_settings.preferences_pb</code>.</li>
+        <li><strong>Klucze API BYOK (Bring Your Own Key):</strong> Jeśli opcjonalnie wpiszesz własny klucz API (Gemini, Claude, OpenAI lub własny publiczny adres HTTPS kompatybilny z OpenAI), jest on szyfrowany lokalnie przy użyciu <strong>Android Keystore AES-256-GCM</strong> (<code>AES/GCM/NoPadding</code>). Plik DataStore z zaszyfrowanymi kluczami jest jawnie <strong>wyłączony z kopii zapasowej w chmurze i transferu między urządzeniami</strong> (reguły <code>backup_rules.xml</code> i <code>data_extraction_rules.xml</code>). Klucze są także maskowane w komunikatach błędów i nie trafiają do eksportowanych kopii JSON.</li>
+        <li><strong>Ręczne kopie zapasowe JSON:</strong> Eksport odbywa się na żądanie użytkownika za pośrednictwem systemowego wyboru pliku / FileProvider wyłącznie w wybrane przez Ciebie miejsce. Kopie JSON nie zawierają kluczy API.</li>
+      </ul>
+
+      <h3>2. Brak reklam, brak śledzenia, brak kont</h3>
+      <ul>
+        <li>Aplikacja nie wymaga rejestracji, logowania ani podawania adresu e-mail.</li>
+        <li>Aplikacja nie zawiera reklam, systemów analityki behawioralnej, trackerów błędów ani bibliotek telemetrii.</li>
+      </ul>
+
+      <h3>3. Opcjonalne żądania sieciowe inicjowane przez użytkownika</h3>
+      <p>
+        LexiFlow wymusza wyłącznie szyfrowane połączenia HTTPS (<code>usesCleartextTraffic="false"</code>) i blokuje adresy
+        <code>localhost</code>, sieci prywatne oraz adresy nienależące do publicznego internetu. Połączenia są wysyłane wyłącznie po Twojej akcji:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Funkcja</th>
+              <th>Docelowy serwer</th>
+              <th>Co jest przesyłane i dlaczego</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Funkcje AI (BYOK)</strong><br />(Writing Lab, wzbogacanie haseł, Roleplay, nowe przykłady, grafiki 3D)</td>
+              <td>Wybrany przez Ciebie dostawca:<br />Google Gemini (<code>generativelanguage.googleapis.com</code>), Anthropic Claude (<code>api.anthropic.com</code>), OpenAI (<code>api.openai.com</code>) lub Twój własny publiczny punkt końcowy <code>https://</code>.</td>
+              <td>Twój własny klucz API (w nagłówku żądania) oraz tekst/hasło wysłane do analizy. Dane trafiają bezpośrednio z urządzenia do wybranego dostawcy i podlegają jego polityce prywatności.</td>
+            </tr>
+            <tr>
+              <td><strong>Słownik online i nagrania UK</strong></td>
+              <td>Free Dictionary API (<code>api.dictionaryapi.dev</code>) oraz publiczne adresy HTTPS do nagrań MP3 zwrócone przez to API.</td>
+              <td>Wyłącznie pojedyncze angielskie słowo wyszukiwane lub odtwarzane z opcją oryginalnej wymowy UK. Pobrane pliki MP3 są zapisywane w lokalnej pamięci podręcznej (<code>cacheDir/uk_audio</code>) do odtwarzania offline.</td>
+            </tr>
+            <tr>
+              <td><strong>Pobieranie artykułów w Czytniku</strong></td>
+              <td>Publiczne adresy artykułów <code>https://</code> wklejone lub udostępnione przez Ciebie.</td>
+              <td>Standardowe żądanie GET HTTPS w celu pobrania i wyodrębnienia tekstu artykułu lokalnie na urządzeniu (bez plików cookie i danych logowania).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. Uprawnienia systemowe i ich cel</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Uprawnienie</th>
+              <th>Zastosowanie w LexiFlow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>Wyłącznie do opcjonalnych funkcji sieciowych opisanych w sekcji 3. Podstawowa nauka działa w pełni offline.</td>
+            </tr>
+            <tr>
+              <td><code>RECORD_AUDIO</code></td>
+              <td>Używane wyłącznie w dwóch opcjonalnych funkcjach mówienia: (1) lokalny <strong>Shadowing</strong> (krótkie nagrania do 12 s AAC zapisywane tymczasowo w <code>cacheDir/shadowing_take.m4a</code> do porównania z wzorcem — usuwane przy wyczyszczeniu/zwolnieniu zasobu i nigdy nie wysyłane przez LexiFlow); (2) opcjonalne dyktowanie głosem przez systemowy <code>SpeechRecognizer</code> Androida (korzysta z usługi rozpoznawania mowy skonfigurowanej na urządzeniu lub pakietu offline <code>en-GB</code>).</td>
+            </tr>
+            <tr>
+              <td><code>FOREGROUND_SERVICE</code> oraz<br /><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td>
+              <td>Obsługa trybu <strong>Audio Commute</strong> (odsłuch bez użycia rąk ze sterowaniem z ekranu blokady: Graj/Pauza/Następne/Poprzednie/Znam/Trudne). Usługa kończy pracę po zatrzymaniu przez użytkownika lub po 5 minutach bezczynnej pauzy.</td>
+            </tr>
+            <tr>
+              <td><code>WAKE_LOCK</code></td>
+              <td>Częściowa blokada uśpienia utrzymywana wyłącznie w trakcie aktywnego odtwarzania Audio Commute (z automatycznym limitem bezpieczeństwa 30 min), aby dźwięk nie zacinał się przy wygaszonym ekranie.</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>Opcjonalne codzienne przypomnienia o powtórkach (planowane lokalnie przez WorkManager) oraz powiadomienie sterujące trybem Audio Commute.</td>
+            </tr>
+            <tr>
+              <td><code>VIBRATE</code></td>
+              <td>Opcjonalna haptyka w trakcie powtórek i quizów (można wyłączyć w Ustawieniach).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5. Informacja o rozpoznawaniu mowy</h3>
+      <p>
+        Po uruchomieniu dyktowania (np. w trybie Roleplay) LexiFlow przekazuje zadanie rozpoznania mowy do systemowej usługi
+        <code>SpeechRecognizer</code> Androida. Sama aplikacja LexiFlow nie przechwytuje ani nie wysyła strumienia audio — otrzymuje wyłącznie rozpoznany tekst.
+        Przetwarzanie mowy offline lub online zależy od ustawień systemu Android oraz zainstalowanych pakietów językowych
+        (zalecamy pobranie pakietu offline <code>en-GB</code>).
+      </p>
+
+      <h3>6. Prywatność dzieci</h3>
+      <p>
+        LexiFlow C1–C2 jest aplikacją edukacyjną przeznaczoną dla zaawansowanych uczniów języka angielskiego w wieku 13+ i nie zbiera świadomie danych osobowych od dzieci.
+      </p>
+
+      <h3>7. Usuwanie danych i kontrola użytkownika</h3>
+      <p>Ponieważ LexiFlow nie tworzy kont i zapisuje dane lokalnie, masz nad nimi pełną kontrolę:</p>
+      <ul>
+        <li><strong>Usunięcie pamięci podręcznej i nagrań tymczasowych:</strong> Ustawienia Androida &rarr; Aplikacje &rarr; LexiFlow &rarr; Pamięć &rarr; <em>Wyczyść pamięć podręczną</em>. (Plik shadowingu jest usuwany także automatycznie po zwolnieniu rejestratora.)</li>
+        <li><strong>Usunięcie wszystkich danych lokalnych i kluczy API:</strong> Wybierz <em>Wyczyść dane / pamięć</em> w ustawieniach Androida lub odinstaluj aplikację. Spowoduje to trwałe usunięcie bazy Room, preferencji DataStore, zaszyfrowanych kluczy API, zapisanych plików audio UK oraz nagrań.</li>
+        <li><strong>Usunięcie kopii zapasowych Androida (jeśli włączone na urządzeniu):</strong> W ustawieniach kopii zapasowej Google/Android usuń kopię urządzenia zawierającą dane aplikacji LexiFlow. Zaszyfrowane klucze API z <code>lexiflow_settings.preferences_pb</code> nigdy nie są objęte kopią w chmurze.</li>
+        <li><strong>Usunięcie ręcznych kopii JSON:</strong> Usuń wyeksportowane pliki <code>lexiflow_backup_*.json</code> z lokalizacji, w których zostały zapisane.</li>
+        <li><strong>Usługi zewnętrzne:</strong> Zapytania wcześniej wysłane bezpośrednio do wybranego przez Ciebie dostawcy AI (Gemini, Claude, OpenAI lub własnego serwera) podlegają zasadom przechowywania i usuwania danych tego dostawcy.</li>
+      </ul>
+
+      <h3>8. Zmiany polityki i kontakt</h3>
+      <p>
+        W przypadku aktualizacji niniejszej polityki opublikujemy zmienioną wersję na tej stronie wraz z nową datą obowiązywania.
+      </p>
+      <p>
+        Pytania, zgłoszenia dotyczące prywatności oraz raporty błędów można kierować poprzez publiczne repozytorium GitHub (Issues):
+        <a href="https://github.com/ssiwm/lexiflex/issues" target="_blank" rel="noopener noreferrer">https://github.com/ssiwm/lexiflex/issues</a>.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        &copy; 2026 LexiFlow C1–C2 &bull;
+        <a href="./index.html">Home</a> &bull;
+        <a href="https://github.com/ssiwm/lexiflex/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btnEn = document.getElementById("btn-en");
+      var btnPl = document.getElementById("btn-pl");
+      function syncActive() {
+        var isPl = window.location.hash === "#pl";
+        btnEn.classList.toggle("active", !isPl);
+        btnPl.classList.toggle("active", isPl);
+      }
+      window.addEventListener("hashchange", syncActive);
+      if (!window.location.hash && (navigator.language || "").toLowerCase().indexOf("pl") === 0) {
+        btnEn.classList.remove("active");
+        btnPl.classList.add("active");
+      } else {
+        syncActive();
+      }
+    })();
+  </script>
+</body>
+</html>

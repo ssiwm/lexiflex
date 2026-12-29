@@ -144,7 +144,7 @@ object ArticleAnalyzer {
     val sampleArticles: List<SampleArticle> = listOf(
         SampleArticle(
             id = "economist_ai",
-            source = "The Economist Style",
+            source = "Business & Economics",
             title = "Algorithmic Governance & The Accountability Gap",
             body = """
                 Across Whitehall and Silicon Valley alike, algorithmic decision-making has become ubiquitous. What began as a pragmatic attempt to iron out administrative bottlenecks now shapes lending, policing, and public procurement. Yet ministers continue to gloss over the elephant in the room: when automated systems misfire, citizens rarely possess a commensurate means of redress.
@@ -156,7 +156,7 @@ object ArticleAnalyzer {
         ),
         SampleArticle(
             id = "bbc_culture",
-            source = "BBC Culture",
+            source = "British Editorial",
             title = "British Understatement in Modern Public Life",
             body = """
                 To foreign observers, British public debate often feels like a masterclass in understated irony. A minister facing a bruising parliamentary defeat may describe the afternoon as slightly awkward, while commentators dismiss genuine policy missteps as a storm in a teacup. Yet this laconic register serves a subtle diplomatic purpose: it allows rivals to save face while keeping tempers in check.
@@ -168,7 +168,7 @@ object ArticleAnalyzer {
         ),
         SampleArticle(
             id = "ft_trade",
-            source = "FT Briefing",
+            source = "Finance Briefing",
             title = "Navigating Global Trade Headwinds",
             body = """
                 European exporters entered the fiscal year facing formidable headwinds. Supply routes once prized for their scalability have proved disconcertingly precarious, forcing boards to bolster inventories and hedge against regulatory shocks. Many CFOs spent the spring burning the midnight oil to renegotiate covenants and divest non-core subsidiaries before borrowing costs climbed further.
@@ -180,7 +180,7 @@ object ArticleAnalyzer {
         ),
         SampleArticle(
             id = "guardian_climate",
-            source = "The Guardian",
+            source = "Policy & Climate",
             title = "Net Zero Without Losing the Public",
             body = """
                 Every green policy eventually collides with household budgets. When ministers gloss over upfront heating costs, voter goodwill evaporates with disconcerting speed. Yet abandoning long-term targets would prove a Pyrrhic victory, leaving cities exposed to relentless climate shocks and escalating insurance premiums.
@@ -192,7 +192,7 @@ object ArticleAnalyzer {
         ),
         SampleArticle(
             id = "oxford_psych",
-            source = "Oxford Review",
+            source = "Academic Essay",
             title = "Why Deep Attention Feels Countercultural",
             body = """
                 Modern productivity apps promise clarity yet routinely fragment the very concentration they claim to protect. Notifications cultivate an ephemeral sense of urgency, rewarding reflexive multitasking while steadily eroding analytical depth. Over time, shallow skimming becomes so ubiquitous that sustained reading starts to feel quietly subversive.
@@ -228,7 +228,7 @@ object ArticleAnalyzer {
         ),
         SampleArticle(
             id = "bbc_media",
-            source = "BBC Radio 4 Essay",
+            source = "Broadcast Essay",
             title = "The Lost Art of Charitable Disagreement",
             body = """
                 Public discourse increasingly rewards caricature over curiosity. On social platforms, nuanced caveats rarely travel as far as trenchant outrage, tempting commentators to reduce complex dilemmas to simplistic slogans. Anyone daring to acknowledge ambiguity risks being dismissed as evasive or hopelessly out of touch.
