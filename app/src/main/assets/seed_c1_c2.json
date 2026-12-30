@@ -37346,7 +37346,7 @@
       "visualScene": "lens",
       "visualMetaphor": "A cheeky raccoon peeking sideways from behind heavy velvet curtains while tiptoeing across moonlight.",
       "imagePrompt": "Pixar-style 3D humorous twilight hallway, a wide-eyed stylized raccoon clutching a shiny wrapped biscuit peeking cautiously around heavy burgundy drapes while one paw hovers stealthily over a glowing marble floor tile, cool silver moonlight, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_furtive",
       "frequencyRank": 753
     },
     {
@@ -48924,7 +48924,7 @@
       "visualScene": "mask",
       "visualMetaphor": "A pompous tall giraffe speaking through a tiny gilded horn downward at a clever unimpressed miniature owl",
       "imagePrompt": "Pixar DreamWorks 3D illustration of a haughty stylized heron standing tall on a plush stacked cushion pointing one lofty wing downward while addressing an unimpressed sharp-eyed little squirrel wearing glasses and casually holding a glowing blueprint far brighter than the heron’s own notebook, sharp witty social satire, crisp warm lighting, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_talk_down_to",
       "frequencyRank": 986
     },
     {
@@ -48972,7 +48972,7 @@
       "visualScene": "key",
       "visualMetaphor": "An empty upturned leather purse letting out a tiny moth",
       "imagePrompt": "Pixar and DreamWorks 3D animated scene of a charming expressive red squirrel perched beside a miniature upturned empty leather coin purse resting on a mossy bench as a single sleepy sparkly tiny moth flutters gently upward out of it alongside one solitary bright copper button, gentle humorous warmth, strictly no text, no letters, no words, no logos.",
-      "artAssetKey": "",
+      "artAssetKey": "art_skint",
       "frequencyRank": 987
     },
     {
