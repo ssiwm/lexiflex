@@ -49,6 +49,7 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Palette
@@ -60,6 +61,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -123,7 +125,9 @@ import com.engapp.lexiflow.data.local.hasUniqueArt
 import com.engapp.lexiflow.domain.BackupCodec
 import com.engapp.lexiflow.domain.BackupPreview
 import com.engapp.lexiflow.domain.CsvVocabCodec
+import com.engapp.lexiflow.domain.ProAccessState
 import com.engapp.lexiflow.domain.ReminderPlanner
+import com.engapp.lexiflow.domain.TrialAndProPolicy
 import com.engapp.lexiflow.domain.VoiceMetadataFormatter
 import com.engapp.lexiflow.reminder.ReminderScheduler
 import com.engapp.lexiflow.ui.components.ApplePrimaryButton
@@ -133,6 +137,7 @@ import com.engapp.lexiflow.ui.components.ExampleSentenceBox
 import com.engapp.lexiflow.ui.components.ProfileAvatar
 import com.engapp.lexiflow.ui.i18n.AppLang
 import com.engapp.lexiflow.ui.i18n.LocalAppLang
+import com.engapp.lexiflow.ui.i18n.plPlural
 import com.engapp.lexiflow.ui.i18n.tr
 import com.engapp.lexiflow.ui.theme.ApplePalette
 import com.engapp.lexiflow.ui.theme.LexiTheme
@@ -162,12 +167,15 @@ fun SettingsScreen(
     viewModel: LexiViewModel,
     onBack: () -> Unit,
     onOpenArtStudio: () -> Unit = {},
-    onOpenProfile: () -> Unit = {}
+    onOpenProfile: () -> Unit = {},
+    onOpenProUnlock: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val persisted by viewModel.settings.collectAsStateWithLifecycle()
     val settingsLoaded by viewModel.settingsLoaded.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
+    val proState by viewModel.proAccessState.collectAsStateWithLifecycle()
+    val billingState by viewModel.billingState.collectAsStateWithLifecycle()
     val testState by viewModel.settingsTestState.collectAsStateWithLifecycle()
     val backupFeedback by viewModel.backupFeedback.collectAsStateWithLifecycle()
     val ukVoices by viewModel.availableUkVoices.collectAsStateWithLifecycle()
@@ -187,10 +195,12 @@ fun SettingsScreen(
     DisposableEffect(lifecycleOwner) {
         viewModel.refreshTtsVoices()
         viewModel.refreshAudioCacheStats()
+        viewModel.refreshBillingState()
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 viewModel.refreshTtsVoices()
                 viewModel.refreshAudioCacheStats()
+                viewModel.refreshBillingState()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -486,6 +496,136 @@ fun SettingsScreen(
                     }
                     OutlinedButton(onClick = onOpenProfile, shape = RoundedCornerShape(10.dp)) {
                         Text(tr("Edytuj", "Edit"))
+                    }
+                }
+            }
+
+            // LexiFlow Pro / Trial License Card
+            val proPriceLabel = billingState.formattedPrice.ifBlank {
+                lang.pick(TrialAndProPolicy.DEFAULT_PRICE_LABEL_PL, TrialAndProPolicy.DEFAULT_PRICE_LABEL_EN)
+            }
+            val proStatusColor = when (proState) {
+                is ProAccessState.ProUnlocked -> lc.accentGreenText
+                is ProAccessState.TrialActive -> MaterialTheme.colorScheme.primary
+                is ProAccessState.TrialExpired -> MaterialTheme.colorScheme.error
+            }
+            val proStatusTitle = when (val st = proState) {
+                is ProAccessState.ProUnlocked -> tr("Pełna wersja odblokowana", "Full version unlocked")
+                is ProAccessState.TrialActive -> {
+                    val dayWordPl = plPlural(st.daysRemaining, "dzień", "dni", "dni")
+                    val dayWordEn = if (st.daysRemaining == 1) "day" else "days"
+                    tr(
+                        "Okres próbny: ${st.daysRemaining} $dayWordPl",
+                        "Free trial: ${st.daysRemaining} $dayWordEn left"
+                    )
+                }
+                is ProAccessState.TrialExpired -> tr("Okres próbny zakończony", "Free trial ended")
+            }
+            val proStatusSubtitle = when (proState) {
+                is ProAccessState.ProUnlocked -> tr(
+                    "Dziękujemy! Masz stały dostęp do wszystkich modułów bez subskrypcji.",
+                    "Thank you! Permanent access to every module with no subscription."
+                )
+                is ProAccessState.TrialActive -> tr(
+                    "Pełny dostęp do wszystkiego · potem jednorazowo $proPriceLabel",
+                    "Full access to everything · then one-time $proPriceLabel"
+                )
+                is ProAccessState.TrialExpired -> tr(
+                    "Nauka, Słownik i Ustawienia pozostają darmowe. Odblokuj resztę na zawsze.",
+                    "Learn, Dictionary & Settings stay free. Unlock everything forever."
+                )
+            }
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = when (proState) {
+                        is ProAccessState.ProUnlocked -> lc.accentGreenText.copy(alpha = 0.08f)
+                        is ProAccessState.TrialExpired -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f)
+                        else -> lc.card
+                    }
+                ),
+                shape = RoundedCornerShape(if (isApple) 20.dp else 18.dp),
+                border = if (isApple) {
+                    BorderStroke(1.dp, proStatusColor.copy(alpha = 0.32f))
+                } else {
+                    BorderStroke(1.dp, proStatusColor.copy(alpha = 0.45f))
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Surface(
+                            color = proStatusColor.copy(alpha = 0.14f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (proState is ProAccessState.ProUnlocked) Icons.Default.WorkspacePremium else Icons.Default.LockOpen,
+                                contentDescription = null,
+                                tint = proStatusColor,
+                                modifier = Modifier.padding(10.dp).size(22.dp)
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = tr("LexiFlow Pro · Licencja", "LexiFlow Pro · License"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = proStatusTitle,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = proStatusColor
+                            )
+                            Text(
+                                text = proStatusSubtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (proState is ProAccessState.ProUnlocked) {
+                            OutlinedButton(
+                                onClick = onOpenProUnlock,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(tr("Szczegóły", "Details"), maxLines = 1)
+                            }
+                        } else {
+                            ApplePrimaryButton(
+                                onClick = onOpenProUnlock,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(tr("Odblokuj · $proPriceLabel", "Unlock · $proPriceLabel"), maxLines = 1)
+                            }
+                        }
+                        OutlinedButton(
+                            onClick = { viewModel.restoreProPurchases() },
+                            enabled = !billingState.isRestoring,
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(
+                                if (billingState.isRestoring) tr("Sprawdzam…", "Checking…")
+                                else tr("Przywróć zakup", "Restore"),
+                                maxLines = 1
+                            )
+                        }
+                    }
+                    billingState.statusMessage?.let { msg ->
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (billingState.isError) MaterialTheme.colorScheme.error else lc.accentGreenText
+                        )
                     }
                 }
             }
@@ -2256,10 +2396,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.49.1"
+                    val verName = pkgInfo?.versionName ?: "1.50.0"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 55L
+                    } ?: 56L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

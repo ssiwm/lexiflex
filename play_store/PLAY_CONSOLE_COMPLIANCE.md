@@ -1,7 +1,7 @@
 # Google Play Console Compliance & Launch Checklist — LexiFlow B1–C2
 
 **App:** LexiFlow B1–C2 (`com.engapp.lexiflow`)  
-**Release:** `v1.49.1` (`versionCode = 55`, `minSdk = 26`, `targetSdk = 36`)  
+**Release:** `v1.50.0` (`versionCode = 56`, `minSdk = 26`, `targetSdk = 36`)  
 **Privacy Policy URL:** `https://ssiwm.github.io/lexiflex/privacy-policy.html`  
 **Support / Issues URL:** `https://github.com/ssiwm/lexiflex/issues`  
 **Support Email (replace before submission):** `[YOUR_SUPPORT_EMAIL]`
@@ -42,7 +42,7 @@ Under Google Play's Data Safety guidance, strictly local on-device storage and d
 - **Article Reader URL fetch (optional):** User-submitted public `https://` URLs are fetched directly by the device to extract article text locally. Private/localhost/non-HTTPS URLs are blocked.
 - **Audio & `RECORD_AUDIO`:** Shadowing recordings (up to 12 s AAC in `cacheDir/shadowing_take.m4a`) stay strictly on-device and are never uploaded by LexiFlow. Voice-to-text dictation uses Android's system `SpeechRecognizer` intent; LexiFlow receives only the transcribed text.
 
-*(If you ever integrate a developer-hosted backend, crash reporter, analytics SDK, or ad SDK in a future update, you MUST update the Data Safety form and Privacy Policy before publishing.)*
+*(Once the one-time Google Play Billing product `lexiflow_pro_unlock` is activated in Play Console, update **Data Safety** to disclose **Financial info → Purchase history** processed by Google Play Billing for app functionality / entitlement restoration. Note: if you ever integrate a developer-hosted backend, crash reporter, analytics SDK, or ad SDK in a future update, you MUST update the Data Safety form and Privacy Policy before publishing.)*
 
 ---
 
@@ -88,7 +88,7 @@ Navigate to **Play Console → App content → AI-generated content** (if prompt
 - **Gambling / Simulated Gambling:** No
 - **User-to-User Interaction / Chat / Sharing:** No *(local-only learning; OS share sheet exports personal JSON backups)*
 - **Shares Location:** No
-- **Digital Purchases / Loot Boxes:** No
+- **Digital Purchases / Loot Boxes:** **Yes — one-time non-consumable in-app unlock (`lexiflow_pro_unlock`, no loot boxes, no subscriptions)** *(after Merchant profile setup in Play Console)*.
 - **Expected Result:** **Everyone / PEGI 3–12 / IARC 13+** (note: mark **Target Audience** conservatively below).
 
 ### Target Audience & Content
@@ -162,7 +162,7 @@ For personal Google Play developer accounts created after **November 13, 2023**:
 
 ## 10. Internal Testing → Pre-Launch Report Checklist
 
-Before promoting `v1.49.1 (build 55)` beyond Internal Testing:
+Before promoting `v1.50.0 (build 56)` beyond Internal Testing:
 - [ ] Privacy Policy live at `https://ssiwm.github.io/lexiflex/privacy-policy.html` (EN & PL).
 - [ ] `[YOUR_SUPPORT_EMAIL]` replaced with a real monitored email in Play Console.
 - [ ] Store listing PL & EN pasted and double-checked (`<= 30 / <= 80 / <= 4000 / <= 500` chars).

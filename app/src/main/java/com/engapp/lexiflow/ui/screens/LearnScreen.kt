@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Person
@@ -78,6 +79,8 @@ import com.engapp.lexiflow.data.local.ProfileCatalog
 import com.engapp.lexiflow.data.local.collocations
 import com.engapp.lexiflow.data.local.examples
 import com.engapp.lexiflow.data.local.hasUniqueArt
+import com.engapp.lexiflow.domain.ProAccessState
+import com.engapp.lexiflow.domain.TrialAndProPolicy
 import com.engapp.lexiflow.ui.components.AppleActivityRingsCard
 import com.engapp.lexiflow.ui.components.AppleCard
 import com.engapp.lexiflow.ui.components.AppleChevronRow
@@ -97,6 +100,7 @@ import com.engapp.lexiflow.ui.components.SpeakerPill
 import com.engapp.lexiflow.ui.components.WordIllustrationImage
 import com.engapp.lexiflow.ui.components.bounceClick
 import com.engapp.lexiflow.ui.i18n.LocalAppLang
+import com.engapp.lexiflow.ui.i18n.plPlural
 import com.engapp.lexiflow.ui.i18n.tr
 import com.engapp.lexiflow.ui.theme.BrandCyan
 import com.engapp.lexiflow.ui.theme.BrandPurple
@@ -125,9 +129,12 @@ fun LearnScreen(
     onOpenWriting: () -> Unit = {},
     onOpenProfile: () -> Unit,
     onOpenQuizArena: () -> Unit,
-    onOpenDailyChallenge: () -> Unit = onOpenQuizArena
+    onOpenDailyChallenge: () -> Unit = onOpenQuizArena,
+    onOpenProUnlock: () -> Unit = {}
 ) {
     val stats by viewModel.stats.collectAsStateWithLifecycle()
+    val proAccessState by viewModel.proAccessState.collectAsStateWithLifecycle()
+    val billingState by viewModel.billingState.collectAsStateWithLifecycle()
     val entries by viewModel.activeEntries.collectAsStateWithLifecycle()
     val tracksRaw by viewModel.activeTracksWithProgress.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
@@ -388,6 +395,104 @@ fun LearnScreen(
                     }
                 }
             }
+            }
+        }
+
+        // Compact Trial Reminder / Expired Banner (hidden on days 1–4 and when Pro is unlocked)
+        val showTrialBanner = proAccessState is ProAccessState.TrialExpired ||
+            (proAccessState is ProAccessState.TrialActive && (proAccessState as ProAccessState.TrialActive).daysRemaining <= 3)
+        if (showTrialBanner) {
+            item(key = "trial_banner") {
+                val isExpired = proAccessState is ProAccessState.TrialExpired
+                val daysLeft = (proAccessState as? ProAccessState.TrialActive)?.daysRemaining ?: 0
+                val accent = if (isExpired) MaterialTheme.colorScheme.error else AppleSystemColors.blueTint()
+                val title = if (isExpired) {
+                    tr("Okres próbny zakończony", "Free trial ended")
+                } else {
+                    val wordPl = plPlural(daysLeft, "dzień", "dni", "dni")
+                    val wordEn = if (daysLeft == 1) "day" else "days"
+                    tr(
+                        "Pozostało $daysLeft $wordPl testu",
+                        "$daysLeft $wordEn left in trial"
+                    )
+                }
+                val trialPrice = billingState.formattedPrice.ifBlank {
+                    lang.pick(TrialAndProPolicy.DEFAULT_PRICE_LABEL_PL, TrialAndProPolicy.DEFAULT_PRICE_LABEL_EN)
+                }
+                val subtitle = if (isExpired) {
+                    tr(
+                        "Odblokuj pełną wersję jednorazowo · $trialPrice",
+                        "Unlock full version once · $trialPrice"
+                    )
+                } else {
+                    tr(
+                        "Jednorazowy zakup bez subskrypcji · $trialPrice",
+                        "One-time unlock, no subscription · $trialPrice"
+                    )
+                }
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .clickable {
+                            viewModel.feedbackEngine.click()
+                            onOpenProUnlock()
+                        },
+                    color = if (isExpired) {
+                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.42f)
+                    } else {
+                        accent.copy(alpha = if (lc.isDark) 0.16f else 0.10f)
+                    },
+                    shape = RoundedCornerShape(18.dp),
+                    border = BorderStroke(1.dp, accent.copy(alpha = 0.38f))
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Surface(
+                            color = accent.copy(alpha = 0.18f),
+                            shape = CircleShape
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.LockOpen,
+                                contentDescription = null,
+                                tint = accent,
+                                modifier = Modifier.padding(8.dp).size(18.dp)
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = lc.textPrimary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = subtitle,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = lc.textMuted,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.Default.ChevronRight,
+                            contentDescription = null,
+                            tint = accent,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
             }
         }
 

@@ -178,7 +178,8 @@ class LexiViewModel(
     private val speechInputManager: SpeechInputManager,
     private val shadowingRecorder: ShadowingRecorder,
     private val customArtDirProvider: () -> java.io.File,
-    val feedbackEngine: FeedbackEngine
+    val feedbackEngine: FeedbackEngine,
+    private val billingManager: com.engapp.lexiflow.billing.PlayBillingManager? = null
 ) : ViewModel() {
     private val articleWebFetcher: ArticleWebFetcher by lazy(articleWebFetcherProvider)
     private val customArtDir: java.io.File by lazy(customArtDirProvider)
@@ -233,6 +234,43 @@ class LexiViewModel(
     val settingsLoaded: StateFlow<Boolean> = persistedSettings
         .map { it != null }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    val billingState: StateFlow<com.engapp.lexiflow.billing.BillingUiState> =
+        billingManager?.state ?: MutableStateFlow(com.engapp.lexiflow.billing.BillingUiState()).asStateFlow()
+
+    val proAccessState: StateFlow<com.engapp.lexiflow.domain.ProAccessState> = settings
+        .map { s ->
+            com.engapp.lexiflow.domain.TrialAndProPolicy.evaluate(
+                isProUnlocked = s.proUnlocked,
+                trialStartedAtMs = s.trialStartedAtMs,
+                lastSeenAtMs = s.trialLastSeenAtMs
+            )
+        }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            com.engapp.lexiflow.domain.ProAccessState.TrialActive(
+                daysRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS,
+                hoursRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS * 24,
+                trialEndsAtMs = System.currentTimeMillis() + com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_MS
+            )
+        )
+
+    fun launchProPurchase(activity: android.app.Activity) {
+        billingManager?.launchPurchaseFlow(activity, lang())
+    }
+
+    fun restoreProPurchases() {
+        billingManager?.refreshPurchases(userInitiated = true, lang = lang())
+    }
+
+    fun refreshBillingState() {
+        billingManager?.refreshPurchases(userInitiated = false, lang = lang())
+    }
+
+    fun clearBillingMessage() {
+        billingManager?.clearStatusMessage()
+    }
 
     val stats: StateFlow<KnowledgeStats> = repository.knowledgeStatsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), KnowledgeStats())
@@ -1907,7 +1945,8 @@ class LexiViewModel(
                 container.speechInputManager,
                 container.shadowingRecorder,
                 { container.customArtDir },
-                container.feedbackEngine
+                container.feedbackEngine,
+                container.billingManager
             ) as T
         }
     }

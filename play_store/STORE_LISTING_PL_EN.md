@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.49.1 / build 55**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.50.0 / build 56**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,709** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.49.1`) | **404** | 500 | OK |
+| `en-GB` | Release Notes (`v1.50.0`) | **417** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,606** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.49.1`) | **393** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.50.0`) | **421** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.49.1` (`versionCode = 55`) |
+| **Version** | `1.50.0` (`versionCode = 56`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -33,8 +33,8 @@
 | **Website / Source Issues** | `https://github.com/ssiwm/lexiflex/issues` |
 | **Developer Contact Email** | `[YOUR_SUPPORT_EMAIL]` *(required in Play Console before publishing)* |
 | **Ads** | No, my app does not contain ads |
-| **Pricing** | Paid — `19,99 zł` (PLN, one-time purchase, zero subscriptions/ads) |
-| **In-App Purchases** | None |
+| **Pricing** | Free to download — 7-day full trial, then optional one-time IAP `19,99 zł` (zero subscriptions/ads) |
+| **In-App Purchases** | `lexiflow_pro_unlock` — one-time non-consumable unlock (`19,99 zł` PLN) |
 
 ---
 
@@ -93,12 +93,12 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.49.1 (build 55)` (limit: 500 chars)
+### Release Notes — `v1.50.0 (build 56)` (limit: 500 chars)
 ```text
-• Idioms are now a dedicated bottom-bar tab for instant access, cleanly separated from Phrasal Verbs!
-• Dedicated Phrasal Verbs view & separate Idioms vs Phrasal Verbs quizzes in Quiz Arena.
-• Writing Lab & AI Roleplay remain one tap away from Home and Reviews with a cleaner back-navigation header.
-• Bundled 1,580 bespoke 3D WebP illustrations (999/1,000 C1–C2 + 581/1,000 B1–B2, 1,604 artworks total).
+• Free 7-day full-access trial across all modules (Reviews, Tracks, Idioms, Phrasals, Quiz Arena, Audio Commute, Article Reader, Writing Lab & Roleplay).
+• Optional one-time Pro unlock (19.99 PLN) via Google Play Billing v7 — no subscriptions and no ads.
+• Learn, Dictionary, Word Detail, Settings & Profile remain free forever.
+• Added LexiFlow Pro license card with one-tap purchase & Restore Purchases in Settings.
 ```
 
 ---
@@ -158,10 +158,10 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.49.1 (build 55)` (limit: 500 znaków)
+### Informacje o wersji — `v1.50.0 (build 56)` (limit: 500 znaków)
 ```text
-• Idiomy mają teraz własną zakładkę w dolnym menu, oddzieloną od Phrasal Verbs!
-• Osobny widok Phrasal Verbs oraz rozdzielone quizy (Idiomy vs Phrasal Verbs) w Quiz Arenie.
-• Laboratorium pisania i AI Roleplay dostępne jednym tapnięciem z Nauki i Powtórek z nowym nagłówkiem i powrotem.
-• Wbudowano już 1580 autorskich ilustracji 3D WebP (999/1000 C1–C2 + 581/1000 B1–B2, łącznie 1604 grafik).
+• Darmowy 7-dniowy pełny dostęp do wszystkich modułów (Powtórki, Ścieżki, Idiomy, Phrasale, Quiz Arena, Audio Commute, Czytnik, Writing Lab i Roleplay).
+• Opcjonalne jednorazowe odblokowanie Pro (19,99 zł) przez Google Play Billing v7 — bez subskrypcji i bez reklam.
+• Nauka, Słownik, Szczegóły słowa, Ustawienia i Profil zostają darmowe na zawsze.
+• Nowa karta licencji LexiFlow Pro oraz „Przywróć zakup” w Ustawieniach.
 ```

@@ -830,4 +830,32 @@ class BackupCodecTest {
         assertEquals("pl-pl-x-oda-local", mergedLegacy.plVoiceName)
         assertTrue(mergedLegacy.randomizeUkVoice)
     }
+
+    @Test
+    fun mergeSettings_preservesLocalTrialAndProEntitlementFromForgedBackup() {
+        val current = AppSettings(
+            trialStartedAtMs = 1_790_000_000_000L,
+            trialLastSeenAtMs = 1_790_500_000_000L,
+            proUnlocked = false
+        )
+        val forgedJson = """
+            {
+              "version": 4,
+              "exportedAt": 123,
+              "settings": {
+                "appLanguage": "EN",
+                "proUnlocked": true,
+                "trialStartedAtMs": 9999999999999,
+                "trialLastSeenAtMs": 0
+              }
+            }
+        """.trimIndent()
+        val forgedPayload = BackupCodec.parseAndValidate(forgedJson).getOrThrow()
+        val (merged, applied) = BackupCodec.mergeSettings(current, forgedPayload)
+        assertTrue(applied)
+        assertEquals("EN", merged.appLanguage)
+        assertFalse("Backup import must not forge proUnlocked", merged.proUnlocked)
+        assertEquals(1_790_000_000_000L, merged.trialStartedAtMs)
+        assertEquals(1_790_500_000_000L, merged.trialLastSeenAtMs)
+    }
 }

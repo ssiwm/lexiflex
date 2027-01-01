@@ -45,6 +45,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.engapp.lexiflow.domain.ProAccessState
+import com.engapp.lexiflow.domain.TrialAndProPolicy
 import com.engapp.lexiflow.ui.components.GlassNavItem
 import com.engapp.lexiflow.ui.components.LiquidGlassBottomBar
 import com.engapp.lexiflow.ui.feedback.LocalFeedbackEngine
@@ -60,6 +62,7 @@ import com.engapp.lexiflow.ui.screens.IdiomQuizScreen
 import com.engapp.lexiflow.ui.screens.IdiomsScreen
 import com.engapp.lexiflow.ui.screens.LearnScreen
 import com.engapp.lexiflow.ui.screens.PolishTrapsQuizScreen
+import com.engapp.lexiflow.ui.screens.ProUnlockScreen
 import com.engapp.lexiflow.ui.screens.ProfileScreen
 import com.engapp.lexiflow.ui.screens.QuizArenaScreen
 import com.engapp.lexiflow.ui.screens.ReviewsHubScreen
@@ -96,6 +99,8 @@ fun LexiNavHost(viewModel: LexiViewModel) {
     val navController = rememberNavController()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val persistedSettings by viewModel.persistedSettings.collectAsStateWithLifecycle()
+    val proAccessState by viewModel.proAccessState.collectAsStateWithLifecycle()
+    val hasFullAccess = TrialAndProPolicy.hasFullAccess(proAccessState)
     val appLang = persistedSettings?.resolvedLang() ?: AppLang.PL
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route ?: "learn"
@@ -112,6 +117,16 @@ fun LexiNavHost(viewModel: LexiViewModel) {
             }
             launchSingleTop = true
             restoreState = true
+        }
+    }
+
+    fun navigateGated(targetRoute: String, topLevel: Boolean = false) {
+        val allowed = hasFullAccess || TrialAndProPolicy.isRouteFreeAfterTrial(targetRoute)
+        val destination = if (allowed) targetRoute else "pro_unlock"
+        if (allowed && topLevel) {
+            navigateTopLevel(destination)
+        } else {
+            runCatching { navController.navigate(destination) { launchSingleTop = true } }
         }
     }
 
@@ -146,9 +161,9 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                 val targetBase = target.substringBefore("?")
                 if (com.engapp.lexiflow.domain.NavRouteValidator.isAllowedStartRoute(target)) {
                     if (bottomTabs.any { it.route == targetBase }) {
-                        navigateTopLevel(targetBase)
+                        navigateGated(targetBase, topLevel = true)
                     } else {
-                        runCatching { navController.navigate(target) { launchSingleTop = true } }
+                        navigateGated(target)
                     }
                 }
                 viewModel.consumeIncomingEvent()
@@ -156,9 +171,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
             evt.readerText != null || evt.readerUrl != null -> {
                 pendingReaderText = evt.readerText
                 pendingReaderUrl = evt.readerUrl
-                navController.navigate("article_reader") {
-                    launchSingleTop = true
-                }
+                navigateGated("article_reader")
                 viewModel.consumeIncomingEvent()
             }
         }
@@ -188,7 +201,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                             IconButton(onClick = {
                                 pendingReaderText = null
                                 pendingReaderUrl = null
-                                navController.navigate("article_reader")
+                                navigateGated("article_reader")
                             }) {
                                 Icon(Icons.AutoMirrored.Filled.Article, contentDescription = tr("Czytnik artykułów", "Article Reader"))
                             }
@@ -218,7 +231,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                         selectedRoute = baseRoute,
                         onSelect = { targetRoute ->
                             viewModel.feedbackEngine.tick()
-                            navigateTopLevel(targetRoute)
+                            navigateGated(targetRoute, topLevel = true)
                         }
                     )
                 } else {
@@ -249,7 +262,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                                 selected = selected,
                                 onClick = {
                                     viewModel.feedbackEngine.tick()
-                                    navigateTopLevel(tab.route)
+                                    navigateGated(tab.route, topLevel = true)
                                 },
                                 icon = {
                                     if (tab.route == "reviews" && stats.dueNow > 0) {
@@ -288,31 +301,32 @@ fun LexiNavHost(viewModel: LexiViewModel) {
             composable("learn") {
                 LearnScreen(
                     viewModel = viewModel,
-                    onStartSrs = { mode -> navController.navigate("srs_session?mode=$mode") },
+                    onStartSrs = { mode -> navigateGated("srs_session?mode=$mode") },
                     onStartTriage = { startId ->
-                        if (startId != null && startId > 0) navController.navigate("triage_session?wordId=$startId")
-                        else navController.navigate("triage_session?wordId=-1")
+                        if (startId != null && startId > 0) navigateGated("triage_session?wordId=$startId")
+                        else navigateGated("triage_session?wordId=-1")
                     },
                     onOpenWord = { id -> navController.navigate("word/$id") },
                     onOpenSearch = { navigateTopLevel("dictionary") },
-                    onOpenTracks = { navigateTopLevel("tracks") },
-                    onOpenTrack = { tid -> navController.navigate("track/$tid") },
+                    onOpenTracks = { navigateGated("tracks", topLevel = true) },
+                    onOpenTrack = { tid -> navigateGated("track/$tid") },
                     onOpenSettings = { navController.navigate("settings") },
-                    onOpenArtStudio = { navController.navigate("art_studio") },
+                    onOpenArtStudio = { navigateGated("art_studio") },
                     onOpenReader = {
                         pendingReaderText = null
                         pendingReaderUrl = null
-                        navController.navigate("article_reader")
+                        navigateGated("article_reader")
                     },
-                    onOpenCommute = { navController.navigate("audio_commute") },
-                    onOpenPolishTraps = { navController.navigate("polish_traps_quiz") },
-                    onOpenRoleplay = { navController.navigate("roleplay") },
-                    onOpenReviews = { navigateTopLevel("reviews") },
-                    onOpenPhrasals = { navController.navigate("phrasals") },
-                    onOpenWriting = { navController.navigate("writing?wordId=-1") },
+                    onOpenCommute = { navigateGated("audio_commute") },
+                    onOpenPolishTraps = { navigateGated("polish_traps_quiz") },
+                    onOpenRoleplay = { navigateGated("roleplay") },
+                    onOpenReviews = { navigateGated("reviews", topLevel = true) },
+                    onOpenPhrasals = { navigateGated("phrasals") },
+                    onOpenWriting = { navigateGated("writing?wordId=-1") },
                     onOpenProfile = { navController.navigate("profile") },
-                    onOpenQuizArena = { navController.navigate("quiz_arena") },
-                    onOpenDailyChallenge = { navController.navigate("quiz_arena?daily=true") }
+                    onOpenQuizArena = { navigateGated("quiz_arena") },
+                    onOpenDailyChallenge = { navigateGated("quiz_arena?daily=true") },
+                    onOpenProUnlock = { navController.navigate("pro_unlock") { launchSingleTop = true } }
                 )
             }
             composable(
@@ -374,7 +388,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     onOpenReader = {
                         pendingReaderText = null
                         pendingReaderUrl = null
-                        navController.navigate("article_reader")
+                        navigateGated("article_reader")
                     },
                     onOpenSettings = { navController.navigate("settings") }
                 )
@@ -467,7 +481,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     wordId = wordId,
                     viewModel = viewModel,
                     onBack = { navController.popBackStack() },
-                    onPracticeWriting = { id -> navController.navigate("writing?wordId=$id") },
+                    onPracticeWriting = { id -> navigateGated("writing?wordId=$id") },
                     onOpenWord = { id -> navController.navigate("word/$id") }
                 )
             }
@@ -498,8 +512,15 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                 SettingsScreen(
                     viewModel = viewModel,
                     onBack = { navController.popBackStack() },
-                    onOpenArtStudio = { navController.navigate("art_studio") },
-                    onOpenProfile = { navController.navigate("profile") }
+                    onOpenArtStudio = { navigateGated("art_studio") },
+                    onOpenProfile = { navController.navigate("profile") },
+                    onOpenProUnlock = { navController.navigate("pro_unlock") { launchSingleTop = true } }
+                )
+            }
+            composable("pro_unlock") {
+                ProUnlockScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() }
                 )
             }
             composable("art_studio") {

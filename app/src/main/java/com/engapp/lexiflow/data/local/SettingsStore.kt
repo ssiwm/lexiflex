@@ -99,7 +99,10 @@ data class AppSettings(
     val hapticsEnabled: Boolean = true,
     val soundEffectsEnabled: Boolean = true,
     val syncQuizToSrs: Boolean = false,
-    val lastDailyChallengeDay: Long = 0L
+    val lastDailyChallengeDay: Long = 0L,
+    val trialStartedAtMs: Long = 0L,
+    val trialLastSeenAtMs: Long = 0L,
+    val proUnlocked: Boolean = false
 ) {
     fun resolvedLang(): AppLang = AppLang.fromCode(appLanguage)
 
@@ -357,6 +360,9 @@ class SettingsStore(private val context: Context) {
         val SOUND_EFFECTS_ENABLED = booleanPreferencesKey("sound_effects_enabled")
         val SYNC_QUIZ_TO_SRS = booleanPreferencesKey("sync_quiz_to_srs")
         val LAST_DAILY_CHALLENGE_DAY = longPreferencesKey("last_daily_challenge_day")
+        val TRIAL_STARTED_AT_MS = longPreferencesKey("trial_started_at_ms")
+        val TRIAL_LAST_SEEN_AT_MS = longPreferencesKey("trial_last_seen_at_ms")
+        val PRO_UNLOCKED = booleanPreferencesKey("pro_unlocked")
     }
 
     @Volatile
@@ -425,7 +431,10 @@ class SettingsStore(private val context: Context) {
             hapticsEnabled = prefs[Keys.HAPTICS_ENABLED] ?: true,
             soundEffectsEnabled = prefs[Keys.SOUND_EFFECTS_ENABLED] ?: true,
             syncQuizToSrs = prefs[Keys.SYNC_QUIZ_TO_SRS] ?: false,
-            lastDailyChallengeDay = prefs[Keys.LAST_DAILY_CHALLENGE_DAY] ?: 0L
+            lastDailyChallengeDay = prefs[Keys.LAST_DAILY_CHALLENGE_DAY] ?: 0L,
+            trialStartedAtMs = prefs[Keys.TRIAL_STARTED_AT_MS] ?: 0L,
+            trialLastSeenAtMs = prefs[Keys.TRIAL_LAST_SEEN_AT_MS] ?: 0L,
+            proUnlocked = prefs[Keys.PRO_UNLOCKED] ?: false
         )
     }
 
@@ -582,6 +591,32 @@ class SettingsStore(private val context: Context) {
         }
     }
 
+    suspend fun ensureTrialStartedAndHeartbeat(nowMs: Long = System.currentTimeMillis()) =
+        withContext(Dispatchers.IO) {
+            writeMutex.withLock {
+                val savedPrefs = context.settingsDataStore.edit { prefs ->
+                    val existingStart = prefs[Keys.TRIAL_STARTED_AT_MS] ?: 0L
+                    if (existingStart <= 0L) {
+                        prefs[Keys.TRIAL_STARTED_AT_MS] = nowMs
+                    }
+                    val existingSeen = prefs[Keys.TRIAL_LAST_SEEN_AT_MS] ?: 0L
+                    if (nowMs > existingSeen) {
+                        prefs[Keys.TRIAL_LAST_SEEN_AT_MS] = nowMs
+                    }
+                }
+                lastKnownSettings = decodePreferences(savedPrefs)
+            }
+        }
+
+    suspend fun setProUnlocked(unlocked: Boolean) = withContext(Dispatchers.IO) {
+        writeMutex.withLock {
+            val savedPrefs = context.settingsDataStore.edit { prefs ->
+                prefs[Keys.PRO_UNLOCKED] = unlocked
+            }
+            lastKnownSettings = decodePreferences(savedPrefs)
+        }
+    }
+
     companion object {
         private const val LANG_MIRROR_PREFS = "lexiflow_lang_mirror"
         private const val KEY_LANG_CODE = "app_lang"
@@ -672,5 +707,17 @@ class SettingsStore(private val context: Context) {
             prefs[Keys.SOUND_EFFECTS_ENABLED] = updated.soundEffectsEnabled
             prefs[Keys.SYNC_QUIZ_TO_SRS] = updated.syncQuizToSrs
             prefs[Keys.LAST_DAILY_CHALLENGE_DAY] = updated.lastDailyChallengeDay.coerceAtLeast(0L)
+            val existingStart = prefs[Keys.TRIAL_STARTED_AT_MS] ?: 0L
+            if (existingStart <= 0L && updated.trialStartedAtMs > 0L) {
+                prefs[Keys.TRIAL_STARTED_AT_MS] = updated.trialStartedAtMs
+            } else if (updated.trialStartedAtMs in 1L until existingStart) {
+                prefs[Keys.TRIAL_STARTED_AT_MS] = updated.trialStartedAtMs
+            }
+            val existingSeen = prefs[Keys.TRIAL_LAST_SEEN_AT_MS] ?: 0L
+            val candidateSeen = updated.trialLastSeenAtMs.coerceAtLeast(0L)
+            if (candidateSeen > existingSeen) {
+                prefs[Keys.TRIAL_LAST_SEEN_AT_MS] = candidateSeen
+            }
+            // Note: proUnlocked is managed exclusively via PlayBillingManager -> setProUnlocked()
     }
 }

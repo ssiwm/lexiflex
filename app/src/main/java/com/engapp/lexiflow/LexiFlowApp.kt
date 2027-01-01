@@ -141,6 +141,9 @@ class AppContainer(application: Application) {
     }
     val customArtDir: File by lazy { File(application.filesDir, "custom_art") }
     val feedbackEngine: FeedbackEngine by lazy { FeedbackEngine(application) }
+    val billingManager: com.engapp.lexiflow.billing.PlayBillingManager by lazy {
+        com.engapp.lexiflow.billing.PlayBillingManager(application, settingsStore)
+    }
 }
 
 class LexiFlowApp : Application() {
@@ -154,6 +157,14 @@ class LexiFlowApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         appScope.launch {
+            try {
+                container.settingsStore.ensureTrialStartedAndHeartbeat()
+                container.billingManager.startConnection()
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                // Keep app startup resilient if trial heartbeat or Billing connection encounters a transient error
+            }
             try {
                 container.syncReminderAndWidgetsFromLatest(this@LexiFlowApp, replaceExisting = false)
             } catch (ce: CancellationException) {
