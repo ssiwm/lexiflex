@@ -72,7 +72,7 @@ Record your device screen (portrait, no audio secrets/API keys visible) and uplo
 Navigate to **Play Console → App content → AI-generated content** (if prompted):
 - **Does the app contain or generate AI content?** **Optional / User-initiated (BYOK only).**
 - **Copy-paste explanation:**
-  > All bundled curriculum content (2,000 B1–C2 entries, 958 bespoke entry illustrations, and 24 thematic scene backgrounds = 982 bundled WebP artworks) is static and pre-packaged offline. Optional AI features (Writing Lab feedback, Roleplay coaching, dictionary enrichment, extra example sentences, and Art Studio illustrations) work **only** when the user manually configures their own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint). LexiFlow does not provide shared/free AI endpoints, does not generate unmoderated public feeds, and does not allow users to publish AI output to other users. All outputs remain private and local on the user's device. Users can report any app issues via `https://github.com/ssiwm/lexiflex/issues`.
+  > All bundled curriculum content (2,000 B1–C2 entries, 1,580 bespoke entry illustrations, and 24 thematic scene backgrounds = 1,604 bundled WebP artworks) is static and pre-packaged offline. Optional AI features (Writing Lab feedback, Roleplay coaching, dictionary enrichment, extra example sentences, and Art Studio illustrations) work **only** when the user manually configures their own API key (Gemini, Claude, OpenAI, or a custom HTTPS OpenAI-compatible endpoint). LexiFlow does not provide shared/free AI endpoints, does not generate unmoderated public feeds, and does not allow users to publish AI output to other users. All outputs remain private and local on the user's device. Users can report any app issues via `https://github.com/ssiwm/lexiflex/issues`.
 
 ---
 
@@ -174,7 +174,7 @@ Before promoting `v1.49.1 (build 55)` beyond Internal Testing:
   - [ ] No unintended permissions or cleartext HTTP warnings.
   - [ ] `AudioCommuteService` starts, shows notification, and stops cleanly on Android 14–16.
   - [ ] `RECORD_AUDIO` denial path handled gracefully without crash.
-  - [ ] Fresh install seeds all 2,000 B1–C2 entries and 958 bespoke entry illustrations + 24 scene backgrounds (982 bundled WebP artworks) properly.
+  - [ ] Fresh install seeds all 2,000 B1–C2 entries and 1,580 bespoke entry illustrations + 24 scene backgrounds (1,604 bundled WebP artworks) properly.
   - [ ] Settings → Privacy Policy link opens the browser without crash.
   - [ ] R8 release build preserves JSON backup export/import, widget updates, reminders, and dictionary lookup.
 - [ ] Data Safety, Foreground Service (`mediaPlayback` + demo video), Content Rating (IARC), Target Audience (13+), Ads (No), and App Access forms submitted and marked green.

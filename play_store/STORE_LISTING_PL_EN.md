@@ -9,11 +9,11 @@
 | --- | --- | --- | --- | --- |
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
-| `en-GB` | Full Description | **3,703** | 4,000 | OK |
+| `en-GB` | Full Description | **3,709** | 4,000 | OK |
 | `en-GB` | Release Notes (`v1.49.1`) | **404** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
-| `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
+| `pl-PL` | Pełny opis | **3,606** | 4,000 | OK |
 | `pl-PL` | Informacje o wersji (`v1.49.1`) | **393** | 500 | OK |
 
 ---
@@ -27,8 +27,8 @@
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
-| **Default Language** | English (United Kingdom) — `en-GB` (or Polish `pl-PL`) |
-| **Secondary Localization** | Polish (`pl-PL`) / English (`en-GB`) |
+| **Default Language** | Polish (`pl-PL`) |
+| **Secondary Localization** | English (United Kingdom) — `en-GB` |
 | **Privacy Policy URL** | `https://ssiwm.github.io/lexiflex/privacy-policy.html` |
 | **Website / Source Issues** | `https://github.com/ssiwm/lexiflex/issues` |
 | **Developer Contact Email** | `[YOUR_SUPPORT_EMAIL]` *(required in Play Console before publishing)* |
@@ -53,8 +53,8 @@ Offline B1–C2 British English: 2,000 terms, SRS, Audio Commute & Shadowing.
 ```text
 Master British English from B1 to C2 without ads, accounts, or subscriptions. LexiFlow B1–C2 is an offline-first vocabulary and fluency studio with separate B1–B2 (1,000 entries) and C1–C2 (1,000 entries) packs you can switch anytime.
 
-Curated B1–C2 Library (2,000 Entries + 982 Artworks)
-Explore 2,000 carefully crafted entries across 20 themed tracks—1,000 B1–B2 essentials and 1,000 C1–C2 precision terms. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across everyday life, travel, workplace, academic style, and British dialogue. Ships with 958 bespoke entry illustrations plus 24 thematic scene backgrounds (982 bundled WebP artworks) stored directly inside the app for instant offline visual recall.
+Curated B1–C2 Library (2,000 Entries + 1,604 Artworks)
+Explore 2,000 carefully crafted entries across 20 themed tracks—1,000 B1–B2 essentials and 1,000 C1–C2 precision terms. Every card includes British and American IPA transcriptions, clear definitions, Polish equivalents, collocations, synonyms, etymology, and usage nuance notes across everyday life, travel, workplace, academic style, and British dialogue. Ships with 1,580 bespoke entry illustrations plus 24 thematic scene backgrounds (1,604 bundled WebP artworks) stored directly inside the app for instant offline visual recall.
 
 Smart Spaced Repetition & Active Recall
 - Adaptive SRS review queue tailored to your knowledge state (Unseen, To Learn, Known).
@@ -118,8 +118,8 @@ Angielski B1–C2 offline: 2000 haseł, SRS, Audio Commute i Shadowing.
 ```text
 Opanuj brytyjski angielski od B1 do C2 bez reklam, kont i subskrypcji. LexiFlow B1–C2 to działające offline studio słownictwa i płynności z dwoma osobnymi pakietami: B1–B2 (1000 haseł) i C1–C2 (1000 haseł), które możesz przełączać jednym kliknięciem.
 
-Wyselekcjonowana baza B1–C2 (2000 haseł + 982 grafik)
-Poznaj 2000 starannie opracowanych wyrażeń w 20 ścieżkach tematycznych — 1000 esencjonalnych haseł B1–B2 i 1000 precyzyjnych wyrażeń C1–C2. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od codziennych rozmów, podróży i pracy po formalne eseje i dialogi. Aplikacja zawiera 958 autorskich ilustracji haseł oraz 24 tła tematyczne (łącznie 982 wbudowanych grafik WebP) do nauki offline.
+Wyselekcjonowana baza B1–C2 (2000 haseł + 1604 grafiki)
+Poznaj 2000 starannie opracowanych wyrażeń w 20 ścieżkach tematycznych — 1000 esencjonalnych haseł B1–B2 i 1000 precyzyjnych wyrażeń C1–C2. Każda fiszka zawiera zapis fonetyczny IPA (UK i US), definicję angielską, polskie odpowiedniki, kolokacje, synonimy, etymologię oraz wskazówki użycia — od codziennych rozmów, podróży i pracy po formalne eseje i dialogi. Aplikacja zawiera 1580 autorskich ilustracji haseł oraz 24 tła tematyczne (łącznie 1604 wbudowane grafiki WebP) do nauki offline.
 
 Inteligentne powtórki SRS i aktywne utrwalanie
 - Adaptacyjna kolejka powtórek dopasowana do Twojego etapu (Nieznane, Do nauki, Znam).
