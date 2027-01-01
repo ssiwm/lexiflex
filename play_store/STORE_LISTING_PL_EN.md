@@ -33,6 +33,7 @@
 | **Website / Source Issues** | `https://github.com/ssiwm/lexiflex/issues` |
 | **Developer Contact Email** | `[YOUR_SUPPORT_EMAIL]` *(required in Play Console before publishing)* |
 | **Ads** | No, my app does not contain ads |
+| **Pricing** | Paid — `19,99 zł` (PLN, one-time purchase, zero subscriptions/ads) |
 | **In-App Purchases** | None |
 
 ---
