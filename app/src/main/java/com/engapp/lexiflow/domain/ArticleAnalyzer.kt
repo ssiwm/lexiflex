@@ -369,11 +369,11 @@ object ArticleAnalyzer {
     fun splitParagraphs(text: String): List<String> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return emptyList()
-        val blocks = trimmed.split(Regex("\\r?\\n\\s*\\r?\\n"))
+        val blocks = trimmed.split(paragraphBreakRx)
             .map { it.trim() }
             .filter { it.isNotBlank() }
         if (blocks.size > 1) return blocks
-        val singleLines = trimmed.split(Regex("\\r?\\n"))
+        val singleLines = trimmed.split(singleLineBreakRx)
             .map { it.trim() }
             .filter { it.isNotBlank() }
         return if (singleLines.isNotEmpty()) singleLines else listOf(trimmed)
@@ -427,12 +427,63 @@ object ArticleAnalyzer {
         val matches = mutableListOf<ArticleWordMatch>()
         val occupied = BooleanArray(text.length)
 
-        // 1. Multi-word idioms & phrasal verbs (longest first so they win over constituent single words)
+        // 1. Multi-word idioms & phrasal verbs (pre-indexed by first token to avoid scanning all multi-word entries on every article)
         val multiWordEntries = entries
             .filter { it.term.trim().contains(' ') }
             .sortedByDescending { it.term.length }
 
+        val firstTokenSet = HashSet<String>()
+        wordTokenRegex.findAll(text).forEach { m ->
+            val raw = foldDiacritics(m.value.replace('’', '\'').lowercase()).trimEnd('\'')
+            firstTokenSet.add(raw)
+            if (raw.contains('\'')) {
+                firstTokenSet.add(raw.substringBefore('\''))
+            }
+            firstTokenSet.addAll(generateLemmaCandidates(raw))
+        }
+
+        val multiByFirstToken = HashMap<String, MutableList<VocabEntryEntity>>()
+        val wildcardMulti = mutableListOf<VocabEntryEntity>()
+        fun addMultiKey(key: String, entry: VocabEntryEntity) {
+            if (key.isNotEmpty()) multiByFirstToken.getOrPut(key) { mutableListOf() }.add(entry)
+        }
         for (entry in multiWordEntries) {
+            val cleaned = entry.term.trim().let { t ->
+                val s = t.replace(leadingArticleRegex, "").trim()
+                if (s.contains(' ')) s else t
+            }
+            val rawFirst = foldDiacritics(
+                cleaned.split(multiSpace).firstOrNull().orEmpty().replace('’', '\'').lowercase()
+            )
+            val firstTok = rawFirst.trimEnd('\'')
+            if (firstTok.isEmpty() ||
+                firstTok == "be" ||
+                firstTok in setOf("one's", "someone's", "your", "my", "its", "yourself", "oneself", "someone", "something")
+            ) {
+                wildcardMulti.add(entry)
+            } else {
+                addMultiKey(firstTok, entry)
+                if (firstTok.contains('\'')) {
+                    addMultiKey(firstTok.substringBefore('\''), entry)
+                }
+                irregularVerbForms[firstTok]?.forEach { form -> addMultiKey(form, entry) }
+                generateRegularInflections(firstTok).forEach { form -> addMultiKey(form, entry) }
+                if (firstTok.endsWith("e") && firstTok.length == 3) {
+                    addMultiKey(firstTok + "d", entry)
+                    addMultiKey(firstTok.dropLast(1) + "ing", entry)
+                }
+                // Also handle reverse lookup if firstTok is already an inflected/irregular form or has trailing apostrophe
+                if (firstTok.endsWith("y") && firstTok.length > 2) {
+                    addMultiKey(firstTok.dropLast(1) + "ies", entry)
+                    addMultiKey(firstTok.dropLast(1) + "ied", entry)
+                }
+            }
+        }
+        val candidateMulti = (wildcardMulti + firstTokenSet.flatMap { multiByFirstToken[it].orEmpty() })
+            .distinctBy { it.id }
+            .sortedByDescending { it.term.length }
+
+        for (entry in candidateMulti) {
             val regex = buildPhraseRegex(entry.term) ?: continue
             regex.findAll(text).forEach { m ->
                 val start = m.range.first
@@ -639,9 +690,9 @@ object ArticleAnalyzer {
             val word = m.value
             val lowWord = word.lowercase().replace('’', '\'')
             val contractionStem = lowWord.substringBefore("'")
-            val isCommonContraction = Regex("^[a-z]+(?:n't|'re|'ve|'ll|'d|'m|'s)$").matches(lowWord) &&
+            val isCommonContraction = contractionRx.matches(lowWord) &&
                 (contractionStem in commonStopwords || contractionStem in contractionStems || lowWord == "one's" || lowWord.endsWith("n't"))
-            val pureAlpha = word.replace(Regex("[^\\p{L}]"), "")
+            val pureAlpha = word.replace(nonLetterRx, "")
             val isTappable = pureAlpha.length >= 4 && lowWord !in commonStopwords && !isCommonContraction
             out.add(
                 ArticleTokenSpan(
@@ -663,6 +714,11 @@ object ArticleAnalyzer {
             )
         }
     }
+
+    private val contractionRx = Regex("^[a-z]+(?:n't|'re|'ve|'ll|'d|'m|'s)$")
+    private val nonLetterRx = Regex("[^\\p{L}]")
+    private val paragraphBreakRx = Regex("\\r?\\n\\s*\\r?\\n")
+    private val singleLineBreakRx = Regex("\\r?\\n")
 
     private data class CachedWordIndex(
         val size: Int,
@@ -814,9 +870,10 @@ object ArticleAnalyzer {
     }
 
     private fun buildPhraseRegex(rawTerm: String): Regex? {
-        val cleaned = rawTerm.trim()
-            .replace(leadingArticleRegex, "")
-            .trim()
+        val trimmed = rawTerm.trim()
+        val stripped = trimmed.replace(leadingArticleRegex, "").trim()
+        // Keep 2-word terms starting with a/an/the/to (e.g. "a must", "to hand", "the ropes") intact
+        val cleaned = if (stripped.contains(' ')) stripped else trimmed
         if (cleaned.isEmpty() || !cleaned.contains(' ')) return null
         phraseRegexCache[cleaned.lowercase()]?.let { return it }
 

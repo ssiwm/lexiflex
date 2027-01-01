@@ -31,9 +31,13 @@ class DailyReminderWorker(
 ) : CoroutineWorker(appContext, params) {
 
     override suspend fun getForegroundInfo(): ForegroundInfo {
-        val lang = runCatching {
+        val lang = try {
             (applicationContext as? LexiFlowApp)?.container?.settingsStore?.settingsFlow?.first()?.resolvedLang()
-        }.getOrNull() ?: AppLang.PL
+        } catch (ce: kotlinx.coroutines.CancellationException) {
+            throw ce
+        } catch (_: Throwable) {
+            null
+        } ?: AppLang.PL
         ensureChannel(lang)
         val notification = NotificationCompat.Builder(applicationContext, ReminderScheduler.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_lexiflow)

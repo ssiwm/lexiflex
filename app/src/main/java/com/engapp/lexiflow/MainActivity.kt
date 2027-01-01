@@ -96,7 +96,7 @@ class MainActivity : ComponentActivity() {
             return
         }
 
-        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+        if (intent.action == Intent.ACTION_SEND && intent.type?.startsWith("text/plain", ignoreCase = true) == true) {
             val shared = intent.getStringExtra(Intent.EXTRA_TEXT)?.trim().orEmpty()
             if (shared.isNotEmpty()) {
                 val extractedUrl = extractPrimaryUrl(shared)

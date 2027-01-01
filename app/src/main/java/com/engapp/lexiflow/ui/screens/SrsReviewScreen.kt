@@ -1375,16 +1375,17 @@ fun SrsReviewScreen(
                                 }
 
                                 effectiveStage == PracticeMode.SPEAKING -> {
+                                    val isUsSpk = settings.accent.equals("US", ignoreCase = true)
+                                    val spkAccentTag = if (isUsSpk) "US" else "UK"
                                     Text(
                                         text = tr(
-                                            "Wypowiedz słowo lub zdanie na głos (UK) i porównaj w Shadowing:",
-                                            "Say the word or sentence aloud (UK) & compare via Shadowing:"
+                                            "Wypowiedz słowo lub zdanie na głos ($spkAccentTag) i porównaj w Shadowing:",
+                                            "Say the word or sentence aloud ($spkAccentTag) & compare via Shadowing:"
                                         ),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = lc.textMuted,
                                         textAlign = TextAlign.Center
                                     )
-                                    val isUsSpk = settings.accent.equals("US", ignoreCase = true)
                                     val spkPhonetic = if (isUsSpk) current.phoneticUs.ifBlank { current.phoneticUk } else current.phoneticUk
                                     if (spkPhonetic.isNotBlank()) {
                                         Text(

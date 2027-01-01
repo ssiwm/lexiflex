@@ -159,11 +159,22 @@ class LexiRepository(
         return updated
     }
 
+    fun retryKeystoreDecryptIfNeeded() = settingsStore.retryKeystoreDecryptIfNeeded()
+
     suspend fun updateAllAiConfigs(
         draft: AppSettings,
-        dirtyKeyProviders: Set<AiProvider> = emptySet()
+        dirtyKeyProviders: Set<AiProvider> = emptySet(),
+        activeProviderOverride: AiProvider? = null,
+        dirtyModelProviders: Set<AiProvider>? = null,
+        dirtyCustomBaseUrl: Boolean? = null
     ): AppSettings {
-        val updated = settingsStore.updateAllAiConfigs(draft, dirtyKeyProviders)
+        val updated = settingsStore.updateAllAiConfigs(
+            draft = draft,
+            dirtyKeyProviders = dirtyKeyProviders,
+            activeProviderOverride = activeProviderOverride,
+            dirtyModelProviders = dirtyModelProviders,
+            dirtyCustomBaseUrl = dirtyCustomBaseUrl
+        )
         onSettingsUpdated(updated)
         return updated
     }
@@ -1065,7 +1076,9 @@ class LexiRepository(
         val entry = dao.getEntryById(wordId) ?: return Result.failure(
             IllegalArgumentException(lang.pick("Nie znaleziono hasła.", "Word not found."))
         )
-        return aiService.generateMoreExamples(entry.term, entry.definitionEn, settings).map { fresh ->
+        val fresh = aiService.generateMoreExamples(entry.term, entry.definitionEn, settings)
+            .getOrElse { return Result.failure(it) }
+        return try {
             val labeled = fresh.map { ex ->
                 val cleanLabel = ex.contextLabel.trim().ifBlank { "Context" }
                 val finalLabel = if (cleanLabel.startsWith("AI", ignoreCase = true)) cleanLabel else "AI · $cleanLabel"
@@ -1080,7 +1093,11 @@ class LexiRepository(
                 (combined.size - beforeCount).coerceAtLeast(0)
             }
             if (added > 0) onDataMutated()
-            added
+            Result.success(added)
+        } catch (ce: kotlinx.coroutines.CancellationException) {
+            throw ce
+        } catch (t: Throwable) {
+            Result.failure(t)
         }
     }
 
@@ -1217,13 +1234,14 @@ class LexiRepository(
         val entry = dao.getEntryById(wordId) ?: return@withContext Result.failure(
             IllegalArgumentException(lang.pick("Nie znaleziono hasła.", "Word not found."))
         )
-        aiService.generateIllustrationBytes(
+        val bytes = aiService.generateIllustrationBytes(
             term = entry.term,
             definition = entry.definitionEn,
             metaphor = entry.visualMetaphor,
             imagePrompt = entry.imagePrompt,
             settings = settings
-        ).map { bytes ->
+        ).getOrElse { return@withContext Result.failure(it) }
+        try {
             outputDir.mkdirs()
             val file = java.io.File(outputDir, "word_${wordId}_${System.currentTimeMillis()}.webp")
             val compressed = compressToSquareWebp(bytes, 512, 82)
@@ -1244,7 +1262,11 @@ class LexiRepository(
                 runCatching { java.io.File(previousPath).delete() }
             }
             onDataMutated()
-            file.absolutePath
+            Result.success(file.absolutePath)
+        } catch (ce: kotlinx.coroutines.CancellationException) {
+            throw ce
+        } catch (t: Throwable) {
+            Result.failure(t)
         }
     }
 

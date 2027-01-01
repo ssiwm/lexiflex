@@ -59,6 +59,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -195,7 +196,10 @@ class LexiViewModel(
     private val _audioCacheStats = MutableStateFlow(AudioCacheStats())
     val audioCacheStats: StateFlow<AudioCacheStats> = _audioCacheStats.asStateFlow()
 
-    fun refreshTtsVoices() = ttsSpeaker.refreshVoices()
+    fun refreshTtsVoices() {
+        ttsSpeaker.refreshVoices()
+        repository.retryKeystoreDecryptIfNeeded()
+    }
 
     fun refreshAudioCacheStats() {
         viewModelScope.launch {
@@ -204,6 +208,8 @@ class LexiViewModel(
     }
 
     fun clearUkAudioCache() {
+        audioWarmupJob?.cancel()
+        audioWarmupJob = null
         viewModelScope.launch {
             val removed = britishAudioPlayer.clearAudioCache()
             _audioCacheStats.value = britishAudioPlayer.getCacheStats()
@@ -401,6 +407,7 @@ class LexiViewModel(
     private var roleplaySessionToken: Long = 0L
 
     private var batchArtJob: kotlinx.coroutines.Job? = null
+    private var audioWarmupJob: kotlinx.coroutines.Job? = null
     private var speakJob: kotlinx.coroutines.Job? = null
     private var articleFetchJob: kotlinx.coroutines.Job? = null
     private var testAiJob: kotlinx.coroutines.Job? = null
@@ -808,12 +815,22 @@ class LexiViewModel(
         viewModelScope.launch { repository.awardQuizPoints(points) }
     }
 
+    private suspend fun safeTransformSettings(
+        transform: (AppSettings) -> AppSettings
+    ): AppSettings? = try {
+        repository.transformSettings(transform)
+    } catch (ce: CancellationException) {
+        throw ce
+    } catch (_: java.io.IOException) {
+        null
+    }
+
     fun recordQuizArenaResult(modeKey: String, score: Int, pointsEarned: Int): Boolean {
         val snapshot = settings.value
         val prevBest = snapshot.quizBestScoresMap()[modeKey] ?: 0
         val isNewRecord = score > prevBest && score > 0
         viewModelScope.launch {
-            repository.transformSettings { current ->
+            safeTransformSettings { current ->
                 val existing = current.quizBestScoresMap().toMutableMap()
                 val currentBest = existing[modeKey] ?: 0
                 if (score > currentBest && score > 0) {
@@ -939,32 +956,39 @@ class LexiViewModel(
             var done = 0
             var lastPath = ""
             var lastError: String? = null
-            for (item in candidates) {
+            try {
+                for (item in candidates) {
+                    _artBatchState.value = ArtBatchState(
+                        isRunning = true,
+                        completed = done,
+                        total = candidates.size,
+                        currentTerm = item.term,
+                        lastSavedPath = lastPath,
+                        error = lastError
+                    )
+                    val res = repository.generateCustom3dIllustration(item.id, customArtDir)
+                    if (res.isSuccess) {
+                        done++
+                        lastPath = res.getOrNull().orEmpty()
+                        lastError = null
+                    } else {
+                        lastError = "${item.term}: ${res.exceptionOrNull()?.message ?: "failed"}"
+                    }
+                }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                lastError = t.message ?: lang().pick("Błąd generowania grafik 3D.", "3D art generation error.")
+            } finally {
                 _artBatchState.value = ArtBatchState(
-                    isRunning = true,
+                    isRunning = false,
                     completed = done,
                     total = candidates.size,
-                    currentTerm = item.term,
+                    currentTerm = "",
                     lastSavedPath = lastPath,
                     error = lastError
                 )
-                val res = repository.generateCustom3dIllustration(item.id, customArtDir)
-                if (res.isSuccess) {
-                    done++
-                    lastPath = res.getOrNull().orEmpty()
-                    lastError = null
-                } else {
-                    lastError = "${item.term}: ${res.exceptionOrNull()?.message ?: "failed"}"
-                }
             }
-            _artBatchState.value = ArtBatchState(
-                isRunning = false,
-                completed = done,
-                total = candidates.size,
-                currentTerm = "",
-                lastSavedPath = lastPath,
-                error = lastError
-            )
         }
     }
 
@@ -978,7 +1002,8 @@ class LexiViewModel(
         if (_audioWarmupState.value.isRunning) return
         val mode = if (onlyToLearn) "TO_LEARN" else "TOP"
         _audioWarmupState.value = AudioWarmupState(isRunning = true, total = limit, mode = mode)
-        viewModelScope.launch {
+        audioWarmupJob?.cancel()
+        audioWarmupJob = viewModelScope.launch {
             var lastTotal = limit
             try {
                 val result = repository.preCacheUkAudioBatch(
@@ -1123,14 +1148,44 @@ class LexiViewModel(
         draft: com.engapp.lexiflow.data.local.AppSettings,
         dirtyKeyProviders: Set<com.engapp.lexiflow.data.local.AiProvider> = emptySet(),
         draftVersion: Int? = null,
+        showSavedFeedback: Boolean = false,
         onResult: (Boolean) -> Unit = {}
     ) {
+        val overlaySnap = _aiDraftOverlay.value
         viewModelScope.launch {
             try {
-                repository.updateAllAiConfigs(draft, dirtyKeyProviders)
+                val saved = repository.updateAllAiConfigs(
+                    draft = draft,
+                    dirtyKeyProviders = dirtyKeyProviders,
+                    activeProviderOverride = overlaySnap.activeProvider,
+                    dirtyModelProviders = overlaySnap.editedModels.keys,
+                    dirtyCustomBaseUrl = overlaySnap.customBaseUrl != null
+                )
+                // Wait briefly until persistedSettings reflects the saved snapshot to avoid a 1-frame flicker
+                kotlinx.coroutines.withTimeoutOrNull(1_500L) {
+                    persistedSettings.filterNotNull().first { p ->
+                        p.activeProvider == saved.activeProvider &&
+                            p.geminiModel == saved.geminiModel &&
+                            p.claudeModel == saved.claudeModel &&
+                            p.openAiModel == saved.openAiModel &&
+                            p.customModel == saved.customModel &&
+                            p.customBaseUrl == saved.customBaseUrl &&
+                            p.geminiApiKey == saved.geminiApiKey &&
+                            p.claudeApiKey == saved.claudeApiKey &&
+                            p.openAiApiKey == saved.openAiApiKey &&
+                            p.customApiKey == saved.customApiKey
+                    }
+                }
                 val cur = _aiDraftOverlay.value
                 if (draftVersion == null || cur.version == draftVersion) {
                     _aiDraftOverlay.value = AiDraftOverlay(version = cur.version)
+                }
+                if (showSavedFeedback) {
+                    _settingsTestState.value = SettingsTestState(
+                        isTesting = false,
+                        message = lang().pick("Zapisano konfigurację AI.", "AI configuration saved."),
+                        isError = false
+                    )
                 }
                 onResult(true)
             } catch (ce: kotlinx.coroutines.CancellationException) {
@@ -1145,7 +1200,15 @@ class LexiViewModel(
                     isError = true
                 )
                 onResult(false)
-            } catch (_: Throwable) {
+            } catch (t: Throwable) {
+                _settingsTestState.value = SettingsTestState(
+                    isTesting = false,
+                    message = t.message ?: lang().pick(
+                        "Nie udało się zapisać konfiguracji AI.",
+                        "Could not save AI configuration."
+                    ),
+                    isError = true
+                )
                 onResult(false)
             }
         }
@@ -1181,7 +1244,7 @@ class LexiViewModel(
     fun updateSettingsField(transform: (AppSettings) -> AppSettings) {
         viewModelScope.launch {
             try {
-                repository.transformSettings(transform)
+                safeTransformSettings(transform)
             } catch (ce: kotlinx.coroutines.CancellationException) {
                 throw ce
             } catch (_: com.engapp.lexiflow.data.local.KeystoreEncryptionException) {
@@ -1199,21 +1262,21 @@ class LexiViewModel(
 
     fun setAppLanguage(lang: AppLang) {
         viewModelScope.launch {
-            repository.transformSettings { it.copy(appLanguage = lang.code) }
+            safeTransformSettings { it.copy(appLanguage = lang.code) }
         }
     }
 
     fun setTextScale(scale: Float) {
         val clamped = com.engapp.lexiflow.ui.theme.TextScalePreset.clamp(scale)
         viewModelScope.launch {
-            repository.transformSettings { it.copy(textScale = clamped) }
+            safeTransformSettings { it.copy(textScale = clamped) }
         }
     }
 
     fun cycleTextScale(): com.engapp.lexiflow.ui.theme.TextScalePreset {
         val next = com.engapp.lexiflow.ui.theme.TextScalePreset.next(settings.value.textScale)
         viewModelScope.launch {
-            repository.transformSettings { it.copy(textScale = next.scale) }
+            safeTransformSettings { it.copy(textScale = next.scale) }
         }
         return next
     }
@@ -1228,7 +1291,7 @@ class LexiViewModel(
         val cleanProfile = ProfileCatalog.sanitizeProfile(profile)
         val newBand = cleanProfile.resolvedLevelBand()
         viewModelScope.launch {
-            repository.transformSettings { current ->
+            safeTransformSettings { current ->
                 current.copy(
                     profile = cleanProfile,
                     accent = accent ?: current.accent,
@@ -1682,7 +1745,7 @@ class LexiViewModel(
         val today = LocalDate.now().toEpochDay()
         viewModelScope.launch {
             var awardedBonus = false
-            repository.transformSettings { current ->
+            safeTransformSettings { current ->
                 if (current.lastDailyChallengeDay < today) {
                     awardedBonus = true
                     current.copy(lastDailyChallengeDay = today)
@@ -1824,6 +1887,8 @@ class LexiViewModel(
     }
 
     override fun onCleared() {
+        audioWarmupJob?.cancel()
+        audioWarmupJob = null
         stopVoiceSession()
         super.onCleared()
     }

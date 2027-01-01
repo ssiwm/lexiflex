@@ -280,7 +280,7 @@ class ShadowingRecorder(
     }
 
     fun playUserRecording(ownerKey: String, lang: AppLang = AppLang.PL) {
-        if (!_state.value.hasRecording || _state.value.recordingOwnerKey != ownerKey || !recordingFile.exists()) {
+        if (!_state.value.hasRecording || _state.value.recordingOwnerKey != ownerKey) {
             _state.update {
                 it.copy(errorMessage = lang.pick("Najpierw nagraj swoją próbę.", "Record your take first."))
             }
@@ -295,6 +295,16 @@ class ShadowingRecorder(
                 recorderMutex.withLock {
                     if (recorderToken.get() != myRecToken) return@withLock
                     stopRecorderInternal(discardShort = false, lang = lang, expectedToken = myRecToken)
+                }
+                val exists = withContext(Dispatchers.IO) { recordingFile.exists() && recordingFile.length() >= 512L }
+                if (!exists) {
+                    _state.update {
+                        it.copy(
+                            hasRecording = false,
+                            errorMessage = lang.pick("Najpierw nagraj swoją próbę.", "Record your take first.")
+                        )
+                    }
+                    return@launch
                 }
                 if (isActive && recorderToken.get() == myRecToken) {
                     playUserRecordingAndAwait(manageAudioFocus = true)
@@ -317,7 +327,7 @@ class ShadowingRecorder(
         lang: AppLang = AppLang.PL,
         randomizeUkVoice: Boolean = false
     ) {
-        if (!_state.value.hasRecording || _state.value.recordingOwnerKey != ownerKey || !recordingFile.exists()) {
+        if (!_state.value.hasRecording || _state.value.recordingOwnerKey != ownerKey) {
             _state.update {
                 it.copy(errorMessage = lang.pick("Najpierw nagraj swoją próbę.", "Record your take first."))
             }
@@ -625,7 +635,7 @@ class ShadowingRecorder(
         stopPlaybackAndCompare()
         meterJob?.cancel()
         meterJob = null
-        val keepExistingTake = !wasRecording && _state.value.hasRecording && recordingFile.exists() && recordingFile.length() >= 512L
+        val keepExistingTake = !wasRecording && _state.value.hasRecording
         _state.update {
             it.copy(
                 isRecording = false,

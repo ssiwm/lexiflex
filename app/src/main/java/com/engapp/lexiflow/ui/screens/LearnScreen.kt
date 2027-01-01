@@ -121,7 +121,6 @@ fun LearnScreen(
     onOpenPolishTraps: () -> Unit,
     onOpenRoleplay: () -> Unit,
     onOpenReviews: () -> Unit,
-    onOpenIdioms: () -> Unit,
     onOpenPhrasals: () -> Unit = {},
     onOpenWriting: () -> Unit = {},
     onOpenProfile: () -> Unit,
@@ -594,7 +593,8 @@ fun LearnScreen(
                     PracticeModePill("Smart Mix", Icons.Default.AutoAwesome, BrandPurple) { onStartSrs("ADAPTIVE") }
                     PracticeModePill(tr("Luki (Cloze)", "Cloze Drill"), Icons.Default.Quiz, BrandCyan) { onStartSrs("CLOZE") }
                     PracticeModePill(tr("Kolokacje", "Collocations"), Icons.Default.Link, Color(0xFF10B981)) { onStartSrs("COLLOCATION") }
-                    PracticeModePill(tr("Dyktando UK", "UK Listening"), Icons.Default.Headphones, Color(0xFFF59E0B)) { onStartSrs("LISTENING") }
+                    val isUsLearn = settings.accent.equals("US", ignoreCase = true)
+                    PracticeModePill(if (isUsLearn) tr("Dyktando US", "US Listening") else tr("Dyktando UK", "UK Listening"), Icons.Default.Headphones, Color(0xFFF59E0B)) { onStartSrs("LISTENING") }
                 }
             }
         }

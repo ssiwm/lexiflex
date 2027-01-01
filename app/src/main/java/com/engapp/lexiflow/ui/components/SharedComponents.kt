@@ -232,7 +232,7 @@ fun KnowledgeChip(
     }
     Surface(
         modifier = modifier.then(
-            if (onClick != null) Modifier.heightIn(min = 36.dp).clip(RoundedCornerShape(999.dp)).clickable(onClick = onClick) else Modifier
+            if (onClick != null) Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(999.dp)).clickable(onClick = onClick) else Modifier
         ),
         color = tint.copy(alpha = if (isApple) 0.12f else 0.14f),
         contentColor = tint,
@@ -262,7 +262,7 @@ fun SpeakerPill(
     val accent = if (isApple) AppleSystemColors.blueTint() else lc.accentPurple
     val shape = if (isApple) RoundedCornerShape(999.dp) else RoundedCornerShape(12.dp)
     Surface(
-        modifier = modifier.heightIn(min = 40.dp).clip(shape).clickable(onClick = onClick),
+        modifier = modifier.heightIn(min = 44.dp).clip(shape).clickable(onClick = onClick),
         color = if (isApple) lc.elevated else MaterialTheme.colorScheme.surfaceVariant,
         shape = shape,
         border = if (isApple) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))

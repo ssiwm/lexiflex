@@ -208,7 +208,7 @@ fun SpeakingPracticePanel(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = tr("MÓWIENIE & SHADOWING (UK)", "SPEAKING & SHADOWING (UK)"),
+                        text = tr("MÓWIENIE & SHADOWING ($accentCode)", "SPEAKING & SHADOWING ($accentCode)"),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = lc.accentCyan
@@ -541,7 +541,7 @@ fun SpeakingPracticePanel(
                     icon = if (isRecordingHere) Icons.Default.Stop else Icons.Default.Mic,
                     label = if (isRecordingHere) {
                         val secs = shadowingState.elapsedMs / 1000.0
-                        String.format(java.util.Locale.US, "Stop (%.1fs)", secs)
+                        String.format(java.util.Locale.getDefault(), "Stop (%.1fs)", secs)
                     } else {
                         tr("Nagraj siebie", "Record")
                     },
@@ -559,7 +559,7 @@ fun SpeakingPracticePanel(
                 )
                 ShadowingActionPill(
                     icon = Icons.AutoMirrored.Filled.CompareArrows,
-                    label = if (isComparingHere) tr("Porównuję…", "Comparing…") else tr("UK → Ty", "UK → You"),
+                    label = if (isComparingHere) tr("Porównuję…", "Comparing…") else tr("$accentCode → Ty", "$accentCode → You"),
                     accent = if (isComparingHere) (if (isApple) AppleSystemColors.BlueFill else Color(0xFF0E7490)) else (if (isApple) AppleSystemColors.blueTint() else lc.accentCyan),
                     filled = isComparingHere,
                     enabled = hasTakeHere && !isRecordingHere,
@@ -644,7 +644,7 @@ private fun ShadowingActionPill(
     }
     Surface(
         modifier = Modifier
-            .heightIn(min = 42.dp)
+            .heightIn(min = 44.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(enabled = enabled, onClick = onClick),
         color = bg,

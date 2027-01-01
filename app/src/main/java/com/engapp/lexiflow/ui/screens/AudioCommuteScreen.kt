@@ -159,7 +159,7 @@ fun AudioCommuteScreen(
                 ) {
                     Surface(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(44.dp)
                             .clickable(onClick = onBack),
                         color = lc.elevated,
                         shape = CircleShape

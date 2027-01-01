@@ -103,7 +103,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
     val isTopLevel = bottomTabs.any { it.route == baseRoute }
     val isApple = LexiTheme.isApple
     val showStandardTopBar = !isApple && isTopLevel && baseRoute != "learn"
-    val fullBleedRoute = (isApple && isTopLevel) || baseRoute == "learn" || baseRoute == "triage_session" || baseRoute == "srs_session" || baseRoute == "art_studio" || baseRoute == "article_reader" || baseRoute == "audio_commute" || baseRoute == "polish_traps_quiz" || baseRoute == "roleplay" || baseRoute == "onboarding" || baseRoute == "profile" || baseRoute == "quiz_arena" || baseRoute == "phrasals" || baseRoute == "writing"
+    val fullBleedRoute = (isApple && isTopLevel) || baseRoute == "learn" || !isTopLevel
 
     fun navigateTopLevel(targetRoute: String) {
         navController.navigate(targetRoute) {
@@ -143,8 +143,13 @@ fun LexiNavHost(viewModel: LexiViewModel) {
             }
             !evt.startRoute.isNullOrBlank() -> {
                 val target = evt.startRoute
+                val targetBase = target.substringBefore("?")
                 if (com.engapp.lexiflow.domain.NavRouteValidator.isAllowedStartRoute(target)) {
-                    runCatching { navController.navigate(target) { launchSingleTop = true } }
+                    if (bottomTabs.any { it.route == targetBase }) {
+                        navigateTopLevel(targetBase)
+                    } else {
+                        runCatching { navController.navigate(target) { launchSingleTop = true } }
+                    }
                 }
                 viewModel.consumeIncomingEvent()
             }
@@ -173,7 +178,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                             "reviews" -> tr("Powtórki • SRS", "Reviews • SRS")
                             "dictionary" -> tr("Słownik", "Dictionary")
                             "tracks" -> tr("Ścieżki i listy", "Tracks & Lists")
-                            "idioms" -> tr("Idiomy", "Idioms")
+                            "idioms" -> tr("Idiomy i phrasale", "Idioms & Phrasals")
                             else -> "LexiFlow B1–C2"
                         }
                         Text(text = title, fontWeight = FontWeight.Bold)
@@ -289,8 +294,8 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                         else navController.navigate("triage_session?wordId=-1")
                     },
                     onOpenWord = { id -> navController.navigate("word/$id") },
-                    onOpenSearch = { navController.navigate("dictionary") },
-                    onOpenTracks = { navController.navigate("tracks") },
+                    onOpenSearch = { navigateTopLevel("dictionary") },
+                    onOpenTracks = { navigateTopLevel("tracks") },
                     onOpenTrack = { tid -> navController.navigate("track/$tid") },
                     onOpenSettings = { navController.navigate("settings") },
                     onOpenArtStudio = { navController.navigate("art_studio") },
@@ -303,7 +308,6 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     onOpenPolishTraps = { navController.navigate("polish_traps_quiz") },
                     onOpenRoleplay = { navController.navigate("roleplay") },
                     onOpenReviews = { navigateTopLevel("reviews") },
-                    onOpenIdioms = { navigateTopLevel("idioms") },
                     onOpenPhrasals = { navController.navigate("phrasals") },
                     onOpenWriting = { navController.navigate("writing?wordId=-1") },
                     onOpenProfile = { navController.navigate("profile") },

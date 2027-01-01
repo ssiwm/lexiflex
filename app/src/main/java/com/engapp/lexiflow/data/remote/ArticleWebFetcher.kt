@@ -86,7 +86,7 @@ class ArticleWebFetcher(
             var redirects = 0
             while (redirects <= MAX_REDIRECTS) {
                 currentCoroutineContext().ensureActive()
-                validatePublicHttpsUrl(currentUrl, hostResolver)
+                validatePublicHttpsUrlSyntax(currentUrl)
                     ?: return@withContext Result.failure(
                         SecurityException(
                             lang.pick(
@@ -95,6 +95,31 @@ class ArticleWebFetcher(
                             )
                         )
                     )
+                if (hostResolver !== DEFAULT_HOST_RESOLVER) {
+                    val uri = runCatching { URI(currentUrl) }.getOrNull()
+                    val host = uri?.host?.lowercase()?.trimEnd('.')
+                    if (host.isNullOrBlank()) {
+                        return@withContext Result.failure(
+                            SecurityException(
+                                lang.pick(
+                                    "Zablokowano niedozwolony lub prywatny adres URL. Użyj publicznego adresu https://.",
+                                    "Blocked disallowed or private URL. Use a public https:// article address."
+                                )
+                            )
+                        )
+                    }
+                    val addrs = hostResolver(host)
+                    if (addrs.isEmpty() || addrs.any { isDisallowedAddress(it) }) {
+                        return@withContext Result.failure(
+                            SecurityException(
+                                lang.pick(
+                                    "Zablokowano niedozwolony lub prywatny adres URL. Użyj publicznego adresu https://.",
+                                    "Blocked disallowed or private URL. Use a public https:// article address."
+                                )
+                            )
+                        )
+                    }
+                }
 
                 val req = Request.Builder()
                     .url(currentUrl)
@@ -195,6 +220,24 @@ class ArticleWebFetcher(
             )
         } catch (ce: CancellationException) {
             throw ce
+        } catch (_: DisallowedHostException) {
+            Result.failure(
+                SecurityException(
+                    lang.pick(
+                        "Zablokowano niedozwolony lub prywatny adres URL. Użyj publicznego adresu https://.",
+                        "Blocked disallowed or private URL. Use a public https:// article address."
+                    )
+                )
+            )
+        } catch (_: java.net.UnknownHostException) {
+            Result.failure(
+                java.net.UnknownHostException(
+                    lang.pick(
+                        "Nie udało się rozpoznać hosta. Sprawdź połączenie z internetem i adres URL.",
+                        "Could not resolve host. Check your internet connection and URL."
+                    )
+                )
+            )
         } catch (t: Throwable) {
             Result.failure(t)
         }
@@ -246,19 +289,37 @@ class ArticleWebFetcher(
 
         private fun defaultBaseHttpClient(): OkHttpClient = OkHttpClient.Builder().build()
 
+        internal class DisallowedHostException(message: String) : java.net.UnknownHostException(message)
+
+        private val DEFAULT_HOST_RESOLVER: (String) -> Array<InetAddress> = { InetAddress.getAllByName(it) }
+
         internal fun createValidatingDns(
-            resolver: (String) -> Array<InetAddress> = { InetAddress.getAllByName(it) }
+            resolver: (String) -> Array<InetAddress> = DEFAULT_HOST_RESOLVER
         ): Dns = object : Dns {
             override fun lookup(hostname: String): List<InetAddress> {
                 val addrs = resolver(hostname)
                 if (addrs.isEmpty() || addrs.any { isDisallowedAddress(it) }) {
-                    throw SecurityException("Disallowed or private destination host.")
+                    throw DisallowedHostException("Disallowed or private destination host.")
                 }
                 return addrs.toList()
             }
         }
 
         internal val validatingDns: Dns = createValidatingDns()
+
+        internal fun validatePublicHttpsUrlSyntax(url: String): String? {
+            val uri = runCatching { URI(url) }.getOrNull() ?: return null
+            if (!uri.scheme.equals("https", ignoreCase = true)) return null
+            if (uri.userInfo != null) return null
+            if (uri.port != -1 && uri.port != 443) return null
+            val host = uri.host?.lowercase()?.trimEnd('.') ?: return null
+            if (host.isBlank()) return null
+            if (host == "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) {
+                return null
+            }
+            if (isDisallowedIpLiteral(host)) return null
+            return uri.toString()
+        }
 
         internal fun normalizeUrl(raw: String): String? {
             val trimmed = raw.trim()
@@ -279,21 +340,13 @@ class ArticleWebFetcher(
 
         internal fun validatePublicHttpsUrl(
             url: String,
-            resolver: (String) -> Array<InetAddress> = { InetAddress.getAllByName(it) }
+            resolver: (String) -> Array<InetAddress> = DEFAULT_HOST_RESOLVER
         ): String? {
-            val uri = runCatching { URI(url) }.getOrNull() ?: return null
-            if (!uri.scheme.equals("https", ignoreCase = true)) return null
-            if (uri.userInfo != null) return null
-            if (uri.port != -1 && uri.port != 443) return null
-            val host = uri.host?.lowercase()?.trimEnd('.') ?: return null
-            if (host.isBlank()) return null
-            if (host == "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) {
-                return null
-            }
-            if (isDisallowedIpLiteral(host)) return null
+            val checked = validatePublicHttpsUrlSyntax(url) ?: return null
+            val host = URI(checked).host?.lowercase()?.trimEnd('.') ?: return null
             val addresses = runCatching { resolver(host) }.getOrNull() ?: return null
             if (addresses.isEmpty() || addresses.any { isDisallowedAddress(it) }) return null
-            return uri.toString()
+            return checked
         }
 
         private fun isDisallowedIpLiteral(host: String): Boolean {

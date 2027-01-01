@@ -32,8 +32,22 @@ class QuickLookupViewModel(
     val settings: StateFlow<AppSettings> = repository.settingsFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
 
+    val allEntriesOrNull: StateFlow<List<VocabEntryEntity>?> = repository.allEntriesFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     val allEntries: StateFlow<List<VocabEntryEntity>> = repository.allEntriesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    init {
+        viewModelScope.launch {
+            try {
+                repository.ensureSeeded()
+            } catch (ce: kotlinx.coroutines.CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+            }
+        }
+    }
 
     private val _lookupState = MutableStateFlow(LookupUiState())
     val lookupState: StateFlow<LookupUiState> = _lookupState.asStateFlow()

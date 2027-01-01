@@ -287,79 +287,160 @@ object PronunciationEvaluator {
             }
         }
         val spokenCanonical = spokenFlat.map { it.first }
-        val usedSpoken = BooleanArray(spokenFlat.size)
-        var cursor = 0
 
+        // Flatten expected units into canonical tokens
+        val expTokens = mutableListOf<String>()
+        for (unit in expectedUnits) {
+            for (p in unit.canonicalParts) {
+                expTokens.add(p)
+            }
+        }
+
+        val m = expTokens.size
+        val n = spokenCanonical.size
+        // Optimal O(M*N) weighted LCS / Needleman-Wunsch DP alignment (prevents dropping an early repeated word from stealing later matches)
+        val dp = Array(m + 1) { DoubleArray(n + 1) }
+        val choice = Array(m + 1) { ByteArray(n + 1) } // 1 = match(diag), 2 = skip exp(up), 3 = skip spoken(left)
+        val diagExact = Array(m + 1) { BooleanArray(n + 1) }
+
+        for (i in 1..m) {
+            val e = expTokens[i - 1]
+            for (j in 1..n) {
+                val s = spokenCanonical[j - 1]
+                val isExact = matches(e, s, closeAllowed = false)
+                val isClose = !isExact && matches(e, s, closeAllowed = true)
+                val matchScore = when {
+                    isExact -> 1.0
+                    isClose -> 0.75
+                    else -> -1.0
+                }
+                val bestSkipUp = dp[i - 1][j]
+                val bestSkipLeft = dp[i][j - 1]
+                val candDiag = if (matchScore > 0.0) dp[i - 1][j - 1] + matchScore else Double.NEGATIVE_INFINITY
+
+                if (candDiag >= bestSkipUp && candDiag >= bestSkipLeft) {
+                    dp[i][j] = candDiag
+                    choice[i][j] = 1
+                    diagExact[i][j] = isExact
+                } else if (bestSkipUp >= bestSkipLeft) {
+                    dp[i][j] = bestSkipUp
+                    choice[i][j] = 2
+                } else {
+                    dp[i][j] = bestSkipLeft
+                    choice[i][j] = 3
+                }
+            }
+        }
+
+        val matchedSpokenIdx = IntArray(m) { -1 }
+        val matchedWeight = DoubleArray(m)
+        val matchedIsExact = BooleanArray(m)
+        val matchedInOrder = BooleanArray(m)
+        val usedSpoken = BooleanArray(n)
+
+        var ci = m
+        var cj = n
+        while (ci > 0 && cj > 0) {
+            when (choice[ci][cj].toInt()) {
+                1 -> {
+                    val ei = ci - 1
+                    val sj = cj - 1
+                    matchedSpokenIdx[ei] = sj
+                    matchedIsExact[ei] = diagExact[ci][cj]
+                    matchedWeight[ei] = if (diagExact[ci][cj]) 1.0 else 0.75
+                    matchedInOrder[ei] = true
+                    usedSpoken[sj] = true
+                    ci--
+                    cj--
+                }
+                2 -> ci--
+                else -> cj--
+            }
+        }
+
+        // Second pass: award reduced credit (0.35 exact / 0.25 close) only to leftover unmatched tokens
+        for (ei in 0 until m) {
+            if (matchedSpokenIdx[ei] >= 0) continue
+            val target = expTokens[ei]
+            var foundIdx = -1
+            var foundExact = false
+            for (sj in 0 until n) {
+                if (!usedSpoken[sj] && matches(target, spokenCanonical[sj], closeAllowed = false)) {
+                    foundIdx = sj
+                    foundExact = true
+                    break
+                }
+            }
+            if (foundIdx < 0) {
+                for (sj in 0 until n) {
+                    if (!usedSpoken[sj] && matches(target, spokenCanonical[sj], closeAllowed = true)) {
+                        foundIdx = sj
+                        foundExact = false
+                        break
+                    }
+                }
+            }
+            if (foundIdx >= 0) {
+                usedSpoken[foundIdx] = true
+                matchedSpokenIdx[ei] = foundIdx
+                matchedIsExact[ei] = foundExact
+                matchedWeight[ei] = if (foundExact) 0.35 else 0.25
+                matchedInOrder[ei] = false
+            }
+        }
+
+        // Aggregate back to per-ExpectedUnit feedback
         val feedback = mutableListOf<TokenFeedback>()
         var totalWeight = 0.0
-
+        var offset = 0
         for (unit in expectedUnits) {
-            val parts = unit.canonicalParts
-            if (parts.size == 1) {
-                val target = parts[0]
-                val (exactIdx, exactInOrder) = findMatchWithOrder(spokenCanonical, usedSpoken, cursor, target, closeAllowed = false)
-                if (exactIdx >= 0) {
-                    usedSpoken[exactIdx] = true
-                    if (exactInOrder) cursor = exactIdx + 1
-                    totalWeight += if (exactInOrder) 1.0 else 0.35
+            val partCount = unit.canonicalParts.size
+            val end = offset + partCount
+            if (partCount == 1) {
+                val sj = matchedSpokenIdx[offset]
+                totalWeight += matchedWeight[offset]
+                if (sj >= 0) {
                     feedback.add(
                         TokenFeedback(
                             unit.display,
-                            spokenFlat[exactIdx].second,
-                            if (exactInOrder) TokenMatchStatus.EXACT else TokenMatchStatus.CLOSE
+                            spokenFlat[sj].second,
+                            if (matchedIsExact[offset] && matchedInOrder[offset]) TokenMatchStatus.EXACT else TokenMatchStatus.CLOSE
                         )
                     )
                 } else {
-                    val (closeIdx, closeInOrder) = findMatchWithOrder(spokenCanonical, usedSpoken, cursor, target, closeAllowed = true)
-                    if (closeIdx >= 0) {
-                        usedSpoken[closeIdx] = true
-                        if (closeInOrder) cursor = closeIdx + 1
-                        totalWeight += if (closeInOrder) 0.75 else 0.25
-                        feedback.add(TokenFeedback(unit.display, spokenFlat[closeIdx].second, TokenMatchStatus.CLOSE))
-                    } else {
-                        feedback.add(TokenFeedback(unit.display, null, TokenMatchStatus.MISSED))
-                    }
+                    feedback.add(TokenFeedback(unit.display, null, TokenMatchStatus.MISSED))
                 }
             } else {
-                // Contraction expanded to multiple canonical tokens (e.g. "don't" -> ["do", "not"])
-                val matchedIndices = mutableListOf<Int>()
-                var tempCursor = cursor
-                var partWeight = 0.0
+                var partSum = 0.0
                 var allExact = true
                 var allInOrder = true
-                for (p in parts) {
-                    val (eIdx, eInOrder) = findMatchWithOrder(spokenCanonical, usedSpoken, tempCursor, p, closeAllowed = false)
-                    if (eIdx >= 0) {
-                        usedSpoken[eIdx] = true
-                        matchedIndices.add(eIdx)
-                        if (eInOrder) tempCursor = eIdx + 1 else allInOrder = false
-                        partWeight += if (eInOrder) 1.0 else 0.35
+                val spokenParts = mutableListOf<String>()
+                for (k in offset until end) {
+                    partSum += matchedWeight[k]
+                    val sj = matchedSpokenIdx[k]
+                    if (sj >= 0) {
+                        spokenParts.add(spokenFlat[sj].second)
+                        if (!matchedIsExact[k]) allExact = false
+                        if (!matchedInOrder[k]) allInOrder = false
                     } else {
                         allExact = false
-                        val (cIdx, cInOrder) = findMatchWithOrder(spokenCanonical, usedSpoken, tempCursor, p, closeAllowed = true)
-                        if (cIdx >= 0) {
-                            usedSpoken[cIdx] = true
-                            matchedIndices.add(cIdx)
-                            if (cInOrder) tempCursor = cIdx + 1 else allInOrder = false
-                            partWeight += if (cInOrder) 0.75 else 0.25
-                        }
+                        allInOrder = false
                     }
                 }
-                val ratio = partWeight / parts.size
+                val ratio = partSum / partCount
                 totalWeight += ratio
-                if (matchedIndices.isNotEmpty()) {
-                    if (allInOrder) cursor = matchedIndices.last() + 1
-                    val spokenJoined = matchedIndices.map { spokenFlat[it].second }.distinct().joinToString(" ")
+                if (spokenParts.isNotEmpty()) {
                     val status = when {
-                        allExact && allInOrder && matchedIndices.size == parts.size -> TokenMatchStatus.EXACT
+                        allExact && allInOrder && spokenParts.size == partCount -> TokenMatchStatus.EXACT
                         ratio >= 0.5 -> TokenMatchStatus.CLOSE
                         else -> TokenMatchStatus.MISSED
                     }
-                    feedback.add(TokenFeedback(unit.display, spokenJoined, status))
+                    feedback.add(TokenFeedback(unit.display, spokenParts.distinct().joinToString(" "), status))
                 } else {
                     feedback.add(TokenFeedback(unit.display, null, TokenMatchStatus.MISSED))
                 }
             }
+            offset = end
         }
 
         val expectedCanonicalCount = expectedUnits.sumOf { it.canonicalParts.size }
@@ -438,40 +519,33 @@ object PronunciationEvaluator {
         return matched == rawParts.size
     }
 
-    private fun isInflectedMatch(base: String, spoken: String): Boolean {
+    internal fun isInflectedMatch(base: String, spoken: String): Boolean {
         val b = base.lowercase()
         val s = spoken.lowercase()
         if (b == s) return true
         val irreg = ArticleAnalyzer.irregularVerbForms[b]
         if (irreg != null && s in irreg) return true
         if (base.length < 3 || spoken.length < 3) return false
-        val suffixes = listOf("s", "es", "ed", "d", "ing", "er", "est", "ly", "ies", "ied", "ier", "iest")
-        val stem = when {
-            b.endsWith("y") && b.length >= 4 -> b.dropLast(1)
-            b.endsWith("e") && b.length > 3 -> b.dropLast(1)
-            else -> b
-        }
-        return suffixes.any { suf ->
-            s == b + suf || s == stem + suf
-        } || ((b.length in 3..5 || (b.length >= 5 && b.endsWith("el")) || (b.length >= 6 && b.endsWith("pin"))) && listOf("ed", "ing").any { suf -> s == b + b.last() + suf })
-    }
 
-    private fun findMatchWithOrder(
-        spoken: List<String>,
-        used: BooleanArray,
-        startCursor: Int,
-        expected: String,
-        closeAllowed: Boolean
-    ): Pair<Int, Boolean> {
-        // In-order match at or after cursor gets full weight
-        for (i in startCursor until spoken.size) {
-            if (!used[i] && matches(expected, spoken[i], closeAllowed)) return i to true
+        val directSuffixes = if (b.endsWith("e")) {
+            listOf("s", "es", "ed", "d", "ing", "er", "est", "ly")
+        } else {
+            listOf("s", "es", "ed", "ing", "er", "est", "ly")
         }
-        // Out-of-order match before cursor gets reduced weight
-        for (i in 0 until startCursor.coerceAtMost(spoken.size)) {
-            if (!used[i] && matches(expected, spoken[i], closeAllowed)) return i to false
+        if (directSuffixes.any { s == b + it }) return true
+
+        val prevChar = if (b.length >= 2) b[b.length - 2] else 'a'
+        val isConsonantY = b.endsWith("y") && b.length >= 4 && prevChar !in setOf('a', 'e', 'i', 'o', 'u')
+        if (isConsonantY) {
+            val yStem = b.dropLast(1)
+            if (listOf("ies", "ied", "ier", "iest", "ily").any { s == yStem + it }) return true
         }
-        return -1 to false
+        if (b.endsWith("e") && !b.endsWith("ee") && b.length > 3) {
+            val eStem = b.dropLast(1)
+            if (listOf("ing", "ed", "er", "est", "en").any { s == eStem + it }) return true
+        }
+        val allowDoubled = (b.length in 3..5 || (b.length >= 5 && b.endsWith("el")) || (b.length >= 6 && b.endsWith("pin")))
+        return allowDoubled && listOf("ed", "ing").any { suf -> s == b + b.last() + suf }
     }
 
     private fun matches(expected: String, spoken: String, closeAllowed: Boolean): Boolean =

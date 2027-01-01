@@ -56,40 +56,60 @@ fun ProfileAvatar(
     val palette = ProfileCatalog.paletteByKey(profile.avatarColorKey)
     val icon = profileAvatarIcon(profile.avatarId)
     val a11yLabel = profile.displayName.ifBlank { com.engapp.lexiflow.ui.i18n.tr("Profil", "Profile") }
-    val baseModifier = modifier
-        .size(sizeDp.dp)
-        .clip(CircleShape)
-        .background(
-            Brush.linearGradient(
-                listOf(Color(palette.startHex), Color(palette.endHex))
-            )
-        )
-        .border(1.5.dp, Color.White.copy(alpha = 0.5f), CircleShape)
-        .semantics { contentDescription = a11yLabel }
-    val clickableModifier = if (onClick != null) baseModifier.clickable(onClick = onClick) else baseModifier
-
-    Box(modifier = clickableModifier, contentAlignment = Alignment.Center) {
-        if (icon != null) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size((sizeDp * 0.52f).dp)
-            )
-        } else {
-            val baseDensity = LocalDensity.current
-            val cappedDensity = remember(baseDensity) {
-                Density(density = baseDensity.density, fontScale = baseDensity.fontScale.coerceAtMost(1.1f))
-            }
-            CompositionLocalProvider(LocalDensity provides cappedDensity) {
-                Text(
-                    text = ProfileCatalog.monogramFor(profile.displayName),
-                    color = Color.White,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = (sizeDp * 0.36f).sp,
-                    maxLines = 1
+    val circleContent: @Composable () -> Unit = {
+        Box(
+            modifier = Modifier
+                .size(sizeDp.dp)
+                .clip(CircleShape)
+                .background(
+                    Brush.linearGradient(
+                        listOf(Color(palette.startHex), Color(palette.endHex))
+                    )
                 )
+                .border(1.5.dp, Color.White.copy(alpha = 0.5f), CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size((sizeDp * 0.52f).dp)
+                )
+            } else {
+                val baseDensity = LocalDensity.current
+                val cappedDensity = remember(baseDensity) {
+                    Density(density = baseDensity.density, fontScale = baseDensity.fontScale.coerceAtMost(1.1f))
+                }
+                CompositionLocalProvider(LocalDensity provides cappedDensity) {
+                    Text(
+                        text = ProfileCatalog.monogramFor(profile.displayName),
+                        color = Color.White,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = (sizeDp * 0.36f).sp,
+                        maxLines = 1
+                    )
+                }
             }
+        }
+    }
+    if (onClick != null) {
+        Box(
+            modifier = modifier
+                .size(maxOf(sizeDp, 44).dp)
+                .clip(CircleShape)
+                .clickable(onClick = onClick)
+                .semantics { contentDescription = a11yLabel },
+            contentAlignment = Alignment.Center
+        ) {
+            circleContent()
+        }
+    } else {
+        Box(
+            modifier = modifier.semantics { contentDescription = a11yLabel },
+            contentAlignment = Alignment.Center
+        ) {
+            circleContent()
         }
     }
 }

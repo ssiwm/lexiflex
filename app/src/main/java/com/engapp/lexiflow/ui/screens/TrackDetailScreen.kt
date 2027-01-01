@@ -290,30 +290,72 @@ fun TrackDetailScreen(
     }
 
     if (showMiniLesson) {
-        val lessonBatch = remember {
-            val prioritized = words.sortedBy {
-                when (it.knowledgeState) {
-                    KnowledgeState.TO_LEARN -> 0
-                    KnowledgeState.UNSEEN -> 1
-                    else -> 2
+        val mutableIds = androidx.compose.runtime.saveable.rememberSaveable(
+            trackId,
+            saver = androidx.compose.runtime.saveable.listSaver<androidx.compose.runtime.snapshots.SnapshotStateList<Long>, Long>(
+                save = { it.toList() },
+                restore = { list -> androidx.compose.runtime.mutableStateListOf<Long>().apply { addAll(list) } }
+            )
+        ) {
+            androidx.compose.runtime.mutableStateListOf<Long>().apply {
+                if (words.isNotEmpty()) {
+                    addAll(
+                        words.sortedBy {
+                            when (it.knowledgeState) {
+                                KnowledgeState.TO_LEARN -> 0
+                                KnowledgeState.UNSEEN -> 1
+                                else -> 2
+                            }
+                        }.take(5).map { it.id }
+                    )
                 }
             }
-            prioritized.take(5)
         }
-        var step by remember { mutableIntStateOf(0) }
+        androidx.compose.runtime.LaunchedEffect(words, showMiniLesson) {
+            if (mutableIds.isEmpty() && words.isNotEmpty()) {
+                mutableIds.addAll(
+                    words.sortedBy {
+                        when (it.knowledgeState) {
+                            KnowledgeState.TO_LEARN -> 0
+                            KnowledgeState.UNSEEN -> 1
+                            else -> 2
+                        }
+                    }.take(5).map { it.id }
+                )
+            }
+        }
+        val wordsById = remember(words) { words.associateBy { it.id } }
+        val lessonBatch = remember(mutableIds.toList(), wordsById) {
+            mutableIds.mapNotNull { wordsById[it] }
+        }
+        var step by androidx.compose.runtime.saveable.rememberSaveable(trackId) { mutableIntStateOf(0) }
         val activeWord = lessonBatch.getOrNull(step)
+        val isLoadingBatch = words.isEmpty() || mutableIds.isEmpty()
 
         AlertDialog(
             onDismissRequest = { showMiniLesson = false },
             title = {
-                Text(if (activeWord != null) tr("Mini lekcja (${step + 1}/${lessonBatch.size})", "Mini Lesson (${step + 1}/${lessonBatch.size})") else tr("Lekcja ukończona", "Lesson Complete"))
+                Text(
+                    when {
+                        isLoadingBatch -> tr("Ładowanie lekcji...", "Loading lesson...")
+                        activeWord != null -> tr("Mini lekcja (${step + 1}/${lessonBatch.size})", "Mini Lesson (${step + 1}/${lessonBatch.size})")
+                        else -> tr("Lekcja ukończona", "Lesson Complete")
+                    }
+                )
             },
             text = {
-                if (activeWord == null) {
+                if (isLoadingBatch) {
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        androidx.compose.material3.CircularProgressIndicator()
+                    }
+                } else if (activeWord == null) {
                     Text(
                         tr(
-                            "Ukończono 5-słową sesję! Nieznane słowa trafiły do kolejki SRS.",
-                            "You finished this 5-word focused session! Unknowns have been queued for SRS."
+                            "Ukończono sesję! Nieznane słowa trafiły do kolejki SRS.",
+                            "You finished this focused session! Unknowns have been queued for SRS."
                         )
                     )
                 } else {
@@ -329,9 +371,9 @@ fun TrackDetailScreen(
                         ) {
                             Text(activeWord.term, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             SpeakerPill(
-                                label = settings.accent,
-                                phonetic = if (settings.accent == "US") activeWord.phoneticUs else activeWord.phoneticUk,
-                                onClick = { viewModel.speak(activeWord.term) }
+                                label = accentCode,
+                                phonetic = if (accentCode == "US") activeWord.phoneticUs.ifBlank { activeWord.phoneticUk } else activeWord.phoneticUk,
+                                onClick = { viewModel.speak(activeWord.term, entry = activeWord) }
                             )
                             Text(activeWord.definitionEn, style = MaterialTheme.typography.bodyMedium)
                             Text("PL: ${activeWord.translationPl}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.SemiBold)
@@ -348,7 +390,7 @@ fun TrackDetailScreen(
                         viewModel.setKnowledgeState(activeWord.id, KnowledgeState.TO_LEARN)
                         step++
                     }) { Text(tr("Dodaj do SRS i dalej", "Queue for SRS & Next")) }
-                } else {
+                } else if (!isLoadingBatch) {
                     com.engapp.lexiflow.ui.components.ApplePrimaryButton(onClick = { showMiniLesson = false }) { Text(tr("Gotowe", "Done")) }
                 }
             },

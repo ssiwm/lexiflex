@@ -67,9 +67,15 @@ class SeedCatalogExerciseQualityTest {
             for (seed in 0..2) {
                 val q = PracticeExerciseGenerator.buildCollocationQuestion(entry, catalog, seed = seed) ?: continue
                 val distractors = q.options.filter { !it.equals(q.correctCollocation, ignoreCase = true) }
+                val correctHasIng = q.correctCollocation.contains("${entry.term}ing", ignoreCase = true)
+                val correctHasD = q.correctCollocation.contains("${entry.term}d", ignoreCase = true)
                 for (opt in distractors) {
-                    assertFalse("Garbled suffix 'd' in $opt", opt.contains("${entry.term}d ", ignoreCase = true))
-                    assertFalse("Garbled suffix 'ing' in $opt", opt.contains("${entry.term}ing", ignoreCase = true))
+                    if (!correctHasD) {
+                        assertFalse("Garbled suffix 'd' in $opt", opt.contains("${entry.term}d ", ignoreCase = true))
+                    }
+                    if (!correctHasIng) {
+                        assertFalse("Garbled suffix 'ing' in $opt", opt.contains("${entry.term}ing", ignoreCase = true))
+                    }
                 }
             }
         }
@@ -473,7 +479,7 @@ class SeedCatalogExerciseQualityTest {
 
         var clozeBuilt = 0
         var collocBuilt = 0
-        for (entry in catalog.take(120)) {
+        for (entry in catalog) {
             val cloze = PracticeExerciseGenerator.buildClozeQuestion(entry, catalog, seed = 0)
             if (cloze != null) {
                 assertTrue("Cloze options must contain 4 items for ${entry.term}", cloze.options.size == 4)
@@ -485,8 +491,8 @@ class SeedCatalogExerciseQualityTest {
                 collocBuilt++
             }
         }
-        assertTrue("Expected >= 80 clean Cloze items in sample, got $clozeBuilt", clozeBuilt >= 80)
-        assertTrue("Expected >= 80 clean Collocation items in sample, got $collocBuilt", collocBuilt >= 80)
+        assertTrue("Expected >= 900 clean Cloze items across all 1,000 B1-B2 entries, got $clozeBuilt", clozeBuilt >= 900)
+        assertTrue("Expected >= 700 clean Collocation items across all 1,000 B1-B2 entries, got $collocBuilt", collocBuilt >= 700)
 
         val traps = PolishTrapsQuizEngine.generateSession(entries = catalog, count = 15, seed = 7)
         assertTrue("Expected >= 10 B1-B2 Polish trap quiz questions, got ${traps.size}", traps.size >= 10)

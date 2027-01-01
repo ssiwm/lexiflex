@@ -435,7 +435,11 @@ object QuizArenaEngine {
         return if (idx % 2 == 0) {
             val distractors = source
                 .asSequence()
-                .filter { it.id != entry.id }
+                .filter { other ->
+                    other.id != entry.id &&
+                        other.term.trim().lowercase() !in forbidden &&
+                        other.synonyms().none { s -> s.trim().lowercase() in forbidden }
+                }
                 .toList()
                 .shuffled(rng)
                 .asSequence()
@@ -459,10 +463,11 @@ object QuizArenaEngine {
             )
         } else {
             val distractors = source
-                .filter {
-                    it.id != entry.id &&
-                        !it.term.equals(entry.term, ignoreCase = true) &&
-                        it.term.trim().lowercase() !in forbidden
+                .filter { other ->
+                    other.id != entry.id &&
+                        !other.term.equals(entry.term, ignoreCase = true) &&
+                        other.term.trim().lowercase() !in forbidden &&
+                        other.synonyms().none { s -> s.trim().lowercase() in forbidden }
                 }
                 .shuffled(rng)
                 .map { it.term }
@@ -806,21 +811,22 @@ object QuizArenaEngine {
         }
 
         val forbiddenSyns = (entry.synonyms() + listOfNotNull(entry.term, simpleB2)).map { it.trim().lowercase() }.toSet()
+        fun isAllowedDistractor(other: VocabEntryEntity): Boolean =
+            other.id != entry.id &&
+                other.term.trim().lowercase() !in forbiddenSyns &&
+                other.synonyms().none { s -> s.trim().lowercase() in forbiddenSyns }
         val sameTypeAndPos = source.filter {
-            it.id != entry.id &&
-                it.term.trim().lowercase() !in forbiddenSyns &&
+            isAllowedDistractor(it) &&
                 it.entryType == entry.entryType &&
                 it.partOfSpeech.equals(entry.partOfSpeech, ignoreCase = true)
         }.shuffled(rng)
-        val sameType = source.filter {
-            it.id != entry.id &&
-                it.term.trim().lowercase() !in forbiddenSyns &&
+        val sameType = if (sameTypeAndPos.size >= 3) emptyList() else source.filter {
+            isAllowedDistractor(it) &&
                 it.entryType == entry.entryType &&
                 !it.partOfSpeech.equals(entry.partOfSpeech, ignoreCase = true)
         }.shuffled(rng)
-        val fallback = source.filter {
-            it.id != entry.id &&
-                it.term.trim().lowercase() !in forbiddenSyns &&
+        val fallback = if (sameTypeAndPos.size + sameType.size >= 3) emptyList() else source.filter {
+            isAllowedDistractor(it) &&
                 it.entryType != entry.entryType
         }.shuffled(rng)
         val distractors = (sameTypeAndPos + sameType + fallback)

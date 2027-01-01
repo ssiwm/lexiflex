@@ -228,4 +228,22 @@ class PronunciationEvaluatorTest {
         )
         assertTrue("Expected 'give a hand' to match 'give sb/sth a hand'", handRes.matchedTargetTerm)
     }
+
+    @Test
+    fun r14_dpAlignmentHandlesDroppedLeadingRepeatedWord() {
+        val res = PronunciationEvaluator.evaluate(
+            expectedText = "The cat sat on the mat",
+            hypotheses = listOf("cat sat on the mat")
+        )
+        assertTrue("Expected DP alignment score >= 80 (5/6 = 83%), got ${res.scorePercent}", res.scorePercent >= 80)
+        assertEquals(83, res.scorePercent)
+    }
+
+    @Test
+    fun r14_strictStemRulesPreventFalseMatchesOnYAndEWords() {
+        assertFalse("'moods' must NOT inflect-match 'moody'", PronunciationEvaluator.isInflectedMatch("moody", "moods"))
+        assertFalse("'cars' must NOT inflect-match 'care'", PronunciationEvaluator.isInflectedMatch("care", "cars"))
+        assertTrue("'carried' must inflect-match 'carry'", PronunciationEvaluator.isInflectedMatch("carry", "carried"))
+        assertTrue("'caring' must inflect-match 'care'", PronunciationEvaluator.isInflectedMatch("care", "caring"))
+    }
 }

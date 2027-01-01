@@ -91,19 +91,24 @@ fun IdiomsScreen(
     var search by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
 
     val tabs = listOf(tr("Idiomy", "Idioms"), "Phrasal Verbs", tr("Wszystkie", "All"))
-    val filtered = remember(allItems, tabIdx, search) {
-        val q = search.trim().lowercase()
-        allItems.filter { item ->
-            val matchType = when (tabIdx) {
-                0 -> item.entryType == EntryType.IDIOM
-                1 -> item.entryType == EntryType.PHRASAL_VERB
-                else -> true
+    val filtered by androidx.compose.runtime.produceState(
+        initialValue = emptyList<com.engapp.lexiflow.data.local.VocabEntryEntity>(),
+        allItems, tabIdx, search
+    ) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val q = search.trim()
+            allItems.filter { item ->
+                val matchType = when (tabIdx) {
+                    0 -> item.entryType == EntryType.IDIOM
+                    1 -> item.entryType == EntryType.PHRASAL_VERB
+                    else -> true
+                }
+                val matchQuery = q.isEmpty() ||
+                    item.term.contains(q, ignoreCase = true) ||
+                    item.translationPl.contains(q, ignoreCase = true) ||
+                    item.definitionEn.contains(q, ignoreCase = true)
+                matchType && matchQuery
             }
-            val matchQuery = q.isEmpty() ||
-                item.term.lowercase().contains(q) ||
-                item.translationPl.lowercase().contains(q) ||
-                item.definitionEn.lowercase().contains(q)
-            matchType && matchQuery
         }
     }
     val quizType = when (tabIdx) {
@@ -139,7 +144,7 @@ fun IdiomsScreen(
             start = 16.dp,
             end = 16.dp,
             top = if (isTopLevel && isApple) 0.dp else 12.dp,
-            bottom = if (isTopLevel) 104.dp else 24.dp
+            bottom = 24.dp
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -232,6 +237,7 @@ fun IdiomsScreen(
                                     .clip(RoundedCornerShape(14.dp))
                             )
                             Column(modifier = Modifier.weight(1f)) {
+                                val isLargeFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -254,6 +260,17 @@ fun IdiomsScreen(
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
+                                    if (!isLargeFont) {
+                                        KnowledgeChip(
+                                            state = item.knowledgeState,
+                                            onClick = {
+                                                viewModel.setKnowledgeState(item.id, KnowledgeState.nextCycle(item.knowledgeState))
+                                            }
+                                        )
+                                    }
+                                }
+                                if (isLargeFont) {
+                                    Spacer(modifier = Modifier.height(4.dp))
                                     KnowledgeChip(
                                         state = item.knowledgeState,
                                         onClick = {

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -147,6 +148,9 @@ fun WritingLabScreen(
 
     val isApple = LexiTheme.isApple
     val lc = LexiTheme.colors
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose { viewModel.clearWritingResult() }
+    }
     Scaffold(
         containerColor = lc.bg,
         topBar = {
@@ -169,19 +173,21 @@ fun WritingLabScreen(
                     }
                 },
                 actions = {
-                    PillTag(
-                        text = if (settings.hasActiveKey()) settings.activeProvider.displayName else tr("Offline", "Offline"),
-                        containerColor = if (settings.hasActiveKey()) {
-                            (if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.secondary).copy(alpha = if (lc.isDark) 0.16f else 0.12f)
-                        } else {
-                            (if (isApple) AppleSystemColors.orangeTint() else AmberWarn).copy(alpha = if (lc.isDark) 0.16f else 0.12f)
-                        },
-                        contentColor = if (settings.hasActiveKey()) {
-                            if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.secondary
-                        } else {
-                            if (isApple) AppleSystemColors.orangeTint() else lc.accentGoldText
-                        }
-                    )
+                    com.engapp.lexiflow.ui.components.CappedFontScale(maxScale = 1.10f) {
+                        PillTag(
+                            text = if (settings.hasActiveKey()) settings.activeProvider.displayName else tr("Offline", "Offline"),
+                            containerColor = if (settings.hasActiveKey()) {
+                                (if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.secondary).copy(alpha = if (lc.isDark) 0.16f else 0.12f)
+                            } else {
+                                (if (isApple) AppleSystemColors.orangeTint() else AmberWarn).copy(alpha = if (lc.isDark) 0.16f else 0.12f)
+                            },
+                            contentColor = if (settings.hasActiveKey()) {
+                                if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.secondary
+                            } else {
+                                if (isApple) AppleSystemColors.orangeTint() else lc.accentGoldText
+                            }
+                        )
+                    }
                     IconButton(onClick = onOpenSettings) {
                         Icon(
                             Icons.Default.Settings,
@@ -198,6 +204,7 @@ fun WritingLabScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(innerPadding)
+            .consumeWindowInsets(innerPadding)
             .imePadding(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -215,26 +222,8 @@ fun WritingLabScreen(
                 }
             }
         } else {
-        // Active Provider banner
+        // Roleplay shortcut banner
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                PillTag(
-                    text = if (settings.hasActiveKey()) "AI: ${settings.activeProvider.displayName} • ${settings.activeModel()}"
-                    else tr("Tryb offline", "Offline Check Mode"),
-                    containerColor = if (settings.hasActiveKey()) MaterialTheme.colorScheme.secondaryContainer else AmberWarn.copy(alpha = 0.16f),
-                    contentColor = if (settings.hasActiveKey()) MaterialTheme.colorScheme.onSecondaryContainer else LexiTheme.colors.accentGoldText
-                )
-                TextButton(onClick = onOpenSettings) {
-                    Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(tr("Konfiguruj AI", "Configure AI"))
-                }
-            }
-            Spacer(modifier = Modifier.height(6.dp))
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()

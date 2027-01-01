@@ -1486,6 +1486,7 @@ private fun SpecialistQuizRow(
     val lc = LexiTheme.colors
     val displayAccent = when {
         !lc.isDark && accent == Color(0xFFFFB830) -> lc.accentGold
+        !lc.isDark && accent == BrandCyan -> lc.accentCyan
         accent == BrandPurple -> lc.accentPurple
         else -> accent
     }

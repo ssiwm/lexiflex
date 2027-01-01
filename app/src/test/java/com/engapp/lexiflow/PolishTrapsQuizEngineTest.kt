@@ -217,4 +217,27 @@ class PolishTrapsQuizEngineTest {
         val session = PolishTrapsQuizEngine.generateSession(pool, TrapQuizCategory.ALL, count = 6, seed = 1)
         assertEquals(6, session.size)
     }
+
+    @Test
+    fun r14_masksTrailingAsciiIpaAfterMaskedTokenAndRespectsUsAccent() {
+        val masked = PolishTrapsQuizEngine.maskTargetInTrap("Wymawiaj /ʃɛdʒuːl/ /sked/ — uważaj na akcent.", "schedule")
+        assertFalse("Trailing /ascii/ after /________/ must be masked: $masked", masked.contains("/sked/"))
+
+        val pool = (1..6).map { i ->
+            VocabEntryEntity(
+                id = 400L + i,
+                term = "colour$i",
+                phoneticUk = "/uk_$i/",
+                phoneticUs = "/us_$i/",
+                entryType = EntryType.WORD,
+                definitionEn = "Def $i",
+                translationPl = "kolor $i",
+                polishTrap = "Trap text $i"
+            )
+        }
+        val usSession = PolishTrapsQuizEngine.generateSession(pool, TrapQuizCategory.ALL, count = 6, seed = 3, accent = "US")
+        val nuanceQs = usSession.filter { it.style == TrapQuestionStyle.MEANING_NUANCE }
+        assertTrue("Expected at least one MEANING_NUANCE item", nuanceQs.isNotEmpty())
+        assertTrue("US session must show phoneticUs: ${nuanceQs.map { it.promptBody }}", nuanceQs.all { it.promptBody.contains("/us_") })
+    }
 }

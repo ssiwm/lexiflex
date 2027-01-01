@@ -231,4 +231,46 @@ class ArticleWebFetcherTest {
         assertTrue(blockBody.contains("First paragraph without close"))
         assertTrue(blockBody.contains("Second block paragraph inside div"))
     }
+
+    @Test
+    fun r14_validatingDnsThrowsIoExceptionUnderAsyncEnqueue() {
+        val dns = ArticleWebFetcher.createValidatingDns {
+            arrayOf(java.net.InetAddress.getByName("127.0.0.1"))
+        }
+        val client = okhttp3.OkHttpClient.Builder().dns(dns).build()
+        val req = okhttp3.Request.Builder().url("https://rebind.example.test/article").build()
+        val latch = java.util.concurrent.CountDownLatch(1)
+        val capturedFailure = java.util.concurrent.atomic.AtomicReference<Throwable?>(null)
+        client.newCall(req).enqueue(object : okhttp3.Callback {
+            override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {
+                capturedFailure.set(e)
+                latch.countDown()
+            }
+
+            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
+                response.close()
+                latch.countDown()
+            }
+        })
+        assertTrue("Async OkHttp call must invoke onFailure instead of crashing dispatcher", latch.await(5, java.util.concurrent.TimeUnit.SECONDS))
+        val err = capturedFailure.get()
+        assertTrue("Expected DisallowedHostException (IOException), got: $err", err is ArticleWebFetcher.Companion.DisallowedHostException)
+
+        val metaDns = ArticleWebFetcher.createValidatingDns {
+            arrayOf(java.net.InetAddress.getByName("169.254.169.254"))
+        }
+        val metaErr = runCatching { metaDns.lookup("metadata.example.test") }.exceptionOrNull()
+        assertTrue("Expected DisallowedHostException for metadata IP, got: $metaErr", metaErr is ArticleWebFetcher.Companion.DisallowedHostException)
+    }
+
+    @Test
+    fun r14_validatePublicHttpsUrlSyntaxAllowsUnknownDomainWithoutDnsCall() {
+        assertEquals(
+            "https://nonexistent.invalid/story",
+            ArticleWebFetcher.validatePublicHttpsUrlSyntax("https://nonexistent.invalid/story")
+        )
+        assertEquals(null, ArticleWebFetcher.validatePublicHttpsUrlSyntax("https://127.0.0.1/story"))
+        assertEquals(null, ArticleWebFetcher.validatePublicHttpsUrlSyntax("https://localhost/story"))
+        assertEquals(null, ArticleWebFetcher.validatePublicHttpsUrlSyntax("http://example.com/story"))
+    }
 }

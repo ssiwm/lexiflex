@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.49.0 / build 54**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.49.1 / build 55**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,703** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.49.0`) | **404** | 500 | OK |
+| `en-GB` | Release Notes (`v1.49.1`) | **404** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.49.0`) | **393** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.49.1`) | **393** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.49.0` (`versionCode = 54`) |
+| **Version** | `1.49.1` (`versionCode = 55`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -92,7 +92,7 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.49.0 (build 54)` (limit: 500 chars)
+### Release Notes — `v1.49.1 (build 55)` (limit: 500 chars)
 ```text
 • Idioms are now a dedicated bottom-bar tab for instant access, cleanly separated from Phrasal Verbs!
 • Dedicated Phrasal Verbs view & separate Idioms vs Phrasal Verbs quizzes in Quiz Arena.
@@ -157,7 +157,7 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.49.0 (build 54)` (limit: 500 znaków)
+### Informacje o wersji — `v1.49.1 (build 55)` (limit: 500 znaków)
 ```text
 • Idiomy mają teraz własną zakładkę w dolnym menu, oddzieloną od Phrasal Verbs!
 • Osobny widok Phrasal Verbs oraz rozdzielone quizy (Idiomy vs Phrasal Verbs) w Quiz Arenie.

@@ -97,8 +97,21 @@ fun PolishTrapsQuizScreen(
     var selectedCategory by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(TrapQuizCategory.ALL) }
     var roundSeed by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(1) }
 
-    val questions = remember(allEntries.size, activeBand, selectedCategory, roundSeed, lang) {
-        PolishTrapsQuizEngine.generateSession(allEntries, selectedCategory, count = 10, seed = roundSeed, lang = lang)
+    val accentCode = if (isUsAccent) "US" else "UK"
+    val questions by androidx.compose.runtime.produceState(
+        initialValue = emptyList<com.engapp.lexiflow.domain.PolishTrapQuestion>(),
+        allEntries.size, activeBand, selectedCategory, roundSeed, lang, accentCode
+    ) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            PolishTrapsQuizEngine.generateSession(
+                entries = allEntries,
+                category = selectedCategory,
+                count = 10,
+                seed = roundSeed,
+                lang = lang,
+                accent = accentCode
+            )
+        }
     }
 
     var index by androidx.compose.runtime.saveable.rememberSaveable(selectedCategory, roundSeed) { mutableIntStateOf(0) }
@@ -145,8 +158,9 @@ fun PolishTrapsQuizScreen(
                         shape = RoundedCornerShape(999.dp),
                         modifier = Modifier.padding(end = 12.dp)
                     ) {
+                        val trapNoun = com.engapp.lexiflow.ui.i18n.plPlural(totalTraps, "pułapka", "pułapki", "pułapek")
                         Text(
-                            text = tr("$totalTraps pułapek", "$totalTraps traps"),
+                            text = tr("$totalTraps $trapNoun", "$totalTraps traps"),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = lc.accentGold,
@@ -217,8 +231,9 @@ fun PolishTrapsQuizScreen(
                                     "Flawless! You dodged every classic trap like a native speaker."
                                 )
                             } else {
+                                val missedNoun = com.engapp.lexiflow.ui.i18n.plPlural(missedIds.size, "pułapka", "pułapki", "pułapek")
                                 tr(
-                                    "Pominąłeś/aś ${missedIds.size} pułapek — wrzuć je do kolejki SRS na powtórkę.",
+                                    "Błędnych odpowiedzi: ${missedIds.size} ($missedNoun) — wrzuć je do kolejki SRS na powtórkę.",
                                     "You missed ${missedIds.size} trap(s) — add them to your SRS queue for review."
                                 )
                             },

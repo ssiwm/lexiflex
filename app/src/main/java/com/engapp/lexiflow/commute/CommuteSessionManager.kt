@@ -158,14 +158,29 @@ class CommuteSessionManager(
             britishAudioPlayer.stop()
         }
         val allRaw = run {
-            runCatching { repository.ensureSeeded() }
+            try {
+                repository.ensureSeeded()
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+            }
             repository.getAllEntriesOnce()
         }
-        val activeBand = runCatching {
+        val activeBand = try {
             repository.settingsFlow.first().profile.resolvedLevelBand()
-        }.getOrDefault(com.engapp.lexiflow.data.local.LevelBand.C1_C2)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Throwable) {
+            com.engapp.lexiflow.data.local.LevelBand.C1_C2
+        }
         val tracks = if (mode == CommutePlaylistMode.BY_TRACK) {
-            runCatching { repository.tracksWithProgressFlow.first() }.getOrDefault(emptyList())
+            try {
+                repository.tracksWithProgressFlow.first()
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                emptyList()
+            }
         } else emptyList()
         val crossRefs = if (mode == CommutePlaylistMode.BY_TRACK) {
             repository.allCrossRefsFlow.first()
@@ -272,13 +287,16 @@ class CommuteSessionManager(
             } catch (ce: CancellationException) {
                 throw ce
             } catch (_: Throwable) {
+                if (_state.value.lastActionBadge == badgeKey) {
+                    _state.value = _state.value.copy(lastActionBadge = "")
+                }
                 return@launch
             }
             val s = _state.value
             val removedIdx = s.playlist.indexOfFirst { it.id == current.id }
             val updatedList = s.playlist.filterNot { it.id == current.id }
             if (updatedList.isEmpty()) {
-                _state.value = s.copy(playlist = emptyList(), currentIndex = 0)
+                _state.value = s.copy(playlist = emptyList(), currentIndex = 0, lastActionBadge = "")
                 stopSession()
                 return@launch
             }
@@ -290,7 +308,8 @@ class CommuteSessionManager(
                 currentIndex = safeIdx,
                 stage = if (wasCurrent) CommuteStage.IDLE else s.stage,
                 pauseRemainingMs = if (wasCurrent) 0L else s.pauseRemainingMs,
-                spokenTextPreview = if (wasCurrent) "" else s.spokenTextPreview
+                spokenTextPreview = if (wasCurrent) "" else s.spokenTextPreview,
+                lastActionBadge = if (wasCurrent) "" else s.lastActionBadge
             )
             notifyService()
             if (wasCurrent && _state.value.isPlaying && !_state.value.isPaused) {
@@ -314,6 +333,9 @@ class CommuteSessionManager(
             } catch (ce: CancellationException) {
                 throw ce
             } catch (_: Throwable) {
+                if (_state.value.lastActionBadge == badgeKey) {
+                    _state.value = _state.value.copy(lastActionBadge = "")
+                }
                 return@launch
             }
             if (_state.value.currentEntry?.id != current.id) return@launch
@@ -350,6 +372,11 @@ class CommuteSessionManager(
                 notifyService()
                 return@launch
             }
+            _state.value = _state.value.copy(
+                isPlaying = true,
+                isPaused = false,
+                isTransientFocusPause = false
+            )
             val startedFgs = startForegroundServiceSafely()
             if (!startedFgs) {
                 abandonAudioFocus()
@@ -360,14 +387,8 @@ class CommuteSessionManager(
                     stage = CommuteStage.IDLE
                 )
                 stopForegroundServiceSafely()
-                notifyService()
                 return@launch
             }
-            _state.value = _state.value.copy(
-                isPlaying = true,
-                isPaused = false,
-                isTransientFocusPause = false
-            )
             restartLoopAtCurrent()
         }
     }
@@ -638,6 +659,7 @@ class CommuteSessionManager(
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                     .build()
             )
+            .setWillPauseWhenDucked(true)
             .setOnAudioFocusChangeListener { change ->
                 scope.launch {
                     when (change) {
@@ -645,7 +667,8 @@ class CommuteSessionManager(
                             pausedByTransientFocus = false
                             if (_state.value.holdsAudioSession) pause()
                         }
-                        AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                        AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,
+                        AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
                             if (_state.value.isPlaying && !_state.value.isPaused) {
                                 pausedByTransientFocus = true
                                 pause(fromTransientFocusLoss = true)

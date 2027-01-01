@@ -179,6 +179,7 @@ class SpeechInputManager(context: Context) {
     fun stopListening() {
         val tokenAtStop = requestToken.get()
         runOnMain {
+            if (requestToken.get() != tokenAtStop) return@runOnMain
             stopWatchdogRunnable?.let { mainHandler.removeCallbacks(it) }
             runCatching { recognizer?.stopListening() }
             val watchdog = Runnable {
@@ -198,8 +199,9 @@ class SpeechInputManager(context: Context) {
     }
 
     fun cancel() {
-        requestToken.incrementAndGet()
+        val cancelledToken = requestToken.incrementAndGet()
         runOnMain {
+            if (requestToken.get() != cancelledToken) return@runOnMain
             stopWatchdogRunnable?.let { mainHandler.removeCallbacks(it) }
             stopWatchdogRunnable = null
             destroyRecognizerOnMain()

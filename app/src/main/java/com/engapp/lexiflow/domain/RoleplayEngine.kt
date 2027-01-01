@@ -213,12 +213,17 @@ object RoleplayEngine {
             val term = w.term.trim()
             if (term !in analyzed && !term.contains(' ') && term.length >= 5) {
                 val lowTerm = ArticleAnalyzer.foldDiacritics(term.lowercase())
-                val stem = when {
-                    lowTerm.endsWith("e") -> lowTerm.dropLast(1)
-                    lowTerm.endsWith("y") -> lowTerm.dropLast(1)
-                    else -> lowTerm
+                val alternatives = mutableListOf(
+                    "${Regex.escape(lowTerm)}(?:s|es|ed|ing|er|est|ly)?"
+                )
+                if (lowTerm.endsWith("e") && !lowTerm.endsWith("ee")) {
+                    val eStem = lowTerm.dropLast(1)
+                    alternatives.add("${Regex.escape(eStem)}(?:ing|ed|er|est|en)")
+                } else if (lowTerm.endsWith("y") && lowTerm[lowTerm.length - 2] !in setOf('a', 'e', 'i', 'o', 'u')) {
+                    val yStem = lowTerm.dropLast(1)
+                    alternatives.add("${Regex.escape(yStem)}(?:ies|ied|ier|iest|ily)")
                 }
-                val matchRx = Regex("(?<![\\p{L}\\p{N}])(?:${Regex.escape(lowTerm)}|${Regex.escape(stem)}(?:s|es|ed|d|ing|er|est|ly|ies|ied))(?![\\p{L}\\p{N}])")
+                val matchRx = Regex("(?<![\\p{L}\\p{N}])(?:${alternatives.joinToString("|")})(?![\\p{L}\\p{N}])")
                 if (matchRx.containsMatchIn(low)) {
                     analyzed.add(term)
                 }

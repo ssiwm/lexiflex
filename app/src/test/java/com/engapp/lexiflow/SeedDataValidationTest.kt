@@ -233,6 +233,8 @@ class SeedDataValidationTest {
         (c12Seed.entries + b12Seed.entries).forEach { entry ->
             if (entry.artAssetKey.isNotBlank()) {
                 assertTrue("Invalid artAssetKey '${entry.artAssetKey}' on '${entry.term}'", artKeyRegex.matches(entry.artAssetKey))
+                val webp = File(artDir, "${entry.artAssetKey}.webp")
+                assertTrue("Missing bundled artwork file '${webp.name}' for '${entry.term}'", webp.exists() && webp.length() > 0L)
                 referencedKeys.add(entry.artAssetKey)
             }
         }

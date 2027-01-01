@@ -63,6 +63,48 @@ data class BackupRestoreSummary(
 object BackupCodec {
     const val CURRENT_BACKUP_VERSION = 4
     const val MAX_BACKUP_BYTES = 15 * 1024 * 1024
+    const val MAX_JSON_NESTING_DEPTH = 32
+    const val MAX_ENTRIES_CAP = 5_000
+    const val MAX_WRITING_SUBMISSIONS_CAP = 5_000
+    const val MAX_SAVED_ARTICLES_CAP = 1_000
+    const val MAX_ROLEPLAY_HISTORY_CAP = 1_000
+    const val MAX_TRACKS_CAP = 500
+    const val MAX_STUDY_LOGS_CAP = 5_000
+
+    private val VALID_ENTRY_TYPES = setOf("WORD", "IDIOM", "PHRASAL_VERB")
+    private val VALID_CEFR_LEVELS = setOf("B1", "B2", "C1", "C2")
+    private val safeAssetKeyRx = Regex("^[a-z0-9_]{1,64}$")
+
+    internal fun checkJsonNestingDepth(json: String, maxDepth: Int = MAX_JSON_NESTING_DEPTH): Boolean {
+        var depth = 0
+        var inString = false
+        var escaped = false
+        for (i in 0 until json.length) {
+            val ch = json[i]
+            if (inString) {
+                if (escaped) {
+                    escaped = false
+                } else if (ch == '\\') {
+                    escaped = true
+                } else if (ch == '"') {
+                    inString = false
+                }
+            } else {
+                when (ch) {
+                    '"' -> inString = true
+                    '{', '[' -> {
+                        depth++
+                        if (depth > maxDepth) return false
+                    }
+                    '}', ']' -> {
+                        depth--
+                        if (depth < 0) return false
+                    }
+                }
+            }
+        }
+        return true
+    }
 
     private val USER_EXAMPLE_LABELS = setOf("Article", "AI Context", "Custom")
     private val VALID_KNOWLEDGE_STATES = setOf(
@@ -267,15 +309,19 @@ object BackupCodec {
             examplesJson = (entry.examplesJson as String?).orEmpty().ifBlank { "[]" },
             synonymsJson = (entry.synonymsJson as String?).orEmpty().ifBlank { "[]" }
         )
+        val rawCefr = (entry.cefrLevel as String?).orEmpty().trim().uppercase()
+        val normCefr = rawCefr.takeIf { it in VALID_CEFR_LEVELS } ?: "C1"
+        val rawEntryType = (entry.entryType as String?).orEmpty().trim().uppercase()
+        val normEntryType = rawEntryType.takeIf { it in VALID_ENTRY_TYPES } ?: "WORD"
         return VocabEntryEntity(
             id = if (forceCustom) 0L else entry.id,
             term = term,
             phoneticUk = (entry.phoneticUk as String?).orEmpty(),
             phoneticUs = (entry.phoneticUs as String?).orEmpty(),
             partOfSpeech = (entry.partOfSpeech as String?).orEmpty().ifBlank { "word" },
-            cefrLevel = (entry.cefrLevel as String?).orEmpty().ifBlank { "C1" },
+            cefrLevel = normCefr,
             registerTag = (entry.registerTag as String?).orEmpty().ifBlank { "Formal" },
-            entryType = (entry.entryType as String?).orEmpty().ifBlank { "WORD" },
+            entryType = normEntryType,
             definitionEn = (entry.definitionEn as String?).orEmpty(),
             translationPl = (entry.translationPl as String?).orEmpty(),
             nuanceNote = (entry.nuanceNote as String?).orEmpty(),
@@ -291,10 +337,10 @@ object BackupCodec {
             srsLapses = entry.srsLapses.coerceAtLeast(0),
             srsNextReviewAt = entry.srsNextReviewAt.coerceAtLeast(0L),
             visualScene = (entry.visualScene as String?).orEmpty()
-                .trim().takeIf { it.matches(Regex("^[a-z0-9_]{1,64}$")) } ?: "prism",
+                .trim().takeIf { it.matches(safeAssetKeyRx) } ?: "prism",
             visualMetaphor = (entry.visualMetaphor as String?).orEmpty(),
             artAssetKey = (entry.artAssetKey as String?).orEmpty()
-                .trim().takeIf { it.matches(Regex("^[a-z0-9_]{1,64}$")) }.orEmpty(),
+                .trim().takeIf { it.matches(safeAssetKeyRx) }.orEmpty(),
             customImagePath = "",
             audioUkUrl = (entry.audioUkUrl as String?).orEmpty().trim().takeIf { isValidSyntacticPublicHttpsUrl(it) }.orEmpty(),
             frequencyRank = if (entry.frequencyRank > 0) entry.frequencyRank else 9999,
@@ -314,6 +360,7 @@ object BackupCodec {
         require(trimmed.isNotEmpty()) { "Backup JSON is empty." }
         val byteLen = trimmed.toByteArray(StandardCharsets.UTF_8).size
         require(byteLen <= MAX_BACKUP_BYTES) { "Backup file exceeds 15 MB limit." }
+        require(checkJsonNestingDepth(trimmed)) { "Backup JSON exceeds maximum nesting depth ($MAX_JSON_NESTING_DEPTH)." }
 
         val parsedElement = JsonParser.parseString(trimmed)
         require(parsedElement.isJsonObject) { "Backup JSON must be an object." }
@@ -321,6 +368,21 @@ object BackupCodec {
         require(RECOGNIZED_ROOT_KEYS.any { rootObj.has(it) }) {
             "File does not appear to be a LexiFlow backup."
         }
+        fun requireArrayCap(key: String, max: Int) {
+            val el = rootObj.get(key)
+            if (el != null && el.isJsonArray) {
+                require(el.asJsonArray.size() <= max) { "Backup collection '$key' exceeds maximum limit ($max)." }
+            }
+        }
+        requireArrayCap("wordProgress", MAX_ENTRIES_CAP)
+        requireArrayCap("customEntries", MAX_ENTRIES_CAP)
+        requireArrayCap("entries", MAX_ENTRIES_CAP)
+        requireArrayCap("writingSubmissions", MAX_WRITING_SUBMISSIONS_CAP)
+        requireArrayCap("savedArticles", MAX_SAVED_ARTICLES_CAP)
+        requireArrayCap("roleplayHistory", MAX_ROLEPLAY_HISTORY_CAP)
+        requireArrayCap("customTracks", MAX_TRACKS_CAP)
+        requireArrayCap("tracks", MAX_TRACKS_CAP)
+        requireArrayCap("studyLogs", MAX_STUDY_LOGS_CAP)
 
         val raw = prettyGson.fromJson(rootObj, BackupPayload::class.java)
             ?: error("Invalid backup JSON format.")

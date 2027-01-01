@@ -426,4 +426,24 @@ class QuizArenaEngineTest {
         val rounds = QuizArenaEngine.buildMatchPairsRounds(usPool, usPool, rounds = 1, pairsPerRound = 5, seed = 11)
         assertTrue(rounds.first().pairs.all { it.phoneticUs.startsWith("/us_") })
     }
+
+    @Test
+    fun r14_synonymsRegisterExcludesSharedSynonymDistractors() {
+        val pool = listOf(
+            makeEntry(id = 901, term = "lucid", pl = "klarowny", level = "C1", syns = listOf("clear", "coherent")),
+            makeEntry(id = 902, term = "pellucid", pl = "przejrzysty", level = "C2", syns = listOf("clear", "transparent")),
+            makeEntry(id = 903, term = "opaque", pl = "nieprzejrzysty", level = "C1", syns = listOf("obscure", "murky")),
+            makeEntry(id = 904, term = "turbulent", pl = "burzliwy", level = "C1", syns = listOf("chaotic", "volatile")),
+            makeEntry(id = 905, term = "ephemeral", pl = "ulotny", level = "C2", syns = listOf("fleeting", "transient")),
+            makeEntry(id = 906, term = "austere", pl = "surowy", level = "C1", syns = listOf("stark", "spartan"))
+        )
+        for (seed in 0..15) {
+            val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.SYNONYMS_REGISTER, listOf(pool[0]), pool, count = 1, seed = seed)
+            val q = qs.firstOrNull() ?: continue
+            val wrong = q.options.filter { it != q.correctOption }
+            assertFalse("Shared-synonym term 'pellucid' must not be a wrong distractor for 'lucid': ${q.options}", wrong.any { it.equals("pellucid", ignoreCase = true) })
+            assertFalse("Shared synonym 'clear' must not be a wrong distractor for 'lucid': ${q.options}", wrong.any { it.equals("clear", ignoreCase = true) })
+            assertFalse("Shared synonym 'transparent' must not be a wrong distractor for 'lucid': ${q.options}", wrong.any { it.equals("transparent", ignoreCase = true) })
+        }
+    }
 }

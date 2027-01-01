@@ -40,6 +40,8 @@ class AppContainer(application: Application) {
     private val reminderSyncMutex = Mutex()
     @Volatile
     private var lastReminderSignature: ReminderSignature? = null
+    @Volatile
+    private var lastReminderWasReplaced: Boolean = false
 
     val sharedHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -84,16 +86,22 @@ class AppContainer(application: Application) {
                 minute = fresh.reminderMinute
             )
             val previousSig = lastReminderSignature
-            val shouldSync = previousSig == null || sig != previousSig
+            val shouldSync = previousSig == null ||
+                sig != previousSig ||
+                (replaceExisting && !lastReminderWasReplaced)
             if (shouldSync) {
-                val effectiveReplace = replaceExisting
                 runCatching {
                     ReminderScheduler.syncSchedule(
                         context = application,
                         settings = fresh,
-                        replaceExisting = effectiveReplace
+                        replaceExisting = replaceExisting
                     )
                 }.onSuccess {
+                    lastReminderWasReplaced = if (sig != previousSig) {
+                        replaceExisting
+                    } else {
+                        lastReminderWasReplaced || replaceExisting
+                    }
                     lastReminderSignature = sig
                 }
             }

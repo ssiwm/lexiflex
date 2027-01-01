@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -333,7 +334,10 @@ fun ArticleReaderScreen(
                         }) {
                             Icon(
                                 if (audioState.isPlaying) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = if (audioState.isPlaying) tr("Zatrzymaj lektora", "Stop narrator") else tr("Czytaj na głos (UK)", "Read aloud UK"),
+                                contentDescription = if (audioState.isPlaying) tr("Zatrzymaj lektora", "Stop narrator") else {
+                                    val ac = if (isUsAccent) "US" else "UK"
+                                    tr("Czytaj na głos ($ac)", "Read aloud $ac")
+                                },
                                 tint = if (audioState.isPlaying) (if (LexiTheme.isApple) AppleSystemColors.redTint() else com.engapp.lexiflow.ui.theme.RoseError) else lc.accentCyan
                             )
                         }
@@ -352,6 +356,7 @@ fun ArticleReaderScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .consumeWindowInsets(padding)
                 .imePadding()
         ) {
             if (showInputPanel) {
@@ -421,8 +426,9 @@ fun ArticleReaderScreen(
                                                         color = (if (LexiTheme.isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = if (lc.isDark) 0.22f else 0.12f),
                                                         shape = RoundedCornerShape(999.dp)
                                                     ) {
+                                                        val wordNoun = com.engapp.lexiflow.ui.i18n.plPlural(detectedCount, "słowo", "słowa", "słów")
                                                         Text(
-                                                            tr("$detectedCount słów", "$detectedCount hits"),
+                                                            tr("$detectedCount $wordNoun", "$detectedCount hits"),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = lc.accentPurple,
                                                             fontWeight = FontWeight.Bold,
@@ -833,10 +839,11 @@ fun ArticleReaderScreen(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
                                             Icon(Icons.Default.Headphones, contentDescription = null, tint = lc.accentCyan, modifier = Modifier.size(18.dp))
+                                            val ac = if (isUsAccent) "US" else "UK"
                                             Text(
                                                 text = tr(
-                                                    "Czytaj artykuł na głos (UK) • ${paragraphs.size} ak.",
-                                                    "Read article aloud (UK) • ${paragraphs.size} para."
+                                                    "Czytaj artykuł na głos ($ac) • ${paragraphs.size} ak.",
+                                                    "Read article aloud ($ac) • ${paragraphs.size} para."
                                                 ),
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.SemiBold,

@@ -120,13 +120,18 @@ fun DictionaryScreen(
         if (settingsLoaded && activeFilter !in visibleFilters) activeFilter = DictFilter.ALL
     }
 
-    val filtered = remember(entries, query, activeFilter, activeSort) {
-        DictionaryFilterEngine.filterAndSort(
-            entries = entries,
-            query = query,
-            filter = activeFilter,
-            sort = activeSort
-        )
+    val filtered by androidx.compose.runtime.produceState(
+        initialValue = emptyList<com.engapp.lexiflow.data.local.VocabEntryEntity>(),
+        entries, query, activeFilter, activeSort
+    ) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            DictionaryFilterEngine.filterAndSort(
+                entries = entries,
+                query = query,
+                filter = activeFilter,
+                sort = activeSort
+            )
+        }
     }
 
     Scaffold(
@@ -208,8 +213,9 @@ fun DictionaryScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val entryNoun = com.engapp.lexiflow.ui.i18n.plPlural(filtered.size, "hasło", "hasła", "haseł")
                     Text(
-                        text = tr("${filtered.size} haseł", "${filtered.size} entries"),
+                        text = tr("${filtered.size} $entryNoun", "${filtered.size} entries"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -289,7 +295,7 @@ fun DictionaryScreen(
 
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 108.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = if (isApple) 24.dp else 88.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 // Online / AI lookup card

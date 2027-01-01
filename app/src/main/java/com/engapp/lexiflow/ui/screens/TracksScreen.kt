@@ -97,7 +97,7 @@ fun TracksScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = if (isApple) 0.dp else 8.dp, bottom = 88.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = if (isApple) 0.dp else 8.dp, bottom = if (isApple) 24.dp else 88.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (isApple) {

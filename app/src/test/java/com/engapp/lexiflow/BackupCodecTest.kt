@@ -484,6 +484,29 @@ class BackupCodecTest {
     }
 
     @Test
+    fun r14_rejectsExcessiveNestingDepthAndCollectionCapsAndSanitizesCefrAndType() {
+        val deep = "{\"version\":4,\"x\":" + "[".repeat(40) + "0" + "]".repeat(40) + "}"
+        assertTrue("Deeply nested JSON must be rejected before Gson parse", BackupCodec.parseAndValidate(deep).isFailure)
+
+        val tooManyTracks = "{\"version\":4,\"customTracks\":[" +
+            (1..(BackupCodec.MAX_TRACKS_CAP + 2)).joinToString(",") { "{\"id\":\"t$it\",\"title\":\"T$it\"}" } +
+            "]}"
+        assertTrue("Over-cap customTracks must be rejected", BackupCodec.parseAndValidate(tooManyTracks).isFailure)
+
+        val sanitizeJson = """
+            {
+              "version": 4,
+              "customEntries": [
+                { "term": "resilient", "entryType": "BOGUS_TYPE", "cefrLevel": "b2" }
+              ]
+            }
+        """.trimIndent()
+        val parsed = BackupCodec.parseAndValidate(sanitizeJson).getOrThrow()
+        assertEquals("WORD", parsed.customEntries.first().entryType)
+        assertEquals("B2", parsed.customEntries.first().cefrLevel)
+    }
+
+    @Test
     fun buildExportFilename_formatsTimestampCleanly() {
         val name = BackupCodec.buildExportFilename(LocalDateTime.of(2026, 12, 27, 23, 35))
         assertEquals("lexiflow_backup_2026-12-27_2335.json", name)

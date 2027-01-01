@@ -69,35 +69,44 @@ object PolishTrapsQuizEngine {
         return if (filtered.size >= 4) filtered else withTraps
     }
 
+    private val ipaSlashRx = Regex("/[^/\\s]{2,}/")
+    private val asciiCueWordRx = Regex("[a-zA-Z]{2,10}")
+    private val phoneticBeforeCueRx = Regex("(?:never|sounds\\s+like|pronounced|wymow|nie)\\b", RegexOption.IGNORE_CASE)
+    private val phoneticAfterCueRx = Regex("^[\\s,;.!?)]*\\b(?:not|never|nie)\\b", RegexOption.IGNORE_CASE)
+    private val asciiBeforeMaskedRx = Regex("/[a-zA-Z]{2,10}/(?=[\\s,;()—–-]{0,12}(?:not|never|nie|vs\\.?)?[\\s,;()—–-]{0,6}/________/)", RegexOption.IGNORE_CASE)
+    private val asciiAfterMaskedRx = Regex("(?<=/________/[\\s,;()—–-]{0,12}(?:not|never|nie|vs\\.?)?[\\s,;()—–-]{0,6})/[a-zA-Z]{2,10}/", RegexOption.IGNORE_CASE)
+    private val leadingArticleToRx = Regex("^(a|an|the|to)\\s+", RegexOption.IGNORE_CASE)
+    private val multiSpaceRx = Regex("\\s+")
+
     fun maskTargetInTrap(trapText: String, term: String): String {
         if (trapText.isBlank() || term.isBlank()) return trapText
         var result = trapText
         val cleanTerm = term.trim()
 
         // 1. Mask IPA phonetic transcriptions like /dɪˈvaɪz/ or /kjuː/ and ASCII respellings near phonetic cues
-        result = Regex("/[^/\\s]{2,}/").replace(result) { m ->
+        result = ipaSlashRx.replace(result) { m ->
             val inner = m.value.trim('/')
             val hasIpaGlyph = inner.any { ch -> ch in "ˈˌɪʊəɛæɒɔʌɑɜːŋʃʒθðʤʧɡ" }
             val start = (m.range.first - 28).coerceAtLeast(0)
             val before = result.substring(start, m.range.first)
             val after = result.substring(m.range.last + 1, (m.range.last + 24).coerceAtMost(result.length))
-            val isAsciiPhoneticCue = inner.matches(Regex("[a-zA-Z]{2,10}")) &&
-                (Regex("(?:never|sounds\\s+like|pronounced|wymow|nie)\\b", RegexOption.IGNORE_CASE).containsMatchIn(before) ||
+            val isAsciiPhoneticCue = asciiCueWordRx.matches(inner) &&
+                (phoneticBeforeCueRx.containsMatchIn(before) ||
                     before.contains("/________/") ||
                     after.contains("/________/") ||
-                    Regex("^[\\s,;.!?)]*\\b(?:not|never|nie)\\b", RegexOption.IGNORE_CASE).containsMatchIn(after))
+                    phoneticAfterCueRx.containsMatchIn(after))
             if (hasIpaGlyph || isAsciiPhoneticCue) "/________/" else m.value
         }
-        // Second pass for /ascii/ appearing right before a newly masked /________/
-        result = Regex("/[a-zA-Z]{2,10}/(?=[\\s,;()—–-]{0,12}(?:not|never|nie|vs\\.?)?[\\s,;()—–-]{0,6}/________/)", RegexOption.IGNORE_CASE)
-            .replace(result, "/________/")
+        // Second pass for /ascii/ appearing right before or right after a newly masked /________/
+        result = asciiBeforeMaskedRx.replace(result, "/________/")
+        result = asciiAfterMaskedRx.replace(result, "/________/")
 
         // 2. Mask exact term (Unicode word-boundary safe)
         result = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(cleanTerm)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
             .replace(result, "________")
 
         // 2. Mask version without leading article/to
-        val core = cleanTerm.replace(Regex("^(a|an|the|to)\\s+", RegexOption.IGNORE_CASE), "").trim()
+        val core = cleanTerm.replace(leadingArticleToRx, "").trim()
         if (core.length >= 3) {
             result = Regex("(?<![\\p{L}\\p{N}])${Regex.escape(core)}(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
                 .replace(result, "________")
@@ -358,7 +367,8 @@ object PolishTrapsQuizEngine {
         category: TrapQuizCategory = TrapQuizCategory.ALL,
         count: Int = 10,
         seed: Int = 0,
-        lang: AppLang = AppLang.PL
+        lang: AppLang = AppLang.PL,
+        accent: String = "UK"
     ): List<PolishTrapQuestion> {
         if (count <= 0) return emptyList()
         val pool = filterByCategory(entries, category)
@@ -376,13 +386,13 @@ object PolishTrapsQuizEngine {
             when (desiredStyle) {
                 TrapQuestionStyle.CONTEXT_PITFALL -> buildContextPitfallQuestion(target, pool, idx + seed, lang)
                     ?: buildTrapToTermQuestion(target, pool, rng, lang)
-                    ?: buildMeaningNuanceQuestion(target, pool, rng, lang)
-                TrapQuestionStyle.MEANING_NUANCE -> buildMeaningNuanceQuestion(target, pool, rng, lang)
+                    ?: buildMeaningNuanceQuestion(target, pool, rng, lang, accent)
+                TrapQuestionStyle.MEANING_NUANCE -> buildMeaningNuanceQuestion(target, pool, rng, lang, accent)
                     ?: buildContextPitfallQuestion(target, pool, idx + seed, lang)
                     ?: buildTrapToTermQuestion(target, pool, rng, lang)
                 TrapQuestionStyle.TRAP_TO_TERM -> buildTrapToTermQuestion(target, pool, rng, lang)
                     ?: buildContextPitfallQuestion(target, pool, idx + seed, lang)
-                    ?: buildMeaningNuanceQuestion(target, pool, rng, lang)
+                    ?: buildMeaningNuanceQuestion(target, pool, rng, lang, accent)
             }
         }
     }
@@ -519,7 +529,8 @@ object PolishTrapsQuizEngine {
         target: VocabEntryEntity,
         pool: List<VocabEntryEntity>,
         rng: Random,
-        lang: AppLang = AppLang.PL
+        lang: AppLang = AppLang.PL,
+        accent: String = "UK"
     ): PolishTrapQuestion? {
         val distractors = pool
             .filter {
@@ -533,6 +544,11 @@ object PolishTrapsQuizEngine {
             .take(3)
         if (distractors.size < 3) return null
 
+        val phonetic = if (accent.equals("US", ignoreCase = true)) {
+            target.phoneticUs.ifBlank { target.phoneticUk }
+        } else {
+            target.phoneticUk
+        }
         return PolishTrapQuestion(
             target = target,
             style = TrapQuestionStyle.MEANING_NUANCE,
@@ -540,7 +556,7 @@ object PolishTrapsQuizEngine {
                 "Wybierz dokładny polski niuans (uwaga na fałszywych przyjaciół!):",
                 "Choose the exact Polish nuance (avoid false friends!):"
             ),
-            promptBody = "${target.term}  ${target.phoneticUk}",
+            promptBody = "${target.term}  $phonetic",
             options = (listOf(target.translationPl) + distractors).shuffled(rng),
             correctOption = target.translationPl,
             blurArtworkBeforeAnswer = false

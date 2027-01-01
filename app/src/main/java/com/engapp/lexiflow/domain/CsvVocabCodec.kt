@@ -26,6 +26,7 @@ data class CsvImportSummary(
 object CsvVocabCodec {
     private const val UTF8_BOM = "\uFEFF"
     const val MAX_CSV_CHARS = 2_000_000
+    const val MAX_CSV_ROWS = 5_000
     private val HEADER_NAMES = setOf("term", "word", "expression", "front", "slowo", "słowo", "hasło", "haslo")
     private val FILENAME_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd_HHmm")
 
@@ -315,6 +316,9 @@ object CsvVocabCodec {
 
         for (cols in records) {
             if (cols.isEmpty() || cols.all { it.isBlank() }) continue
+            if (rows.size >= MAX_CSV_ROWS) {
+                throw IllegalArgumentException("CSV exceeds maximum limit of $MAX_CSV_ROWS rows.")
+            }
             val first = cleanCol(cols[0])
             if (!headerChecked) {
                 headerChecked = true
@@ -403,12 +407,14 @@ object CsvVocabCodec {
                         field.setLength(0)
                         records.add(currentRow.toList())
                         currentRow.clear()
+                        if (records.size > MAX_CSV_ROWS + 5) return records
                     }
                     '\n' -> {
                         currentRow.add(field.toString())
                         field.setLength(0)
                         records.add(currentRow.toList())
                         currentRow.clear()
+                        if (records.size > MAX_CSV_ROWS + 5) return records
                     }
                     else -> field.append(ch)
                 }

@@ -166,6 +166,7 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val persisted by viewModel.settings.collectAsStateWithLifecycle()
+    val settingsLoaded by viewModel.settingsLoaded.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val testState by viewModel.settingsTestState.collectAsStateWithLifecycle()
     val backupFeedback by viewModel.backupFeedback.collectAsStateWithLifecycle()
@@ -405,6 +406,8 @@ fun SettingsScreen(
         if (needsRuntimePermission) {
             pendingPermissionAction = action
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else if (!androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            reminderFeedback = ReminderFeedbackKind.PERMISSION_DENIED
         } else {
             onGranted()
         }
@@ -422,8 +425,8 @@ fun SettingsScreen(
         AiProvider.CUSTOM -> listOf("gpt-4.1-mini", "llama-3.3-70b-versatile")
     }
 
-    val currentKey = aiDraft.activeApiKey()
-    val currentModel = aiDraft.activeModel()
+    val currentKey = aiDraft.rawApiKey(aiDraft.activeProvider)
+    val currentModel = aiDraft.rawModel(aiDraft.activeProvider)
 
     var showApiHelp by rememberSaveable { mutableStateOf(false) }
     val isApple = LexiTheme.isApple
@@ -943,7 +946,7 @@ fun SettingsScreen(
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         modelPresets.forEach { preset ->
                             FilterChip(
-                                selected = currentModel == preset,
+                                selected = currentModel.trim() == preset,
                                 onClick = { viewModel.updateAiDraftModel(aiDraft.activeProvider, preset) },
                                 label = { Text(preset, style = MaterialTheme.typography.labelSmall) }
                             )
@@ -961,7 +964,7 @@ fun SettingsScreen(
                                     }
                                 }
                             },
-                            enabled = !testState.isTesting,
+                            enabled = settingsLoaded && !testState.isTesting,
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(12.dp),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
@@ -976,8 +979,14 @@ fun SettingsScreen(
                             onClick = {
                                 val snap = aiDraft
                                 val savedVer = aiOverlay.version
-                                viewModel.saveAllAiConfigs(snap, aiOverlay.editedKeys.keys, draftVersion = savedVer)
+                                viewModel.saveAllAiConfigs(
+                                    draft = snap,
+                                    dirtyKeyProviders = aiOverlay.editedKeys.keys,
+                                    draftVersion = savedVer,
+                                    showSavedFeedback = true
+                                )
                             },
+                            enabled = settingsLoaded && !testState.isTesting,
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(tr("Zapisz AI", "Save AI Config"), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -2247,10 +2256,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.49.0"
+                    val verName = pkgInfo?.versionName ?: "1.49.1"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 54L
+                    } ?: 55L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,
@@ -2373,15 +2382,22 @@ fun SettingsScreen(
             confirmButton = {
                 ApplePrimaryButton(
                     onClick = {
-                        BackupCodec.parseAndValidate(jsonInput)
-                            .onSuccess { payload ->
-                                pendingImportJson = jsonInput
-                                pendingImportPreview = BackupCodec.preview(payload)
-                                showImportDialog = false
+                        val rawCopy = jsonInput
+                        coroutineScope.launch {
+                            val parsed = withContext(Dispatchers.Default) {
+                                BackupCodec.parseAndValidate(rawCopy)
+                                    .map { it to BackupCodec.preview(it) }
                             }
-                            .onFailure { err ->
-                                pasteError = err.message ?: lang.pick("Nieprawidłowy JSON.", "Invalid JSON.")
-                            }
+                            parsed
+                                .onSuccess { (_, preview) ->
+                                    pendingImportJson = rawCopy
+                                    pendingImportPreview = preview
+                                    showImportDialog = false
+                                }
+                                .onFailure { err ->
+                                    pasteError = err.message ?: lang.pick("Nieprawidłowy JSON.", "Invalid JSON.")
+                                }
+                        }
                     },
                     enabled = jsonInput.isNotBlank()
                 ) { Text(tr("Dalej", "Next")) }

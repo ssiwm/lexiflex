@@ -358,12 +358,16 @@ class BritishAudioPlayer(
                         val buf = ByteArray(8192)
                         var total = 0
                         val maxBytes = 5_000_000
-                        while (total < maxBytes) {
+                        while (total <= maxBytes) {
                             currentCoroutineContext().ensureActive()
-                            val read = stream.read(buf, 0, minOf(buf.size, maxBytes - total))
+                            val toRead = minOf(buf.size, maxBytes + 1 - total)
+                            val read = stream.read(buf, 0, toRead)
                             if (read <= 0) break
-                            out.write(buf, 0, read)
                             total += read
+                            if (total > maxBytes) {
+                                return@use null
+                            }
+                            out.write(buf, 0, read)
                         }
                         out.toByteArray()
                     } ?: return@withContext null
@@ -481,7 +485,6 @@ class BritishAudioPlayer(
         var prepared = false
         var registered = false
         try {
-            requestTransientAudioFocus(token)
             val player = MediaPlayer()
             createdPlayer = player
             player.apply {
@@ -552,9 +555,9 @@ class BritishAudioPlayer(
             oldDeferred?.complete(Unit)
             if (!shouldStart) {
                 createdPlayer = null
-                abandonTransientAudioFocus(token)
                 return@withContext PlayOutcome.SUPERSEDED
             }
+            requestTransientAudioFocus(token)
             var ownsRelease = false
             val startedSafely = synchronized(playerLock) {
                 if (activePlayer !== player || activePlayerToken != token || !speakGen.isCurrent(expectedGen)) {
@@ -658,9 +661,6 @@ class BritishAudioPlayer(
                 var prepared = false
                 var registered = false
                 try {
-                    if (manageAudioFocus) {
-                        requestTransientAudioFocus(token)
-                    }
                     val player = MediaPlayer()
                     createdPlayer = player
                     player.apply {
@@ -737,9 +737,11 @@ class BritishAudioPlayer(
                     oldDeferred?.complete(Unit)
                     if (!shouldStart) {
                         createdPlayer = null
-                        if (manageAudioFocus) abandonTransientAudioFocus(token)
                         done.complete(Unit)
                         return@withContext PlayOutcome.SUPERSEDED
+                    }
+                    if (manageAudioFocus) {
+                        requestTransientAudioFocus(token)
                     }
                     var ownsRelease = false
                     var appliedSpeedValue = 1.0f

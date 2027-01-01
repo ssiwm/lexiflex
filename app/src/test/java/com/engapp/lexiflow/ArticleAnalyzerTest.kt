@@ -341,4 +341,16 @@ class ArticleAnalyzerTest {
         assertFalse("Should not bleed across opening quote after Inc.: $s3", s3!!.contains("Acme"))
         assertTrue("Expected quoted sentence: $s3", s3.contains("The market surge"))
     }
+
+    @Test
+    fun r14_matchesTwoWordCustomEntriesStartingWithArticleOrTo() {
+        val entries = listOf(
+            VocabEntryEntity(id = 801, term = "a must", entryType = EntryType.IDIOM, definitionEn = "essential item", translationPl = "konieczność", isCustom = true),
+            VocabEntryEntity(id = 802, term = "the ropes", entryType = EntryType.IDIOM, definitionEn = "procedures", translationPl = "tajniki", isCustom = true),
+            VocabEntryEntity(id = 803, term = "to hand", entryType = EntryType.IDIOM, definitionEn = "available nearby", translationPl = "pod ręką", isCustom = true)
+        )
+        val res = ArticleAnalyzer.analyzeArticle("Good notes are a must; keep a guide to hand while learning the ropes.", entries)
+        val matched = res.uniqueMatchedEntries.map { it.term }.toSet()
+        assertEquals(setOf("a must", "the ropes", "to hand"), matched)
+    }
 }

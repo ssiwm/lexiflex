@@ -57,6 +57,8 @@ data class ActiveRecallPrompt(
 )
 
 object PracticeExerciseGenerator {
+    private val articleRx = Regex("\\b(a|an)\\s+([A-Za-z][A-Za-z'-]*)", RegexOption.IGNORE_CASE)
+    private val whitespaceSplitRx = Regex("\\s+")
 
     fun pickStageForCard(
         selectedMode: PracticeMode,
@@ -192,7 +194,6 @@ object PracticeExerciseGenerator {
         }
 
         fun fixIndefiniteArticle(phrase: String): String {
-            val articleRx = Regex("\\b(a|an)\\s+([A-Za-z][A-Za-z'-]*)", RegexOption.IGNORE_CASE)
             return articleRx.replace(phrase) { m ->
                 val art = m.groupValues[1]
                 val next = m.groupValues[2]
@@ -221,28 +222,49 @@ object PracticeExerciseGenerator {
         val targetPos = primaryPos(entry.partOfSpeech)
         val isSingleWord = entry.entryType == com.engapp.lexiflow.data.local.EntryType.WORD
         val isPhrasal = entry.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB
-        val entryWordCount = entry.term.trim().split(Regex("\\s+")).size
+        val entryWordCount = entry.term.trim().split(whitespaceSplitRx).size
+
+        // Detect actual surface form of entry.term inside correct (handles inflected collocations like "curbing inflation")
+        val targetSurface = findHighlightRanges(correct, entry.term)
+            .firstOrNull()
+            ?.let { r -> correct.substring(r) }
+            ?: entry.term.trim()
 
         // Prefer swapped-partner distractors for WORD (matching POS) and PHRASAL_VERB (matching word count), max 1 per source entry
         val partnerCandidates = if (isSingleWord || isPhrasal) {
-            pool
+            val eligiblePool = pool
                 .filter {
                     it.id != entry.id &&
                         it.entryType == entry.entryType &&
                         (!isSingleWord || primaryPos(it.partOfSpeech) == targetPos) &&
-                        (!isPhrasal || it.term.trim().split(Regex("\\s+")).size == entryWordCount)
+                        (!isPhrasal || it.term.trim().split(whitespaceSplitRx).size == entryWordCount)
                 }
-                .shuffled(rng)
+            // Shuffle index list only when small or sample lazily
+            val sampledPool = if (eligiblePool.size <= 160) eligiblePool.shuffled(rng) else {
+                val chosen = HashSet<Int>(minOf(eligiblePool.size, 160))
+                val out = ArrayList<VocabEntryEntity>(160)
+                while (out.size < 160 && chosen.size < eligiblePool.size) {
+                    val idx = rng.nextInt(eligiblePool.size)
+                    if (chosen.add(idx)) out.add(eligiblePool[idx])
+                }
+                out
+            }
+            sampledPool
                 .asSequence()
                 .mapNotNull { other ->
                     val otherLow = other.term.trim().lowercase()
                     if (otherLow.length < 3) return@mapNotNull null
-                    val wholeWordRx = Regex("(?i)(?<![\\p{L}\\p{N}])${Regex.escape(otherLow)}(?![\\p{L}\\p{N}])")
                     other.collocations().firstNotNullOfOrNull { c ->
                         val trimmed = c.trim()
                         if (trimmed.isBlank() || trimmed.lowercase().contains(termLower)) return@firstNotNullOfOrNull null
-                        val match = wholeWordRx.find(trimmed) ?: return@firstNotNullOfOrNull null
-                        val swapped = fixIndefiniteArticle(trimmed.replaceRange(match.range, entry.term.trim()))
+                        val range = findHighlightRanges(trimmed, other.term).firstOrNull()
+                            ?: return@firstNotNullOfOrNull null
+                        val replacement = if (range.first == 0 && trimmed[0].isUpperCase()) {
+                            targetSurface.replaceFirstChar { it.uppercaseChar() }
+                        } else {
+                            targetSurface.replaceFirstChar { it.lowercaseChar() }
+                        }
+                        val swapped = fixIndefiniteArticle(trimmed.replaceRange(range, replacement))
                         if (swapped.equals(correct, ignoreCase = true) || ownCollocs.any { it.equals(swapped, ignoreCase = true) }) {
                             null
                         } else {

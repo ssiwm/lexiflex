@@ -108,19 +108,23 @@ data class AppSettings(
     }.getOrDefault(emptyMap())
 
     fun bestScoreFor(modeKey: String): Int = quizBestScoresMap()[modeKey] ?: 0
-    fun activeApiKey(): String = when (activeProvider) {
+    fun rawApiKey(provider: AiProvider = activeProvider): String = when (provider) {
         AiProvider.GEMINI -> geminiApiKey
         AiProvider.CLAUDE -> claudeApiKey
         AiProvider.OPENAI -> openAiApiKey
         AiProvider.CUSTOM -> customApiKey
-    }.trim()
+    }
 
-    fun activeModel(): String = when (activeProvider) {
-        AiProvider.GEMINI -> geminiModel.ifBlank { AiProvider.GEMINI.defaultModel }
-        AiProvider.CLAUDE -> claudeModel.ifBlank { AiProvider.CLAUDE.defaultModel }
-        AiProvider.OPENAI -> openAiModel.ifBlank { AiProvider.OPENAI.defaultModel }
-        AiProvider.CUSTOM -> customModel.ifBlank { AiProvider.CUSTOM.defaultModel }
-    }.trim()
+    fun rawModel(provider: AiProvider = activeProvider): String = when (provider) {
+        AiProvider.GEMINI -> geminiModel
+        AiProvider.CLAUDE -> claudeModel
+        AiProvider.OPENAI -> openAiModel
+        AiProvider.CUSTOM -> customModel
+    }
+
+    fun activeApiKey(): String = rawApiKey(activeProvider).trim()
+
+    fun activeModel(): String = rawModel(activeProvider).ifBlank { activeProvider.defaultModel }.trim()
 
     fun hasActiveKey(): Boolean = activeApiKey().isNotBlank()
 }
@@ -135,12 +139,22 @@ private object KeystoreCipher {
     private var cachedKey: SecretKey? = null
     private val decryptedCache = ConcurrentHashMap<String, String>()
     private val failedDecryptRetryAt = ConcurrentHashMap<String, Long>()
+    private val failedDecryptPermanent = ConcurrentHashMap<String, Boolean>()
+
+    fun hasPendingTransientDecryptRetry(nowMs: Long = System.currentTimeMillis()): Boolean =
+        failedDecryptRetryAt.any { (stored, retryAt) ->
+            failedDecryptPermanent[stored] != true && nowMs >= retryAt
+        }
+
+    fun isLegacyPlaintext(stored: String?): Boolean =
+        !stored.isNullOrEmpty() && !stored.startsWith(PREFIX)
 
     @Synchronized
     private fun invalidateMemoryCache() {
         cachedKey = null
         decryptedCache.clear()
         failedDecryptRetryAt.clear()
+        failedDecryptPermanent.clear()
     }
 
     @Synchronized
@@ -275,15 +289,20 @@ private object KeystoreCipher {
                 if (decryptedCache.size > 16) decryptedCache.clear()
                 decryptedCache[stored] = plain
                 failedDecryptRetryAt.remove(stored)
+                failedDecryptPermanent.remove(stored)
                 return plain
             }
             if (attempt == 0) {
                 synchronized(this) { cachedKey = null }
             }
         }
-        if (failedDecryptRetryAt.size > 16) failedDecryptRetryAt.clear()
+        if (failedDecryptRetryAt.size > 16) {
+            failedDecryptRetryAt.clear()
+            failedDecryptPermanent.clear()
+        }
         val cooldownMs = if (permanentFailure) 5 * 60_000L else 15_000L
         failedDecryptRetryAt[stored] = System.currentTimeMillis() + cooldownMs
+        failedDecryptPermanent[stored] = permanentFailure
         return ""
     }
 }
@@ -410,16 +429,26 @@ class SettingsStore(private val context: Context) {
         )
     }
 
-    val settingsFlow: Flow<AppSettings> = context.settingsDataStore.data
-        .retryWhen { cause, attempt ->
-            if (cause is IOException && attempt < 3) {
-                kotlinx.coroutines.delay(250L * (attempt + 1))
-                true
-            } else {
-                false
-            }
+    private val settingsRefreshBump = kotlinx.coroutines.flow.MutableStateFlow(0)
+
+    fun retryKeystoreDecryptIfNeeded() {
+        if (KeystoreCipher.hasPendingTransientDecryptRetry()) {
+            settingsRefreshBump.value += 1
         }
-        .map { prefs -> decodePreferences(prefs).also { lastKnownSettings = it } }
+    }
+
+    val settingsFlow: Flow<AppSettings> = kotlinx.coroutines.flow.combine(
+        context.settingsDataStore.data
+            .retryWhen { cause, attempt ->
+                if (cause is IOException && attempt < 3) {
+                    kotlinx.coroutines.delay(250L * (attempt + 1))
+                    true
+                } else {
+                    false
+                }
+            },
+        settingsRefreshBump
+    ) { prefs, _ -> decodePreferences(prefs).also { lastKnownSettings = it } }
         .catch { e ->
             if (e is IOException) emit(lastKnownSettings ?: AppSettings()) else throw e
         }
@@ -470,7 +499,10 @@ class SettingsStore(private val context: Context) {
 
     suspend fun updateAllAiConfigs(
         draft: AppSettings,
-        dirtyKeyProviders: Set<AiProvider> = emptySet()
+        dirtyKeyProviders: Set<AiProvider> = emptySet(),
+        activeProviderOverride: AiProvider? = null,
+        dirtyModelProviders: Set<AiProvider>? = null,
+        dirtyCustomBaseUrl: Boolean? = null
     ): AppSettings = withContext(Dispatchers.IO) {
         writeMutex.withLock {
             val savedPrefs = context.settingsDataStore.edit { prefs ->
@@ -481,23 +513,32 @@ class SettingsStore(private val context: Context) {
                     rawKey: String,
                     rawModel: String
                 ) {
-                    val trimmed = rawKey.trim()
-                    val skipBlankOverwrite = provider !in dirtyKeyProviders &&
-                        trimmed.isEmpty() &&
-                        !prefs[prefKey].isNullOrEmpty()
-                    if (!skipBlankOverwrite) {
+                    val existingStored = prefs[prefKey]
+                    val keyDirty = provider in dirtyKeyProviders
+                    if (keyDirty) {
+                        val trimmed = rawKey.trim()
                         val encrypted = KeystoreCipher.encryptOrNull(trimmed)
                             ?: throw KeystoreEncryptionException("Android Keystore could not encrypt ${provider.displayName} API key.")
                         prefs[prefKey] = encrypted
+                    } else if (KeystoreCipher.isLegacyPlaintext(existingStored)) {
+                        val encrypted = KeystoreCipher.encryptOrNull(existingStored.orEmpty().trim())
+                        if (encrypted != null) prefs[prefKey] = encrypted
                     }
-                    prefs[modelKey] = rawModel.trim().ifBlank { provider.defaultModel }
+                    val modelDirty = dirtyModelProviders == null || provider in dirtyModelProviders
+                    if (modelDirty) {
+                        prefs[modelKey] = rawModel.trim().ifBlank { provider.defaultModel }
+                    }
                 }
-                prefs[Keys.ACTIVE_PROVIDER] = draft.activeProvider.name
+                if (activeProviderOverride != null || dirtyModelProviders == null) {
+                    prefs[Keys.ACTIVE_PROVIDER] = (activeProviderOverride ?: draft.activeProvider).name
+                }
                 saveProviderSlot(AiProvider.GEMINI, Keys.GEMINI_KEY, Keys.GEMINI_MODEL, draft.geminiApiKey, draft.geminiModel)
                 saveProviderSlot(AiProvider.CLAUDE, Keys.CLAUDE_KEY, Keys.CLAUDE_MODEL, draft.claudeApiKey, draft.claudeModel)
                 saveProviderSlot(AiProvider.OPENAI, Keys.OPENAI_KEY, Keys.OPENAI_MODEL, draft.openAiApiKey, draft.openAiModel)
                 saveProviderSlot(AiProvider.CUSTOM, Keys.CUSTOM_KEY, Keys.CUSTOM_MODEL, draft.customApiKey, draft.customModel)
-                prefs[Keys.CUSTOM_BASE_URL] = draft.customBaseUrl.trim().ifBlank { "https://api.openai.com/v1" }
+                if (dirtyCustomBaseUrl == null || dirtyCustomBaseUrl) {
+                    prefs[Keys.CUSTOM_BASE_URL] = draft.customBaseUrl.trim().ifBlank { "https://api.openai.com/v1" }
+                }
             }
             decodePreferences(savedPrefs).also { lastKnownSettings = it }
         }
@@ -562,11 +603,18 @@ class SettingsStore(private val context: Context) {
     ) {
         val cleanProfile = ProfileCatalog.sanitizeProfile(updated.profile)
         fun updateEncryptedKey(prefKey: Preferences.Key<String>, newValue: String, prevValue: String?) {
+                val existingStored = prefs[prefKey]
                 val trimmed = newValue.trim()
                 val changed = prevValue == null || trimmed != prevValue.trim()
-                if (!changed) return
+                if (!changed) {
+                    if (KeystoreCipher.isLegacyPlaintext(existingStored)) {
+                        val migrated = KeystoreCipher.encryptOrNull(existingStored.orEmpty().trim())
+                        if (migrated != null) prefs[prefKey] = migrated
+                    }
+                    return
+                }
                 // Never overwrite an already-stored key with empty string via guarded update
-                if (prevValue != null && trimmed.isEmpty() && !prefs[prefKey].isNullOrEmpty()) return
+                if (prevValue != null && trimmed.isEmpty() && !existingStored.isNullOrEmpty()) return
                 val encrypted = KeystoreCipher.encryptOrNull(trimmed)
                     ?: throw KeystoreEncryptionException("Android Keystore could not encrypt API key.")
                 prefs[prefKey] = encrypted

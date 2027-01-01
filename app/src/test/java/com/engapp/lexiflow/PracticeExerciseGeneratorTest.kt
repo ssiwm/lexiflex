@@ -256,4 +256,37 @@ class PracticeExerciseGeneratorTest {
         )
         assertEquals(PracticeMode.CLOZE, stage)
     }
+
+    @Test
+    fun r14_collocationQuestionSubstitutesInflectedSurfaceForm() {
+        val pool = listOf(
+            VocabEntryEntity(
+                id = 601, term = "curb", partOfSpeech = "verb", entryType = EntryType.WORD,
+                definitionEn = "Restrain.", translationPl = "ograniczać",
+                collocationsJson = encodeStrings(listOf("curbing inflation"))
+            ),
+            VocabEntryEntity(
+                id = 602, term = "foster", partOfSpeech = "verb", entryType = EntryType.WORD,
+                definitionEn = "Encourage.", translationPl = "wspierać",
+                collocationsJson = encodeStrings(listOf("foster innovation"))
+            ),
+            VocabEntryEntity(
+                id = 603, term = "mitigate", partOfSpeech = "verb", entryType = EntryType.WORD,
+                definitionEn = "Lessen.", translationPl = "łagodzić",
+                collocationsJson = encodeStrings(listOf("mitigate risk"))
+            ),
+            VocabEntryEntity(
+                id = 604, term = "bolster", partOfSpeech = "verb", entryType = EntryType.WORD,
+                definitionEn = "Strengthen.", translationPl = "wzmacniać",
+                collocationsJson = encodeStrings(listOf("bolster confidence"))
+            )
+        )
+        val q = PracticeExerciseGenerator.buildCollocationQuestion(pool[0], pool, seed = 0)
+        assertNotNull(q)
+        assertEquals("curbing inflation", q!!.correctCollocation)
+        assertTrue(
+            "Distractors must substitute inflected surface form 'curbing', got: ${q.options}",
+            q.options.all { it.contains("curbing", ignoreCase = true) }
+        )
+    }
 }

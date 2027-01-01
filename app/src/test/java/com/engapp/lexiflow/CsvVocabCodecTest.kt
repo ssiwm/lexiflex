@@ -274,4 +274,14 @@ class CsvVocabCodecTest {
         val parsed = CsvVocabCodec.parseCsvOrTsvDetailed(raw, defaultCefr = "B2")
         assertEquals("B2", parsed.rows.first().cefrLevel)
     }
+
+    @Test
+    fun r14_rejectsCsvExceedingMaxRowCap() {
+        val sb = StringBuilder("Term,Translation\n")
+        for (i in 1..(CsvVocabCodec.MAX_CSV_ROWS + 5)) {
+            sb.append("word$i,pl$i\n")
+        }
+        val err = runCatching { CsvVocabCodec.parseCsvOrTsvDetailed(sb.toString()) }.exceptionOrNull()
+        assertTrue("Expected IllegalArgumentException for >${CsvVocabCodec.MAX_CSV_ROWS} rows, got $err", err is IllegalArgumentException)
+    }
 }

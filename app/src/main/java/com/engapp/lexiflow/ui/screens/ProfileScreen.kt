@@ -402,7 +402,7 @@ fun ProfileScreen(
                                 val selected = draftProfile.avatarColorKey == pal.key
                                 Box(
                                     modifier = Modifier
-                                        .size(40.dp)
+                                        .size(44.dp)
                                         .clip(CircleShape)
                                         .background(Brush.linearGradient(listOf(Color(pal.startHex), Color(pal.endHex))))
                                         .border(

@@ -55,7 +55,7 @@ object DictionaryFilterEngine {
         sort: DictSort,
         nowMillis: Long = System.currentTimeMillis()
     ): List<VocabEntryEntity> {
-        val q = query.trim().lowercase()
+        val q = query.trim()
         val filtered = entries.filter { e ->
             val matchFilter = when (filter) {
                 DictFilter.ALL -> true
@@ -74,24 +74,24 @@ object DictionaryFilterEngine {
                 DictFilter.CUSTOM -> e.isCustom
             }
             val matchQuery = q.isEmpty() ||
-                e.term.lowercase().contains(q) ||
-                e.definitionEn.lowercase().contains(q) ||
-                e.translationPl.lowercase().contains(q) ||
-                e.userNote.lowercase().contains(q)
+                e.term.contains(q, ignoreCase = true) ||
+                e.definitionEn.contains(q, ignoreCase = true) ||
+                e.translationPl.contains(q, ignoreCase = true) ||
+                e.userNote.contains(q, ignoreCase = true)
             matchFilter && matchQuery
         }
 
         return when (sort) {
-            DictSort.ALPHA_AZ -> filtered.sortedBy { it.term.lowercase() }
+            DictSort.ALPHA_AZ -> filtered.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.term })
             DictSort.FREQUENCY_RANK -> filtered.sortedWith(
                 compareBy<VocabEntryEntity> {
                     if (it.cefrLevel.contains("B", ignoreCase = true)) 0 else 1
-                }.thenBy { it.frequencyRank }.thenBy { it.term.lowercase() }
+                }.thenBy { it.frequencyRank }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.term }
             )
             DictSort.HARDEST_LAPSES -> filtered.sortedWith(
                 compareByDescending<VocabEntryEntity> { it.srsLapses }
                     .thenBy { it.srsEaseFactor }
-                    .thenBy { it.term.lowercase() }
+                    .thenBy(String.CASE_INSENSITIVE_ORDER) { it.term }
             )
             DictSort.DUE_SOONEST -> filtered.sortedWith(
                 compareBy<VocabEntryEntity> {
@@ -99,11 +99,11 @@ object DictionaryFilterEngine {
                 }.thenBy {
                     if (it.knowledgeState == KnowledgeState.TO_LEARN) it.srsNextReviewAt.coerceAtLeast(0L)
                     else Long.MAX_VALUE
-                }.thenBy { it.term.lowercase() }
+                }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.term }
             )
             DictSort.FAVORITES_FIRST -> filtered.sortedWith(
                 compareByDescending<VocabEntryEntity> { it.isFavorite }
-                    .thenBy { it.term.lowercase() }
+                    .thenBy(String.CASE_INSENSITIVE_ORDER) { it.term }
             )
         }
     }

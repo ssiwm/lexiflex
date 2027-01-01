@@ -193,7 +193,9 @@ private fun QuickLookupOverlay(
     onOpenReader: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
+    val allEntriesOrNull by viewModel.allEntriesOrNull.collectAsStateWithLifecycle()
+    val allEntries = allEntriesOrNull.orEmpty()
+    val catalogLoaded = allEntriesOrNull != null
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val accentCode = if (settings.accent.equals("US", ignoreCase = true)) "US" else "UK"
     val lookupState by viewModel.lookupState.collectAsStateWithLifecycle()
@@ -205,18 +207,18 @@ private fun QuickLookupOverlay(
     val wordCount = remember(cleaned) { cleaned.split(Regex("\\s+")).count { it.isNotBlank() } }
     val isLongSelection = wordCount > 6 || cleaned.length > 60
 
-    val localMatch = remember(cleaned, allEntries) {
-        if (cleaned.isBlank() || isLongSelection || allEntries.isEmpty()) null
+    val localMatch = remember(cleaned, allEntriesOrNull) {
+        if (cleaned.isBlank() || isLongSelection || allEntriesOrNull.isNullOrEmpty()) null
         else ArticleAnalyzer.findBestLocalMatch(cleaned, allEntries)
     }
 
     val articleAnalysis by produceState<com.engapp.lexiflow.domain.ArticleAnalysisResult?>(
         initialValue = null,
         key1 = rawSelection,
-        key2 = allEntries.size,
+        key2 = allEntriesOrNull?.size,
         key3 = isLongSelection
     ) {
-        value = if (isLongSelection && allEntries.isNotEmpty()) {
+        value = if (isLongSelection && !allEntriesOrNull.isNullOrEmpty()) {
             withContext(Dispatchers.Default) {
                 ArticleAnalyzer.analyzeArticle(rawSelection, allEntries)
             }
@@ -226,10 +228,10 @@ private fun QuickLookupOverlay(
     var customPolish by rememberSaveable(cleaned) { mutableStateOf("") }
     var savedFeedback by rememberSaveable(cleaned) { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(cleaned, allEntries.isNotEmpty(), localMatch?.id, isLongSelection) {
+    LaunchedEffect(cleaned, catalogLoaded, localMatch?.id, isLongSelection) {
         val alreadyLookedUp = lookupState.dictResult?.term.equals(cleaned, ignoreCase = true) ||
             lookupState.aiResult?.term.equals(cleaned, ignoreCase = true)
-        if (allEntries.isNotEmpty() && cleaned.isNotBlank() && !isLongSelection && localMatch == null && !alreadyLookedUp) {
+        if (catalogLoaded && cleaned.isNotBlank() && !isLongSelection && localMatch == null && !alreadyLookedUp) {
             viewModel.lookupOnline(cleaned)
         }
     }
@@ -281,6 +283,18 @@ private fun QuickLookupOverlay(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 18.dp)
                         )
+                    }
+
+                    !catalogLoaded -> {
+                        HeaderRow(title = tr("LexiFlow • Szybki podgląd", "LexiFlow Quick Lookup"), onDismiss = onDismiss)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 28.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
                     }
 
                     // Case 1: Long passage -> Open directly in Article Reader

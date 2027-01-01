@@ -78,18 +78,22 @@ fun IdiomQuizScreen(
 ) {
     val allItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
-    val items = remember(allItems, activeBand, filterType) {
+    val feedbackEngine = com.engapp.lexiflow.ui.feedback.LocalFeedbackEngine.current
+    val normalizedType = remember(filterType) { filterType.trim().uppercase() }
+    val items = remember(allItems, activeBand, normalizedType) {
         val bandFiltered = allItems.filter { activeBand.matchesEntry(it) }.ifEmpty { allItems }
-        val typed = when (filterType) {
+        val typed = when (normalizedType) {
             "IDIOM" -> bandFiltered.filter { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM }
             "PHRASAL_VERB" -> bandFiltered.filter { it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
             else -> bandFiltered
         }
-        typed.ifEmpty { bandFiltered }
+        if (typed.size >= 4) typed else bandFiltered
     }
 
-    val roundSeed = androidx.compose.runtime.saveable.rememberSaveable { kotlin.random.Random.nextInt() }
-    val questions = remember(items.size, activeBand, filterType, roundSeed) {
+    var roundSeed by androidx.compose.runtime.saveable.rememberSaveable(normalizedType, activeBand.key) {
+        mutableIntStateOf(kotlin.random.Random.nextInt())
+    }
+    val questions = remember(items.size, activeBand, normalizedType, roundSeed) {
         if (items.size < 4) emptyList()
         else {
             val rng = kotlin.random.Random(roundSeed)
@@ -111,10 +115,13 @@ fun IdiomQuizScreen(
         }
     }
 
-    var index by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
-    var selected by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
-    var score by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
+    var index by androidx.compose.runtime.saveable.rememberSaveable(normalizedType, activeBand.key, roundSeed) { mutableIntStateOf(0) }
+    var selected by androidx.compose.runtime.saveable.rememberSaveable(normalizedType, activeBand.key, roundSeed) { mutableStateOf<String?>(null) }
+    var score by androidx.compose.runtime.saveable.rememberSaveable(normalizedType, activeBand.key, roundSeed) { mutableIntStateOf(0) }
     val missed = androidx.compose.runtime.saveable.rememberSaveable(
+        normalizedType,
+        activeBand.key,
+        roundSeed,
         saver = androidx.compose.runtime.saveable.listSaver<androidx.compose.runtime.snapshots.SnapshotStateList<Long>, Long>(
             save = { it.toList() },
             restore = { list -> mutableStateListOf<Long>().apply { addAll(list) } }
@@ -131,7 +138,7 @@ fun IdiomQuizScreen(
             TopAppBar(
                 title = {
                     Text(
-                        when (filterType) {
+                        when (normalizedType) {
                             "IDIOM" -> tr("Quiz: Idiomy", "Idioms Quiz")
                             "PHRASAL_VERB" -> tr("Quiz: Phrasal Verbs", "Phrasal Verbs Quiz")
                             else -> tr("Quiz: Idiomy i phrasale", "Idioms & Phrasals Quiz")
@@ -176,9 +183,10 @@ fun IdiomQuizScreen(
                             "Flawless intuition! Every expression matched accurately."
                         )
                     } else {
+                        val noun = com.engapp.lexiflow.ui.i18n.plPlural(missed.size, "wyrażenie", "wyrażenia", "wyrażeń")
                         tr(
-                            "Pominięto ${missed.size} wyrażeń. Dodaj je do kolejki SRS na aktywną powtórkę.",
-                            "You missed ${missed.size} expression(s). Add them to your SRS queue for active recall."
+                            "Błędnych odpowiedzi: ${missed.size} ($noun). Dodaj je do kolejki SRS na aktywną powtórkę.",
+                            "Incorrect answers: ${missed.size}. Add them to your SRS queue for active recall."
                         )
                     }
                 )
@@ -194,12 +202,19 @@ fun IdiomQuizScreen(
                     }
                 }
                 OutlinedButton(
+                    onClick = { roundSeed++ },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text(tr("Zagraj ponownie", "Play Again"))
+                }
+                OutlinedButton(
                     onClick = onBack,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
                     shape = RoundedCornerShape(14.dp)
                 ) {
                     Text(
-                        when (filterType) {
+                        when (normalizedType) {
                             "IDIOM" -> tr("Wróć do idiomów", "Back to Idioms")
                             "PHRASAL_VERB" -> tr("Wróć do Phrasal Verbs", "Back to Phrasal Verbs")
                             else -> tr("Wróć", "Back")
@@ -278,7 +293,13 @@ fun IdiomQuizScreen(
                             .clip(RoundedCornerShape(14.dp))
                             .clickable(enabled = !isAnswered) {
                                 selected = option
-                                if (isCorrect) score++ else missed.add(current.target.id)
+                                if (isCorrect) {
+                                    score++
+                                    feedbackEngine?.success()
+                                } else {
+                                    missed.add(current.target.id)
+                                    feedbackEngine?.error()
+                                }
                             },
                         color = bgColor,
                         shape = RoundedCornerShape(14.dp),

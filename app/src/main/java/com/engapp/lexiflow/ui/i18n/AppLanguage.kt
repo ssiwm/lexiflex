@@ -19,3 +19,14 @@ val LocalAppLang = staticCompositionLocalOf { AppLang.PL }
 
 @Composable
 fun tr(pl: String, en: String): String = LocalAppLang.current.pick(pl, en)
+
+fun plPlural(n: Int, one: String, few: String, many: String): String {
+    val abs = kotlin.math.abs(n)
+    val mod10 = abs % 10
+    val mod100 = abs % 100
+    return when {
+        abs == 1 -> one
+        mod10 in 2..4 && mod100 !in 12..14 -> few
+        else -> many
+    }
+}

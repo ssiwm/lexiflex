@@ -52,6 +52,7 @@ class AudioCommuteService : Service() {
     private var pausedIdleStopJob: kotlinx.coroutines.Job? = null
     private var startGuardJob: kotlinx.coroutines.Job? = null
     private var isDetachedForPause = false
+    private var inStartCommand = false
     private var wakeLock: PowerManager.WakeLock? = null
     private var noisyReceiverRegistered = false
 
@@ -119,7 +120,9 @@ class AudioCommuteService : Service() {
         }
         manager.onNotificationUpdate = { state ->
             syncWakeLock(state)
-            refreshMediaAndNotification(state)
+            if (!inStartCommand) {
+                refreshMediaAndNotification(state)
+            }
         }
         val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
         wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LexiFlow:AudioCommuteWakeLock")?.apply {
@@ -137,25 +140,17 @@ class AudioCommuteService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        when (intent?.action) {
-            ACTION_TOGGLE_PAUSE -> manager.togglePlayPause()
-            ACTION_NEXT -> manager.next()
-            ACTION_PREV -> manager.previous()
-            ACTION_MARK_KNOWN -> manager.markCurrentWordKnown()
-            ACTION_MARK_HARD -> manager.markCurrentWordHard()
-            ACTION_STOP -> {
-                manager.stopSession()
-                releaseWakeLock()
-                syncMediaSession(manager.state.value)
-                stopForeground(STOP_FOREGROUND_REMOVE)
-                stopSelf()
-                return START_NOT_STICKY
-            }
+        if (intent?.action == ACTION_STOP) {
+            manager.stopSession()
+            releaseWakeLock()
+            syncMediaSession(manager.state.value)
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
         }
 
-        val currentState = manager.state.value
-        syncWakeLock(currentState)
-        val notification = buildNotification(currentState, artBitmap = cachedArtBitmap)
+        val initialState = manager.state.value
+        val notification = buildNotification(initialState, artBitmap = cachedArtBitmap)
         val started = runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(NOTIF_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
@@ -173,6 +168,22 @@ class AudioCommuteService : Service() {
             return START_NOT_STICKY
         }
         isDetachedForPause = false
+
+        inStartCommand = true
+        try {
+            when (intent?.action) {
+                ACTION_TOGGLE_PAUSE -> manager.togglePlayPause()
+                ACTION_NEXT -> manager.next()
+                ACTION_PREV -> manager.previous()
+                ACTION_MARK_KNOWN -> manager.markCurrentWordKnown()
+                ACTION_MARK_HARD -> manager.markCurrentWordHard()
+            }
+        } finally {
+            inStartCommand = false
+        }
+
+        val currentState = manager.state.value
+        syncWakeLock(currentState)
         startGuardJob?.cancel()
         startGuardJob = serviceScope.launch {
             kotlinx.coroutines.delay(4_500L)

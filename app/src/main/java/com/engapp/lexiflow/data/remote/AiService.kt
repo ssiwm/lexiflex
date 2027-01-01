@@ -467,7 +467,7 @@ class AiService(
             }?.asJsonObject?.get("inlineData")?.takeIf { it.isJsonObject }?.asJsonObject
                 ?.getStringOrNull("data")
                 ?: error("No image inlineData returned by Gemini Flash Image.")
-            Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
+            Base64.getMimeDecoder().decode(b64)
         }
     }
 
@@ -494,11 +494,11 @@ class AiService(
                 ?: error("No image data returned.")
             val b64 = dataObj.getStringOrNull("b64_json")
             if (!b64.isNullOrBlank()) {
-                return@executeCancellable Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
+                return@executeCancellable Base64.getMimeDecoder().decode(b64)
             }
             val url = dataObj.getStringOrNull("url")
                 ?: error("Missing image URL/base64.")
-            if (ArticleWebFetcher.validatePublicHttpsUrl(url) == null) {
+            if (ArticleWebFetcher.validatePublicHttpsUrlSyntax(url) == null) {
                 error("Unsafe or private image download URL.")
             }
             val safeImgClient = httpClient.newBuilder().dns(ArticleWebFetcher.validatingDns).build()
@@ -535,7 +535,7 @@ class AiService(
                 ?.firstOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
                 ?.getStringOrNull("bytesBase64Encoded")
                 ?: error("No Imagen prediction returned.")
-            Base64.getDecoder().decode(b64.replace(Regex("\\s+"), ""))
+            Base64.getMimeDecoder().decode(b64)
         }
     }
 
@@ -648,7 +648,7 @@ class AiService(
         if (normalizedBase.contains('?') || normalizedBase.contains('#')) {
             error("Custom AI base URL must not contain query parameters or fragments.")
         }
-        if (ArticleWebFetcher.validatePublicHttpsUrl(normalizedBase) == null) {
+        if (ArticleWebFetcher.validatePublicHttpsUrlSyntax(normalizedBase) == null) {
             error("Custom AI base URL must point to a public https:// host.")
         }
         val url = if (normalizedBase.endsWith("/chat/completions")) normalizedBase else "$normalizedBase/chat/completions"

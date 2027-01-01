@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -500,8 +501,9 @@ fun RoleplayScreen(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     val scoreLoc = if (lang == AppLang.PL) java.util.Locale.forLanguageTag("pl-PL") else java.util.Locale.UK
+                                    val turnNoun = com.engapp.lexiflow.ui.i18n.plPlural(item.turnsCompleted, "tura", "tury", "tur")
                                     Text(
-                                        "${item.registerBadge} • ${item.turnsCompleted} ${tr("tur", "turns")} • ${String.format(scoreLoc, "%.1f", item.averageScore)}/10",
+                                        "${item.registerBadge} • ${item.turnsCompleted} ${tr(turnNoun, if (item.turnsCompleted == 1) "turn" else "turns")} • ${String.format(scoreLoc, "%.1f", item.averageScore)}/10",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = lc.accentCyan
                                     )
@@ -523,6 +525,7 @@ fun RoleplayScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
+                    .consumeWindowInsets(padding)
                     .imePadding()
             ) {
                 // Pinned Mission Words Strip
@@ -917,7 +920,10 @@ fun RoleplayScreen(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = if (isDictating) Icons.Default.Stop else Icons.Default.Mic,
-                                    contentDescription = if (isDictating) tr("Zatrzymaj dyktowanie", "Stop dictation") else tr("Dyktuj po angielsku (UK)", "Dictate in UK English"),
+                                    contentDescription = if (isDictating) tr("Zatrzymaj dyktowanie", "Stop dictation") else {
+                                        val ac = if (isUsAccent) "US" else "UK"
+                                        tr("Dyktuj po angielsku ($ac)", "Dictate in $ac English")
+                                    },
                                     tint = if (isDictating) Color.White else lc.accentCyan,
                                     modifier = Modifier.size(22.dp)
                                 )

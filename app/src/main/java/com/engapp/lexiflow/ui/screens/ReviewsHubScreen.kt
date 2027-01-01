@@ -145,6 +145,21 @@ fun ReviewsHubScreen(
     val overview = remember(allEntries, studyLogs, nowMillis, todayEpoch, lang) {
         ReviewPlanner.buildOverview(allEntries, studyLogs, nowMillis, todayEpoch, lang)
     }
+    val idiomsOnlyCount = remember(allEntries) {
+        allEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM }
+    }
+    val phrasalsOnlyCount = remember(allEntries) {
+        allEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
+    }
+    val idiomsTotal = idiomsOnlyCount + phrasalsOnlyCount
+    val analytics by androidx.compose.runtime.produceState(
+        initialValue = remember { ProgressAnalytics.compute(globalEntries, studyLogs, todayEpoch, activeBand = activeBand) },
+        globalEntries, studyLogs, todayEpoch, activeBand
+    ) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            ProgressAnalytics.compute(globalEntries, studyLogs, todayEpoch, activeBand = activeBand)
+        }
+    }
 
     var selectedMode by androidx.compose.runtime.saveable.rememberSaveable(
         inputs = arrayOf(settings.profile.preferredPracticeMode),
@@ -462,9 +477,6 @@ fun ReviewsHubScreen(
 
         // 2b. 30-Day Heatmap, CEFR Mastery & Weakest Words
         item {
-            val analytics = remember(globalEntries, studyLogs, todayEpoch, activeBand) {
-                ProgressAnalytics.compute(globalEntries, studyLogs, todayEpoch, activeBand = activeBand)
-            }
             LearningAnalyticsCard(
                 summary = analytics,
                 activeBand = activeBand,
@@ -528,13 +540,6 @@ fun ReviewsHubScreen(
                         onClick = { onStartSrs(selectedMode.name, ReviewDeckType.KNOWN_REFRESH.key, selectedLimit, "") }
                     )
                 }
-                val idiomsOnlyCount = remember(allEntries) {
-                    allEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM }
-                }
-                val phrasalsOnlyCount = remember(allEntries) {
-                    allEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
-                }
-                val idiomsTotal = idiomsOnlyCount + phrasalsOnlyCount
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
