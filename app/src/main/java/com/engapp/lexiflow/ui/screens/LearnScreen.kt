@@ -27,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -121,6 +122,8 @@ fun LearnScreen(
     onOpenRoleplay: () -> Unit,
     onOpenReviews: () -> Unit,
     onOpenIdioms: () -> Unit,
+    onOpenPhrasals: () -> Unit = {},
+    onOpenWriting: () -> Unit = {},
     onOpenProfile: () -> Unit,
     onOpenQuizArena: () -> Unit,
     onOpenDailyChallenge: () -> Unit = onOpenQuizArena
@@ -569,9 +572,10 @@ fun LearnScreen(
                 if (LexiTheme.isApple) {
                     ApplePillChip(tr("Powtórki (${stats.dueNow})", "Reviews (${stats.dueNow})"), Icons.Default.Replay, AppleSystemColors.blueTint(), onOpenReviews)
                     ApplePillChip(tr("Quiz Arena", "Quiz Arena"), Icons.Default.Quiz, AppleSystemColors.indigoTint(), onOpenQuizArena)
-                    ApplePillChip(tr("Idiomy", "Idioms"), Icons.Default.AutoAwesome, AppleSystemColors.orangeTint(), onOpenIdioms)
-                    ApplePillChip(tr("Pułapki PL", "Polish Traps"), Icons.Default.Warning, AppleSystemColors.redTint(), onOpenPolishTraps)
+                    ApplePillChip("Phrasal Verbs", Icons.Default.Link, AppleSystemColors.greenTint(), onOpenPhrasals)
+                    ApplePillChip(tr("Pisanie", "Writing"), Icons.Default.EditNote, AppleSystemColors.orangeTint(), onOpenWriting)
                     ApplePillChip("Roleplay", Icons.Default.Forum, AppleSystemColors.indigoTint(), onOpenRoleplay)
+                    ApplePillChip(tr("Pułapki PL", "Polish Traps"), Icons.Default.Warning, AppleSystemColors.redTint(), onOpenPolishTraps)
                     ApplePillChip("Audio", Icons.Default.DirectionsCar, AppleSystemColors.blueTint(), onOpenCommute)
                     ApplePillChip(tr("Czytnik", "Reader"), Icons.AutoMirrored.Filled.Article, AppleSystemColors.greenTint(), onOpenReader)
                     ApplePillChip("Smart Mix", Icons.Default.AutoAwesome, AppleSystemColors.blueTint(), onClick = { onStartSrs("ADAPTIVE") })
@@ -581,9 +585,10 @@ fun LearnScreen(
                 } else {
                     PracticeModePill(tr("Powtórki (${stats.dueNow})", "Reviews (${stats.dueNow})"), Icons.Default.Replay, BrandPurple) { onOpenReviews() }
                     PracticeModePill(tr("Quiz Arena", "Quiz Arena"), Icons.Default.Quiz, BrandCyan) { onOpenQuizArena() }
-                    PracticeModePill(tr("Idiomy i Phrasale", "Idioms & Phrasals"), Icons.Default.AutoAwesome, Color(0xFF8B5CF6)) { onOpenIdioms() }
-                    PracticeModePill(tr("Polskie pułapki", "Polish Traps"), Icons.Default.Warning, Color(0xFFFFB830)) { onOpenPolishTraps() }
+                    PracticeModePill("Phrasal Verbs", Icons.Default.Link, Color(0xFF10B981)) { onOpenPhrasals() }
+                    PracticeModePill(tr("Pisanie (Writing)", "Writing Lab"), Icons.Default.EditNote, Color(0xFF8B5CF6)) { onOpenWriting() }
                     PracticeModePill(tr("AI Roleplay", "AI Roleplay"), Icons.Default.Forum, Color(0xFFA855F7)) { onOpenRoleplay() }
+                    PracticeModePill(tr("Polskie pułapki", "Polish Traps"), Icons.Default.Warning, Color(0xFFFFB830)) { onOpenPolishTraps() }
                     PracticeModePill(tr("Audio Commute", "Audio Commute"), Icons.Default.DirectionsCar, Color(0xFF06B6D4)) { onOpenCommute() }
                     PracticeModePill(tr("Czytnik artykułów", "Article Reader"), Icons.AutoMirrored.Filled.Article, Color(0xFFEC4899)) { onOpenReader() }
                     PracticeModePill("Smart Mix", Icons.Default.AutoAwesome, BrandPurple) { onStartSrs("ADAPTIVE") }

@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
@@ -35,18 +36,22 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,7 +70,6 @@ import com.engapp.lexiflow.data.local.WritingSubmissionEntity
 import com.engapp.lexiflow.data.local.collocations
 import com.engapp.lexiflow.ui.components.AppleCard
 import com.engapp.lexiflow.ui.components.AppleChevronRow
-import com.engapp.lexiflow.ui.components.AppleLargeHeader
 import com.engapp.lexiflow.ui.components.AppleSystemColors
 import com.engapp.lexiflow.ui.components.CefrBadge
 import com.engapp.lexiflow.ui.components.GradientPillButton
@@ -78,11 +82,12 @@ import com.engapp.lexiflow.ui.theme.AmberWarn
 import com.engapp.lexiflow.ui.theme.LexiTheme
 import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun WritingLabScreen(
     viewModel: LexiViewModel,
     preselectedWordId: Long? = null,
+    onBack: () -> Unit = {},
     onOpenSettings: () -> Unit,
     onOpenRoleplay: () -> Unit = {}
 ) {
@@ -141,29 +146,63 @@ fun WritingLabScreen(
     }
 
     val isApple = LexiTheme.isApple
+    val lc = LexiTheme.colors
+    Scaffold(
+        containerColor = lc.bg,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        tr("Laboratorium pisania", "Writing Lab"),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = FontWeight.Bold
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = tr("Wstecz", "Back"),
+                            tint = if (isApple) AppleSystemColors.blueTint() else lc.textPrimary
+                        )
+                    }
+                },
+                actions = {
+                    PillTag(
+                        text = if (settings.hasActiveKey()) settings.activeProvider.displayName else tr("Offline", "Offline"),
+                        containerColor = if (settings.hasActiveKey()) {
+                            (if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.secondary).copy(alpha = if (lc.isDark) 0.16f else 0.12f)
+                        } else {
+                            (if (isApple) AppleSystemColors.orangeTint() else AmberWarn).copy(alpha = if (lc.isDark) 0.16f else 0.12f)
+                        },
+                        contentColor = if (settings.hasActiveKey()) {
+                            if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.secondary
+                        } else {
+                            if (isApple) AppleSystemColors.orangeTint() else lc.accentGoldText
+                        }
+                    )
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = tr("Ustawienia", "Settings"),
+                            tint = if (isApple) AppleSystemColors.blueTint() else lc.textPrimary
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = lc.bg)
+            )
+        }
+    ) { innerPadding ->
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
+            .padding(innerPadding)
             .imePadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = if (isApple) 0.dp else 16.dp, bottom = 28.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         if (isApple) {
-            item {
-                AppleLargeHeader(
-                    title = tr("Pisanie", "Writing"),
-                    horizontalPaddingDp = 0
-                ) {
-                    PillTag(
-                        text = if (settings.hasActiveKey()) settings.activeProvider.displayName else tr("Offline", "Offline"),
-                        containerColor = if (settings.hasActiveKey()) AppleSystemColors.blueTint().copy(alpha = if (LexiTheme.colors.isDark) 0.14f else 0.10f) else AppleSystemColors.orangeTint().copy(alpha = if (LexiTheme.colors.isDark) 0.14f else 0.10f),
-                        contentColor = if (settings.hasActiveKey()) AppleSystemColors.blueTint() else AppleSystemColors.orangeTint()
-                    )
-                    IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = tr("Ustawienia", "Settings"), tint = AppleSystemColors.blueTint())
-                    }
-                }
-            }
             item {
                 AppleCard {
                     AppleChevronRow(
@@ -612,6 +651,7 @@ fun WritingLabScreen(
                 }
             }
         }
+    }
     }
 
     val pendingDelete = submissionToDelete

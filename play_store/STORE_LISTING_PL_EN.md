@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.48.2 / build 53**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.49.0 / build 54**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,703** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.48.2`) | **451** | 500 | OK |
+| `en-GB` | Release Notes (`v1.49.0`) | **404** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,603** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.48.2`) | **441** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.49.0`) | **393** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.48.2` (`versionCode = 53`) |
+| **Version** | `1.49.0` (`versionCode = 54`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -92,12 +92,12 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.48.2 (build 53)` (limit: 500 chars)
+### Release Notes — `v1.49.0 (build 54)` (limit: 500 chars)
 ```text
-• Bundled 958 bespoke 3D illustrations (+24 scene backgrounds = 982 offline WebP artworks) with instant offline recall.
-• Full US/UK accent parity across SRS, Quiz Arena, Match Pairs, Roleplay dictation, Word Detail, Article Reader & Speaking drills.
-• Hardened AI draft handling (in-memory only, never saved to Android Bundle), rotation state preservation, larger 44dp touch targets & safer bulk import transactions.
-• General quiz and parsing fixes.
+• Idioms are now a dedicated bottom-bar tab for instant access, cleanly separated from Phrasal Verbs!
+• Dedicated Phrasal Verbs view & separate Idioms vs Phrasal Verbs quizzes in Quiz Arena.
+• Writing Lab & AI Roleplay remain one tap away from Home and Reviews with a cleaner back-navigation header.
+• Bundled 1,580 bespoke 3D WebP illustrations (999/1,000 C1–C2 + 581/1,000 B1–B2, 1,604 artworks total).
 ```
 
 ---
@@ -157,10 +157,10 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.48.2 (build 53)` (limit: 500 znaków)
+### Informacje o wersji — `v1.49.0 (build 54)` (limit: 500 znaków)
 ```text
-• Wbudowano 958 autorskich ilustracji 3D (+24 tła tematyczne = 982 grafiki WebP offline).
-• Pełny parytet akcentu US/UK w SRS, Quiz Arenie, Dopasuj pary, dyktowaniu Roleplay, karcie słowa, Czytniku i panelu wymowy.
-• Bezpieczniejszy szkic AI (wyłącznie w pamięci RAM, bez zapisu w Android Bundle), zachowywanie formularzy przy obrocie, większe przyciski 44dp oraz bezpieczniejszy import masowy.
-• Poprawki stabilności quizów i podziału zdań.
+• Idiomy mają teraz własną zakładkę w dolnym menu, oddzieloną od Phrasal Verbs!
+• Osobny widok Phrasal Verbs oraz rozdzielone quizy (Idiomy vs Phrasal Verbs) w Quiz Arenie.
+• Laboratorium pisania i AI Roleplay dostępne jednym tapnięciem z Nauki i Powtórek z nowym nagłówkiem i powrotem.
+• Wbudowano już 1580 autorskich ilustracji 3D WebP (999/1000 C1–C2 + 581/1000 B1–B2, łącznie 1604 grafik).
 ```

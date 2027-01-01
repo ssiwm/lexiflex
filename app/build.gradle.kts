@@ -20,8 +20,8 @@ android {
         applicationId = "com.engapp.lexiflow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 53
-        versionName = "1.48.2"
+        versionCode = 54
+        versionName = "1.49.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

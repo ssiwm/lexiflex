@@ -5,9 +5,8 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.EditNote
-import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.School
@@ -88,7 +87,7 @@ private val bottomTabs = listOf(
     BottomNavTab("reviews", "Powtórki", "Reviews", Icons.Default.Replay),
     BottomNavTab("dictionary", "Słownik", "Dictionary", Icons.Default.Book),
     BottomNavTab("tracks", "Ścieżki", "Tracks", Icons.Default.Layers),
-    BottomNavTab("writing", "Pisanie", "Writing", Icons.Default.EditNote)
+    BottomNavTab("idioms", "Idiomy", "Idioms", Icons.Default.AutoAwesome)
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -104,7 +103,17 @@ fun LexiNavHost(viewModel: LexiViewModel) {
     val isTopLevel = bottomTabs.any { it.route == baseRoute }
     val isApple = LexiTheme.isApple
     val showStandardTopBar = !isApple && isTopLevel && baseRoute != "learn"
-    val fullBleedRoute = (isApple && isTopLevel) || baseRoute == "learn" || baseRoute == "triage_session" || baseRoute == "srs_session" || baseRoute == "art_studio" || baseRoute == "article_reader" || baseRoute == "audio_commute" || baseRoute == "polish_traps_quiz" || baseRoute == "roleplay" || baseRoute == "onboarding" || baseRoute == "profile" || baseRoute == "quiz_arena" || baseRoute == "idioms"
+    val fullBleedRoute = (isApple && isTopLevel) || baseRoute == "learn" || baseRoute == "triage_session" || baseRoute == "srs_session" || baseRoute == "art_studio" || baseRoute == "article_reader" || baseRoute == "audio_commute" || baseRoute == "polish_traps_quiz" || baseRoute == "roleplay" || baseRoute == "onboarding" || baseRoute == "profile" || baseRoute == "quiz_arena" || baseRoute == "phrasals" || baseRoute == "writing"
+
+    fun navigateTopLevel(targetRoute: String) {
+        navController.navigate(targetRoute) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
 
     val incomingEvent by viewModel.incomingEvent.collectAsStateWithLifecycle()
     var pendingReaderText by rememberSaveable { mutableStateOf<String?>(null) }
@@ -164,8 +173,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                             "reviews" -> tr("Powtórki • SRS", "Reviews • SRS")
                             "dictionary" -> tr("Słownik", "Dictionary")
                             "tracks" -> tr("Ścieżki i listy", "Tracks & Lists")
-                            "idioms" -> tr("Idiomy i phrasale", "Idioms & Phrasals")
-                            "writing" -> tr("Laboratorium pisania", "Writing Lab")
+                            "idioms" -> tr("Idiomy", "Idioms")
                             else -> "LexiFlow B1–C2"
                         }
                         Text(text = title, fontWeight = FontWeight.Bold)
@@ -205,13 +213,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                         selectedRoute = baseRoute,
                         onSelect = { targetRoute ->
                             viewModel.feedbackEngine.tick()
-                            navController.navigate(targetRoute) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
+                            navigateTopLevel(targetRoute)
                         }
                     )
                 } else {
@@ -242,13 +244,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                                 selected = selected,
                                 onClick = {
                                     viewModel.feedbackEngine.tick()
-                                    navController.navigate(tab.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
+                                    navigateTopLevel(tab.route)
                                 },
                                 icon = {
                                     if (tab.route == "reviews" && stats.dueNow > 0) {
@@ -306,14 +302,10 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     onOpenCommute = { navController.navigate("audio_commute") },
                     onOpenPolishTraps = { navController.navigate("polish_traps_quiz") },
                     onOpenRoleplay = { navController.navigate("roleplay") },
-                    onOpenReviews = {
-                        navController.navigate("reviews") {
-                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onOpenIdioms = { navController.navigate("idioms") },
+                    onOpenReviews = { navigateTopLevel("reviews") },
+                    onOpenIdioms = { navigateTopLevel("idioms") },
+                    onOpenPhrasals = { navController.navigate("phrasals") },
+                    onOpenWriting = { navController.navigate("writing?wordId=-1") },
                     onOpenProfile = { navController.navigate("profile") },
                     onOpenQuizArena = { navController.navigate("quiz_arena") },
                     onOpenDailyChallenge = { navController.navigate("quiz_arena?daily=true") }
@@ -329,7 +321,8 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     autoStartDaily = autoDaily,
                     onBack = { navController.popBackStack() },
                     onOpenPolishTraps = { navController.navigate("polish_traps_quiz") },
-                    onOpenIdiomQuiz = { navController.navigate("idiom_quiz") },
+                    onOpenIdiomQuiz = { navController.navigate("idiom_quiz?type=IDIOM") },
+                    onOpenPhrasalQuiz = { navController.navigate("idiom_quiz?type=PHRASAL_VERB") },
                     onOpenWord = { id -> navController.navigate("word/$id") }
                 )
             }
@@ -362,7 +355,10 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     },
                     onOpenWord = { id -> navController.navigate("word/$id") },
                     onOpenCommute = { navController.navigate("audio_commute") },
-                    onOpenIdioms = { navController.navigate("idioms") },
+                    onOpenIdioms = { navigateTopLevel("idioms") },
+                    onOpenPhrasals = { navController.navigate("phrasals") },
+                    onOpenWriting = { navController.navigate("writing?wordId=-1") },
+                    onOpenRoleplay = { navController.navigate("roleplay") },
                     onOpenQuizArena = { navController.navigate("quiz_arena") },
                     onOpenSettings = { navController.navigate("settings") }
                 )
@@ -389,9 +385,23 @@ fun LexiNavHost(viewModel: LexiViewModel) {
             composable("idioms") {
                 IdiomsScreen(
                     viewModel = viewModel,
+                    initialTab = 0,
+                    isTopLevel = true,
+                    onBack = {},
+                    onOpenWord = { id -> navController.navigate("word/$id") },
+                    onOpenSettings = { navController.navigate("settings") },
+                    onStartQuiz = { typeKey -> navController.navigate("idiom_quiz?type=$typeKey") }
+                )
+            }
+            composable("phrasals") {
+                IdiomsScreen(
+                    viewModel = viewModel,
+                    initialTab = 1,
+                    isTopLevel = false,
                     onBack = { navController.popBackStack() },
                     onOpenWord = { id -> navController.navigate("word/$id") },
-                    onStartQuiz = { navController.navigate("idiom_quiz") }
+                    onOpenSettings = { navController.navigate("settings") },
+                    onStartQuiz = { typeKey -> navController.navigate("idiom_quiz?type=$typeKey") }
                 )
             }
             composable(
@@ -402,6 +412,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                 WritingLabScreen(
                     viewModel = viewModel,
                     preselectedWordId = if (wordId > 0) wordId else null,
+                    onBack = { navController.popBackStack() },
                     onOpenSettings = { navController.navigate("settings") },
                     onOpenRoleplay = { navController.navigate("roleplay") }
                 )
@@ -468,9 +479,14 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     onOpenWord = { id -> navController.navigate("word/$id") }
                 )
             }
-            composable("idiom_quiz") {
+            composable(
+                route = "idiom_quiz?type={type}",
+                arguments = listOf(navArgument("type") { type = NavType.StringType; defaultValue = "IDIOM" })
+            ) { entry ->
+                val filterType = entry.arguments?.getString("type") ?: "IDIOM"
                 IdiomQuizScreen(
                     viewModel = viewModel,
+                    filterType = filterType,
                     onBack = { navController.popBackStack() }
                 )
             }

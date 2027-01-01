@@ -106,6 +106,7 @@ fun QuizArenaScreen(
     onBack: () -> Unit,
     onOpenPolishTraps: () -> Unit,
     onOpenIdiomQuiz: () -> Unit,
+    onOpenPhrasalQuiz: () -> Unit = {},
     onOpenWord: (Long) -> Unit
 ) {
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
@@ -129,8 +130,11 @@ fun QuizArenaScreen(
 
     val uniqueArtTotal = remember(activeEntries) { activeEntries.count { it.hasUniqueArt() } }
     val trapsCount = remember(activeEntries) { activeEntries.count { it.polishTrap.isNotBlank() } }
-    val idiomsCount = remember(activeEntries) {
-        activeEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM || it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
+    val idiomsOnlyCount = remember(activeEntries) {
+        activeEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM }
+    }
+    val phrasalsOnlyCount = remember(activeEntries) {
+        activeEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
     }
     val visibleScopes = remember(activeBand) { QuizScope.forBand(activeBand) }
     var lastObservedBandKey by rememberSaveable { mutableStateOf("") }
@@ -770,11 +774,19 @@ fun QuizArenaScreen(
                                 )
                                 AppleInsetDivider(startInsetDp = 58)
                                 AppleChevronRow(
-                                    title = tr("Idiomy i phrasale", "Idioms & Phrasals"),
-                                    trailingText = "$idiomsCount",
+                                    title = tr("Idiomy", "Idioms Quiz"),
+                                    trailingText = "$idiomsOnlyCount",
                                     leadingIcon = Icons.Default.Forum,
                                     iconTint = AppleSystemColors.indigoTint(),
                                     onClick = onOpenIdiomQuiz
+                                )
+                                AppleInsetDivider(startInsetDp = 58)
+                                AppleChevronRow(
+                                    title = "Phrasal Verbs",
+                                    trailingText = "$phrasalsOnlyCount",
+                                    leadingIcon = Icons.Default.Forum,
+                                    iconTint = AppleSystemColors.greenTint(),
+                                    onClick = onOpenPhrasalQuiz
                                 )
                             }
                         } else {
@@ -786,11 +798,18 @@ fun QuizArenaScreen(
                                 onClick = onOpenPolishTraps
                             )
                             SpecialistQuizRow(
-                                title = tr("Quiz idiomów i phrasali", "Idiom & Phrasal Quiz"),
-                                subtitle = tr("$idiomsCount idiomów i czasowników frazowych (${activeBand.badge})", "$idiomsCount idioms & phrasal verbs (${activeBand.badge})"),
+                                title = tr("Quiz idiomów", "Idioms Quiz"),
+                                subtitle = tr("$idiomsOnlyCount idiomów (${activeBand.badge})", "$idiomsOnlyCount idioms (${activeBand.badge})"),
                                 icon = Icons.Default.Forum,
                                 accent = BrandPurple,
                                 onClick = onOpenIdiomQuiz
+                            )
+                            SpecialistQuizRow(
+                                title = "Quiz: Phrasal Verbs",
+                                subtitle = tr("$phrasalsOnlyCount czasowników frazowych (${activeBand.badge})", "$phrasalsOnlyCount phrasal verbs (${activeBand.badge})"),
+                                icon = Icons.Default.Forum,
+                                accent = BrandCyan,
+                                onClick = onOpenPhrasalQuiz
                             )
                         }
                     }

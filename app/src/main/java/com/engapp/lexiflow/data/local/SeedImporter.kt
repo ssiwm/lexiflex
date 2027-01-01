@@ -331,7 +331,7 @@ class SeedImporter(
                 loadedSeeds.all { it.entries.isNotEmpty() }
         }
 
-        const val SEED_VERSION = 18
+        const val SEED_VERSION = 19
         private val USER_EXAMPLE_LABELS = setOf("Article", "AI Context", "Custom")
         private val RETIRED_TERM_MIGRATIONS = mapOf(
             "take it for granted" to "take something for granted",

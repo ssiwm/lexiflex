@@ -18,6 +18,8 @@ class NavRouteValidatorTest {
         assertTrue(NavRouteValidator.isAllowedStartRoute("audio_commute"))
         assertTrue(NavRouteValidator.isAllowedStartRoute("learn"))
         assertTrue(NavRouteValidator.isAllowedStartRoute("idioms"))
+        assertTrue(NavRouteValidator.isAllowedStartRoute("phrasals"))
+        assertTrue(NavRouteValidator.isAllowedStartRoute("writing"))
         assertTrue(NavRouteValidator.isAllowedStartRoute("quiz_arena"))
         assertTrue(NavRouteValidator.isAllowedStartRoute("quiz_arena?daily=true"))
     }

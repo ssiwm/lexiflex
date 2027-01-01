@@ -73,16 +73,23 @@ private data class QuizQuestion(
 @Composable
 fun IdiomQuizScreen(
     viewModel: LexiViewModel,
+    filterType: String = "IDIOM",
     onBack: () -> Unit
 ) {
     val allItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
-    val items = remember(allItems, activeBand) {
-        allItems.filter { activeBand.matchesEntry(it) }.ifEmpty { allItems }
+    val items = remember(allItems, activeBand, filterType) {
+        val bandFiltered = allItems.filter { activeBand.matchesEntry(it) }.ifEmpty { allItems }
+        val typed = when (filterType) {
+            "IDIOM" -> bandFiltered.filter { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM }
+            "PHRASAL_VERB" -> bandFiltered.filter { it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
+            else -> bandFiltered
+        }
+        typed.ifEmpty { bandFiltered }
     }
 
     val roundSeed = androidx.compose.runtime.saveable.rememberSaveable { kotlin.random.Random.nextInt() }
-    val questions = remember(items.size, activeBand, roundSeed) {
+    val questions = remember(items.size, activeBand, filterType, roundSeed) {
         if (items.size < 4) emptyList()
         else {
             val rng = kotlin.random.Random(roundSeed)
@@ -124,7 +131,11 @@ fun IdiomQuizScreen(
             TopAppBar(
                 title = {
                     Text(
-                        tr("Quiz: Idiomy i phrasale", "Idioms & Phrasals Quiz"),
+                        when (filterType) {
+                            "IDIOM" -> tr("Quiz: Idiomy", "Idioms Quiz")
+                            "PHRASAL_VERB" -> tr("Quiz: Phrasal Verbs", "Phrasal Verbs Quiz")
+                            else -> tr("Quiz: Idiomy i phrasale", "Idioms & Phrasals Quiz")
+                        },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         fontWeight = FontWeight.Bold
@@ -186,7 +197,15 @@ fun IdiomQuizScreen(
                     onClick = onBack,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
                     shape = RoundedCornerShape(14.dp)
-                ) { Text(tr("Wróć do idiomów", "Back to Idioms")) }
+                ) {
+                    Text(
+                        when (filterType) {
+                            "IDIOM" -> tr("Wróć do idiomów", "Back to Idioms")
+                            "PHRASAL_VERB" -> tr("Wróć do Phrasal Verbs", "Back to Phrasal Verbs")
+                            else -> tr("Wróć", "Back")
+                        }
+                    )
+                }
             } else {
                 Row(
                     modifier = Modifier.fillMaxWidth(),

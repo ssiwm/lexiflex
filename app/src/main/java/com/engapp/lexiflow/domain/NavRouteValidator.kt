@@ -10,6 +10,7 @@ object NavRouteValidator {
         "writing",
         "audio_commute",
         "idioms",
+        "phrasals",
         "quiz_arena",
         "quiz_arena?daily=true",
         "polish_traps_quiz",

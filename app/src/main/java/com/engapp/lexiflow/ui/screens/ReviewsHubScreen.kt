@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DirectionsCar
@@ -105,6 +106,9 @@ fun ReviewsHubScreen(
     onOpenWord: (Long) -> Unit,
     onOpenCommute: () -> Unit,
     onOpenIdioms: () -> Unit,
+    onOpenPhrasals: () -> Unit = {},
+    onOpenWriting: () -> Unit = {},
+    onOpenRoleplay: () -> Unit = {},
     onOpenQuizArena: () -> Unit = {},
     onOpenSettings: () -> Unit = {}
 ) {
@@ -524,12 +528,13 @@ fun ReviewsHubScreen(
                         onClick = { onStartSrs(selectedMode.name, ReviewDeckType.KNOWN_REFRESH.key, selectedLimit, "") }
                     )
                 }
-                val idiomsTotal = remember(allEntries) {
-                    allEntries.count {
-                        it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM ||
-                            it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB
-                    }
+                val idiomsOnlyCount = remember(allEntries) {
+                    allEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.IDIOM }
                 }
+                val phrasalsOnlyCount = remember(allEntries) {
+                    allEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
+                }
+                val idiomsTotal = idiomsOnlyCount + phrasalsOnlyCount
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -565,11 +570,35 @@ fun ReviewsHubScreen(
                         )
                         AppleInsetDivider(startInsetDp = 58)
                         AppleChevronRow(
-                            title = tr("Idiomy i phrasale", "Idioms & Phrasals"),
-                            trailingText = "$idiomsTotal",
+                            title = tr("Idiomy", "Idioms"),
+                            trailingText = "$idiomsOnlyCount",
                             leadingIcon = Icons.Default.Forum,
                             iconTint = AppleSystemColors.indigoTint(),
                             onClick = onOpenIdioms
+                        )
+                        AppleInsetDivider(startInsetDp = 58)
+                        AppleChevronRow(
+                            title = "Phrasal Verbs",
+                            trailingText = "$phrasalsOnlyCount",
+                            leadingIcon = Icons.Default.Forum,
+                            iconTint = AppleSystemColors.greenTint(),
+                            onClick = onOpenPhrasals
+                        )
+                        AppleInsetDivider(startInsetDp = 58)
+                        AppleChevronRow(
+                            title = tr("Laboratorium pisania", "Writing Lab"),
+                            trailingText = tr("Otwórz", "Open"),
+                            leadingIcon = Icons.Default.EditNote,
+                            iconTint = AppleSystemColors.blueTint(),
+                            onClick = onOpenWriting
+                        )
+                        AppleInsetDivider(startInsetDp = 58)
+                        AppleChevronRow(
+                            title = "AI Roleplay",
+                            trailingText = tr("4 tury", "4 turns"),
+                            leadingIcon = Icons.Default.Forum,
+                            iconTint = AppleSystemColors.orangeTint(),
+                            onClick = onOpenRoleplay
                         )
                     }
                 } else {
@@ -618,11 +647,9 @@ fun ReviewsHubScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                tr("Przeglądaj pełny katalog idiomów i phrasal verbs", "Browse full idioms & phrasal verbs catalog"),
+                                tr("Idiomy ($idiomsOnlyCount)", "Idioms ($idiomsOnlyCount)"),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = lc.textSecondary,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f).padding(end = 8.dp)
                             )
                             Text(
@@ -630,6 +657,70 @@ fun ReviewsHubScreen(
                                 style = MaterialTheme.typography.labelMedium,
                                 color = lc.accentCyan,
                                 fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(onClick = onOpenPhrasals),
+                        color = lc.card,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, lc.border)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                "Phrasal Verbs ($phrasalsOnlyCount)",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = lc.textSecondary,
+                                modifier = Modifier.weight(1f).padding(end = 8.dp)
+                            )
+                            Text(
+                                tr("Otwórz →", "Open →"),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = lc.accentCyan,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Surface(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable(onClick = onOpenWriting),
+                            color = lc.card,
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, lc.border)
+                        ) {
+                            Text(
+                                tr("Pisanie (Writing) →", "Writing Lab →"),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = lc.accentPurple,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                            )
+                        }
+                        Surface(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable(onClick = onOpenRoleplay),
+                            color = lc.card,
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, lc.border)
+                        ) {
+                            Text(
+                                "AI Roleplay →",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = lc.accentCyan,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                             )
                         }
                     }

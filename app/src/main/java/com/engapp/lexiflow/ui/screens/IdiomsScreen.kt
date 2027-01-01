@@ -1,6 +1,7 @@
 package com.engapp.lexiflow.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -52,7 +54,9 @@ import com.engapp.lexiflow.data.local.KnowledgeState
 import com.engapp.lexiflow.data.local.collocations
 import com.engapp.lexiflow.data.local.examples
 import com.engapp.lexiflow.ui.components.AppleCard
+import com.engapp.lexiflow.ui.components.AppleLargeHeader
 import com.engapp.lexiflow.ui.components.AppleSystemColors
+import com.engapp.lexiflow.ui.components.CappedFontScale
 import com.engapp.lexiflow.ui.components.CefrBadge
 import com.engapp.lexiflow.ui.components.EmptyStateCard
 import com.engapp.lexiflow.ui.components.EntryTypeBadge
@@ -69,9 +73,12 @@ import com.engapp.lexiflow.ui.viewmodel.LexiViewModel
 @Composable
 fun IdiomsScreen(
     viewModel: LexiViewModel,
+    initialTab: Int = 0, // 0 = Idioms, 1 = Phrasal Verbs, 2 = All
+    isTopLevel: Boolean = false,
     onBack: () -> Unit = {},
     onOpenWord: (Long) -> Unit,
-    onStartQuiz: () -> Unit
+    onOpenSettings: () -> Unit = {},
+    onStartQuiz: (String) -> Unit
 ) {
     val rawItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -80,16 +87,16 @@ fun IdiomsScreen(
     val allItems = remember(rawItems, activeBand) {
         rawItems.filter { activeBand.matchesEntry(it) }.ifEmpty { rawItems }
     }
-    var tabIdx by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
+    var tabIdx by androidx.compose.runtime.saveable.rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
     var search by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
 
-    val tabs = listOf(tr("Wszystkie", "All"), tr("Idiomy", "Idioms"), "Phrasal Verbs")
+    val tabs = listOf(tr("Idiomy", "Idioms"), "Phrasal Verbs", tr("Wszystkie", "All"))
     val filtered = remember(allItems, tabIdx, search) {
         val q = search.trim().lowercase()
         allItems.filter { item ->
             val matchType = when (tabIdx) {
-                1 -> item.entryType == EntryType.IDIOM
-                2 -> item.entryType == EntryType.PHRASAL_VERB
+                0 -> item.entryType == EntryType.IDIOM
+                1 -> item.entryType == EntryType.PHRASAL_VERB
                 else -> true
             }
             val matchQuery = q.isEmpty() ||
@@ -99,51 +106,73 @@ fun IdiomsScreen(
             matchType && matchQuery
         }
     }
+    val quizType = when (tabIdx) {
+        0 -> "IDIOM"
+        1 -> "PHRASAL_VERB"
+        else -> "ALL"
+    }
+    val quizLabelApple = when (tabIdx) {
+        0 -> tr("Quiz: Idiomy (8 pytań)", "Idioms Quiz (8 Questions)")
+        1 -> tr("Quiz: Phrasal Verbs (8 pytań)", "Phrasal Verbs Quiz (8 Questions)")
+        else -> tr("Quiz: Mix (8 pytań)", "Mixed Quiz (8 Questions)")
+    }
+    val quizLabelNeon = when (tabIdx) {
+        0 -> tr("Start quizu idiomów (8 pytań)", "Start Idioms Quiz (8 Questions)")
+        1 -> tr("Start quizu Phrasal Verbs (8 pytań)", "Start Phrasal Verbs Quiz (8 Questions)")
+        else -> tr("Start quizu kontekstowego (8 pytań)", "Start Context Quiz (8 Questions)")
+    }
+    val searchPlaceholder = when (tabIdx) {
+        0 -> tr("Filtruj idiomy...", "Filter idioms...")
+        1 -> tr("Filtruj phrasal verbs...", "Filter phrasal verbs...")
+        else -> tr("Filtruj idiomy lub phrasal verbs...", "Filter idioms or phrasal verbs...")
+    }
 
     val isApple = LexiTheme.isApple
     val lc = LexiTheme.colors
-    androidx.compose.material3.Scaffold(
-        containerColor = lc.bg,
-        topBar = {
-            androidx.compose.material3.TopAppBar(
-                title = {
-                    Text(
-                        tr("Idiomy i phrasale", "Idioms & Phrasals"),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                navigationIcon = {
-                    androidx.compose.material3.IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = tr("Wstecz", "Back"),
-                            tint = if (isApple) AppleSystemColors.blueTint() else lc.textPrimary
-                        )
-                    }
-                },
-                colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(containerColor = lc.bg)
-            )
-        }
-    ) { innerPadding ->
+    val content: @Composable (PaddingValues) -> Unit = { innerPadding ->
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
+            .background(lc.bg)
             .padding(innerPadding),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(
+            start = 16.dp,
+            end = 16.dp,
+            top = if (isTopLevel && isApple) 0.dp else 12.dp,
+            bottom = if (isTopLevel) 104.dp else 24.dp
+        ),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        if (isTopLevel && isApple) {
+            item {
+                AppleLargeHeader(
+                    title = when (tabIdx) {
+                        0 -> tr("Idiomy", "Idioms")
+                        1 -> "Phrasal Verbs"
+                        else -> tr("Idiomy i phrasale", "Idioms & Phrasals")
+                    },
+                    horizontalPaddingDp = 0
+                ) {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = tr("Ustawienia", "Settings"),
+                            tint = AppleSystemColors.blueTint()
+                        )
+                    }
+                }
+            }
+        }
         item {
             if (isApple) {
                 GradientPillButton(
-                    text = tr("Start quizu (8 pytań)", "Start Quiz (8 Questions)"),
-                    onClick = onStartQuiz,
+                    text = quizLabelApple,
+                    onClick = { onStartQuiz(quizType) },
                     heightDp = 50
                 )
             } else {
                 Button(
-                    onClick = onStartQuiz,
+                    onClick = { onStartQuiz(quizType) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 54.dp),
@@ -151,17 +180,12 @@ fun IdiomsScreen(
                 ) {
                     Icon(Icons.Default.Quiz, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(tr("Start quizu kontekstowego (8 pytań)", "Start Context Quiz (8 Questions)"), style = MaterialTheme.typography.titleMedium)
+                    Text(quizLabelNeon, style = MaterialTheme.typography.titleMedium)
                 }
             }
         }
         item {
-            val baseDensity = androidx.compose.ui.platform.LocalDensity.current
-            val cappedDensity = androidx.compose.ui.unit.Density(
-                density = baseDensity.density,
-                fontScale = baseDensity.fontScale.coerceAtMost(1.15f)
-            )
-            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides cappedDensity) {
+            CappedFontScale(maxScale = 1.15f) {
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     tabs.forEachIndexed { idx, label ->
                         SegmentedButton(
@@ -179,7 +203,7 @@ fun IdiomsScreen(
                 value = search,
                 onValueChange = { search = it },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text(tr("Filtruj idiomy lub phrasal verbs...", "Filter idioms or phrasal verbs...")) },
+                placeholder = { Text(searchPlaceholder) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp)
@@ -313,5 +337,40 @@ fun IdiomsScreen(
             }
         }
     }
+    }
+    if (isTopLevel) {
+        content(PaddingValues(0.dp))
+    } else {
+        androidx.compose.material3.Scaffold(
+            containerColor = lc.bg,
+            topBar = {
+                androidx.compose.material3.TopAppBar(
+                    title = {
+                        Text(
+                            when (tabIdx) {
+                                1 -> "Phrasal Verbs"
+                                0 -> tr("Idiomy", "Idioms")
+                                else -> tr("Idiomy i phrasale", "Idioms & Phrasals")
+                            },
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
+                    navigationIcon = {
+                        androidx.compose.material3.IconButton(onClick = onBack) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = tr("Wstecz", "Back"),
+                                tint = if (isApple) AppleSystemColors.blueTint() else lc.textPrimary
+                            )
+                        }
+                    },
+                    colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(containerColor = lc.bg)
+                )
+            }
+        ) { innerPadding ->
+            content(innerPadding)
+        }
     }
 }
