@@ -47,7 +47,7 @@ LexiFlow B1–C2
 
 ### Short Description (limit: 80 chars)
 ```text
-Offline B1–C2 British English: 2,000 terms, SRS, Audio Commute & Shadowing.
+Offline B1-C2 British English: 2,000 terms, SRS, Audio Commute & Shadowing.
 ```
 
 ### Full Description (limit: 4000 chars)

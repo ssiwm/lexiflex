@@ -51,6 +51,7 @@ Under Google Play's Data Safety guidance, strictly local on-device storage and d
 Navigate to **Play Console → App content → Foreground service permissions**.
 
 - **Declared type:** `mediaPlayback` (`android:foregroundServiceType="mediaPlayback"` on `.commute.AudioCommuteService`).
+- **Demo Video URL:** `https://ssiwm.github.io/lexiflex/audio_commute_fgs_demo.mp4`
 - **Is the foreground service user-initiated?** **Yes** — started only when the user taps **Start** in the **Audio Commute** screen (or interacts with active notification controls).
 - **Can the user stop it easily?** **Yes** — from the Audio Commute screen, the persistent notification/MediaSession stop/dismiss action, and automatically after 5 minutes of paused idle time.
 
