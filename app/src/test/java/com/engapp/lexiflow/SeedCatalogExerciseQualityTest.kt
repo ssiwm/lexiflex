@@ -217,25 +217,24 @@ class SeedCatalogExerciseQualityTest {
     fun realCatalogUpgradeB2C2AvoidsMiddleDeletionAndAnswerLeak() {
         val catalog = loadRealCatalog()
         val philanthropy = catalog.firstOrNull { it.term.equals("philanthropy", ignoreCase = true) }
-        if (philanthropy != null) {
-            for (seed in 0..3) {
-                val q = QuizArenaEngine.buildMcqQuestions(
-                    mode = com.engapp.lexiflow.domain.QuizMode.UPGRADE_B2_C2,
-                    pool = listOf(philanthropy),
-                    allEntries = catalog,
-                    count = 1,
-                    seed = seed
-                ).firstOrNull() ?: continue
-                if (q.promptTitle.contains("libraries;")) {
-                    assertTrue("Middle text deleted in philanthropy: ${q.promptTitle}", q.promptTitle.contains("builds libraries; performative"))
-                }
+        org.junit.Assert.assertNotNull("Expected 'philanthropy' in catalog", philanthropy)
+        for (seed in 0..3) {
+            val q = QuizArenaEngine.buildMcqQuestions(
+                mode = com.engapp.lexiflow.domain.QuizMode.UPGRADE_B2_C2,
+                pool = listOf(philanthropy!!),
+                allEntries = catalog,
+                count = 1,
+                seed = seed
+            ).firstOrNull()
+            org.junit.Assert.assertNotNull("Expected UPGRADE_B2_C2 question for philanthropy seed=$seed", q)
+            if (q!!.promptTitle.contains("libraries;")) {
+                assertTrue("Middle text deleted in philanthropy: ${q.promptTitle}", q.promptTitle.contains("builds libraries; performative"))
             }
         }
         val engageWith = catalog.firstOrNull { it.term.equals("engage with", ignoreCase = true) }
-        if (engageWith != null) {
-            val simple = QuizArenaEngine.extractSimpleB2Phrase(engageWith)
-            assertTrue("Hint must not leak target 'engage': $simple", simple == null || !engageWith.term.contains(simple, ignoreCase = true))
-        }
+        org.junit.Assert.assertNotNull("Expected 'engage with' in catalog", engageWith)
+        val simple = QuizArenaEngine.extractSimpleB2Phrase(engageWith!!)
+        assertTrue("Hint must not leak target 'engage': $simple", simple == null || !engageWith.term.contains(simple, ignoreCase = true))
     }
 
     @Test
@@ -280,8 +279,9 @@ class SeedCatalogExerciseQualityTest {
         val catalog = loadRealCatalog()
         val checkTerms = setOf("have skin in the game", "play it by ear", "kick the can down the road")
         for (term in checkTerms) {
-            val e = catalog.firstOrNull { it.term.equals(term, ignoreCase = true) } ?: continue
-            val q = PracticeExerciseGenerator.buildClozeQuestion(e, catalog, seed = 0)
+            val e = catalog.firstOrNull { it.term.equals(term, ignoreCase = true) }
+            org.junit.Assert.assertNotNull("Expected '$term' in catalog", e)
+            val q = PracticeExerciseGenerator.buildClozeQuestion(e!!, catalog, seed = 0)
             assertTrue("Expected non-null cloze for $term", q != null)
         }
     }
@@ -321,8 +321,9 @@ class SeedCatalogExerciseQualityTest {
         val catalog = loadRealCatalog()
 
         val whittle = catalog.firstOrNull { it.term.equals("whittle down", ignoreCase = true) }
-        if (whittle != null) {
-            val cloze = PracticeExerciseGenerator.buildClozeQuestion(whittle, catalog, seed = 0)
+        org.junit.Assert.assertNotNull("Expected 'whittle down' in catalog", whittle)
+        run {
+            val cloze = PracticeExerciseGenerator.buildClozeQuestion(whittle!!, catalog, seed = 0)
             assertTrue("Expected non-null cloze for whittle down", cloze != null)
             val blanks = "________"
             val firstBlank = cloze!!.maskedSentence.indexOf(blanks)
@@ -337,24 +338,27 @@ class SeedCatalogExerciseQualityTest {
             )
         }
 
-        val destigmatise = catalog.firstOrNull { it.term.equals("destigmatise", ignoreCase = true) }
-        if (destigmatise != null) {
+        val stigmatise = catalog.firstOrNull { it.term.equals("stigmatise", ignoreCase = true) }
+        org.junit.Assert.assertNotNull("Expected 'stigmatise' in catalog", stigmatise)
+        for (seed in 0..3) {
             val q = QuizArenaEngine.buildMcqQuestions(
                 mode = com.engapp.lexiflow.domain.QuizMode.UPGRADE_B2_C2,
-                pool = listOf(destigmatise),
+                pool = listOf(stigmatise!!),
                 allEntries = catalog,
                 count = 1,
-                seed = 0
+                seed = seed
             ).firstOrNull()
+            org.junit.Assert.assertNotNull("Expected UPGRADE_B2_C2 question for stigmatise seed=$seed", q)
             assertTrue(
-                "destigmatise must not split mid-word into 'de[ brand ]': ${q?.promptTitle}",
-                q == null || !q.promptTitle.contains("de[ ", ignoreCase = true)
+                "stigmatise/destigmatise must not split mid-word into 'de[ brand ]' (seed=$seed): ${q!!.promptTitle}",
+                !q.promptTitle.contains("de[ ", ignoreCase = true)
             )
         }
 
         val bringRound = catalog.firstOrNull { it.term.equals("bring round", ignoreCase = true) }
-        if (bringRound != null) {
-            val hint = QuizArenaEngine.extractSimpleB2Phrase(bringRound)
+        org.junit.Assert.assertNotNull("Expected 'bring round' in catalog", bringRound)
+        run {
+            val hint = QuizArenaEngine.extractSimpleB2Phrase(bringRound!!)
             assertTrue("bring round must not extract 'around': $hint", hint == null || !hint.equals("around", ignoreCase = true))
         }
 
@@ -373,21 +377,22 @@ class SeedCatalogExerciseQualityTest {
         val catalog = loadRealCatalog()
 
         val nip = catalog.firstOrNull { it.term.equals("nip in the bud", ignoreCase = true) }
-        if (nip != null) {
+        org.junit.Assert.assertNotNull("Expected 'nip in the bud' in catalog", nip)
+        run {
             for (s in 0..2) {
-                val cloze = PracticeExerciseGenerator.buildClozeQuestion(nip, catalog, seed = s)
+                val cloze = PracticeExerciseGenerator.buildClozeQuestion(nip!!, catalog, seed = s)
                 assertTrue("Expected non-null cloze for nip in the bud seed=$s", cloze != null)
                 assertTrue(
                     "Active recall should accept '${cloze!!.surfaceForm}' for '${cloze.maskedSentence}'",
                     PracticeExerciseGenerator.checkActiveRecallAnswer(cloze.surfaceForm, nip.term, surfaceForm = cloze.surfaceForm)
                 )
             }
-            val nippedCloze = (0..2).mapNotNull { PracticeExerciseGenerator.buildClozeQuestion(nip, catalog, seed = it) }
+            val nippedCloze = (0..2).mapNotNull { PracticeExerciseGenerator.buildClozeQuestion(nip!!, catalog, seed = it) }
                 .firstOrNull { it.surfaceForm.startsWith("nipped", ignoreCase = true) }
             assertTrue("Expected separable past-tense 'nipped in the bud' example preserved", nippedCloze != null)
             assertTrue(
                 "Active recall should accept 'nipped in the bud' for '${nippedCloze!!.maskedSentence}'",
-                PracticeExerciseGenerator.checkActiveRecallAnswer("nipped in the bud", nip.term, surfaceForm = nippedCloze.surfaceForm)
+                PracticeExerciseGenerator.checkActiveRecallAnswer("nipped in the bud", nip!!.term, surfaceForm = nippedCloze.surfaceForm)
             )
         }
         assertTrue(
@@ -433,13 +438,15 @@ class SeedCatalogExerciseQualityTest {
         // QuizArenaEngine R6 non-catalog synonym preference
         val allTerms = catalog.map { it.term.trim().lowercase() }.toSet()
         val persuasive = catalog.firstOrNull { it.term.equals("persuasive", ignoreCase = true) }
-        if (persuasive != null) {
-            val hint = QuizArenaEngine.extractSimpleB2Phrase(persuasive, allTerms)
+        org.junit.Assert.assertNotNull("Expected 'persuasive' in catalog", persuasive)
+        run {
+            val hint = QuizArenaEngine.extractSimpleB2Phrase(persuasive!!, allTerms)
             assertFalse("persuasive must prefer non-catalog synonym over 'cogent': $hint", hint.equals("cogent", ignoreCase = true))
         }
         val mandate = catalog.firstOrNull { it.term.equals("mandate", ignoreCase = true) }
-        if (mandate != null) {
-            val hint = QuizArenaEngine.extractSimpleB2Phrase(mandate, allTerms)
+        org.junit.Assert.assertNotNull("Expected 'mandate' in catalog", mandate)
+        run {
+            val hint = QuizArenaEngine.extractSimpleB2Phrase(mandate!!, allTerms)
             assertFalse("mandate must prefer non-catalog synonym over 'remit': $hint", hint.equals("remit", ignoreCase = true))
         }
     }

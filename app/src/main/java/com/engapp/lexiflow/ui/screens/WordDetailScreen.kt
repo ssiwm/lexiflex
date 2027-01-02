@@ -401,9 +401,12 @@ fun WordDetailScreen(
                             onClick = { viewModel.speak(word.term, "UK", entry = word, slow = false) }
                         )
                         Surface(
-                            modifier = Modifier.clickable {
-                                viewModel.speak(word.term, entry = word, slow = true)
-                            },
+                            modifier = Modifier
+                                .heightIn(min = 44.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable {
+                                    viewModel.speak(word.term, entry = word, slow = true)
+                                },
                             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
                             shape = RoundedCornerShape(12.dp)
                         ) {
@@ -414,7 +417,7 @@ fun WordDetailScreen(
                             ) {
                                 Icon(
                                     Icons.Default.SlowMotionVideo,
-                                    contentDescription = tr("Wolno 0.7×", "Slow 0.7×"),
+                                    contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -431,7 +434,10 @@ fun WordDetailScreen(
                             onClick = { viewModel.speak(word.term, "US", entry = word, slow = false) }
                         )
                         Surface(
-                            modifier = Modifier.clickable { showSpeakingStudio = !showSpeakingStudio },
+                            modifier = Modifier
+                                .heightIn(min = 44.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { showSpeakingStudio = !showSpeakingStudio },
                             color = if (showSpeakingStudio) {
                                 MaterialTheme.colorScheme.secondaryContainer
                             } else {
@@ -451,7 +457,7 @@ fun WordDetailScreen(
                             ) {
                                 Icon(
                                     Icons.Default.Mic,
-                                    contentDescription = tr("Wymowa i Shadowing", "Speaking & Shadowing"),
+                                    contentDescription = null,
                                     tint = MaterialTheme.colorScheme.secondary,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -889,7 +895,10 @@ fun WordDetailScreen(
                         ) {
                             collocs.forEach { c ->
                                 Surface(
-                                    modifier = Modifier.clickable { viewModel.speak(c) },
+                                    modifier = Modifier
+                                        .heightIn(min = 44.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .clickable { viewModel.speak(c) },
                                     color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
                                     shape = RoundedCornerShape(12.dp),
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f))
@@ -901,7 +910,7 @@ fun WordDetailScreen(
                                     ) {
                                         Icon(
                                             Icons.AutoMirrored.Filled.VolumeUp,
-                                            contentDescription = tr("Posłuchaj: $c", "Hear $c"),
+                                            contentDescription = null,
                                             tint = MaterialTheme.colorScheme.secondary,
                                             modifier = Modifier.size(14.dp)
                                         )

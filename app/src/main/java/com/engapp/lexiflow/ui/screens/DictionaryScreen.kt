@@ -120,10 +120,12 @@ fun DictionaryScreen(
         if (settingsLoaded && activeFilter !in visibleFilters) activeFilter = DictFilter.ALL
     }
 
+    val catalogLoaded by viewModel.catalogLoaded.collectAsStateWithLifecycle()
     val filteredOrNull by androidx.compose.runtime.produceState<List<com.engapp.lexiflow.data.local.VocabEntryEntity>?>(
         initialValue = null,
-        entries, query, activeFilter, activeSort
+        catalogLoaded, entries, query, activeFilter, activeSort
     ) {
+        if (!catalogLoaded) return@produceState
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             DictionaryFilterEngine.filterAndSort(
                 entries = entries,
@@ -215,14 +217,16 @@ fun DictionaryScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     val entryNoun = com.engapp.lexiflow.ui.i18n.plPlural(filtered.size, "hasło", "hasła", "haseł")
+                    val entryEn = if (filtered.size == 1) "entry" else "entries"
                     Text(
-                        text = tr("${filtered.size} $entryNoun", "${filtered.size} entries"),
+                        text = tr("${filtered.size} $entryNoun", "${filtered.size} $entryEn"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Box {
                         Surface(
                             modifier = Modifier
+                                .heightIn(min = 44.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable { sortMenuOpen = true },
                             color = MaterialTheme.colorScheme.surfaceVariant,
@@ -345,7 +349,8 @@ fun DictionaryScreen(
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(ai.term, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                Text("${ai.partOfSpeech} • ${ai.phoneticUk}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                val aiPhon = if (accentCode == "US") ai.phoneticUs.ifBlank { ai.phoneticUk } else ai.phoneticUk
+                                Text("${ai.partOfSpeech} • $aiPhon", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(ai.definitionEn, style = MaterialTheme.typography.bodyMedium)
                                 Text("PL: ${ai.translationPl}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.SemiBold)

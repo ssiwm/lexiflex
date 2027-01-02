@@ -1,7 +1,7 @@
 # Google Play Console Compliance & Launch Checklist — LexiFlow B1–C2
 
 **App:** LexiFlow B1–C2 (`com.engapp.lexiflow`)  
-**Release:** `v1.51.0` (`versionCode = 58`, `minSdk = 26`, `targetSdk = 36`)  
+**Release:** `v1.51.1` (`versionCode = 59`, `minSdk = 26`, `targetSdk = 36`)  
 **Privacy Policy URL:** `https://ssiwm.github.io/lexiflex/privacy-policy.html`  
 **Support / Issues URL:** `https://github.com/ssiwm/lexiflex/issues`  
 **Support Email (replace before submission):** `[YOUR_SUPPORT_EMAIL]`
@@ -31,9 +31,10 @@ LexiFlow has **no developer backend, no accounts, no ads, and no analytics/track
 
 | Question | Answer |
 | --- | --- |
-| Does your app collect or share any of the required user data types? | **No** *(all learning data, recordings, and encrypted API keys stay locally on the device; the developer collects and receives zero user data).* |
-| Is all of the user data collected by your app encrypted in transit? | **N/A** (since No collected) — note: all optional user-initiated network traffic enforces HTTPS (`usesCleartextTraffic="false"`). |
-| Do you provide a way for users to request that their data be deleted? | **N/A** (no developer-held account/data; users delete all local data via Clear Storage or uninstall). |
+| Does your app collect or share any of the required user data types? | **Yes — `Financial info → Purchase history` only** *(processed solely by Google Play Billing for the one-time `lexiflow_pro_unlock` purchase and entitlement restoration; zero ads, zero analytics SDKs, zero accounts, and all learning data/recordings/API keys stay locally on device).* |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** *(all Google Play Billing traffic and optional user-initiated network traffic enforces HTTPS; `usesCleartextTraffic="false"`).* |
+| Do you provide a way for users to request that their data be deleted? | **Optional / No app accounts** *(LexiFlow has no developer accounts; users delete all local data via Clear Storage or uninstall).* |
+| Purchase history details | **Collected:** Yes · **Shared:** No · **Processed ephemerally:** No · **Required/Optional:** Optional (only if user buys Pro) · **Purpose:** App functionality. |
 
 ### Reviewer / Internal Notes on Optional User-Initiated Transmission
 Under Google Play's Data Safety guidance, strictly local on-device storage and direct user-configured BYOK calls are distinct from developer data collection. Document these facts clearly if asked during review:
@@ -42,7 +43,7 @@ Under Google Play's Data Safety guidance, strictly local on-device storage and d
 - **Article Reader URL fetch (optional):** User-submitted public `https://` URLs are fetched directly by the device to extract article text locally. Private/localhost/non-HTTPS URLs are blocked.
 - **Audio & `RECORD_AUDIO`:** Shadowing recordings (up to 12 s AAC in `cacheDir/shadowing_take.m4a`) stay strictly on-device and are never uploaded by LexiFlow. Voice-to-text dictation uses Android's system `SpeechRecognizer` intent; LexiFlow receives only the transcribed text.
 
-*(Once the one-time Google Play Billing product `lexiflow_pro_unlock` is activated in Play Console, update **Data Safety** to disclose **Financial info → Purchase history** processed by Google Play Billing for app functionality / entitlement restoration. Note: if you ever integrate a developer-hosted backend, crash reporter, analytics SDK, or ad SDK in a future update, you MUST update the Data Safety form and Privacy Policy before publishing.)*
+*(Google Play Billing product `lexiflow_pro_unlock` and `billing-ktx:9.2.1` are active in this build; ensure **Data Safety** in Play Console lists **Financial info → Purchase history** as Collected=Yes, Shared=No, Encrypted=Yes, Optional, App functionality. If you ever integrate a developer-hosted backend, crash reporter, analytics SDK, or ad SDK in a future update, you MUST update the Data Safety form and Privacy Policy before publishing.)*
 
 ---
 

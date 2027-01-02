@@ -68,10 +68,28 @@ class AudioCommuteService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    private val notificationListener: (CommuteUiState) -> Unit = { state ->
+        syncWakeLock(state)
+        if (!inStartCommand) {
+            refreshMediaAndNotification(state)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
-        currentLang = com.engapp.lexiflow.data.local.SettingsStore.readCachedLang(applicationContext)
+        currentLang = AppLang.PL
         ensureChannel()
+        serviceScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val cached = com.engapp.lexiflow.data.local.SettingsStore.readCachedLang(applicationContext)
+            if (cached != currentLang) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    currentLang = cached
+                    ensureChannel()
+                    syncMediaSession(manager.state.value)
+                    updateNotification(manager.state.value)
+                }
+            }
+        }
         serviceScope.launch {
             (application as LexiFlowApp).container.settingsStore.settingsFlow.collect { appSettings ->
                 val resolved = appSettings.resolvedLang()
@@ -118,12 +136,7 @@ class AudioCommuteService : Service() {
             })
             isActive = true
         }
-        manager.onNotificationUpdate = { state ->
-            syncWakeLock(state)
-            if (!inStartCommand) {
-                refreshMediaAndNotification(state)
-            }
-        }
+        manager.onNotificationUpdate = notificationListener
         val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
         wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LexiFlow:AudioCommuteWakeLock")?.apply {
             setReferenceCounted(false)
@@ -205,14 +218,17 @@ class AudioCommuteService : Service() {
     }
 
     override fun onDestroy() {
-        manager.onNotificationUpdate = null
+        val isCurrentOwner = manager.onNotificationUpdate === notificationListener
+        if (isCurrentOwner) {
+            manager.onNotificationUpdate = null
+        }
         startGuardJob?.cancel()
         startGuardJob = null
         pausedIdleStopJob?.cancel()
         pausedIdleStopJob = null
         artLoadJob?.cancel()
         artLoadJob = null
-        if (manager.state.value.holdsAudioSession) {
+        if (isCurrentOwner && manager.state.value.holdsAudioSession) {
             manager.pause()
         }
         releaseWakeLock()
@@ -227,7 +243,9 @@ class AudioCommuteService : Service() {
         mediaSession = null
         cachedArtKey = null
         cachedArtBitmap = null
-        cancelCommuteNotification()
+        if (isCurrentOwner) {
+            cancelCommuteNotification()
+        }
         super.onDestroy()
     }
 
@@ -283,7 +301,7 @@ class AudioCommuteService : Service() {
         } else {
             pausedIdleStopJob?.cancel()
             pausedIdleStopJob = null
-            if (isDetachedForPause) {
+            if (isDetachedForPause && !manager.isStarting()) {
                 val notif = buildNotification(state, cachedArtBitmap)
                 val reattached = runCatching {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -295,7 +313,7 @@ class AudioCommuteService : Service() {
                 }.getOrDefault(false)
                 if (reattached) {
                     isDetachedForPause = false
-                } else {
+                } else if (!manager.isStarting()) {
                     manager.pause()
                     return
                 }
@@ -440,7 +458,9 @@ class AudioCommuteService : Service() {
             val statusLabel = if (state.isPaused) currentLang.pick("Pauza", "Paused") else state.stage.label(currentLang, currentAccent)
             "$statusLabel • ${state.currentIndex + 1}/${state.playlist.size}"
         } else {
-            currentLang.pick("Nauka brytyjskiego angielskiego bez rąk", "Hands-free British English practice")
+            val varietyPl = if (currentAccent == "US") "amerykańskiego angielskiego" else "brytyjskiego angielskiego"
+            val varietyEn = if (currentAccent == "US") "American English" else "British English"
+            currentLang.pick("Nauka $varietyPl bez rąk", "Hands-free $varietyEn practice")
         }
 
         val openAppIntent = PendingIntent.getActivity(
@@ -543,9 +563,11 @@ class AudioCommuteService : Service() {
             currentLang.pick("LexiFlow • Tryb Audio", "LexiFlow Audio Commute"),
             NotificationManager.IMPORTANCE_LOW
         ).apply {
+            val varietyPl = if (currentAccent == "US") "amerykańskiego angielskiego" else "brytyjskiego angielskiego"
+            val varietyEn = if (currentAccent == "US") "American English" else "British English"
             description = currentLang.pick(
-                "Sterowanie odsłuchem brytyjskiego angielskiego bez rąk",
-                "Hands-free British English listening controls"
+                "Sterowanie odsłuchem $varietyPl bez rąk",
+                "Hands-free $varietyEn listening controls"
             )
             setShowBadge(false)
         }

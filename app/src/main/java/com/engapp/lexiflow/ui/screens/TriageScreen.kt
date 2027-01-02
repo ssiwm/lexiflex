@@ -666,9 +666,10 @@ fun TriageScreen(
                                         color = if (isApple) AppleSystemColors.blueTint() else lc.textSecondary,
                                         textDecoration = if (isApple) TextDecoration.None else TextDecoration.Underline,
                                         modifier = Modifier
+                                            .heightIn(min = 44.dp)
                                             .clip(RoundedCornerShape(6.dp))
                                             .clickable { onOpenWord(entry.id) }
-                                            .padding(horizontal = 4.dp, vertical = 2.dp)
+                                            .padding(horizontal = 8.dp, vertical = 10.dp)
                                     )
                                 }
                                 Row(
@@ -808,7 +809,10 @@ fun TriageScreen(
                 ) {
                     Box {
                         Surface(
-                            modifier = Modifier.clickable { showRangeMenu = true },
+                            modifier = Modifier
+                                .heightIn(min = 44.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { showRangeMenu = true },
                             color = lc.elevated,
                             shape = RoundedCornerShape(12.dp)
                         ) {

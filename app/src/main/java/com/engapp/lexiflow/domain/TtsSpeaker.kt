@@ -448,8 +448,9 @@ class TtsSpeaker(context: Context) {
                     currentDefault.isNotEmpty() &&
                     currentDefault != boundEnginePackage
                 if (needsRebind) {
-                    val stale = synchronized(ttsLock) {
+                    val (stale, oldSignal) = synchronized(ttsLock) {
                         val s = tts
+                        val prevSig = readySignal
                         tts = null
                         initStarted = false
                         initSucceeded = false
@@ -457,8 +458,11 @@ class TtsSpeaker(context: Context) {
                         _isReady.value = false
                         boundEnginePackage = ""
                         readySignal = CompletableDeferred()
-                        s
+                        s to prevSig
                     }
+                    if (!oldSignal.isCompleted) oldSignal.complete(false)
+                    completeAllInFlightExcept(null)
+                    releaseTransientAudioFocusIfIdle(null)
                     stale?.let { runCatching { it.shutdown() } }
                     ensureInitialized()
                 } else {

@@ -32,7 +32,7 @@ data class FetchedArticle(
 )
 
 class ArticleWebFetcher(
-    private val hostResolver: (String) -> Array<InetAddress> = { InetAddress.getAllByName(it) },
+    private val hostResolver: (String) -> Array<InetAddress> = DEFAULT_HOST_RESOLVER,
     baseHttpClient: OkHttpClient = defaultBaseHttpClient()
 ) {
     private val httpClient: OkHttpClient = baseHttpClient.newBuilder()

@@ -194,9 +194,6 @@ fun SettingsScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
 
     DisposableEffect(lifecycleOwner) {
-        viewModel.refreshTtsVoices()
-        viewModel.refreshAudioCacheStats()
-        viewModel.refreshBillingState()
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 viewModel.refreshTtsVoices()
@@ -429,7 +426,7 @@ fun SettingsScreen(
     LaunchedEffect(Unit) {
         viewModel.clearSettingsTest()
         viewModel.clearBackupFeedback()
-        if (!billingState.isPurchasing && !billingState.isRestoring) {
+        if (!billingState.isPurchasing && !billingState.isRestoring && !billingState.isPendingPurchase) {
             viewModel.clearBillingMessage()
         }
     }
@@ -622,7 +619,7 @@ fun SettingsScreen(
                                         viewModel.feedbackEngine.tick()
                                         viewModel.restoreProPurchases()
                                     },
-                                    enabled = !billingState.isRestoring,
+                                    enabled = !billingState.isRestoring && !billingState.isPurchasing,
                                     shape = RoundedCornerShape(12.dp),
                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                 ) {
@@ -661,7 +658,7 @@ fun SettingsScreen(
                                         viewModel.feedbackEngine.tick()
                                         viewModel.restoreProPurchases()
                                     },
-                                    enabled = !billingState.isRestoring,
+                                    enabled = !billingState.isRestoring && !billingState.isPurchasing,
                                     shape = RoundedCornerShape(12.dp),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                                     modifier = Modifier.heightIn(min = 48.dp)
@@ -1361,8 +1358,8 @@ fun SettingsScreen(
                         ) {
                             Text(
                                 text = tr(
-                                    "Wskazówka: wykryto Samsung TTS. Dla naturalnych głosów brytyjskich HD przełącz silnik na „Usługi mowy Google” w Więcej → Ustawienia Androida.",
-                                    "Tip: Samsung TTS detected. For natural HD British voices, switch to Google Speech Services in More → Android settings."
+                                    "Wskazówka: wykryto Samsung TTS. Dla naturalnych głosów angielskich HD przełącz silnik na „Usługi mowy Google” w Więcej → Ustawienia Androida.",
+                                    "Tip: Samsung TTS detected. For natural HD English voices, switch to Google Speech Services in More → Android settings."
                                 ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -2401,7 +2398,7 @@ fun SettingsScreen(
                                 }
                                 "$prefix (${fb.sizeKb} KB): ${
                                     tr(
-                                        "${fb.trackedWords} ${plPlural(fb.trackedWords, "słowo SRS", "słowa SRS", "słów SRS")}, ${fb.customWords} własnych, ${fb.studyDays} ${plPlural(fb.studyDays, "dzień historii", "dni historii", "dni historii")}.",
+                                        "${fb.trackedWords} ${plPlural(fb.trackedWords, "słowo SRS", "słowa SRS", "słów SRS")}, ${fb.customWords} ${plPlural(fb.customWords, "własne", "własne", "własnych")}, ${fb.studyDays} ${plPlural(fb.studyDays, "dzień historii", "dni historii", "dni historii")}.",
                                         "${fb.trackedWords} SRS words, ${fb.customWords} custom, ${fb.studyDays} study days."
                                     )
                                 }" to LexiTheme.colors.accentGreenText
@@ -2412,7 +2409,7 @@ fun SettingsScreen(
                                     tr(" + ustawienia", " + settings")
                                 } else ""
                                 tr(
-                                    "Przywrócono kopię v${s.version}: ${s.progressRestored} ${plPlural(s.progressRestored, "słowo SRS", "słowa SRS", "słów SRS")}, ${s.customWordsRestored} własnych, ${s.studyDaysRestored} ${plPlural(s.studyDaysRestored, "dzień historii", "dni historii", "dni historii")}, ${s.writingRestored} wpisów pisania$settingsNote.",
+                                    "Przywrócono kopię v${s.version}: ${s.progressRestored} ${plPlural(s.progressRestored, "słowo SRS", "słowa SRS", "słów SRS")}, ${s.customWordsRestored} ${plPlural(s.customWordsRestored, "własne", "własne", "własnych")}, ${s.studyDaysRestored} ${plPlural(s.studyDaysRestored, "dzień historii", "dni historii", "dni historii")}, ${s.writingRestored} ${plPlural(s.writingRestored, "wpis pisania", "wpisy pisania", "wpisów pisania")}$settingsNote.",
                                     "Restored v${s.version} backup: ${s.progressRestored} SRS words, ${s.customWordsRestored} custom, ${s.studyDaysRestored} study days, ${s.writingRestored} writing entries$settingsNote."
                                 ) to LexiTheme.colors.accentGreenText
                             }
@@ -2453,10 +2450,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.51.0"
+                    val verName = pkgInfo?.versionName ?: "1.51.1"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 58L
+                    } ?: 59L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

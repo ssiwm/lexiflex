@@ -573,7 +573,7 @@ fun SpeakingPracticePanel(
                 ShadowingActionPill(
                     icon = if (isPlayingHere && !isComparingHere) Icons.Default.Stop else Icons.Default.PlayArrow,
                     label = if (isPlayingHere && !isComparingHere) tr("Stop", "Stop") else tr("Moje", "My Take"),
-                    accent = lc.accentGreenText,
+                    accent = if (isPlayingHere && !isComparingHere) (if (isApple) AppleSystemColors.GreenFill else Color(0xFF047857)) else lc.accentGreenText,
                     filled = isPlayingHere && !isComparingHere,
                     enabled = hasTakeHere && !isRecordingHere,
                     onClick = {

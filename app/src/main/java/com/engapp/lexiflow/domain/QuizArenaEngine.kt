@@ -227,9 +227,9 @@ object QuizArenaEngine {
             when (mode) {
                 QuizMode.BLITZ_60S -> buildBlitzQuestion(entry, distractorSource, idx, rng, accent)
                 QuizMode.VISUAL_3D -> buildVisual3dQuestion(entry, distractorSource, rng, lang)
-                QuizMode.SYNONYMS_REGISTER -> buildSynonymQuestion(entry, distractorSource, idx, rng, lang)
-                QuizMode.CPE_USE_OF_ENGLISH -> buildCpeQuestion(entry, distractorSource, idx, seed + idx * 17, rng, lang)
-                QuizMode.UPGRADE_B2_C2 -> buildUpgradeB2C2Question(entry, distractorSource, seed + idx * 19, rng, lang, precomputedCatalogTerms)
+                QuizMode.SYNONYMS_REGISTER -> buildSynonymQuestion(entry, distractorSource, idx, rng, lang, accent)
+                QuizMode.CPE_USE_OF_ENGLISH -> buildCpeQuestion(entry, distractorSource, idx, seed + idx * 17, rng, lang, accent)
+                QuizMode.UPGRADE_B2_C2 -> buildUpgradeB2C2Question(entry, distractorSource, seed + idx * 19, rng, lang, precomputedCatalogTerms, accent)
                 QuizMode.DAILY_CHALLENGE -> buildBlitzQuestion(entry, distractorSource, idx, rng, accent)
                 QuizMode.MATCH_PAIRS -> null
             }
@@ -284,22 +284,22 @@ object QuizArenaEngine {
             }
         } else {
             pickNext(basePool)?.let { entry ->
-                (buildCpeQuestion(entry, distractorSource, 1, daySeed + 19, rng, lang)
+                (buildCpeQuestion(entry, distractorSource, 1, daySeed + 19, rng, lang, accent)
                     ?: buildBlitzQuestion(entry, distractorSource, 1, rng, accent))
                     ?.let(questions::add)
             }
         }
         // 3. CPE Cloze
         pickNext(basePool)?.let { entry ->
-            buildCpeQuestion(entry, distractorSource, 0, daySeed + 31, rng, lang)?.let(questions::add)
+            buildCpeQuestion(entry, distractorSource, 0, daySeed + 31, rng, lang, accent)?.let(questions::add)
         }
         // 4. Synonym / Register
         pickNext(synPool)?.let { entry ->
-            buildSynonymQuestion(entry, distractorSource, 0, rng, lang)?.let(questions::add)
+            buildSynonymQuestion(entry, distractorSource, 0, rng, lang, accent)?.let(questions::add)
         }
         // 5. Upgrade B2 -> C2
         pickNext(upgradePool)?.let { entry ->
-            buildUpgradeB2C2Question(entry, distractorSource, daySeed + 53, rng, lang, allCatalogTerms)?.let(questions::add)
+            buildUpgradeB2C2Question(entry, distractorSource, daySeed + 53, rng, lang, allCatalogTerms, accent)?.let(questions::add)
         }
         // Backfill if any slot returned null
         var safety = 0
@@ -421,7 +421,8 @@ object QuizArenaEngine {
         source: List<VocabEntryEntity>,
         idx: Int,
         rng: Random,
-        lang: AppLang
+        lang: AppLang,
+        accent: String = "UK"
     ): ArenaMcqQuestion? {
         val termLow = entry.term.trim().lowercase()
         val ownSyns = entry.synonyms()
@@ -434,7 +435,7 @@ object QuizArenaEngine {
                     !wholeTermRegex(low).containsMatchIn(termLow) &&
                     !sharesFiveCharStem(termLow, low)
             }
-        if (ownSyns.isEmpty()) return buildBlitzQuestion(entry, source, 1, rng)
+        if (ownSyns.isEmpty()) return buildBlitzQuestion(entry, source, 1, rng, accent)
         val targetSyn = ownSyns[idx % ownSyns.size]
         val forbidden = (ownSyns + entry.term).map { it.lowercase() }.toSet()
 
@@ -455,7 +456,7 @@ object QuizArenaEngine {
                 .distinctBy { it.lowercase() }
                 .take(3)
                 .toList()
-            if (distractors.size < 3) return buildBlitzQuestion(entry, source, 0, rng)
+            if (distractors.size < 3) return buildBlitzQuestion(entry, source, 0, rng, accent)
             ArenaMcqQuestion(
                 entry = entry,
                 badge = lang.pick("SYNONIM • ${entry.registerTag}", "SYNONYM • ${entry.registerTag}"),
@@ -479,7 +480,7 @@ object QuizArenaEngine {
                 .map { it.term }
                 .distinctBy { it.lowercase() }
                 .take(3)
-            if (distractors.size < 3) return buildBlitzQuestion(entry, source, 0, rng)
+            if (distractors.size < 3) return buildBlitzQuestion(entry, source, 0, rng, accent)
             ArenaMcqQuestion(
                 entry = entry,
                 badge = lang.pick("REJESTR • ${entry.registerTag}", "REGISTER • ${entry.registerTag}"),
@@ -503,7 +504,8 @@ object QuizArenaEngine {
         idx: Int,
         seed: Int,
         rng: Random,
-        lang: AppLang
+        lang: AppLang,
+        accent: String = "UK"
     ): ArenaMcqQuestion? {
         if (idx % 2 == 0) {
             val cloze = PracticeExerciseGenerator.buildClozeQuestion(entry, source, seed)
@@ -530,7 +532,7 @@ object QuizArenaEngine {
                         "Wybierz naturalną kolokację dla: „${entry.term}”",
                         "Pick the natural collocation for “${entry.term}”"
                     ),
-                    promptSubtitle = "${entry.phoneticUk} • ${entry.translationPl}",
+                    promptSubtitle = "${formatPhonetic(entry, accent)} • ${entry.translationPl}",
                     showImage = false,
                     speakText = entry.term,
                     options = colloc.options,
@@ -555,7 +557,7 @@ object QuizArenaEngine {
             speakText = null,
             options = (distractors + entry.term).shuffled(rng),
             correctOption = entry.term,
-            explanationPl = "${entry.term} (${entry.phoneticUk}) — ${entry.translationPl}"
+            explanationPl = "${entry.term} (${formatPhonetic(entry, accent)}) — ${entry.translationPl}"
         )
     }
 
@@ -690,7 +692,8 @@ object QuizArenaEngine {
         seed: Int,
         rng: Random,
         lang: AppLang,
-        precomputedCatalogTerms: Set<String>? = null
+        precomputedCatalogTerms: Set<String>? = null,
+        accent: String = "UK"
     ): ArenaMcqQuestion? {
         val allCatalogTerms = precomputedCatalogTerms ?: source
             .map { it.term.trim().lowercase() }
@@ -869,9 +872,9 @@ object QuizArenaEngine {
             options = (distractors + entry.term).shuffled(rng),
             correctOption = entry.term,
             explanationPl = if (entry.nuanceNote.isNotBlank()) {
-                "${entry.term} (${entry.phoneticUk}) — ${entry.nuanceNote}"
+                "${entry.term} (${formatPhonetic(entry, accent)}) — ${entry.nuanceNote}"
             } else {
-                "${entry.term} (${entry.phoneticUk}) — ${entry.definitionEn}"
+                "${entry.term} (${formatPhonetic(entry, accent)}) — ${entry.definitionEn}"
             }
         )
     }

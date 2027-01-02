@@ -79,7 +79,8 @@ data class LookupUiState(
 data class WritingUiState(
     val isAnalyzing: Boolean = false,
     val latestEvaluation: WritingEvaluation? = null,
-    val error: String? = null
+    val error: String? = null,
+    val lastFailedMessage: String? = null
 )
 
 data class SettingsTestState(
@@ -112,7 +113,8 @@ data class ArtBatchState(
     val total: Int = 0,
     val currentTerm: String = "",
     val lastSavedPath: String = "",
-    val error: String? = null
+    val error: String? = null,
+    val lastFailedMessage: String? = null
 )
 
 data class AudioWarmupState(
@@ -138,7 +140,8 @@ data class RoleplayUiState(
     val providerUsed: String = "",
     val autoSpeakPartner: Boolean = false,
     val srsSynced: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val lastFailedMessage: String? = null
 )
 
 data class IncomingIntentEvent(
@@ -159,7 +162,8 @@ data class ArticleFetchUiState(
     val fetchedTitle: String = "",
     val fetchedBody: String = "",
     val sourceUrl: String = "",
-    val error: String? = null
+    val error: String? = null,
+    val lastFailedMessage: String? = null
 )
 
 data class ArticleAudioState(
@@ -238,23 +242,29 @@ class LexiViewModel(
     val billingState: StateFlow<com.engapp.lexiflow.billing.BillingUiState> =
         billingManager?.state ?: MutableStateFlow(com.engapp.lexiflow.billing.BillingUiState()).asStateFlow()
 
-    val proAccessState: StateFlow<com.engapp.lexiflow.domain.ProAccessState> = settings
-        .map { s ->
-            com.engapp.lexiflow.domain.TrialAndProPolicy.evaluate(
-                isProUnlocked = s.proUnlocked,
-                trialStartedAtMs = s.trialStartedAtMs,
-                lastSeenAtMs = s.trialLastSeenAtMs
-            )
-        }
-        .stateIn(
-            viewModelScope,
-            SharingStarted.Eagerly,
-            com.engapp.lexiflow.domain.ProAccessState.TrialActive(
-                daysRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS,
-                hoursRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS * 24,
-                trialEndsAtMs = System.currentTimeMillis() + com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_MS
-            )
+    val proAccessState: StateFlow<com.engapp.lexiflow.domain.ProAccessState> = combine(
+        settings,
+        repository.minuteClockFlow
+    ) { s, nowMs ->
+        com.engapp.lexiflow.domain.TrialAndProPolicy.evaluate(
+            isProUnlocked = s.proUnlocked,
+            trialStartedAtMs = s.trialStartedAtMs,
+            lastSeenAtMs = s.trialLastSeenAtMs,
+            nowMs = nowMs
         )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Eagerly,
+        com.engapp.lexiflow.domain.ProAccessState.TrialActive(
+            daysRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS,
+            hoursRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS * 24,
+            trialEndsAtMs = System.currentTimeMillis() + com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_MS
+        )
+    )
+
+    val catalogLoaded: StateFlow<Boolean> = repository.allEntriesFlow
+        .map { true }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     fun launchProPurchase(activity: android.app.Activity) {
         billingManager?.launchPurchaseFlow(activity, lang())
@@ -1534,7 +1544,8 @@ class LexiViewModel(
         if (text.isBlank() || s.isSending || s.isCompleted) return
 
         val nextTurn = s.turnNumber + 1
-        val userMsgId = "u_$nextTurn"
+        val uniqueSuffix = System.nanoTime()
+        val userMsgId = "u_${nextTurn}_$uniqueSuffix"
         val userMsg = RoleplayMessage(id = userMsgId, fromUser = true, text = text)
         val historyWithUser = s.messages + userMsg
         val token = roleplaySessionToken
@@ -1542,7 +1553,8 @@ class LexiViewModel(
         _roleplayState.value = s.copy(
             messages = historyWithUser,
             isSending = true,
-            error = null
+            error = null,
+            lastFailedMessage = null
         )
 
         roleplayJob?.cancel()
@@ -1567,7 +1579,7 @@ class LexiViewModel(
                         turnScore = result.turnScore
                     ) else m
                 } + RoleplayMessage(
-                    id = "p_$nextTurn",
+                    id = "p_${nextTurn}_$uniqueSuffix",
                     fromUser = false,
                     text = result.partnerReplyEn
                 )
@@ -1609,13 +1621,20 @@ class LexiViewModel(
                 throw ce
             } catch (t: Throwable) {
                 if (token == roleplaySessionToken) {
-                    _roleplayState.value = _roleplayState.value.copy(
+                    val cur = _roleplayState.value
+                    _roleplayState.value = cur.copy(
+                        messages = cur.messages.filterNot { it.id == userMsgId },
                         isSending = false,
-                        error = t.message ?: lang().pick("Nie udało się przetworzyć odpowiedzi.", "Failed to process reply.")
+                        error = t.message ?: lang().pick("Nie udało się przetworzyć odpowiedzi.", "Failed to process reply."),
+                        lastFailedMessage = text
                     )
                 }
             }
         }
+    }
+
+    fun clearRoleplayError() {
+        _roleplayState.value = _roleplayState.value.copy(error = null)
     }
 
     fun finishRoleplayEarly() {

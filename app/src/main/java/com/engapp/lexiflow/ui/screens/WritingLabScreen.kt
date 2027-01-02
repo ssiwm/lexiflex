@@ -187,6 +187,7 @@ fun WritingLabScreen(
                                 if (isApple) AppleSystemColors.orangeTint() else lc.accentGoldText
                             },
                             modifier = Modifier
+                                .heightIn(min = 44.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .clickable(onClick = onOpenSettings)
                         )
@@ -257,7 +258,7 @@ fun WritingLabScreen(
                             Icon(Icons.Default.Forum, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                             Column {
                                 Text(tr("Misja AI Roleplay (4 tury)", "4-Turn AI Roleplay Mission"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                                Text(tr("Wpleć 4 słowa misji w brytyjski dialog", "Weave 4 mission words into a British dialogue"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(tr("Wpleć 4 słowa misji w angielski dialog", "Weave 4 mission words into an English dialogue"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                         Text(tr("Start →", "Start →"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -378,10 +379,13 @@ fun WritingLabScreen(
                             ) {
                                 targetCollocs.forEach { c ->
                                     Surface(
-                                        modifier = Modifier.clickable {
-                                            userInput = if (userInput.isBlank()) c else "${userInput.trimEnd()} $c"
-                                            viewModel.speak(c)
-                                        },
+                                        modifier = Modifier
+                                            .heightIn(min = 44.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .clickable {
+                                                userInput = if (userInput.isBlank()) c else "${userInput.trimEnd()} $c"
+                                                viewModel.speak(c)
+                                            },
                                         color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f),
                                         shape = RoundedCornerShape(10.dp),
                                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f))

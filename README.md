@@ -2,7 +2,7 @@
 
 Natywna aplikacja Android do nauki języka angielskiego (**B1–B2** oraz **C1–C2**, wymowa brytyjska `en-GB` i amerykańska `en-US`), stworzona w **Kotlin**, **Jetpack Compose**, **Material 3**, **Room** i **DataStore**.
 
-**Aktualna wersja:** `v1.51.0` (build `58`) · `minSdk 26` · `targetSdk 36` · Room `v7` · `SEED_VERSION = 19` (**1580** unikalnych ilustracji haseł + **24** tła tematyczne = **1604** grafik WebP offline) · 7-dniowy trial + jednorazowy zakup `lexiflow_pro_unlock` (`19,99 zł` przez Google Play Billing v9)
+**Aktualna wersja:** `v1.51.1` (build `59`) · `minSdk 26` · `targetSdk 36` · Room `v7` · `SEED_VERSION = 19` (**1580** unikalnych ilustracji haseł + **24** tła tematyczne = **1604** grafik WebP offline) · 7-dniowy trial + jednorazowy zakup `lexiflow_pro_unlock` (`19,99 zł` przez Google Play Billing v9)
 
 ## Główne funkcje
 
@@ -21,12 +21,12 @@ Natywna aplikacja Android do nauki języka angielskiego (**B1–B2** oraz **C1�
 
 ## Struktura projektu
 
-- `app/src/main/java/com/engapp/lexiflow/data/` — Room `v6` (`LexiFlowDatabase`, migracje 1→6), DataStore + Keystore (`SettingsStore`), `SeedImporter`, klienty sieciowe (`AiService`, `ArticleWebFetcher`, `FreeDictionaryClient`).
+- `app/src/main/java/com/engapp/lexiflow/data/` — Room `v7` (`LexiFlowDatabase`, migracje 1→7), DataStore + Keystore (`SettingsStore`), `SeedImporter`, klienty sieciowe (`AiService`, `ArticleWebFetcher`, `FreeDictionaryClient`).
 - `app/src/main/java/com/engapp/lexiflow/domain/` — silniki SRS, quizów, analizy artykułów, oceny wymowy, TTS/audio, CSV/JSON backup i repozytorium.
 - `app/src/main/java/com/engapp/lexiflow/commute/` — `AudioCommuteService` i `CommuteSessionManager`.
 - `app/src/main/java/com/engapp/lexiflow/ui/` — ekrany Compose, motywy, komponenty i lokalizacja `PL/EN`.
 - `app/src/main/assets/` — `seed_b1_b2.json`, `seed_c1_c2.json` oraz wbudowane ilustracje WebP (`art/`).
-- `app/src/test/java/com/engapp/lexiflow/` — testy jednostkowe (`234+` testów, w tym walidacja pełnego katalogu `2 000` haseł).
+- `app/src/test/java/com/engapp/lexiflow/` — testy jednostkowe (`275` testów, w tym walidacja pełnego katalogu `2 000` haseł).
 - `tools/` — skrypt offline do generowania brakujących grafik 3D ([`tools/generate_all_art.py`](./tools/generate_all_art.py)).
 
 ## Budowanie i testy

@@ -328,9 +328,7 @@ fun RoleplayScreen(
                         colors = CardDefaults.cardColors(containerColor = lc.card),
                         shape = RoundedCornerShape(20.dp),
                         border = BorderStroke(1.dp, (if (isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = 0.35f)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { viewModel.startRoleplaySession(sc) }
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
                             modifier = Modifier.padding(16.dp),
@@ -555,9 +553,12 @@ fun RoleplayScreen(
                             val usedTint = if (isApple) AppleSystemColors.greenTint() else KnownGreen
                             val pendingTint = if (isApple) AppleSystemColors.indigoTint() else BrandPurple
                             Surface(
-                                modifier = Modifier.clickable {
-                                    inspectedMissionWord = if (inspectedMissionWord?.id == word.id) null else word
-                                },
+                                modifier = Modifier
+                                    .heightIn(min = 44.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .clickable {
+                                        inspectedMissionWord = if (inspectedMissionWord?.id == word.id) null else word
+                                    },
                                 color = if (used) usedTint.copy(alpha = if (lc.isDark) 0.24f else 0.14f) else pendingTint.copy(alpha = if (lc.isDark) 0.22f else 0.10f),
                                 shape = RoundedCornerShape(10.dp),
                                 border = BorderStroke(
@@ -617,9 +618,12 @@ fun RoleplayScreen(
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     hintCollocs.forEach { c ->
                                         Surface(
-                                            modifier = Modifier.clickable {
-                                                composer = if (composer.isBlank()) c else "${composer.trimEnd()} $c"
-                                            },
+                                            modifier = Modifier
+                                                .heightIn(min = 44.dp)
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .clickable {
+                                                    composer = if (composer.isBlank()) c else "${composer.trimEnd()} $c"
+                                                },
                                             color = lc.elevated,
                                             shape = RoundedCornerShape(8.dp)
                                         ) {
@@ -932,10 +936,12 @@ fun RoleplayScreen(
                                 )
                                 TextButton(
                                     onClick = {
-                                        val lastUser = state.messages.lastOrNull { it.fromUser }?.text
-                                        if (!lastUser.isNullOrBlank()) {
-                                            composer = lastUser
+                                        val failed = state.lastFailedMessage
+                                            ?: state.messages.lastOrNull { it.fromUser }?.text
+                                        if (!failed.isNullOrBlank()) {
+                                            composer = failed
                                         }
+                                        viewModel.clearRoleplayError()
                                     }
                                 ) {
                                     Text(tr("Ponów", "Retry"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
@@ -1134,7 +1140,10 @@ fun RoleplayScreen(
                         val chosenWords = suggestedWords.filter { it.id in selectedMissionIds }
                         viewModel.startCustomRoleplaySession(
                             title = titleDraft.ifBlank { lang.pick("Własna rozmowa ${activeBand.badge}", "Custom ${activeBand.badge} Dialogue") },
-                            roleTitle = roleDraft.ifBlank { lang.pick("Brytyjski rozmówca", "British Partner") },
+                            roleTitle = roleDraft.ifBlank {
+                                if (isUsAccent) lang.pick("Amerykański rozmówca", "American Partner")
+                                else lang.pick("Brytyjski rozmówca", "British Partner")
+                            },
                             registerBadge = registerDraft,
                             setting = settingDraft,
                             missionWords = chosenWords

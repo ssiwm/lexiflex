@@ -99,10 +99,12 @@ fun PolishTrapsQuizScreen(
 
     val accentCode = if (isUsAccent) "US" else "UK"
     var showExitConfirm by remember { mutableStateOf(false) }
+    val catalogLoaded by viewModel.catalogLoaded.collectAsStateWithLifecycle()
     val questionsOrNull by androidx.compose.runtime.produceState<List<com.engapp.lexiflow.domain.PolishTrapQuestion>?>(
         initialValue = null,
-        allEntries.size, activeBand, selectedCategory, roundSeed, lang, accentCode
+        catalogLoaded, allEntries.size, activeBand, selectedCategory, roundSeed, lang, accentCode
     ) {
+        if (!catalogLoaded) return@produceState
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             PolishTrapsQuizEngine.generateSession(
                 entries = allEntries,

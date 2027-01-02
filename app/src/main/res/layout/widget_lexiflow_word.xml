@@ -21,7 +21,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="LexiFlow B1–C2"
+            android:text="@string/widget_preview_brand"
             android:textColor="#FF5CA8"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -90,7 +90,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:text="ubiquitous"
+                android:text="@string/widget_preview_term"
                 android:textColor="#FFFFFF"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -102,7 +102,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:text="/juːˈbɪk.wɪ.təs/"
+                android:text="@string/widget_preview_phonetic"
                 android:textColor="#FF5CA8"
                 android:textSize="13sp" />
 
@@ -125,7 +125,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="2"
-                android:text="Present, appearing, or found everywhere."
+                android:text="@string/widget_preview_definition"
                 android:textColor="#D1D5DB"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -138,7 +138,7 @@
         android:layout_marginTop="4dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:text="“Smartphones have become ubiquitous.”"
+        android:text="@string/widget_preview_example"
         android:textColor="#E9D5FF"
         android:textSize="12.5sp"
         android:textStyle="italic" />
@@ -162,7 +162,7 @@
             android:maxLines="1"
             android:minHeight="48dp"
             android:paddingHorizontal="6dp"
-            android:text="🔊 UK"
+            android:text="@string/widget_btn_speak"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:textStyle="bold" />

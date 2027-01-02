@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class BillingUiState(
     val isConnected: Boolean = false,
@@ -62,6 +63,14 @@ class PlayBillingManager(
     private var connecting = false
     @Volatile
     private var lastLang: AppLang = AppLang.PL
+    @Volatile
+    private var pendingAckRetry = false
+
+    private sealed interface ProductQueryResult {
+        data class Loaded(val details: ProductDetails) : ProductQueryResult
+        data object NotFound : ProductQueryResult
+        data class Error(val responseCode: Int) : ProductQueryResult
+    }
 
     private val billingClient: BillingClient = BillingClient.newBuilder(appContext)
         .setListener(this)
@@ -102,7 +111,7 @@ class PlayBillingManager(
 
                 override fun onBillingServiceDisconnected() {
                     connecting = false
-                    _state.update { it.copy(isConnected = false) }
+                    _state.update { it.copy(isConnected = false, isPurchasing = false) }
                     scheduleReconnect()
                 }
             })
@@ -125,9 +134,9 @@ class PlayBillingManager(
         }
     }
 
-    private suspend fun queryProProductDetails() {
-        if (!billingClient.isReady) return
-        try {
+    private suspend fun queryProProductDetails(): ProductQueryResult {
+        if (!billingClient.isReady) return ProductQueryResult.Error(BillingResponseCode.SERVICE_DISCONNECTED)
+        return try {
             val product = QueryProductDetailsParams.Product.newBuilder()
                 .setProductId(TrialAndProPolicy.PRO_PRODUCT_ID)
                 .setProductType(ProductType.INAPP)
@@ -151,11 +160,14 @@ class PlayBillingManager(
                         productLoaded = details != null
                     )
                 }
+                if (details != null) ProductQueryResult.Loaded(details) else ProductQueryResult.NotFound
+            } else {
+                ProductQueryResult.Error(result.billingResult.responseCode)
             }
         } catch (ce: CancellationException) {
             throw ce
         } catch (_: Throwable) {
-            // Keep graceful fallback price label when Play Store is unavailable
+            ProductQueryResult.Error(BillingResponseCode.ERROR)
         }
     }
 
@@ -193,17 +205,18 @@ class PlayBillingManager(
             val res = billingClient.queryPurchasesAsync(params)
             if (res.billingResult.responseCode != BillingResponseCode.OK) {
                 // Never revoke local entitlement when offline or Play returns a transient error
-                if (userInitiated) {
-                    _state.update {
-                        it.copy(
-                            isRestoring = false,
-                            statusMessage = lang.pick(
+                _state.update {
+                    it.copy(
+                        isRestoring = false,
+                        isPurchasing = false,
+                        statusMessage = if (userInitiated) {
+                            lang.pick(
                                 "Nie udało się sprawdzić zakupów w Google Play (kod ${res.billingResult.responseCode}).",
                                 "Could not check Google Play purchases (code ${res.billingResult.responseCode})."
-                            ),
-                            isError = true
-                        )
-                    }
+                            )
+                        } else it.statusMessage,
+                        isError = if (userInitiated) true else it.isError
+                    )
                 }
                 return
             }
@@ -216,16 +229,22 @@ class PlayBillingManager(
             val pending = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PENDING }
 
             if (purchased != null) {
-                acknowledgeIfNeeded(purchased)
+                val ackOk = acknowledgeIfNeeded(purchased)
+                pendingAckRetry = !ackOk
                 settingsStore.setProUnlocked(true)
                 _state.update {
                     it.copy(
                         isRestoring = false,
                         isPurchasing = false,
                         isPendingPurchase = false,
-                        statusMessage = if (userInitiated) {
-                            lang.pick("Przywrócono zakup LexiFlow Pro! ✓", "LexiFlow Pro purchase restored! ✓")
-                        } else it.statusMessage,
+                        statusMessage = when {
+                            !ackOk -> lang.pick(
+                                "Odblokowano LexiFlow Pro! Potwierdzenie w Google Play zostanie ponowione automatycznie po powrocie do sieci.",
+                                "LexiFlow Pro unlocked! Google Play confirmation will retry automatically when back online."
+                            )
+                            userInitiated -> lang.pick("Przywrócono zakup LexiFlow Pro! ✓", "LexiFlow Pro purchase restored! ✓")
+                            else -> it.statusMessage
+                        },
                         isError = false
                     )
                 }
@@ -244,10 +263,12 @@ class PlayBillingManager(
                 }
             } else {
                 // Confirmed OK response from Google Play with zero owned Pro purchase
+                pendingAckRetry = false
                 settingsStore.setProUnlocked(false)
                 _state.update {
                     it.copy(
                         isRestoring = false,
+                        isPurchasing = false,
                         isPendingPurchase = false,
                         statusMessage = if (userInitiated) {
                             lang.pick(
@@ -255,24 +276,25 @@ class PlayBillingManager(
                                 "No previous Pro purchase was found on this Google account."
                             )
                         } else it.statusMessage,
-                        isError = userInitiated
+                        isError = if (userInitiated) true else it.isError
                     )
                 }
             }
         } catch (ce: CancellationException) {
             throw ce
         } catch (_: Throwable) {
-            if (userInitiated) {
-                _state.update {
-                    it.copy(
-                        isRestoring = false,
-                        statusMessage = lang.pick(
+            _state.update {
+                it.copy(
+                    isRestoring = false,
+                    isPurchasing = false,
+                    statusMessage = if (userInitiated) {
+                        lang.pick(
                             "Wystąpił błąd podczas przywracania zakupu.",
                             "An error occurred while restoring your purchase."
-                        ),
-                        isError = true
-                    )
-                }
+                        )
+                    } else it.statusMessage,
+                    isError = if (userInitiated) true else it.isError
+                )
             }
         }
     }
@@ -280,6 +302,7 @@ class PlayBillingManager(
     fun launchPurchaseFlow(activity: Activity, lang: AppLang = AppLang.PL) {
         lastLang = lang
         if (!billingClient.isReady) {
+            reconnectAttempt = 0
             startConnection()
             _state.update {
                 it.copy(
@@ -297,20 +320,40 @@ class PlayBillingManager(
         if (details == null) {
             _state.update { it.copy(isPurchasing = true, statusMessage = null, isError = false) }
             scope.launch {
-                queryProProductDetails()
-                if (proProductDetails == null) {
-                    _state.update {
-                        it.copy(
-                            isPurchasing = false,
-                            statusMessage = lang.pick(
-                                "Produkt zakupu (${TrialAndProPolicy.PRO_PRODUCT_ID}) nie jest jeszcze aktywny w Google Play Console.",
-                                "The Google Play product (${TrialAndProPolicy.PRO_PRODUCT_ID}) is not active in Play Console yet."
-                            ),
-                            isError = false
-                        )
+                when (val q = queryProProductDetails()) {
+                    is ProductQueryResult.Loaded -> {
+                        withContext(Dispatchers.Main.immediate) {
+                            if (activity.isFinishing || activity.isDestroyed) {
+                                _state.update { it.copy(isPurchasing = false) }
+                            } else {
+                                launchBillingFlowInternal(activity, q.details, lang)
+                            }
+                        }
                     }
-                } else {
-                    launchBillingFlowInternal(activity, proProductDetails!!, lang)
+                    is ProductQueryResult.NotFound -> {
+                        _state.update {
+                            it.copy(
+                                isPurchasing = false,
+                                statusMessage = lang.pick(
+                                    "Produkt zakupu jest chwilowo niedostępny w Google Play. Spróbuj ponownie później.",
+                                    "This purchase is temporarily unavailable in Google Play. Please try again later."
+                                ),
+                                isError = true
+                            )
+                        }
+                    }
+                    is ProductQueryResult.Error -> {
+                        _state.update {
+                            it.copy(
+                                isPurchasing = false,
+                                statusMessage = lang.pick(
+                                    "Nie udało się pobrać ceny z Google Play (kod ${q.responseCode}). Sprawdź połączenie i spróbuj ponownie.",
+                                    "Could not load product details from Google Play (code ${q.responseCode}). Check your connection and try again."
+                                ),
+                                isError = true
+                            )
+                        }
+                    }
                 }
             }
             return
@@ -323,27 +366,44 @@ class PlayBillingManager(
         details: ProductDetails,
         lang: AppLang
     ) {
-        _state.update { it.copy(isPurchasing = true, statusMessage = null, isError = false) }
-        val offerToken = details.oneTimePurchaseOfferDetailsList
-            ?.firstOrNull()
-            ?.offerToken
-        val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
-            .setProductDetails(details)
-        if (!offerToken.isNullOrBlank()) {
-            productParamsBuilder.setOfferToken(offerToken)
+        if (activity.isFinishing || activity.isDestroyed) {
+            _state.update { it.copy(isPurchasing = false) }
+            return
         }
-        val productParams = productParamsBuilder.build()
-        val flowParams = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(listOf(productParams))
-            .build()
-        val result = billingClient.launchBillingFlow(activity, flowParams)
-        if (result.responseCode != BillingResponseCode.OK) {
+        _state.update { it.copy(isPurchasing = true, statusMessage = null, isError = false) }
+        try {
+            val offerToken = details.oneTimePurchaseOfferDetailsList
+                ?.firstOrNull()
+                ?.offerToken
+            val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
+                .setProductDetails(details)
+            if (!offerToken.isNullOrBlank()) {
+                productParamsBuilder.setOfferToken(offerToken)
+            }
+            val productParams = productParamsBuilder.build()
+            val flowParams = BillingFlowParams.newBuilder()
+                .setProductDetailsParamsList(listOf(productParams))
+                .build()
+            val result = billingClient.launchBillingFlow(activity, flowParams)
+            if (result.responseCode != BillingResponseCode.OK) {
+                _state.update {
+                    it.copy(
+                        isPurchasing = false,
+                        statusMessage = lang.pick(
+                            "Nie udało się otworzyć płatności Google Play (kod ${result.responseCode}).",
+                            "Could not open Google Play checkout (code ${result.responseCode})."
+                        ),
+                        isError = true
+                    )
+                }
+            }
+        } catch (_: Throwable) {
             _state.update {
                 it.copy(
                     isPurchasing = false,
                     statusMessage = lang.pick(
-                        "Nie udało się otworzyć płatności Google Play (kod ${result.responseCode}).",
-                        "Could not open Google Play checkout (code ${result.responseCode})."
+                        "Nie udało się uruchomić płatności Google Play. Spróbuj ponownie.",
+                        "Could not start Google Play checkout. Please try again."
                     ),
                     isError = true
                 )
@@ -369,16 +429,24 @@ class PlayBillingManager(
                     val pending = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PENDING }
                     when {
                         purchased != null -> {
-                            acknowledgeIfNeeded(purchased)
+                            val ackOk = acknowledgeIfNeeded(purchased)
+                            pendingAckRetry = !ackOk
                             settingsStore.setProUnlocked(true)
                             _state.update {
                                 it.copy(
                                     isPurchasing = false,
                                     isPendingPurchase = false,
-                                    statusMessage = lang.pick(
-                                        "Dziękujemy! LexiFlow Pro jest teraz odblokowane na zawsze. ✓",
-                                        "Thank you! LexiFlow Pro is now unlocked forever. ✓"
-                                    ),
+                                    statusMessage = if (ackOk) {
+                                        lang.pick(
+                                            "Dziękujemy! LexiFlow Pro jest teraz odblokowane na zawsze. ✓",
+                                            "Thank you! LexiFlow Pro is now unlocked forever. ✓"
+                                        )
+                                    } else {
+                                        lang.pick(
+                                            "Zakup odebrany! Potwierdzenie w Google Play zostanie dokończone automatycznie po połączeniu z siecią.",
+                                            "Purchase received! Google Play confirmation will finish automatically when back online."
+                                        )
+                                    },
                                     isError = false
                                 )
                             }
@@ -422,19 +490,32 @@ class PlayBillingManager(
         }
     }
 
-    private suspend fun acknowledgeIfNeeded(purchase: Purchase) {
-        if (purchase.isAcknowledged) return
-        try {
-            val params = AcknowledgePurchaseParams.newBuilder()
-                .setPurchaseToken(purchase.purchaseToken)
-                .build()
-            billingClient.acknowledgePurchase(params)
-        } catch (ce: CancellationException) {
-            throw ce
-        } catch (_: Throwable) {
-            // Play will retry on the next queryPurchasesAsync session
+    private suspend fun acknowledgeIfNeeded(purchase: Purchase): Boolean {
+        if (purchase.isAcknowledged) return true
+        val params = AcknowledgePurchaseParams.newBuilder()
+            .setPurchaseToken(purchase.purchaseToken)
+            .build()
+        val backoffMs = longArrayOf(0L, 500L, 1_500L)
+        for (attempt in backoffMs.indices) {
+            if (backoffMs[attempt] > 0L) delay(backoffMs[attempt])
+            try {
+                val ackResult = billingClient.acknowledgePurchase(params)
+                if (ackResult.responseCode == BillingResponseCode.OK) return true
+                val transient = ackResult.responseCode == BillingResponseCode.SERVICE_UNAVAILABLE ||
+                    ackResult.responseCode == BillingResponseCode.SERVICE_DISCONNECTED ||
+                    ackResult.responseCode == BillingResponseCode.NETWORK_ERROR ||
+                    ackResult.responseCode == BillingResponseCode.ERROR
+                if (!transient) return false
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                // Retry on next backoff step
+            }
         }
+        return false
     }
+
+    fun hasPendingAckRetry(): Boolean = pendingAckRetry
 
     fun clearStatusMessage() {
         _state.update { it.copy(statusMessage = null, isError = false) }

@@ -3,6 +3,7 @@ package com.engapp.lexiflow.ui.navigation
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -37,6 +38,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -149,8 +151,9 @@ fun LexiNavHost(viewModel: LexiViewModel) {
         }
     }
 
-    LaunchedEffect(incomingEvent?.nonce) {
+    LaunchedEffect(incomingEvent?.nonce, persistedSettings) {
         val evt = incomingEvent ?: return@LaunchedEffect
+        if (persistedSettings == null) return@LaunchedEffect
         when {
             evt.openWordId != null -> {
                 if (evt.openWordId > 0L) {
@@ -263,7 +266,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                             }
                             NavigationBarItem(
                                 modifier = if (dueDesc != null) {
-                                    Modifier.semantics { contentDescription = "$tabLabel, $dueDesc" }
+                                    Modifier.semantics { stateDescription = dueDesc }
                                 } else Modifier,
                                 selected = selected,
                                 onClick = {
@@ -278,7 +281,7 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                                                     Icon(
                                                         Icons.Default.Lock,
                                                         contentDescription = null,
-                                                        modifier = Modifier.padding(1.dp)
+                                                        modifier = Modifier.size(10.dp)
                                                     )
                                                 }
                                             }

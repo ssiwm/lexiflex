@@ -71,6 +71,10 @@ class LexiRepository(
         }
     }
 
+    val minuteClockFlow: Flow<Long> = combine(clockPulseFlow, minuteTickerFlow) { pulse, tick ->
+        maxOf(pulse, tick)
+    }
+
     fun refreshTimeDependentStats() {
         clockPulseFlow.value = System.currentTimeMillis()
     }
@@ -548,13 +552,15 @@ class LexiRepository(
                 existing.id
             } else {
                 val now = System.currentTimeMillis()
+                val activeBand = settingsFlow.first().profile.resolvedLevelBand()
+                val defaultCefr = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) "B2" else "C1"
                 val newId = dao.upsertEntry(
                     VocabEntryEntity(
                         term = cleanTerm,
                         phoneticUk = enriched.phoneticUk,
                         phoneticUs = enriched.phoneticUs,
                         partOfSpeech = enriched.partOfSpeech.ifBlank { "noun" },
-                        cefrLevel = enriched.cefrLevel.ifBlank { "C1" },
+                        cefrLevel = enriched.cefrLevel.ifBlank { defaultCefr },
                         registerTag = enriched.registerTag.ifBlank { "Neutral" },
                         entryType = entryType,
                         definitionEn = enriched.definitionEn.ifBlank { "Custom vocabulary item." },
@@ -819,7 +825,8 @@ class LexiRepository(
     }
 
     suspend fun exportCsvText(onlyToLearn: Boolean = true): Pair<String, Int> = withContext(Dispatchers.IO) {
-        val activeBand = settingsFlow.first().profile.resolvedLevelBand()
+        val s = settingsFlow.first()
+        val activeBand = s.profile.resolvedLevelBand()
         val all = dao.getAllEntriesOnce()
         val scoped = all.filter { activeBand.matchesEntry(it) }.ifEmpty { all }
         val chosen = if (onlyToLearn) {
@@ -827,7 +834,7 @@ class LexiRepository(
         } else {
             scoped
         }
-        CsvVocabCodec.exportToCsv(chosen) to chosen.size
+        CsvVocabCodec.exportToCsv(chosen, accent = s.accent) to chosen.size
     }
 
     suspend fun importCsvText(rawText: String): CsvImportSummary = withContext(Dispatchers.IO) {

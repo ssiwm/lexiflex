@@ -92,12 +92,18 @@ class AiService(
     private fun levelProfileHint(settings: AppSettings): String =
         when (settings.profile.resolvedLevelBand()) {
             com.engapp.lexiflow.data.local.LevelBand.B1_B2 ->
-                "B1-B2 (upper-intermediate British English)"
+                "B1-B2 (upper-intermediate ${variety(settings)})"
             com.engapp.lexiflow.data.local.LevelBand.ALL ->
-                "B1-C2 (upper-intermediate to advanced British English)"
+                "B1-C2 (upper-intermediate to advanced ${variety(settings)})"
             com.engapp.lexiflow.data.local.LevelBand.C1_C2 ->
-                "C1-C2 (advanced British English)"
+                "C1-C2 (advanced ${variety(settings)})"
         }
+
+    private fun variety(settings: AppSettings): String =
+        if (settings.accent.equals("US", ignoreCase = true)) "American English" else "British English"
+
+    private fun varietyAdj(settings: AppSettings): String =
+        if (settings.accent.equals("US", ignoreCase = true)) "American" else "British"
 
     suspend fun evaluateSentence(
         targetTerm: String,
@@ -113,7 +119,7 @@ class AiService(
         }
 
         val systemPrompt = """
-            You are an experienced British English examiner and writing coach tutoring a learner at $levelHint.
+            You are an experienced ${variety(settings)} examiner and writing coach tutoring a learner at $levelHint.
             Always respond strictly with a single valid JSON object (no markdown fences, no commentary outside JSON).
             Required JSON schema:
             {
@@ -169,7 +175,7 @@ class AiService(
 
         val levelHint = levelProfileHint(settings)
         val systemPrompt = """
-            You are a lexicographer writing British English entries for a Polish learner at $levelHint.
+            You are a lexicographer writing ${variety(settings)} entries for a Polish learner at $levelHint.
             Respond strictly with a single valid JSON object (no markdown fences):
             {
               "term": "<canonical term>",
@@ -221,7 +227,7 @@ class AiService(
 
         val levelHint = levelProfileHint(settings)
         val systemPrompt = """
-            You are a British English editor crafting examples for a learner at $levelHint. Respond strictly with valid JSON (no markdown fences):
+            You are a ${variety(settings)} editor crafting examples for a learner at $levelHint. Respond strictly with valid JSON (no markdown fences):
             {
               "examples": [
                 {"contextLabel": "<Essay|Business|News|Dialogue|Tech>", "sentence": "<vivid natural sentence>"},
@@ -304,12 +310,12 @@ class AiService(
         }
 
         val systemPrompt = """
-            You are playing "${scenario.roleTitle}" in a natural, authentic British ${scenario.levelBand} roleplay: "${scenario.title}" (${scenario.registerBadge}).
-            Stay completely in character in "partnerReplyEn" (2-3 crisp, natural British sentences matched to ${scenario.levelBand}).
-            Also act as a supportive British English coach giving concise $feedbackLangName feedback.
+            You are playing "${scenario.roleTitle}" in a natural, authentic ${varietyAdj(settings)} ${scenario.levelBand} roleplay: "${scenario.title}" (${scenario.registerBadge}).
+            Stay completely in character in "partnerReplyEn" (2-3 crisp, natural ${varietyAdj(settings)} sentences matched to ${scenario.levelBand}).
+            Also act as a supportive ${variety(settings)} coach giving concise $feedbackLangName feedback.
             Respond strictly with a single valid JSON object (no markdown fences):
             {
-              "partnerReplyEn": "<in-character British reply advancing the scene${if (turnNumber >= maxTurns) " and wrapping up the conversation naturally" else ""}>",
+              "partnerReplyEn": "<in-character ${varietyAdj(settings)} reply advancing the scene${if (turnNumber >= maxTurns) " and wrapping up the conversation naturally" else ""}>",
               "microFeedbackPl": "<1-2 concise sentences in $feedbackLangName evaluating naturalness, register, and collocations>",
               "c2RewriteSuggestion": "<crisp polished native ${scenario.levelBand} alternative for the learner's last turn>",
               "newlyUsedTargets": ["<exact mission terms used accurately this turn>"],

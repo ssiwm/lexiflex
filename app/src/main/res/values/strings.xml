@@ -8,6 +8,12 @@
     <string name="widget_preview_due">5 due</string>
     <string name="widget_preview_pts">50 pts</string>
     <string name="widget_preview_translation">present everywhere</string>
+    <string name="widget_preview_brand">LexiFlow B1–C2</string>
+    <string name="widget_preview_term">ubiquitous</string>
+    <string name="widget_preview_phonetic">/juːˈbɪk.wɪ.təs/</string>
+    <string name="widget_preview_definition">Present, appearing, or found everywhere.</string>
+    <string name="widget_preview_example">“Smartphones have become ubiquitous.”</string>
+    <string name="widget_btn_speak">🔊 Audio</string>
     <string name="widget_btn_next">↻ Next</string>
     <string name="widget_btn_practice">Practice</string>
 </resources>

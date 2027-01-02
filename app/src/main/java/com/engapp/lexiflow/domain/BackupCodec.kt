@@ -383,6 +383,8 @@ object BackupCodec {
         requireArrayCap("customTracks", MAX_TRACKS_CAP)
         requireArrayCap("tracks", MAX_TRACKS_CAP)
         requireArrayCap("studyLogs", MAX_STUDY_LOGS_CAP)
+        requireArrayCap("trackMemberships", MAX_ENTRIES_CAP * 4)
+        requireArrayCap("crossRefs", MAX_ENTRIES_CAP * 4)
 
         val raw = prettyGson.fromJson(rootObj, BackupPayload::class.java)
             ?: error("Invalid backup JSON format.")

@@ -249,9 +249,11 @@ fun TrackDetailScreen(
                         viewModel.bulkImportToTrack(trackId, rawText, autoFetch) { count ->
                             importing = false
                             showBulkDialog = false
+                            val itemPl = com.engapp.lexiflow.ui.i18n.plPlural(count, "pozycję", "pozycje", "pozycji")
+                            val itemEn = if (count == 1) "item" else "items"
                             lessonMessage = lang.pick(
-                                "Zaimportowano $count pozycji do tej listy.",
-                                "Imported $count item(s) into this list."
+                                "Zaimportowano $count $itemPl do tej listy.",
+                                "Imported $count $itemEn into this list."
                             )
                         }
                     },

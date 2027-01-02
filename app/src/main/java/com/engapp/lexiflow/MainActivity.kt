@@ -12,6 +12,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.engapp.lexiflow.ui.navigation.LexiNavHost
 import com.engapp.lexiflow.ui.theme.LexiFlowTheme
 import com.engapp.lexiflow.ui.viewmodel.IncomingIntentEvent
@@ -63,7 +66,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        (application as? LexiFlowApp)?.container?.repository?.refreshTimeDependentStats()
+        val container = (application as? LexiFlowApp)?.container ?: return
+        container.repository.refreshTimeDependentStats()
+        lifecycleScope.launch(Dispatchers.IO) {
+            container.settingsStore.ensureTrialStartedAndHeartbeat()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -74,6 +81,7 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncomingIntent(intent: Intent?, vm: LexiViewModel) {
         if (intent == null) return
+        if ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return
 
         val readerTextExtra = intent.getStringExtra(EXTRA_READER_TEXT)
         if (!readerTextExtra.isNullOrBlank()) {

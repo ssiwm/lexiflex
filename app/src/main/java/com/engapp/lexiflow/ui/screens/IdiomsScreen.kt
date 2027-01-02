@@ -93,10 +93,12 @@ fun IdiomsScreen(
     var search by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
 
     val tabs = listOf(tr("Idiomy", "Idioms"), tr("Phrasale", "Phrasals"), tr("Wszystkie", "All"))
+    val catalogLoaded by viewModel.catalogLoaded.collectAsStateWithLifecycle()
     val filteredOrNull by androidx.compose.runtime.produceState<List<com.engapp.lexiflow.data.local.VocabEntryEntity>?>(
         initialValue = null,
-        allItems, tabIdx, search
+        catalogLoaded, allItems, tabIdx, search
     ) {
+        if (!catalogLoaded) return@produceState
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             val q = search.trim()
             allItems.filter { item ->

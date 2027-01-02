@@ -265,10 +265,14 @@ fun SrsReviewScreen(
     val index = sessionState.answeredCount
     val current = sessionState.currentCard
     val requestExit: () -> Unit = {
-        val activeProgress = !sessionState.isFinished &&
-            current != null &&
-            (sessionState.answeredCount > 0 || spellingInput.isNotBlank())
-        if (activeProgress) showExitConfirm = true else exitSession()
+        if (showCelebration) {
+            showCelebration = false
+        } else {
+            val activeProgress = !sessionState.isFinished &&
+                current != null &&
+                (sessionState.answeredCount > 0 || spellingInput.isNotBlank())
+            if (activeProgress) showExitConfirm = true else exitSession()
+        }
     }
     androidx.activity.compose.BackHandler(onBack = requestExit)
     val distractorPool = remember(trackId, activeEntries, allEntries) {
@@ -459,9 +463,9 @@ fun SrsReviewScreen(
                 ) {
                     val isAppleNeonSrs = LexiTheme.isApple && LexiTheme.isAppleNeon
                     val againSumCol = if (LexiTheme.isApple) AppleSystemColors.redTint() else lc.accentRoseText
-                    val hardSumCol = if (isAppleNeonSrs) Color(0xFFD97706) else lc.accentGold
-                    val goodSumCol = if (isAppleNeonSrs) lc.accentPurple else lc.accentPurple
-                    val easySumCol = if (isAppleNeonSrs) Color(0xFF0E7490) else lc.accentCyan
+                    val hardSumCol = if (isAppleNeonSrs) (if (lc.isDark) Color(0xFFFFB340) else Color(0xFF9A3412)) else lc.accentGold
+                    val goodSumCol = lc.accentPurple
+                    val easySumCol = if (isAppleNeonSrs) (if (lc.isDark) Color(0xFF38BDF8) else Color(0xFF0E7490)) else lc.accentCyan
                     if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) {
                         Column(
                             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -631,6 +635,7 @@ fun SrsReviewScreen(
                             if (!hideHeaderAudio) {
                                 Row(
                                     modifier = Modifier
+                                        .heightIn(min = 44.dp)
                                         .clip(RoundedCornerShape(8.dp))
                                         .clickable {
                                             viewModel.speak(current.term, entry = current)
@@ -818,6 +823,8 @@ fun SrsReviewScreen(
                                     shape = RoundedCornerShape(999.dp),
                                     modifier = Modifier
                                         .weight(1f, fill = false)
+                                        .heightIn(min = 44.dp)
+                                        .clip(RoundedCornerShape(999.dp))
                                         .clickable {
                                             viewModel.feedbackEngine.click()
                                             onPracticeWriting(current.id)
@@ -1384,33 +1391,62 @@ fun SrsReviewScreen(
                                             modifier = Modifier.fillMaxWidth(),
                                             shape = RoundedCornerShape(14.dp)
                                         )
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                            modifier = Modifier.fillMaxWidth()
-                                        ) {
-                                            OutlinedButton(
-                                                onClick = {
-                                                    spellingInput = PracticeExerciseGenerator.nextHintPrefix(spellingInput, current.term)
-                                                },
-                                                modifier = Modifier
-                                                    .weight(1f)
-                                                    .heightIn(min = 48.dp),
-                                                shape = RoundedCornerShape(12.dp)
+                                        if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) {
+                                            Column(
+                                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                                modifier = Modifier.fillMaxWidth()
                                             ) {
-                                                Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp))
-                                                Spacer(modifier = Modifier.width(4.dp))
-                                                Text(tr("Podpowiedź", "Hint"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                                    onClick = submitRecall,
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    minHeightDp = 48
+                                                ) {
+                                                    Text(tr("Sprawdź", "Check"), fontWeight = FontWeight.Bold, maxLines = 1)
+                                                }
+                                                OutlinedButton(
+                                                    onClick = {
+                                                        spellingInput = PracticeExerciseGenerator.nextHintPrefix(spellingInput, current.term)
+                                                    },
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .heightIn(min = 48.dp),
+                                                    shape = RoundedCornerShape(12.dp)
+                                                ) {
+                                                    Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                    Spacer(modifier = Modifier.width(4.dp))
+                                                    Text(tr("Podpowiedź", "Hint"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                }
                                             }
-                                            com.engapp.lexiflow.ui.components.ApplePrimaryButton(
-                                                onClick = submitRecall,
-                                                modifier = Modifier.weight(1.3f),
-                                                minHeightDp = 48
+                                        } else {
+                                            Row(
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                modifier = Modifier.fillMaxWidth()
                                             ) {
-                                                Text(tr("Sprawdź", "Check"), fontWeight = FontWeight.Bold, maxLines = 1)
+                                                OutlinedButton(
+                                                    onClick = {
+                                                        spellingInput = PracticeExerciseGenerator.nextHintPrefix(spellingInput, current.term)
+                                                    },
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .heightIn(min = 48.dp),
+                                                    shape = RoundedCornerShape(12.dp)
+                                                ) {
+                                                    Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                    Spacer(modifier = Modifier.width(4.dp))
+                                                    Text(tr("Podpowiedź", "Hint"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                }
+                                                com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                                    onClick = submitRecall,
+                                                    modifier = Modifier.weight(1.3f),
+                                                    minHeightDp = 48
+                                                ) {
+                                                    Text(tr("Sprawdź", "Check"), fontWeight = FontWeight.Bold, maxLines = 1)
+                                                }
                                             }
                                         }
                                         TextButton(
                                             onClick = {
+                                                keyboardController?.hide()
                                                 spellingCorrect = false
                                                 spellingSubmitted = true
                                                 imageRevealed = true
@@ -1562,7 +1598,10 @@ fun SrsReviewScreen(
                                 ) {
                                     collocs.forEach { c ->
                                         Surface(
-                                            modifier = Modifier.clickable { viewModel.speak(c) },
+                                            modifier = Modifier
+                                                .heightIn(min = 44.dp)
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .clickable { viewModel.speak(c) },
                                             color = lc.elevated,
                                             shape = RoundedCornerShape(10.dp)
                                         ) {

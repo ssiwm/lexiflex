@@ -276,8 +276,8 @@ object ReminderPlanner {
                     "${namePrefix}no overdue cards • today ${snapshot.todayPoints}/$pointGoal pts. Ready for a quick quiz?"
                 )
                 val bigText = lang.pick(
-                    "${namePrefix}masz 0 zaległych kart SRS (${snapshot.toLearnTotal} w nauce). Dzisiejszy postęp: ${snapshot.todayPoints}/$pointGoal pkt. Wybierz quiz lub szybkie odsłuchanie UK.",
-                    "${namePrefix}you have 0 overdue SRS cards (${snapshot.toLearnTotal} learning). Today's progress: ${snapshot.todayPoints}/$pointGoal pts. Jump into a quiz or UK listening session."
+                    "${namePrefix}masz 0 zaległych kart SRS (${snapshot.toLearnTotal} w nauce). Dzisiejszy postęp: ${snapshot.todayPoints}/$pointGoal pkt. Wybierz quiz lub szybkie odsłuchanie audio.",
+                    "${namePrefix}you have 0 overdue SRS cards (${snapshot.toLearnTotal} learning). Today's progress: ${snapshot.todayPoints}/$pointGoal pts. Jump into a quiz or audio listening session."
                 )
                 ReminderDecision(
                     shouldNotify = true,

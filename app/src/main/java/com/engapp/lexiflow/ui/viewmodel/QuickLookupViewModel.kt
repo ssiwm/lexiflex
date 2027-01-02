@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -33,29 +34,28 @@ class QuickLookupViewModel(
     val settings: StateFlow<AppSettings> = repository.settingsFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
 
-    val proAccessState: StateFlow<com.engapp.lexiflow.domain.ProAccessState> = settings
-        .map { s ->
-            com.engapp.lexiflow.domain.TrialAndProPolicy.evaluate(
-                isProUnlocked = s.proUnlocked,
-                trialStartedAtMs = s.trialStartedAtMs,
-                lastSeenAtMs = s.trialLastSeenAtMs
-            )
-        }
-        .stateIn(
-            viewModelScope,
-            SharingStarted.Eagerly,
-            com.engapp.lexiflow.domain.ProAccessState.TrialActive(
-                daysRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS,
-                hoursRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS * 24,
-                trialEndsAtMs = System.currentTimeMillis() + com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_MS
-            )
+    val proAccessState: StateFlow<com.engapp.lexiflow.domain.ProAccessState> = combine(
+        settings,
+        repository.minuteClockFlow
+    ) { s, nowMs ->
+        com.engapp.lexiflow.domain.TrialAndProPolicy.evaluate(
+            isProUnlocked = s.proUnlocked,
+            trialStartedAtMs = s.trialStartedAtMs,
+            lastSeenAtMs = s.trialLastSeenAtMs,
+            nowMs = nowMs
         )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Eagerly,
+        com.engapp.lexiflow.domain.ProAccessState.TrialActive(
+            daysRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS,
+            hoursRemaining = com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_DAYS * 24,
+            trialEndsAtMs = System.currentTimeMillis() + com.engapp.lexiflow.domain.TrialAndProPolicy.TRIAL_DURATION_MS
+        )
+    )
 
     val allEntriesOrNull: StateFlow<List<VocabEntryEntity>?> = repository.allEntriesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-
-    val allEntries: StateFlow<List<VocabEntryEntity>> = repository.allEntriesFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     init {
         viewModelScope.launch {

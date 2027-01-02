@@ -79,6 +79,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.engapp.lexiflow.data.local.KnowledgeState
 import com.engapp.lexiflow.data.local.collocations
@@ -105,11 +107,17 @@ class QuickLookupActivity : ComponentActivity() {
     private var selectionNonce by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
         rawSelectionState = extractSelection(intent)
 
         val app = application as LexiFlowApp
+        lifecycleScope.launch(Dispatchers.IO) {
+            app.container.settingsStore.ensureTrialStartedAndHeartbeat()
+        }
         setContent {
             val viewModel: QuickLookupViewModel = viewModel(
                 factory = QuickLookupViewModel.Factory(app.container)
@@ -182,9 +190,9 @@ class QuickLookupActivity : ComponentActivity() {
     }
 
     private fun extractSelection(intent: Intent?): String =
-        intent?.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
+        (intent?.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
             ?: intent?.getStringExtra(Intent.EXTRA_TEXT)
-            ?: ""
+            ?: "").take(24_000)
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -647,8 +655,9 @@ private fun QuickLookupOverlay(
                             }
 
                             lookupState.aiResult?.let { ai ->
+                                val aiPhon = if (accentCode == "US") ai.phoneticUs.ifBlank { ai.phoneticUk } else ai.phoneticUk
                                 Text(
-                                    "${ai.partOfSpeech} • ${ai.cefrLevel} • ${ai.phoneticUk}",
+                                    "${ai.partOfSpeech} • ${ai.cefrLevel} • $aiPhon",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = lc.accentCyan
                                 )

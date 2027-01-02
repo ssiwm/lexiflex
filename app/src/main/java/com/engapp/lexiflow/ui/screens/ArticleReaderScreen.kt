@@ -757,9 +757,11 @@ fun ArticleReaderScreen(
                                     matches = analysis?.matches.orEmpty(),
                                     sentenceByWordId = analysis?.sentenceByWordId.orEmpty()
                                 ) { count ->
+                                    val wPl = com.engapp.lexiflow.ui.i18n.plPlural(count, "nowe słowo", "nowe słowa", "nowych słów")
+                                    val wEn = if (count == 1) "unseen word" else "unseen words"
                                     bannerMessage = lang.pick(
-                                        "Dodano $count nowych słów do SRS z kontekstem z artykułu!",
-                                        "Added $count unseen word(s) to SRS with article context!"
+                                        "Dodano $count $wPl do SRS z kontekstem z artykułu!",
+                                        "Added $count $wEn to SRS with article context!"
                                     )
                                 }
                             },
@@ -871,6 +873,8 @@ fun ArticleReaderScreen(
                                         Row(
                                             modifier = Modifier
                                                 .weight(1f)
+                                                .heightIn(min = 44.dp)
+                                                .clip(RoundedCornerShape(8.dp))
                                                 .clickable { viewModel.startArticleNarration(paragraphs, 0) }
                                                 .padding(vertical = 4.dp),
                                             verticalAlignment = Alignment.CenterVertically,
@@ -894,7 +898,10 @@ fun ArticleReaderScreen(
                                         }
                                     }
                                     Surface(
-                                        modifier = Modifier.clickable { viewModel.setArticleNarrationSpeed(paragraphs, nextSpeed) },
+                                        modifier = Modifier
+                                            .heightIn(min = 44.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .clickable { viewModel.setArticleNarrationSpeed(paragraphs, nextSpeed) },
                                         color = lc.elevated,
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
@@ -1189,7 +1196,10 @@ fun ArticleReaderScreen(
                             onClick = { viewModel.speak(matched.term, entry = matched) }
                         )
                         Surface(
-                            modifier = Modifier.clickable { viewModel.speak(matched.term, entry = matched, slow = true) },
+                            modifier = Modifier
+                                .heightIn(min = 44.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { viewModel.speak(matched.term, entry = matched, slow = true) },
                             color = (if (LexiTheme.isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = if (lc.isDark) 0.2f else 0.12f),
                             shape = RoundedCornerShape(12.dp)
                         ) {
@@ -1225,7 +1235,10 @@ fun ArticleReaderScreen(
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             collocs.forEach { c ->
                                 Surface(
-                                    modifier = Modifier.clickable { viewModel.speak(c) },
+                                    modifier = Modifier
+                                        .heightIn(min = 44.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .clickable { viewModel.speak(c) },
                                     color = lc.elevated,
                                     shape = RoundedCornerShape(10.dp)
                                 ) {
@@ -1345,7 +1358,8 @@ fun ArticleReaderScreen(
                     lookupState.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = lc.accentGold) }
 
                     lookupState.aiResult?.let { ai ->
-                        Text("${ai.partOfSpeech} • ${ai.cefrLevel} • ${ai.phoneticUk}", style = MaterialTheme.typography.labelMedium, color = lc.accentCyan)
+                        val aiPhon = if (isUsAccent) ai.phoneticUs.ifBlank { ai.phoneticUk } else ai.phoneticUk
+                        Text("${ai.partOfSpeech} • ${ai.cefrLevel} • $aiPhon", style = MaterialTheme.typography.labelMedium, color = lc.accentCyan)
                         Text(ai.definitionEn, style = MaterialTheme.typography.bodyLarge, color = lc.textPrimary)
                         Text(ai.translationPl, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = lc.accentViolet)
                         GradientPillButton(
@@ -1443,33 +1457,65 @@ fun ArticleReaderScreen(
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                            OutlinedButton(
-                                onClick = { viewModel.enrichWithAi(selection.clickedWord) },
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                shape = RoundedCornerShape(12.dp)
-                            ) {
-                                Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(tr("Wpis AI", "AI Entry"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                    enabled = !unknownSaved,
+                                    onClick = {
+                                        viewModel.saveCustomWordWithArticleContext(
+                                            term = selection.clickedWord,
+                                            defEn = lang.pick("Zapisano z Czytnika artykułów.", "Saved from Article Reader."),
+                                            translationPl = unknownPolish,
+                                            phoneticUk = "",
+                                            partOfSpeech = "word",
+                                            audioUkUrl = "",
+                                            articleSentence = selection.contextSentence
+                                        ) { unknownSaved = true }
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    minHeightDp = 48
+                                ) {
+                                    Text(if (unknownSaved) tr("Zapisano ✓", "Saved ✓") else tr("Szybki zapis", "Quick Save"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                                OutlinedButton(
+                                    onClick = { viewModel.enrichWithAi(selection.clickedWord) },
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(tr("Wpis AI", "AI Entry"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
                             }
-                            com.engapp.lexiflow.ui.components.ApplePrimaryButton(
-                                enabled = !unknownSaved,
-                                onClick = {
-                                    viewModel.saveCustomWordWithArticleContext(
-                                        term = selection.clickedWord,
-                                        defEn = lang.pick("Zapisano z Czytnika artykułów.", "Saved from Article Reader."),
-                                        translationPl = unknownPolish,
-                                        phoneticUk = "",
-                                        partOfSpeech = "word",
-                                        audioUkUrl = "",
-                                        articleSentence = selection.contextSentence
-                                    ) { unknownSaved = true }
-                                },
-                                modifier = Modifier.weight(1.2f),
-                                minHeightDp = 48
-                            ) {
-                                Text(if (unknownSaved) tr("Zapisano ✓", "Saved ✓") else tr("Szybki zapis", "Quick Save"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        } else {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                OutlinedButton(
+                                    onClick = { viewModel.enrichWithAi(selection.clickedWord) },
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(tr("Wpis AI", "AI Entry"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                                com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                    enabled = !unknownSaved,
+                                    onClick = {
+                                        viewModel.saveCustomWordWithArticleContext(
+                                            term = selection.clickedWord,
+                                            defEn = lang.pick("Zapisano z Czytnika artykułów.", "Saved from Article Reader."),
+                                            translationPl = unknownPolish,
+                                            phoneticUk = "",
+                                            partOfSpeech = "word",
+                                            audioUkUrl = "",
+                                            articleSentence = selection.contextSentence
+                                        ) { unknownSaved = true }
+                                    },
+                                    modifier = Modifier.weight(1.2f),
+                                    minHeightDp = 48
+                                ) {
+                                    Text(if (unknownSaved) tr("Zapisano ✓", "Saved ✓") else tr("Szybki zapis", "Quick Save"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
                             }
                         }
                     } else Unit

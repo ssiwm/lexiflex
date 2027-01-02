@@ -343,6 +343,13 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     views.setContentDescription(R.id.widget_btn_next, lang.pick("Następne słowo", "Next word"))
                     views.setContentDescription(R.id.widget_btn_practice, lang.pick("Ćwicz słowo", "Practice word"))
                     // Avoid double-multiplying app textScale on top of system fontScale in compact widgets
+                    val headerScale = combinedScale.coerceAtMost(1.18f)
+                    views.setTextViewTextSize(R.id.widget_brand, TypedValue.COMPLEX_UNIT_DIP, 11f * headerScale)
+                    views.setTextViewTextSize(R.id.widget_due_badge, TypedValue.COMPLEX_UNIT_DIP, 11f * headerScale)
+                    views.setTextViewTextSize(R.id.widget_points_badge, TypedValue.COMPLEX_UNIT_DIP, 11f * headerScale)
+                    views.setTextViewTextSize(R.id.widget_btn_speak, TypedValue.COMPLEX_UNIT_DIP, 12f * headerScale)
+                    views.setTextViewTextSize(R.id.widget_btn_next, TypedValue.COMPLEX_UNIT_DIP, 12f * headerScale)
+                    views.setTextViewTextSize(R.id.widget_btn_practice, TypedValue.COMPLEX_UNIT_DIP, 12f * headerScale)
                     views.setTextViewTextSize(R.id.widget_term, TypedValue.COMPLEX_UNIT_DIP, 18f * combinedScale)
                     views.setTextViewTextSize(R.id.widget_phonetic, TypedValue.COMPLEX_UNIT_DIP, 12f * combinedScale)
                     views.setTextViewTextSize(R.id.widget_translation, TypedValue.COMPLEX_UNIT_DIP, 13f * combinedScale)

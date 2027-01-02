@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -651,7 +652,7 @@ private fun RingMetricRow(
         modifier = Modifier
             .fillMaxWidth()
             .then(
-                if (semanticOverride != null) Modifier.semantics(mergeDescendants = true) {
+                if (semanticOverride != null) Modifier.clearAndSetSemantics {
                     contentDescription = semanticOverride
                 } else Modifier
             ),
@@ -938,7 +939,7 @@ fun LiquidGlassBottomBar(
                     val selected = selectedRoute == item.route
                     val tint = when {
                         selected -> activeAccent
-                        item.isLocked -> lc.textMuted.copy(alpha = 0.62f)
+                        item.isLocked -> lc.textMuted
                         else -> lc.textMuted
                     }
                     val interaction = remember { MutableInteractionSource() }
@@ -958,7 +959,7 @@ fun LiquidGlassBottomBar(
                             .then(
                                 if (statusDesc != null) {
                                     Modifier.semantics {
-                                        contentDescription = "${item.label}, $statusDesc"
+                                        stateDescription = statusDesc
                                     }
                                 } else Modifier
                             )

@@ -305,7 +305,7 @@ fun LearnScreen(
                             ProfileAvatar(
                                 profile = settings.profile,
                                 sizeDp = 56,
-                                onClick = onOpenProfile
+                                onClick = null
                             )
                             Column {
                                 if (settings.profile.displayName.isNotBlank()) {

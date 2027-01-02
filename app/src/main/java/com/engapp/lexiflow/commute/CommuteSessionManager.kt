@@ -254,25 +254,37 @@ class CommuteSessionManager(
             config = _state.value.config.copy(sleepTimerMinutes = safeMin),
             sleepTimerRemainingMs = totalMs
         )
-        if (safeMin > 0) {
-            sleepTimerJob = scope.launch {
-                var remaining = totalMs
-                while (remaining > 0L) {
-                    if (!_state.value.isPlaying || _state.value.isPaused) {
-                        _state.first { it.isPlaying && !it.isPaused }
-                    }
-                    delay(1_000L)
-                    if (_state.value.isPlaying && !_state.value.isPaused) {
-                        remaining = (remaining - 1_000L).coerceAtLeast(0L)
-                        _state.value = _state.value.copy(sleepTimerRemainingMs = remaining)
-                    }
+        if (safeMin > 0 && _state.value.isPlaying && !_state.value.isPaused) {
+            ensureSleepTimerRunning()
+        }
+    }
+
+    private fun ensureSleepTimerRunning() {
+        val currentRemaining = _state.value.sleepTimerRemainingMs
+        if (_state.value.config.sleepTimerMinutes <= 0 || currentRemaining <= 0L) return
+        if (sleepTimerJob?.isActive == true) return
+        sleepTimerJob = scope.launch {
+            var lastTickMs = android.os.SystemClock.elapsedRealtime()
+            while (_state.value.sleepTimerRemainingMs > 0L) {
+                delay(1_000L)
+                val nowMs = android.os.SystemClock.elapsedRealtime()
+                val elapsed = (nowMs - lastTickMs).coerceAtLeast(0L)
+                lastTickMs = nowMs
+                val s = _state.value
+                if (!s.isPlaying) {
+                    return@launch
                 }
-                _state.value = _state.value.copy(
-                    config = _state.value.config.copy(sleepTimerMinutes = 0),
-                    sleepTimerRemainingMs = 0L
-                )
-                stopSession()
+                if (s.isPaused) {
+                    continue
+                }
+                val remaining = (s.sleepTimerRemainingMs - elapsed).coerceAtLeast(0L)
+                _state.value = s.copy(sleepTimerRemainingMs = remaining)
             }
+            _state.value = _state.value.copy(
+                config = _state.value.config.copy(sleepTimerMinutes = 0),
+                sleepTimerRemainingMs = 0L
+            )
+            stopSession()
         }
     }
 
@@ -389,11 +401,13 @@ class CommuteSessionManager(
                 stopForegroundServiceSafely()
                 return@launch
             }
+            ensureSleepTimerRunning()
             restartLoopAtCurrent()
         }
     }
 
     fun pause(fromTransientFocusLoss: Boolean = false) {
+        if (!_state.value.isPlaying && !isStarting()) return
         if (!fromTransientFocusLoss) pausedByTransientFocus = false
         loadSeq.incrementAndGet()
         startJob?.cancel()

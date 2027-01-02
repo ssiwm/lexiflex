@@ -105,13 +105,12 @@ fun ProUnlockScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
 
     LaunchedEffect(Unit) {
-        if (!billingState.isPurchasing && !billingState.isRestoring) {
+        if (!billingState.isPurchasing && !billingState.isRestoring && !billingState.isPendingPurchase) {
             viewModel.clearBillingMessage()
         }
     }
 
     DisposableEffect(lifecycleOwner) {
-        viewModel.refreshBillingState()
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 viewModel.refreshBillingState()

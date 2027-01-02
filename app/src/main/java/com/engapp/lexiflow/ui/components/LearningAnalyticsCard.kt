@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -99,7 +100,7 @@ fun LearningAnalyticsCard(
             )
             val activityDesc = tr("Aktywność 30 dni: $summaryText", "30-day activity: $summaryText")
             Column(
-                modifier = Modifier.semantics(mergeDescendants = true) {
+                modifier = Modifier.clearAndSetSemantics {
                     contentDescription = activityDesc
                 },
                 verticalArrangement = Arrangement.spacedBy(6.dp)

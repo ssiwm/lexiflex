@@ -75,14 +75,16 @@ object CsvVocabCodec {
     fun exportToCsv(
         entries: List<VocabEntryEntity>,
         delimiter: Char = ',',
-        includeBom: Boolean = true
+        includeBom: Boolean = true,
+        accent: String = "UK"
     ): String {
+        val isUs = accent.equals("US", ignoreCase = true)
         val sb = StringBuilder()
         if (includeBom) sb.append(UTF8_BOM)
         val headers = listOf(
             "Term",
             "Translation_PL",
-            "Phonetic_UK",
+            if (isUs) "Phonetic_US" else "Phonetic_UK",
             "Definition_EN",
             "Example",
             "Collocations",
@@ -93,10 +95,11 @@ object CsvVocabCodec {
         for (e in entries) {
             val example = e.examples().firstOrNull()?.sentence.orEmpty()
             val colloc = e.collocations().take(4).joinToString(" | ")
+            val phonetic = if (isUs) e.phoneticUs.ifBlank { e.phoneticUk } else e.phoneticUk
             val cols = listOf(
                 e.term.trim(),
                 e.translationPl.trim(),
-                e.phoneticUk.trim(),
+                phonetic.trim(),
                 e.definitionEn.trim(),
                 example.trim(),
                 colloc,
@@ -324,7 +327,7 @@ object CsvVocabCodec {
                 headerChecked = true
                 val col1 = cleanCol(cols.getOrNull(1)).lowercase()
                 val looksLikeHeaderCol1 = col1.isEmpty() ||
-                    col1 in setOf("translation", "translation_pl", "meaning", "polish", "pl", "back", "def", "definition", "definition_en", "znaczenie", "tłumaczenie", "tlumaczenie", "ipa", "phonetic", "phonetic_uk") ||
+                    col1 in setOf("translation", "translation_pl", "meaning", "polish", "pl", "back", "def", "definition", "definition_en", "znaczenie", "tłumaczenie", "tlumaczenie", "ipa", "phonetic", "phonetic_uk", "phonetic_us") ||
                     col1.startsWith("translation") ||
                     col1.startsWith("definition") ||
                     col1.startsWith("tłumacz") ||

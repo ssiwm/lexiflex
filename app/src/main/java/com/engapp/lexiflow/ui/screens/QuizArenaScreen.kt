@@ -331,19 +331,24 @@ fun QuizArenaScreen(
                 syncedSrsCount = count
             }
         }
+        showExitConfirm = false
         finished = true
     }
 
     // 60s Blitz / 90s Daily Challenge countdown timer
     val mcqReady = !mcqQuestions.isNullOrEmpty()
-    LaunchedEffect(activeMode, sessionSeed, finished, mcqReady) {
-        if ((activeMode == QuizMode.BLITZ_60S || activeMode == QuizMode.DAILY_CHALLENGE) && !finished && mcqReady) {
+    LaunchedEffect(activeMode, sessionSeed, finished, mcqReady, showExitConfirm) {
+        if ((activeMode == QuizMode.BLITZ_60S || activeMode == QuizMode.DAILY_CHALLENGE) && !finished && mcqReady && !showExitConfirm) {
             val active = activeMode ?: return@LaunchedEffect
-            while (secondsLeft > 0) {
+            while (secondsLeft > 0 && !showExitConfirm) {
                 delay(1000L)
-                secondsLeft--
+                if (!showExitConfirm) {
+                    secondsLeft--
+                }
             }
-            finalizeSession(active, correctCount, correctCount, maxStreak)
+            if (!showExitConfirm) {
+                finalizeSession(active, correctCount, correctCount, maxStreak)
+            }
         }
     }
 
@@ -907,7 +912,10 @@ fun QuizArenaScreen(
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 missedEntries.forEach { entry ->
                                     Surface(
-                                        modifier = Modifier.clip(RoundedCornerShape(999.dp)).clickable { onOpenWord(entry.id) },
+                                        modifier = Modifier
+                                            .heightIn(min = 44.dp)
+                                            .clip(RoundedCornerShape(999.dp))
+                                            .clickable { onOpenWord(entry.id) },
                                         color = (if (LexiTheme.isApple) AppleSystemColors.redTint() else RoseError).copy(alpha = if (lc.isDark) 0.12f else 0.10f),
                                         shape = RoundedCornerShape(999.dp)
                                     ) {

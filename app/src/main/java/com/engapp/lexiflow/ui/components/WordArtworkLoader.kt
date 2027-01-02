@@ -42,6 +42,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
@@ -419,7 +421,7 @@ fun DiamondPointsBadge(
     val ptsEn = if (points == 1) "point" else "points"
     val pointsLabel = com.engapp.lexiflow.ui.i18n.tr("$points $ptsPl", "$points $ptsEn")
     Surface(
-        modifier = modifier.semantics(mergeDescendants = true) {
+        modifier = modifier.clearAndSetSemantics {
             contentDescription = pointsLabel
         },
         color = if (darkPill) lc.elevated else Color.Black.copy(alpha = 0.26f),
