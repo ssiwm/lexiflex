@@ -246,6 +246,8 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                 val isUs = settings.accent.equals("US", ignoreCase = true)
                 val firstEx = word?.examples()?.firstOrNull { it.sentence.isNotBlank() }?.sentence
                 val bmp = if (word != null) loadRoundedWidgetArt(appCtx, word, 128) else null
+                val sysScale = appCtx.resources.configuration.fontScale.coerceIn(0.85f, 1.5f)
+                val combinedScale = (sysScale * wScale).coerceIn(0.9f, 1.30f)
 
                 fun buildWidgetViews(): RemoteViews {
                     val views = RemoteViews(appCtx.packageName, R.layout.widget_lexiflow_word)
@@ -337,11 +339,15 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                     views.setTextViewText(R.id.widget_btn_speak, if (isUs) "🔊 US" else "🔊 UK")
                     views.setTextViewText(R.id.widget_btn_next, lang.pick("↻ Dalej", "↻ Next"))
                     views.setTextViewText(R.id.widget_btn_practice, lang.pick("Ćwicz", "Practice"))
-                    views.setTextViewTextSize(R.id.widget_term, TypedValue.COMPLEX_UNIT_SP, 18f * wScale)
-                    views.setTextViewTextSize(R.id.widget_phonetic, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
-                    views.setTextViewTextSize(R.id.widget_translation, TypedValue.COMPLEX_UNIT_SP, 13f * wScale)
-                    views.setTextViewTextSize(R.id.widget_definition, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
-                    views.setTextViewTextSize(R.id.widget_example, TypedValue.COMPLEX_UNIT_SP, 12f * wScale)
+                    views.setContentDescription(R.id.widget_btn_speak, lang.pick("Odsłuchaj wymowę ${if (isUs) "US" else "UK"}", "Speak ${if (isUs) "US" else "UK"} pronunciation"))
+                    views.setContentDescription(R.id.widget_btn_next, lang.pick("Następne słowo", "Next word"))
+                    views.setContentDescription(R.id.widget_btn_practice, lang.pick("Ćwicz słowo", "Practice word"))
+                    // Avoid double-multiplying app textScale on top of system fontScale in compact widgets
+                    views.setTextViewTextSize(R.id.widget_term, TypedValue.COMPLEX_UNIT_DIP, 18f * combinedScale)
+                    views.setTextViewTextSize(R.id.widget_phonetic, TypedValue.COMPLEX_UNIT_DIP, 12f * combinedScale)
+                    views.setTextViewTextSize(R.id.widget_translation, TypedValue.COMPLEX_UNIT_DIP, 13f * combinedScale)
+                    views.setTextViewTextSize(R.id.widget_definition, TypedValue.COMPLEX_UNIT_DIP, 12f * combinedScale)
+                    views.setTextViewTextSize(R.id.widget_example, TypedValue.COMPLEX_UNIT_DIP, 12f * combinedScale)
 
                     if (word != null) {
                         views.setViewVisibility(R.id.widget_btn_speak, View.VISIBLE)
@@ -426,14 +432,19 @@ class LexiFlowWidgetProvider : AppWidgetProvider() {
                         val minHeightDp = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 220)
                         val showExample = !firstEx.isNullOrBlank() &&
                             minHeightDp >= 225 &&
-                            !(wScale > 1.15f && minHeightDp < 245)
+                            !(combinedScale > 1.15f && minHeightDp < 245)
                         if (showExample) {
                             views.setViewVisibility(R.id.widget_example, View.VISIBLE)
                             views.setTextViewText(R.id.widget_example, "“$firstEx”")
                         } else {
                             views.setViewVisibility(R.id.widget_example, View.GONE)
                         }
-                        views.setInt(R.id.widget_definition, "setMaxLines", if (minHeightDp < 195) 1 else 2)
+                        if (minHeightDp < 195 && combinedScale > 1.15f) {
+                            views.setViewVisibility(R.id.widget_definition, View.GONE)
+                        } else {
+                            views.setViewVisibility(R.id.widget_definition, View.VISIBLE)
+                            views.setInt(R.id.widget_definition, "setMaxLines", if (minHeightDp < 195) 1 else 2)
+                        }
                         manager.updateAppWidget(id, views)
                     }
                 }

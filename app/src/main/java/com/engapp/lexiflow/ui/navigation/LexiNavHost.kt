@@ -8,6 +8,7 @@ import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Settings
@@ -37,6 +38,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -225,7 +227,8 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                                 route = tab.route,
                                 label = tab.label(appLang),
                                 icon = tab.icon,
-                                badgeCount = if (tab.route == "reviews") stats.dueNow else 0
+                                badgeCount = if (tab.route == "reviews") stats.dueNow else 0,
+                                isLocked = !hasFullAccess && !TrialAndProPolicy.isRouteFreeAfterTrial(tab.route)
                             )
                         },
                         selectedRoute = baseRoute,
@@ -249,12 +252,15 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                         bottomTabs.forEach { tab ->
                             val selected = baseRoute == tab.route
                             val tabLabel = tab.label(appLang)
-                            val dueDesc = if (tab.route == "reviews" && stats.dueNow > 0) {
-                                com.engapp.lexiflow.ui.i18n.tr(
+                            val isLocked = !hasFullAccess && !TrialAndProPolicy.isRouteFreeAfterTrial(tab.route)
+                            val dueDesc = when {
+                                isLocked -> com.engapp.lexiflow.ui.i18n.tr("Pro, zablokowane", "Pro, locked")
+                                tab.route == "reviews" && stats.dueNow > 0 -> com.engapp.lexiflow.ui.i18n.tr(
                                     "${stats.dueNow} do powtórki",
                                     "${stats.dueNow} due"
                                 )
-                            } else null
+                                else -> null
+                            }
                             NavigationBarItem(
                                 modifier = if (dueDesc != null) {
                                     Modifier.semantics { contentDescription = "$tabLabel, $dueDesc" }
@@ -265,7 +271,21 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                                     navigateGated(tab.route, topLevel = true)
                                 },
                                 icon = {
-                                    if (tab.route == "reviews" && stats.dueNow > 0) {
+                                    if (isLocked) {
+                                        BadgedBox(
+                                            badge = {
+                                                Badge(modifier = Modifier.clearAndSetSemantics {}) {
+                                                    Icon(
+                                                        Icons.Default.Lock,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.padding(1.dp)
+                                                    )
+                                                }
+                                            }
+                                        ) {
+                                            Icon(tab.icon, contentDescription = null)
+                                        }
+                                    } else if (tab.route == "reviews" && stats.dueNow > 0) {
                                         BadgedBox(
                                             badge = {
                                                 Badge(modifier = Modifier.clearAndSetSemantics {}) {

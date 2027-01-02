@@ -146,7 +146,7 @@ internal fun VoicePickerBottomSheet(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 420.dp)
+                    .weight(1f, fill = false)
                     .selectableGroup(),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {

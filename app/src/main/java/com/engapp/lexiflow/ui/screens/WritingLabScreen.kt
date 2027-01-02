@@ -185,7 +185,10 @@ fun WritingLabScreen(
                                 if (isApple) AppleSystemColors.blueTint() else MaterialTheme.colorScheme.secondary
                             } else {
                                 if (isApple) AppleSystemColors.orangeTint() else lc.accentGoldText
-                            }
+                            },
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .clickable(onClick = onOpenSettings)
                         )
                     }
                     IconButton(onClick = onOpenSettings) {
@@ -200,7 +203,16 @@ fun WritingLabScreen(
             )
         }
     ) { innerPadding ->
+    val writingListState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    LaunchedEffect(writingState.latestEvaluation) {
+        if (writingState.latestEvaluation != null) {
+            focusManager.clearFocus()
+            writingListState.animateScrollToItem(3)
+        }
+    }
     LazyColumn(
+        state = writingListState,
         modifier = Modifier
             .fillMaxSize()
             .padding(innerPadding)
@@ -431,9 +443,17 @@ fun WritingLabScreen(
                 shape = RoundedCornerShape(16.dp)
             )
             Spacer(modifier = Modifier.height(10.dp))
+            val submitCtaLabel = if (settings.hasActiveKey()) {
+                tr("Analizuj z AI", "Analyze with AI")
+            } else {
+                tr("Sprawdź lokalnie (offline)", "Check Locally (Offline)")
+            }
             if (isApple) {
                 com.engapp.lexiflow.ui.components.ApplePrimaryButton(
-                    onClick = { viewModel.analyzeWriting(if (freeMode) null else targetWord, userInput) },
+                    onClick = {
+                        focusManager.clearFocus()
+                        viewModel.analyzeWriting(if (freeMode) null else targetWord, userInput)
+                    },
                     enabled = userInput.isNotBlank(),
                     isLoading = writingState.isAnalyzing,
                     modifier = Modifier.fillMaxWidth(),
@@ -441,11 +461,15 @@ fun WritingLabScreen(
                 ) {
                     Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(tr("Analizuj z AI", "Analyze with AI"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(submitCtaLabel, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }
             } else {
                 Button(
-                    onClick = { viewModel.analyzeWriting(if (freeMode) null else targetWord, userInput) },
+                    onClick = {
+                        viewModel.feedbackEngine.click()
+                        focusManager.clearFocus()
+                        viewModel.analyzeWriting(if (freeMode) null else targetWord, userInput)
+                    },
                     enabled = userInput.isNotBlank() && !writingState.isAnalyzing,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -459,7 +483,7 @@ fun WritingLabScreen(
                     } else {
                         Icon(Icons.Default.AutoAwesome, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(tr("Analizuj z AI", "Analyze with AI"), style = MaterialTheme.typography.titleMedium)
+                        Text(submitCtaLabel, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }
@@ -486,7 +510,11 @@ fun WritingLabScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(tr("OCENA • ${eval.providerUsed}", "FEEDBACK • ${eval.providerUsed}"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                            val providerLabel = when (eval.providerUsed.uppercase()) {
+                                "LOCAL_HEURISTIC", "OFFLINE_FALLBACK" -> tr("Analiza offline", "Offline Check")
+                                else -> eval.providerUsed
+                            }
+                            Text(tr("OCENA • $providerLabel", "FEEDBACK • $providerLabel"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                             if (!freeMode) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     val usageColor = if (eval.usedTargetCorrectly) LexiTheme.colors.accentGreenText else LexiTheme.colors.accentGoldText

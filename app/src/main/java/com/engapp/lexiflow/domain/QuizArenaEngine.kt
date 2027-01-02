@@ -158,7 +158,8 @@ object QuizArenaEngine {
         allEntries: List<VocabEntryEntity>,
         count: Int = mode.defaultQuestions,
         seed: Int = 42,
-        lang: AppLang = AppLang.PL
+        lang: AppLang = AppLang.PL,
+        accent: String = "UK"
     ): List<ArenaMcqQuestion> {
         val safeAll = if (allEntries.size >= 4) allEntries else pool
         if (safeAll.size < 4 || count <= 0) return emptyList()
@@ -224,12 +225,12 @@ object QuizArenaEngine {
         val precomputedCatalogTerms = distractorSource.map { it.term.trim().lowercase() }.toSet()
         return selected.mapIndexedNotNull { idx, entry ->
             when (mode) {
-                QuizMode.BLITZ_60S -> buildBlitzQuestion(entry, distractorSource, idx, rng)
+                QuizMode.BLITZ_60S -> buildBlitzQuestion(entry, distractorSource, idx, rng, accent)
                 QuizMode.VISUAL_3D -> buildVisual3dQuestion(entry, distractorSource, rng, lang)
                 QuizMode.SYNONYMS_REGISTER -> buildSynonymQuestion(entry, distractorSource, idx, rng, lang)
                 QuizMode.CPE_USE_OF_ENGLISH -> buildCpeQuestion(entry, distractorSource, idx, seed + idx * 17, rng, lang)
                 QuizMode.UPGRADE_B2_C2 -> buildUpgradeB2C2Question(entry, distractorSource, seed + idx * 19, rng, lang, precomputedCatalogTerms)
-                QuizMode.DAILY_CHALLENGE -> buildBlitzQuestion(entry, distractorSource, idx, rng)
+                QuizMode.DAILY_CHALLENGE -> buildBlitzQuestion(entry, distractorSource, idx, rng, accent)
                 QuizMode.MATCH_PAIRS -> null
             }
         }
@@ -239,7 +240,8 @@ object QuizArenaEngine {
         pool: List<VocabEntryEntity>,
         allEntries: List<VocabEntryEntity>,
         daySeed: Int,
-        lang: AppLang = AppLang.PL
+        lang: AppLang = AppLang.PL,
+        accent: String = "UK"
     ): List<ArenaMcqQuestion> {
         val safeAll = if (allEntries.size >= 4) allEntries else pool
         if (safeAll.size < 4) return emptyList()
@@ -265,7 +267,7 @@ object QuizArenaEngine {
         val questions = mutableListOf<ArenaMcqQuestion>()
         // 1. Polish trap / Blitz
         pickNext(trapPool)?.let { entry ->
-            val q = buildBlitzQuestion(entry, distractorSource, 0, rng)
+            val q = buildBlitzQuestion(entry, distractorSource, 0, rng, accent)
             if (q != null) {
                 questions.add(
                     if (entry.polishTrap.isNotBlank()) q.copy(
@@ -283,7 +285,7 @@ object QuizArenaEngine {
         } else {
             pickNext(basePool)?.let { entry ->
                 (buildCpeQuestion(entry, distractorSource, 1, daySeed + 19, rng, lang)
-                    ?: buildBlitzQuestion(entry, distractorSource, 1, rng))
+                    ?: buildBlitzQuestion(entry, distractorSource, 1, rng, accent))
                     ?.let(questions::add)
             }
         }
@@ -304,16 +306,20 @@ object QuizArenaEngine {
         while (questions.size < 5 && safety < 10) {
             safety++
             val entry = pickNext(basePool) ?: break
-            buildBlitzQuestion(entry, distractorSource, safety, rng)?.let(questions::add)
+            buildBlitzQuestion(entry, distractorSource, safety, rng, accent)?.let(questions::add)
         }
         return questions.take(5)
     }
+
+    private fun formatPhonetic(entry: VocabEntryEntity, accent: String): String =
+        if (accent.equals("US", ignoreCase = true)) entry.phoneticUs.ifBlank { entry.phoneticUk } else entry.phoneticUk
 
     private fun buildBlitzQuestion(
         entry: VocabEntryEntity,
         source: List<VocabEntryEntity>,
         idx: Int,
-        rng: Random
+        rng: Random,
+        accent: String = "UK"
     ): ArenaMcqQuestion? {
         val enToPl = idx % 2 == 0
         return if (enToPl) {
@@ -328,7 +334,7 @@ object QuizArenaEngine {
                 entry = entry,
                 badge = "EN → PL • ${entry.cefrLevel}",
                 promptTitle = entry.term,
-                promptSubtitle = entry.phoneticUk.ifBlank { entry.partOfSpeech },
+                promptSubtitle = formatPhonetic(entry, accent).ifBlank { entry.partOfSpeech },
                 showImage = false,
                 speakText = entry.term,
                 options = (distractors + entry.translationPl).shuffled(rng),
@@ -356,7 +362,7 @@ object QuizArenaEngine {
                 speakText = null,
                 options = (distractors + entry.term).shuffled(rng),
                 correctOption = entry.term,
-                explanationPl = "${entry.term} (${entry.phoneticUk}) — ${entry.definitionEn}"
+                explanationPl = "${entry.term} (${formatPhonetic(entry, accent)}) — ${entry.definitionEn}"
             )
         }
     }

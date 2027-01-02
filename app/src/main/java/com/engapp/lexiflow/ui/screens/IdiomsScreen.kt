@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Quiz
@@ -90,9 +92,9 @@ fun IdiomsScreen(
     var tabIdx by androidx.compose.runtime.saveable.rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
     var search by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
 
-    val tabs = listOf(tr("Idiomy", "Idioms"), "Phrasal Verbs", tr("Wszystkie", "All"))
-    val filtered by androidx.compose.runtime.produceState(
-        initialValue = emptyList<com.engapp.lexiflow.data.local.VocabEntryEntity>(),
+    val tabs = listOf(tr("Idiomy", "Idioms"), tr("Phrasale", "Phrasals"), tr("Wszystkie", "All"))
+    val filteredOrNull by androidx.compose.runtime.produceState<List<com.engapp.lexiflow.data.local.VocabEntryEntity>?>(
+        initialValue = null,
         allItems, tabIdx, search
     ) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
@@ -111,6 +113,7 @@ fun IdiomsScreen(
             }
         }
     }
+    val filtered = filteredOrNull.orEmpty()
     val quizType = when (tabIdx) {
         0 -> "IDIOM"
         1 -> "PHRASAL_VERB"
@@ -204,17 +207,40 @@ fun IdiomsScreen(
             }
         }
         item {
+            val focusMgr = androidx.compose.ui.platform.LocalFocusManager.current
             OutlinedTextField(
                 value = search,
                 onValueChange = { search = it },
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text(searchPlaceholder) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                trailingIcon = if (search.isNotEmpty()) {
+                    {
+                        IconButton(onClick = { search = "" }) {
+                            Icon(
+                                androidx.compose.material.icons.Icons.Default.Close,
+                                contentDescription = tr("Wyczyść", "Clear")
+                            )
+                        }
+                    }
+                } else null,
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                    imeAction = androidx.compose.ui.text.input.ImeAction.Search
+                ),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(
+                    onSearch = { focusMgr.clearFocus() }
+                ),
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp)
             )
         }
-        if (filtered.isEmpty()) {
+        if (filteredOrNull == null) {
+            item {
+                Box(modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
+                    androidx.compose.material3.CircularProgressIndicator()
+                }
+            }
+        } else if (filtered.isEmpty()) {
             item {
                 EmptyStateCard(
                     title = tr("Brak wyrażeń", "No expressions found"),

@@ -345,12 +345,29 @@ fun SpeakingPracticePanel(
                     border = BorderStroke(1.dp, warnCol.copy(alpha = 0.45f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(
-                        text = msg,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (isApple) warnCol else lc.accentGoldText,
-                        modifier = Modifier.padding(10.dp)
-                    )
+                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (isApple) warnCol else lc.accentGoldText
+                        )
+                        androidx.compose.material3.TextButton(
+                            onClick = {
+                                val intent = android.content.Intent(
+                                    android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    android.net.Uri.fromParts("package", context.packageName, null)
+                                ).apply { addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK) }
+                                runCatching { context.startActivity(intent) }
+                            }
+                        ) {
+                            Text(
+                                text = tr("Otwórz ustawienia aplikacji", "Open App Settings"),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isApple) AppleSystemColors.blueTint() else lc.accentCyan
+                            )
+                        }
+                    }
                 }
             }
 
@@ -541,35 +558,48 @@ fun SpeakingPracticePanel(
                     icon = if (isRecordingHere) Icons.Default.Stop else Icons.Default.Mic,
                     label = if (isRecordingHere) {
                         val secs = shadowingState.elapsedMs / 1000.0
-                        String.format(java.util.Locale.getDefault(), "Stop (%.1fs)", secs)
+                        String.format(java.util.Locale.getDefault(), "Stop (%.1fs / 12s)", secs)
                     } else {
                         tr("Nagraj siebie", "Record")
                     },
                     accent = if (isRecordingHere) (if (isApple) AppleSystemColors.RedFill else Color(0xFFBE123C)) else lc.accentGold,
                     filled = isRecordingHere,
                     enabled = true,
-                    onClick = { launchWithMicPermission(PendingVoiceAction.SHADOWING) }
+                    onClick = {
+                        viewModel.feedbackEngine.click()
+                        launchWithMicPermission(PendingVoiceAction.SHADOWING)
+                    }
                 )
                 ShadowingActionPill(
-                    icon = Icons.Default.PlayArrow,
-                    label = if (isPlayingHere && !isComparingHere) tr("Odtwarzam…", "Playing…") else tr("Moje", "My Take"),
+                    icon = if (isPlayingHere && !isComparingHere) Icons.Default.Stop else Icons.Default.PlayArrow,
+                    label = if (isPlayingHere && !isComparingHere) tr("Stop", "Stop") else tr("Moje", "My Take"),
                     accent = lc.accentGreenText,
+                    filled = isPlayingHere && !isComparingHere,
                     enabled = hasTakeHere && !isRecordingHere,
-                    onClick = { viewModel.playShadowingUserRecording(ownerKey) }
+                    onClick = {
+                        viewModel.feedbackEngine.click()
+                        if (isPlayingHere && !isComparingHere) viewModel.stopVoiceSession()
+                        else viewModel.playShadowingUserRecording(ownerKey)
+                    }
                 )
                 ShadowingActionPill(
-                    icon = Icons.AutoMirrored.Filled.CompareArrows,
-                    label = if (isComparingHere) tr("Porównuję…", "Comparing…") else tr("$accentCode → Ty", "$accentCode → You"),
+                    icon = if (isComparingHere) Icons.Default.Stop else Icons.AutoMirrored.Filled.CompareArrows,
+                    label = if (isComparingHere) tr("Zatrzymaj", "Stop") else tr("$accentCode → Ty", "$accentCode → You"),
                     accent = if (isComparingHere) (if (isApple) AppleSystemColors.BlueFill else Color(0xFF0E7490)) else (if (isApple) AppleSystemColors.blueTint() else lc.accentCyan),
                     filled = isComparingHere,
                     enabled = hasTakeHere && !isRecordingHere,
                     onClick = {
-                        viewModel.compareShadowingWithNative(
-                            ownerKey = ownerKey,
-                            entry = if (targetMode == 0) entry else null,
-                            text = activeText,
-                            slow = false
-                        )
+                        viewModel.feedbackEngine.click()
+                        if (isComparingHere) {
+                            viewModel.stopVoiceSession()
+                        } else {
+                            viewModel.compareShadowingWithNative(
+                                ownerKey = ownerKey,
+                                entry = if (targetMode == 0) entry else null,
+                                text = activeText,
+                                slow = false
+                            )
+                        }
                     }
                 )
             }
@@ -644,7 +674,7 @@ private fun ShadowingActionPill(
     }
     Surface(
         modifier = Modifier
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(enabled = enabled, onClick = onClick),
         color = bg,

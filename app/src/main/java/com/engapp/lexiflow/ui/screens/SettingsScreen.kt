@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -316,9 +317,11 @@ fun SettingsScreen(
                     }
                 }
                 viewModel.feedbackEngine.success()
+                val entryWordPl = plPlural(count, "hasło", "hasła", "haseł")
+                val entryWordEn = if (count == 1) "entry" else "entries"
                 csvFeedback = lang.pick(
-                    "Wyeksportowano $count haseł do CSV (Anki-friendly).",
-                    "Exported $count entries to CSV (Anki-friendly)."
+                    "Wyeksportowano $count $entryWordPl do CSV (Anki-friendly).",
+                    "Exported $count $entryWordEn to CSV (Anki-friendly)."
                 )
             } catch (ce: kotlinx.coroutines.CancellationException) {
                 throw ce
@@ -426,6 +429,9 @@ fun SettingsScreen(
     LaunchedEffect(Unit) {
         viewModel.clearSettingsTest()
         viewModel.clearBackupFeedback()
+        if (!billingState.isPurchasing && !billingState.isRestoring) {
+            viewModel.clearBillingMessage()
+        }
     }
 
     val modelPresets = when (aiDraft.activeProvider) {
@@ -463,6 +469,7 @@ fun SettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .consumeWindowInsets(padding)
                 .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
@@ -531,8 +538,8 @@ fun SettingsScreen(
                     "Full access to everything · then one-time $proPriceLabel"
                 )
                 is ProAccessState.TrialExpired -> tr(
-                    "Nauka, Słownik i Ustawienia pozostają darmowe. Odblokuj resztę na zawsze.",
-                    "Learn, Dictionary & Settings stay free. Unlock everything forever."
+                    "Słownik, Słowo Dnia, Profil, Ustawienia i kopia zapasowa pozostają darmowe. Odblokuj resztę na zawsze.",
+                    "Dictionary, Spotlight, Profile, Settings & backup export stay free. Unlock everything forever."
                 )
             }
             Card(
@@ -587,37 +594,86 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        if (proState is ProAccessState.ProUnlocked) {
-                            OutlinedButton(
-                                onClick = onOpenProUnlock,
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(tr("Szczegóły", "Details"), maxLines = 1)
+                    val isLargeFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+                    if (isLargeFont) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (proState is ProAccessState.ProUnlocked) {
+                                OutlinedButton(
+                                    onClick = onOpenProUnlock,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                ) {
+                                    Text(tr("Szczegóły", "Details"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            } else {
+                                ApplePrimaryButton(
+                                    onClick = onOpenProUnlock,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(tr("Odblokuj · $proPriceLabel", "Unlock · $proPriceLabel"), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                }
                             }
-                        } else {
-                            ApplePrimaryButton(
-                                onClick = onOpenProUnlock,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(tr("Odblokuj · $proPriceLabel", "Unlock · $proPriceLabel"), maxLines = 1)
+                            if (proState !is ProAccessState.ProUnlocked) {
+                                OutlinedButton(
+                                    onClick = {
+                                        viewModel.feedbackEngine.tick()
+                                        viewModel.restoreProPurchases()
+                                    },
+                                    enabled = !billingState.isRestoring,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                ) {
+                                    Text(
+                                        if (billingState.isRestoring) tr("Sprawdzam…", "Checking…")
+                                        else tr("Przywróć zakup", "Restore"),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
-                        OutlinedButton(
-                            onClick = { viewModel.restoreProPurchases() },
-                            enabled = !billingState.isRestoring,
-                            shape = RoundedCornerShape(12.dp)
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                if (billingState.isRestoring) tr("Sprawdzam…", "Checking…")
-                                else tr("Przywróć zakup", "Restore"),
-                                maxLines = 1
-                            )
+                            if (proState is ProAccessState.ProUnlocked) {
+                                OutlinedButton(
+                                    onClick = onOpenProUnlock,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                ) {
+                                    Text(tr("Szczegóły", "Details"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            } else {
+                                ApplePrimaryButton(
+                                    onClick = onOpenProUnlock,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(tr("Odblokuj · $proPriceLabel", "Unlock · $proPriceLabel"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                                OutlinedButton(
+                                    onClick = {
+                                        viewModel.feedbackEngine.tick()
+                                        viewModel.restoreProPurchases()
+                                    },
+                                    enabled = !billingState.isRestoring,
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                ) {
+                                    Text(
+                                        if (billingState.isRestoring) tr("Sprawdzam…", "Checking…")
+                                        else tr("Przywróć zakup", "Restore"),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
                         }
                     }
                     billingState.statusMessage?.let { msg ->
@@ -1755,6 +1811,7 @@ fun SettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .heightIn(min = 44.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .clickable { showMoreVoiceTools = !showMoreVoiceTools }
                             .padding(vertical = 4.dp),
@@ -2344,7 +2401,7 @@ fun SettingsScreen(
                                 }
                                 "$prefix (${fb.sizeKb} KB): ${
                                     tr(
-                                        "${fb.trackedWords} słów SRS, ${fb.customWords} własnych, ${fb.studyDays} dni historii.",
+                                        "${fb.trackedWords} ${plPlural(fb.trackedWords, "słowo SRS", "słowa SRS", "słów SRS")}, ${fb.customWords} własnych, ${fb.studyDays} ${plPlural(fb.studyDays, "dzień historii", "dni historii", "dni historii")}.",
                                         "${fb.trackedWords} SRS words, ${fb.customWords} custom, ${fb.studyDays} study days."
                                     )
                                 }" to LexiTheme.colors.accentGreenText
@@ -2355,7 +2412,7 @@ fun SettingsScreen(
                                     tr(" + ustawienia", " + settings")
                                 } else ""
                                 tr(
-                                    "Przywrócono kopię v${s.version}: ${s.progressRestored} słów SRS, ${s.customWordsRestored} własnych, ${s.studyDaysRestored} dni historii, ${s.writingRestored} wpisów pisania$settingsNote.",
+                                    "Przywrócono kopię v${s.version}: ${s.progressRestored} ${plPlural(s.progressRestored, "słowo SRS", "słowa SRS", "słów SRS")}, ${s.customWordsRestored} własnych, ${s.studyDaysRestored} ${plPlural(s.studyDaysRestored, "dzień historii", "dni historii", "dni historii")}, ${s.writingRestored} wpisów pisania$settingsNote.",
                                     "Restored v${s.version} backup: ${s.progressRestored} SRS words, ${s.customWordsRestored} custom, ${s.studyDaysRestored} study days, ${s.writingRestored} writing entries$settingsNote."
                                 ) to LexiTheme.colors.accentGreenText
                             }
@@ -2396,10 +2453,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.50.1"
+                    val verName = pkgInfo?.versionName ?: "1.51.0"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 57L
+                    } ?: 58L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

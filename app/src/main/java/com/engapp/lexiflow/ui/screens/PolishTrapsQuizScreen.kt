@@ -98,8 +98,9 @@ fun PolishTrapsQuizScreen(
     var roundSeed by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(1) }
 
     val accentCode = if (isUsAccent) "US" else "UK"
-    val questions by androidx.compose.runtime.produceState(
-        initialValue = emptyList<com.engapp.lexiflow.domain.PolishTrapQuestion>(),
+    var showExitConfirm by remember { mutableStateOf(false) }
+    val questionsOrNull by androidx.compose.runtime.produceState<List<com.engapp.lexiflow.domain.PolishTrapQuestion>?>(
+        initialValue = null,
         allEntries.size, activeBand, selectedCategory, roundSeed, lang, accentCode
     ) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
@@ -113,6 +114,7 @@ fun PolishTrapsQuizScreen(
             )
         }
     }
+    val questions = questionsOrNull.orEmpty()
 
     var index by androidx.compose.runtime.saveable.rememberSaveable(selectedCategory, roundSeed) { mutableIntStateOf(0) }
     var selectedOption by androidx.compose.runtime.saveable.rememberSaveable(selectedCategory, roundSeed) { mutableStateOf<String?>(null) }
@@ -128,6 +130,9 @@ fun PolishTrapsQuizScreen(
     ) { mutableStateListOf<Long>() }
 
     val current = questions.getOrNull(index)
+    val inProgress = questionsOrNull != null && current != null && (index > 0 || selectedOption != null)
+    val requestExit: () -> Unit = { if (inProgress) showExitConfirm = true else onBack() }
+    androidx.activity.compose.BackHandler(onBack = requestExit)
 
     val isApple = LexiTheme.isApple
     Scaffold(
@@ -143,7 +148,7 @@ fun PolishTrapsQuizScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = requestExit, modifier = Modifier.size(48.dp)) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = tr("Wstecz", "Back"),
@@ -189,20 +194,42 @@ fun PolishTrapsQuizScreen(
                 TrapQuizCategory.entries.forEach { cat ->
                     FilterChip(
                         selected = selectedCategory == cat,
-                        onClick = { selectedCategory = cat },
-                        label = { Text(cat.label(lang), maxLines = 1, style = MaterialTheme.typography.labelSmall) }
+                        onClick = {
+                            viewModel.feedbackEngine.tick()
+                            selectedCategory = cat
+                        },
+                        label = { Text(cat.label(lang, accentCode), maxLines = 1, style = MaterialTheme.typography.labelSmall) }
                     )
                 }
             }
 
-            if (questions.isEmpty()) {
+            if (questionsOrNull == null) {
                 EmptyStateCard(
                     title = tr("Przygotowuję quiz pułapek", "Preparing Polish Traps quiz"),
-                    message = tr(
-                        "Ładuję ostrzeżenia o fałszywych przyjaciołach, przyimkach i brytyjskich idiomach...",
-                        "Loading false friends, prepositions, and UK idiom warnings..."
-                    )
+                    message = if (isUsAccent) {
+                        tr(
+                            "Ładuję ostrzeżenia o fałszywych przyjaciołach, przyimkach i idiomach...",
+                            "Loading false friends, prepositions, and idiom warnings..."
+                        )
+                    } else {
+                        tr(
+                            "Ładuję ostrzeżenia o fałszywych przyjaciołach, przyimkach i brytyjskich idiomach...",
+                            "Loading false friends, prepositions, and UK idiom warnings..."
+                        )
+                    }
                 )
+            } else if (questions.isEmpty()) {
+                EmptyStateCard(
+                    title = tr("Brak pytań w tej kategorii", "No questions in this category"),
+                    message = tr("Wybierz inną kategorię lub wróć do menu.", "Pick another category or return to the menu.")
+                )
+                OutlinedButton(
+                    onClick = onBack,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text(tr("Wróć", "Back"))
+                }
             } else if (current == null) {
                 val pct = if (questions.isNotEmpty()) (score * 100) / questions.size else 0
                 Card(
@@ -250,7 +277,13 @@ fun PolishTrapsQuizScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 minHeightDp = 48
                             ) {
-                                Text(tr("Dodaj błędne pułapki (${missedIds.size}) do SRS", "Add Missed Traps (${missedIds.size}) to SRS"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    text = tr("Dodaj błędne pułapki (${missedIds.size}) do SRS", "Add Missed Traps (${missedIds.size}) to SRS"),
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Center
+                                )
                             }
                         }
                         GradientPillButton(
@@ -380,9 +413,11 @@ fun PolishTrapsQuizScreen(
                             .clickable(enabled = !answered) {
                                 selectedOption = opt
                                 if (isCorrect) {
+                                    viewModel.feedbackEngine.success()
                                     score++
                                     streak++
                                 } else {
+                                    viewModel.feedbackEngine.error()
                                     streak = 0
                                     missedIds.add(current.target.id)
                                 }
@@ -490,5 +525,35 @@ fun PolishTrapsQuizScreen(
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
+    }
+
+    if (showExitConfirm) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text(tr("Zakończyć quiz?", "End quiz?")) },
+            text = {
+                Text(
+                    tr(
+                        "Masz rozpoczęty quiz pułapek (${index + 1}/${questions.size}). Czy na pewno chcesz wyjść?",
+                        "You have an active traps quiz (${index + 1}/${questions.size}). Are you sure you want to leave?"
+                    )
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        showExitConfirm = false
+                        onBack()
+                    }
+                ) {
+                    Text(tr("Zakończ i wyjdź", "End & Exit"), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { showExitConfirm = false }) {
+                    Text(tr("Kontynuuj", "Continue"))
+                }
+            }
+        )
     }
 }

@@ -20,11 +20,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -39,6 +41,7 @@ import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -575,30 +578,65 @@ fun ArticleReaderScreen(
                                 Icon(Icons.Default.Link, contentDescription = null, tint = lc.accentCyan, modifier = Modifier.size(18.dp))
                                 Text(tr("Importuj z adresu URL", "Import from Article URL"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = lc.textPrimary)
                             }
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
+                            val isLargeUrlFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
+                            val urlField: @Composable (Modifier) -> Unit = { fieldMod ->
                                 OutlinedTextField(
                                     value = draftUrl,
-                                    onValueChange = { draftUrl = it },
+                                    onValueChange = {
+                                        draftUrl = it
+                                        if (fetchState.error != null) viewModel.clearArticleFetchState()
+                                    },
                                     placeholder = { Text("https://example.com/article") },
                                     singleLine = true,
-                                    modifier = Modifier.weight(1f),
+                                    trailingIcon = if (draftUrl.isNotEmpty()) {
+                                        {
+                                            IconButton(onClick = {
+                                                draftUrl = ""
+                                                viewModel.clearArticleFetchState()
+                                            }) {
+                                                Icon(Icons.Default.Close, contentDescription = tr("Wyczyść", "Clear"))
+                                            }
+                                        }
+                                    } else null,
+                                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri,
+                                        imeAction = androidx.compose.ui.text.input.ImeAction.Go
+                                    ),
+                                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(
+                                        onGo = { if (draftUrl.isNotBlank()) viewModel.fetchArticleFromUrl(draftUrl) }
+                                    ),
+                                    modifier = fieldMod,
                                     shape = RoundedCornerShape(12.dp)
                                 )
+                            }
+                            val fetchBtn: @Composable (Modifier) -> Unit = { btnMod ->
                                 com.engapp.lexiflow.ui.components.ApplePrimaryButton(
                                     onClick = { viewModel.fetchArticleFromUrl(draftUrl) },
                                     enabled = draftUrl.isNotBlank(),
                                     isLoading = fetchState.isLoading,
+                                    modifier = btnMod,
                                     minHeightDp = 52
                                 ) {
                                     Text(tr("Pobierz", "Fetch"), fontWeight = FontWeight.Bold, maxLines = 1)
                                 }
                             }
+                            if (isLargeUrlFont) {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    urlField(Modifier.fillMaxWidth())
+                                    fetchBtn(Modifier.fillMaxWidth())
+                                }
+                            } else {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    urlField(Modifier.weight(1f))
+                                    fetchBtn(Modifier)
+                                }
+                            }
                             fetchState.error?.let { err ->
-                                Text(err, style = MaterialTheme.typography.labelSmall, color = lc.accentGold)
+                                Text(err, style = MaterialTheme.typography.labelSmall, color = lc.accentRoseText)
                             }
                         }
                     }
@@ -840,10 +878,12 @@ fun ArticleReaderScreen(
                                         ) {
                                             Icon(Icons.Default.Headphones, contentDescription = null, tint = lc.accentCyan, modifier = Modifier.size(18.dp))
                                             val ac = if (isUsAccent) "US" else "UK"
+                                            val paraWordPl = com.engapp.lexiflow.ui.i18n.plPlural(paragraphs.size, "akapit", "akapity", "akapitów")
+                                            val paraWordEn = if (paragraphs.size == 1) "paragraph" else "paragraphs"
                                             Text(
                                                 text = tr(
-                                                    "Czytaj artykuł na głos ($ac) • ${paragraphs.size} ak.",
-                                                    "Read article aloud ($ac) • ${paragraphs.size} para."
+                                                    "Czytaj artykuł na głos ($ac) • ${paragraphs.size} $paraWordPl",
+                                                    "Read article aloud ($ac) • ${paragraphs.size} $paraWordEn"
                                                 ),
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.SemiBold,
@@ -870,6 +910,12 @@ fun ArticleReaderScreen(
                             }
                         }
 
+                        val readerListState = androidx.compose.foundation.lazy.rememberLazyListState()
+                        LaunchedEffect(audioState.isPlaying, audioState.activeParagraphIndex) {
+                            if (audioState.isPlaying && audioState.activeParagraphIndex in paragraphs.indices) {
+                                readerListState.animateScrollToItem(audioState.activeParagraphIndex + 1)
+                            }
+                        }
                         Card(
                             colors = CardDefaults.cardColors(containerColor = lc.card),
                             shape = RoundedCornerShape(20.dp),
@@ -879,22 +925,23 @@ fun ArticleReaderScreen(
                                 .weight(1f)
                                 .padding(bottom = 12.dp)
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .verticalScroll(rememberScrollState())
-                                    .padding(14.dp),
+                            LazyColumn(
+                                state = readerListState,
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(14.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Text(
-                                    text = tr(
-                                        "Dotknij podświetlonego słowa ${activeBand.badge} (lub dowolnego nieznanego słowa), aby sprawdzić i zapisać z kontekstem.",
-                                        "Tap any highlighted ${activeBand.badge} word (or any unknown word) to inspect & save with context."
-                                    ),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = lc.textMuted
-                                )
-                                paragraphs.forEachIndexed { paraIdx, paraText ->
+                                item(key = "reader_tip") {
+                                    Text(
+                                        text = tr(
+                                            "Dotknij podświetlonego słowa ${activeBand.badge} (lub dowolnego nieznanego słowa), aby sprawdzić i zapisać z kontekstem.",
+                                            "Tap any highlighted ${activeBand.badge} word (or any unknown word) to inspect & save with context."
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = lc.textMuted
+                                    )
+                                }
+                                itemsIndexed(paragraphs, key = { idx, _ -> "p_$idx" }) { paraIdx, paraText ->
                                     val isReadingThis = audioState.isPlaying && audioState.activeParagraphIndex == paraIdx
                                     val paraSpans = paragraphSpans.getOrNull(paraIdx)
                                         ?: listOf(com.engapp.lexiflow.domain.ArticleTokenSpan(0, paraText.length, paraText, null))
@@ -911,20 +958,23 @@ fun ArticleReaderScreen(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
                                             val isAppleReader = LexiTheme.isApple
-                                            val toLearnBg = (if (isAppleReader) AppleSystemColors.orangeTint() else BrandGold).copy(alpha = 0.16f)
+                                            val isNeonReaderDark = isAppleReader && LexiTheme.isAppleNeon && lc.isDark
+                                            val knownFg = if (isNeonReaderDark) lc.accentGreenText else lc.accentCyan
+                                            val toLearnFg = if (isNeonReaderDark) Color(0xFFFFB340) else lc.accentGold
+                                            val toLearnBg = (if (isNeonReaderDark) Color(0xFFFFB340) else if (isAppleReader) AppleSystemColors.orangeTint() else BrandGold).copy(alpha = 0.16f)
                                             val unseenBg = (if (isAppleReader) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = 0.14f)
-                                            val annotated = remember(paraSpans, lc, paraIdx, paraText, toLearnBg, unseenBg) {
+                                            val annotated = remember(paraSpans, lc, paraIdx, paraText, knownFg, toLearnFg, toLearnBg, unseenBg) {
                                                 buildAnnotatedString {
                                                     paraSpans.forEach { span ->
                                                         val match = span.match
                                                         if (match != null) {
                                                             val style = when (match.entry.knowledgeState) {
                                                                 KnowledgeState.KNOWN -> SpanStyle(
-                                                                    color = lc.accentCyan,
+                                                                    color = knownFg,
                                                                     fontWeight = FontWeight.SemiBold
                                                                 )
                                                                 KnowledgeState.TO_LEARN -> SpanStyle(
-                                                                    color = lc.accentGold,
+                                                                    color = toLearnFg,
                                                                     fontWeight = FontWeight.Bold,
                                                                     background = toLearnBg
                                                                 )
@@ -996,23 +1046,25 @@ fun ArticleReaderScreen(
                                     }
                                 }
                                 if (savedMatch != null) {
-                                    OutlinedButton(
-                                        onClick = { viewModel.toggleArticleRead(savedMatch.id, !savedMatch.isRead) },
-                                        modifier = Modifier.fillMaxWidth().heightIn(min = 46.dp),
-                                        shape = RoundedCornerShape(12.dp)
-                                    ) {
-                                        Icon(
-                                            Icons.Default.CheckCircle,
-                                            contentDescription = null,
-                                            tint = if (savedMatch.isRead) lc.accentGreenText else lc.textMuted,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Text(
-                                            if (savedMatch.isRead) tr("Przeczytany ✓ (cofnij)", "Marked Read ✓ (undo)")
-                                            else tr("Oznacz jako przeczytany", "Mark as Read"),
-                                            fontWeight = FontWeight.SemiBold
-                                        )
+                                    item(key = "mark_read") {
+                                        OutlinedButton(
+                                            onClick = { viewModel.toggleArticleRead(savedMatch.id, !savedMatch.isRead) },
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = 46.dp),
+                                            shape = RoundedCornerShape(12.dp)
+                                        ) {
+                                            Icon(
+                                                Icons.Default.CheckCircle,
+                                                contentDescription = null,
+                                                tint = if (savedMatch.isRead) lc.accentGreenText else lc.textMuted,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            Text(
+                                                if (savedMatch.isRead) tr("Przeczytany ✓ (cofnij)", "Marked Read ✓ (undo)")
+                                                else tr("Oznacz jako przeczytany", "Mark as Read"),
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -1068,6 +1120,8 @@ fun ArticleReaderScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 18.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -1381,7 +1435,44 @@ fun ArticleReaderScreen(
                                 }
                             }
                         }
-                    } ?: Unit
+                    } ?: if (!lookupState.isLoading) {
+                        OutlinedTextField(
+                            value = unknownPolish,
+                            onValueChange = { unknownPolish = it },
+                            label = { Text(tr("Polskie tłumaczenie / notatka", "Polish translation / note")) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                            OutlinedButton(
+                                onClick = { viewModel.enrichWithAi(selection.clickedWord) },
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(tr("Wpis AI", "AI Entry"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                            com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                enabled = !unknownSaved,
+                                onClick = {
+                                    viewModel.saveCustomWordWithArticleContext(
+                                        term = selection.clickedWord,
+                                        defEn = lang.pick("Zapisano z Czytnika artykułów.", "Saved from Article Reader."),
+                                        translationPl = unknownPolish,
+                                        phoneticUk = "",
+                                        partOfSpeech = "word",
+                                        audioUkUrl = "",
+                                        articleSentence = selection.contextSentence
+                                    ) { unknownSaved = true }
+                                },
+                                modifier = Modifier.weight(1.2f),
+                                minHeightDp = 48
+                            ) {
+                                Text(if (unknownSaved) tr("Zapisano ✓", "Saved ✓") else tr("Szybki zapis", "Quick Save"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    } else Unit
                 }
                 Spacer(modifier = Modifier.height(18.dp))
             }

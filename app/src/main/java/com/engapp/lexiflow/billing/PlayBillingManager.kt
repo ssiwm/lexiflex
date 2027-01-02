@@ -208,7 +208,9 @@ class PlayBillingManager(
                 return
             }
             val matching = res.purchasesList.filter { p ->
-                TrialAndProPolicy.PRO_PRODUCT_ID in p.products
+                @Suppress("DEPRECATION")
+                val ids = p.products
+                TrialAndProPolicy.PRO_PRODUCT_ID in ids
             }
             val purchased = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PURCHASED }
             val pending = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PENDING }
@@ -293,6 +295,7 @@ class PlayBillingManager(
         }
         val details = proProductDetails
         if (details == null) {
+            _state.update { it.copy(isPurchasing = true, statusMessage = null, isError = false) }
             scope.launch {
                 queryProProductDetails()
                 if (proProductDetails == null) {
@@ -353,7 +356,9 @@ class PlayBillingManager(
         when (result.responseCode) {
             BillingResponseCode.OK -> {
                 val matching = purchases.orEmpty().filter {
-                    TrialAndProPolicy.PRO_PRODUCT_ID in it.products
+                    @Suppress("DEPRECATION")
+                    val ids = it.products
+                    TrialAndProPolicy.PRO_PRODUCT_ID in ids
                 }
                 if (matching.isEmpty()) {
                     _state.update { it.copy(isPurchasing = false) }

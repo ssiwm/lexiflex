@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -143,7 +145,6 @@ fun SrsReviewScreen(
         viewModel.clearActiveSrsCache(sessionCacheKey)
         onBack()
     }
-    androidx.activity.compose.BackHandler(onBack = exitSession)
 
     var sessionSeed by remember { mutableIntStateOf(0) }
     var reconciledCache by remember(sessionCacheKey) { mutableStateOf(false) }
@@ -201,8 +202,11 @@ fun SrsReviewScreen(
     var showCelebration by remember { mutableStateOf(false) }
     var celebratedOnce by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
+    var showExitConfirm by remember { mutableStateOf(false) }
     var lastToastDelta by remember { mutableStateOf<Int?>(null) }
     var requeueBannerText by remember { mutableStateOf<String?>(null) }
+    val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val isImeVisible = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
     var lastUndoSnapshot by remember(initialQueue) {
         mutableStateOf(
             if (sessionSeed == 0 && restoredCache != null) {
@@ -260,6 +264,13 @@ fun SrsReviewScreen(
 
     val index = sessionState.answeredCount
     val current = sessionState.currentCard
+    val requestExit: () -> Unit = {
+        val activeProgress = !sessionState.isFinished &&
+            current != null &&
+            (sessionState.answeredCount > 0 || spellingInput.isNotBlank())
+        if (activeProgress) showExitConfirm = true else exitSession()
+    }
+    androidx.activity.compose.BackHandler(onBack = requestExit)
     val distractorPool = remember(trackId, activeEntries, allEntries) {
         if (trackId.isBlank()) activeEntries.ifEmpty { allEntries } else allEntries
     }
@@ -392,7 +403,8 @@ fun SrsReviewScreen(
             DailyGoalCelebrationOverlay(
                 pointsEarned = stats.todayPoints.coerceAtLeast(15),
                 dailyGoal = stats.dailyPointGoal,
-                onContinue = { showCelebration = false }
+                onContinue = { showCelebration = false },
+                levelBadge = activeBand.badge
             )
         } else if (current == null) {
             val missedWords = remember(sessionState.missedWordIds, allEntries) {
@@ -445,14 +457,35 @@ fun SrsReviewScreen(
                     border = BorderStroke(1.dp, lc.border),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(16.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        SummaryCountPill(ReviewQuality.AGAIN.label(lang), sessionState.againCount, if (LexiTheme.isApple) AppleSystemColors.redTint() else lc.accentRoseText)
-                        SummaryCountPill(ReviewQuality.HARD.label(lang), sessionState.hardCount, lc.accentGold)
-                        SummaryCountPill(ReviewQuality.GOOD.label(lang), sessionState.goodCount, lc.accentPurple)
-                        SummaryCountPill(ReviewQuality.EASY.label(lang), sessionState.easyCount, lc.accentCyan)
+                    val isAppleNeonSrs = LexiTheme.isApple && LexiTheme.isAppleNeon
+                    val againSumCol = if (LexiTheme.isApple) AppleSystemColors.redTint() else lc.accentRoseText
+                    val hardSumCol = if (isAppleNeonSrs) Color(0xFFD97706) else lc.accentGold
+                    val goodSumCol = if (isAppleNeonSrs) lc.accentPurple else lc.accentPurple
+                    val easySumCol = if (isAppleNeonSrs) Color(0xFF0E7490) else lc.accentCyan
+                    if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                SummaryCountPill(ReviewQuality.AGAIN.label(lang), sessionState.againCount, againSumCol)
+                                SummaryCountPill(ReviewQuality.HARD.label(lang), sessionState.hardCount, hardSumCol)
+                            }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                SummaryCountPill(ReviewQuality.GOOD.label(lang), sessionState.goodCount, goodSumCol)
+                                SummaryCountPill(ReviewQuality.EASY.label(lang), sessionState.easyCount, easySumCol)
+                            }
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            SummaryCountPill(ReviewQuality.AGAIN.label(lang), sessionState.againCount, againSumCol)
+                            SummaryCountPill(ReviewQuality.HARD.label(lang), sessionState.hardCount, hardSumCol)
+                            SummaryCountPill(ReviewQuality.GOOD.label(lang), sessionState.goodCount, goodSumCol)
+                            SummaryCountPill(ReviewQuality.EASY.label(lang), sessionState.easyCount, easySumCol)
+                        }
                     }
                 }
                 if (missedWords.isNotEmpty()) {
@@ -547,6 +580,8 @@ fun SrsReviewScreen(
             val progressFrac = (sessionState.answeredCount.toFloat() / totalDyn.toFloat()).coerceIn(0f, 1f)
             val hideWrittenTerm = (effectiveStage == PracticeMode.CLOZE && !showRatingRow) ||
                 ((effectiveStage == PracticeMode.LISTENING || effectiveStage == PracticeMode.ACTIVE_RECALL) && !spellingSubmitted)
+            val hideHeaderAudio = (effectiveStage == PracticeMode.ACTIVE_RECALL && !spellingSubmitted) ||
+                (effectiveStage == PracticeMode.CLOZE && !showRatingRow)
 
             Column(
                 modifier = Modifier.fillMaxSize(),
@@ -564,7 +599,7 @@ fun SrsReviewScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = exitSession) {
+                            IconButton(onClick = requestExit, modifier = Modifier.size(48.dp)) {
                                 Icon(Icons.Default.Close, contentDescription = tr("Zamknij", "Close"), tint = lc.textPrimary)
                             }
                             if (lastUndoSnapshot != null) {
@@ -593,50 +628,52 @@ fun SrsReviewScreen(
                             )
                             val isUsSrs = settings.accent.equals("US", ignoreCase = true)
                             val srsPhonetic = if (isUsSrs) current.phoneticUs.ifBlank { current.phoneticUk } else current.phoneticUk
-                            Row(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .clickable {
-                                        viewModel.speak(current.term, entry = current)
-                                    }
-                                    .padding(horizontal = 4.dp, vertical = 2.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(5.dp)
-                            ) {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = tr("Odsłuchaj wymowę", "Listen to pronunciation"),
-                                    tint = lc.textSecondary,
-                                    modifier = Modifier.size(16.dp)
-                                )
+                            if (!hideHeaderAudio) {
+                                Row(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable {
+                                            viewModel.speak(current.term, entry = current)
+                                        }
+                                        .padding(horizontal = 4.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                ) {
+                                    Icon(
+                                        Icons.AutoMirrored.Filled.VolumeUp,
+                                        contentDescription = null,
+                                        tint = lc.textSecondary,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Text(
+                                        text = if (hideWrittenTerm) {
+                                            if (isUsSrs) tr("Dotknij, aby odsłuchać US", "Tap to hear US")
+                                            else tr("Dotknij, aby odsłuchać UK", "Tap to hear UK")
+                                        } else srsPhonetic,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = lc.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            } else {
                                 Text(
-                                    text = if (hideWrittenTerm) {
-                                        if (isUsSrs) tr("Dotknij, aby odsłuchać US", "Tap to hear US")
-                                        else tr("Dotknij, aby odsłuchać UK", "Tap to hear UK")
-                                    } else srsPhonetic,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = lc.textSecondary,
+                                    text = tr("Ukryte przed odpowiedzią", "Hidden until revealed"),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = lc.textMuted,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(
-                                onClick = { viewModel.cycleTextScale() },
-                                modifier = Modifier.size(44.dp)
-                            ) {
-                                Icon(
-                                    Icons.Default.FormatSize,
-                                    contentDescription = tr("Zmień rozmiar czcionki", "Change font size"),
-                                    tint = if (settings.textScale > 1.05f) lc.accentPurple else lc.textSecondary
-                                )
-                            }
-                            IconButton(
-                                onClick = { viewModel.speak(current.term, entry = current, slow = true) },
-                                modifier = Modifier.size(44.dp)
-                            ) {
-                                Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolno 0.7x", "Slow 0.7x"), tint = lc.accentCyan)
+                            if (!hideHeaderAudio) {
+                                IconButton(
+                                    onClick = { viewModel.speak(current.term, entry = current, slow = true) },
+                                    modifier = Modifier.size(48.dp)
+                                ) {
+                                    Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolno 0.7x", "Slow 0.7x"), tint = lc.accentCyan)
+                                }
                             }
                         }
                     }
@@ -673,7 +710,7 @@ fun SrsReviewScreen(
                                     selectedMode = mode
                                     resetCardState()
                                 },
-                                label = { Text(mode.label(lang), style = MaterialTheme.typography.labelSmall, maxLines = 1) }
+                                label = { Text(mode.label(lang, settings.accent), style = MaterialTheme.typography.labelSmall, maxLines = 1) }
                             )
                         }
                     }
@@ -694,6 +731,9 @@ fun SrsReviewScreen(
                         }
                         .verticalScroll(rememberScrollState())
                 ) {
+                    val collapseHeroForIme = isImeVisible && !spellingSubmitted &&
+                        (effectiveStage == PracticeMode.LISTENING || effectiveStage == PracticeMode.ACTIVE_RECALL)
+                    if (!collapseHeroForIme) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -750,27 +790,49 @@ fun SrsReviewScreen(
                                 }
                             }
                         }
-                        if (SrsScheduler.isLeech(current)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .align(Alignment.TopStart)
+                                .padding(start = 12.dp, top = 12.dp, end = 64.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Surface(
-                                color = (if (LexiTheme.isApple) AppleSystemColors.RedFill else Color(0xFFBE123C)).copy(alpha = 0.92f),
-                                shape = RoundedCornerShape(999.dp),
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .padding(top = 12.dp, end = 58.dp, start = 120.dp)
-                                    .clickable {
-                                        viewModel.feedbackEngine.click()
-                                        onPracticeWriting(current.id)
-                                    }
+                                color = Color.Black.copy(alpha = 0.68f),
+                                shape = RoundedCornerShape(999.dp)
                             ) {
                                 Text(
-                                    text = tr("PIJAWKA (${current.srsLapses}) • Ćwicz zdanie", "LEECH (${current.srsLapses}) • Write"),
+                                    text = effectiveStage.label(lang, settings.accent).uppercase(),
                                     style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     color = Color.White,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
+                            }
+                            if (SrsScheduler.isLeech(current)) {
+                                Surface(
+                                    color = (if (LexiTheme.isApple) AppleSystemColors.RedFill else Color(0xFFBE123C)).copy(alpha = 0.92f),
+                                    shape = RoundedCornerShape(999.dp),
+                                    modifier = Modifier
+                                        .weight(1f, fill = false)
+                                        .clickable {
+                                            viewModel.feedbackEngine.click()
+                                            onPracticeWriting(current.id)
+                                        }
+                                ) {
+                                    Text(
+                                        text = tr("PIJAWKA (${current.srsLapses})", "LEECH (${current.srsLapses})"),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = Color.White,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                    )
+                                }
                             }
                         }
                         if (sessionState.isCurrentRequeued) {
@@ -806,21 +868,6 @@ fun SrsReviewScreen(
                                 )
                             }
                         }
-                        Surface(
-                            color = Color.Black.copy(alpha = 0.68f),
-                            shape = RoundedCornerShape(999.dp),
-                            modifier = Modifier
-                                .align(Alignment.TopStart)
-                                .padding(12.dp)
-                        ) {
-                            Text(
-                                text = effectiveStage.label(lang).uppercase(),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
@@ -853,8 +900,16 @@ fun SrsReviewScreen(
                                         onPracticeWriting(current.id)
                                     }
                                 )
+                                DropdownMenuItem(
+                                    text = { Text(tr("Zmień rozmiar czcionki", "Change font size")) },
+                                    onClick = {
+                                        menuOpen = false
+                                        viewModel.cycleTextScale()
+                                    }
+                                )
                             }
                         }
+                    }
                     }
 
                     // Overlapping Elevated Card
@@ -865,7 +920,7 @@ fun SrsReviewScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp)
-                            .offset(y = (-22).dp)
+                            .offset(y = if (collapseHeroForIme) 0.dp else (-22).dp)
                     ) {
                         Column(
                             modifier = Modifier
@@ -977,6 +1032,7 @@ fun SrsReviewScreen(
                                                         selectedOption = opt
                                                         imageRevealed = true
                                                         showRatingRow = true
+                                                        if (isCorrect) viewModel.feedbackEngine.success() else viewModel.feedbackEngine.error()
                                                         viewModel.speak(current.term, entry = current)
                                                     },
                                                 color = bg,
@@ -1048,6 +1104,7 @@ fun SrsReviewScreen(
                                                         selectedOption = opt
                                                         imageRevealed = true
                                                         showRatingRow = true
+                                                        if (isCorrect) viewModel.feedbackEngine.success() else viewModel.feedbackEngine.error()
                                                         viewModel.speak(collocQ.correctCollocation)
                                                     },
                                                 color = bg,
@@ -1108,38 +1165,67 @@ fun SrsReviewScreen(
                                             textAlign = TextAlign.Center
                                         )
                                     }
+                                    val submitSpelling = {
+                                        val isOk = PracticeExerciseGenerator.checkSpellingAnswer(spellingInput, current.term)
+                                        spellingCorrect = isOk
+                                        spellingSubmitted = true
+                                        imageRevealed = true
+                                        showRatingRow = true
+                                        keyboardController?.hide()
+                                        if (isOk) viewModel.feedbackEngine.success() else viewModel.feedbackEngine.error()
+                                    }
                                     OutlinedTextField(
                                         value = spellingInput,
                                         onValueChange = { if (!spellingSubmitted) spellingInput = it },
                                         placeholder = { Text(tr("Wpisz słowo lub zwrot...", "Type word or phrase...")) },
                                         singleLine = true,
+                                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                        keyboardActions = KeyboardActions(onDone = { submitSpelling() }),
                                         modifier = Modifier.fillMaxWidth(),
                                         shape = RoundedCornerShape(14.dp)
                                     )
                                     if (!spellingSubmitted) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                                            OutlinedButton(
-                                                onClick = {
-                                                    spellingInput = PracticeExerciseGenerator.nextHintPrefix(spellingInput, current.term)
-                                                },
-                                                modifier = Modifier.weight(1f),
-                                                shape = RoundedCornerShape(12.dp)
-                                            ) {
-                                                Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp))
-                                                Spacer(modifier = Modifier.width(4.dp))
-                                                Text(tr("Podpowiedź", "Hint"))
+                                        if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) {
+                                            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                                OutlinedButton(
+                                                    onClick = {
+                                                        spellingInput = PracticeExerciseGenerator.nextHintPrefix(spellingInput, current.term)
+                                                    },
+                                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                                    shape = RoundedCornerShape(12.dp)
+                                                ) {
+                                                    Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                    Spacer(modifier = Modifier.width(4.dp))
+                                                    Text(tr("Podpowiedź", "Hint"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                }
+                                                com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                                    onClick = submitSpelling,
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    minHeightDp = 48
+                                                ) {
+                                                    Text(tr("Sprawdź pisownię", "Check Spelling"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                }
                                             }
-                                            com.engapp.lexiflow.ui.components.ApplePrimaryButton(
-                                                onClick = {
-                                                    spellingCorrect = PracticeExerciseGenerator.checkSpellingAnswer(spellingInput, current.term)
-                                                    spellingSubmitted = true
-                                                    imageRevealed = true
-                                                    showRatingRow = true
-                                                },
-                                                modifier = Modifier.weight(1.4f),
-                                                minHeightDp = 48
-                                            ) {
-                                                Text(tr("Sprawdź pisownię", "Check Spelling"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        } else {
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                                OutlinedButton(
+                                                    onClick = {
+                                                        spellingInput = PracticeExerciseGenerator.nextHintPrefix(spellingInput, current.term)
+                                                    },
+                                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                                    shape = RoundedCornerShape(12.dp)
+                                                ) {
+                                                    Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                    Spacer(modifier = Modifier.width(4.dp))
+                                                    Text(tr("Podpowiedź", "Hint"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                }
+                                                com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                                    onClick = submitSpelling,
+                                                    modifier = Modifier.weight(1.4f),
+                                                    minHeightDp = 48
+                                                ) {
+                                                    Text(tr("Sprawdź pisownię", "Check Spelling"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                }
                                             }
                                         }
                                     } else {
@@ -1177,14 +1263,17 @@ fun SrsReviewScreen(
 
                                 effectiveStage == PracticeMode.ACTIVE_RECALL && activeRecallPrompt != null -> {
                                     val submitRecall = {
-                                        spellingCorrect = PracticeExerciseGenerator.checkActiveRecallAnswer(
+                                        val isOk = PracticeExerciseGenerator.checkActiveRecallAnswer(
                                             input = spellingInput,
                                             expected = current.term,
                                             surfaceForm = activeRecallPrompt.surfaceForm
                                         )
+                                        spellingCorrect = isOk
                                         spellingSubmitted = true
                                         imageRevealed = true
                                         showRatingRow = true
+                                        keyboardController?.hide()
+                                        if (isOk) viewModel.feedbackEngine.success() else viewModel.feedbackEngine.error()
                                         viewModel.speak(current.term, entry = current)
                                     }
 
@@ -1418,33 +1507,46 @@ fun SrsReviewScreen(
                                 }
 
                                 else -> {
-                                    // Visual & Audio Recall Flashcard (WordUp Screenshot 2)
-                                    Text(
-                                        text = current.definitionEn,
-                                        style = MaterialTheme.typography.headlineSmall.copy(fontSize = 19.sp),
-                                        fontWeight = FontWeight.Bold,
-                                        color = lc.textPrimary,
-                                        textAlign = TextAlign.Center,
-                                        lineHeight = 26.sp
-                                    )
-                                    if (activeExample != null) {
-                                        ExampleSentenceBox(
-                                            sentence = activeExample.sentence,
-                                            targetTerm = current.term,
-                                            contextLabel = activeExample.contextLabel,
-                                            exampleIndex = safeExampleIdx,
-                                            exampleCount = allExamples.size,
-                                            onNextExample = { exampleIdx = (safeExampleIdx + 1) % allExamples.size },
-                                            onSpeak = { viewModel.speak(activeExample.sentence) }
-                                        )
-                                    }
-                                    if (showPolish) {
+                                    // Visual & Audio Recall Flashcard — hide definition/example/PL until revealed!
+                                    if (showRatingRow) {
                                         Text(
-                                            text = current.translationPl,
-                                            style = MaterialTheme.typography.titleMedium,
+                                            text = current.definitionEn,
+                                            style = MaterialTheme.typography.headlineSmall.copy(fontSize = 19.sp),
                                             fontWeight = FontWeight.Bold,
-                                            color = lc.accentViolet,
-                                            textAlign = TextAlign.Center
+                                            color = lc.textPrimary,
+                                            textAlign = TextAlign.Center,
+                                            lineHeight = 26.sp
+                                        )
+                                        if (activeExample != null) {
+                                            ExampleSentenceBox(
+                                                sentence = activeExample.sentence,
+                                                targetTerm = current.term,
+                                                contextLabel = activeExample.contextLabel,
+                                                exampleIndex = safeExampleIdx,
+                                                exampleCount = allExamples.size,
+                                                onNextExample = { exampleIdx = (safeExampleIdx + 1) % allExamples.size },
+                                                onSpeak = { viewModel.speak(activeExample.sentence) }
+                                            )
+                                        }
+                                        if (showPolish) {
+                                            Text(
+                                                text = current.translationPl,
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = lc.accentViolet,
+                                                textAlign = TextAlign.Center
+                                            )
+                                        }
+                                    } else {
+                                        Text(
+                                            text = tr(
+                                                "Przypomnij sobie znaczenie, a następnie odsłoń odpowiedź.",
+                                                "Recall the meaning first, then reveal the answer."
+                                            ),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = lc.textMuted,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.padding(vertical = 12.dp)
                                         )
                                     }
                                 }
@@ -1489,8 +1591,9 @@ fun SrsReviewScreen(
                 ) {
                     if (!showRatingRow && effectiveStage == PracticeMode.FLASHCARD) {
                         GradientPillButton(
-                            text = tr("Pokaż odpowiedź", "Continue"),
+                            text = tr("Pokaż odpowiedź", "Show Answer"),
                             onClick = {
+                                viewModel.feedbackEngine.flip()
                                 imageRevealed = true
                                 showRatingRow = true
                             },
@@ -1623,6 +1726,36 @@ fun SrsReviewScreen(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .padding(top = 68.dp)
+        )
+    }
+
+    if (showExitConfirm) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text(tr("Zakończyć sesję?", "End review session?")) },
+            text = {
+                Text(
+                    tr(
+                        "Masz rozpoczętą sesję (${sessionState.answeredCount} ocenionych). Czy na pewno chcesz wyjść?",
+                        "You have an active session (${sessionState.answeredCount} reviewed). Are you sure you want to leave?"
+                    )
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        showExitConfirm = false
+                        exitSession()
+                    }
+                ) {
+                    Text(tr("Zakończ i wyjdź", "End & Exit"), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { showExitConfirm = false }) {
+                    Text(tr("Wróć do nauki", "Continue"))
+                }
+            }
         )
     }
 }

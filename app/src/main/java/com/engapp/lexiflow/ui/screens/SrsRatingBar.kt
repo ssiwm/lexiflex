@@ -39,16 +39,16 @@ internal fun SrsRatingBar(
             if (lc.isDark) {
                 listOf(
                     ReviewQuality.AGAIN to Color(0xFFC8193B),
-                    ReviewQuality.HARD to Color(0xFF9D174D),
-                    ReviewQuality.GOOD to Color(0xFFD91B60),
-                    ReviewQuality.EASY to Color(0xFF7E22CE)
+                    ReviewQuality.HARD to Color(0xFFB45309),
+                    ReviewQuality.GOOD to Color(0xFF6D28D9),
+                    ReviewQuality.EASY to Color(0xFF0E7490)
                 )
             } else {
                 listOf(
                     ReviewQuality.AGAIN to Color(0xFFB91C3C),
-                    ReviewQuality.HARD to Color(0xFF831843),
-                    ReviewQuality.GOOD to Color(0xFFB81862),
-                    ReviewQuality.EASY to Color(0xFF6D28D9)
+                    ReviewQuality.HARD to Color(0xFF9A3412),
+                    ReviewQuality.GOOD to Color(0xFF5B21B6),
+                    ReviewQuality.EASY to Color(0xFF0F766E)
                 )
             }
         } else if (lc.isDark) {

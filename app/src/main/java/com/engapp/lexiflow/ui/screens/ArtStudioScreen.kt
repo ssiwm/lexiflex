@@ -53,6 +53,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -195,19 +197,28 @@ fun ArtStudioScreen(
                         )
                     }
 
-                    // Dual-color progress bar (Bundled Purple + AI Custom Cyan)
+                    // Dual-color progress bar (Bundled + AI Custom)
+                    val bundledColor = if (isApple) AppleSystemColors.BlueFill else BrandPurple
+                    val customColor = if (isApple) AppleSystemColors.indigoTint() else BrandCyan
+                    val coverageDesc = tr(
+                        "Pokrycie grafik: wbudowane $bundledCount, wygenerowane $customCount, łącznie $total",
+                        "Artwork coverage: bundled $bundledCount, generated $customCount, total $total"
+                    )
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(12.dp)
                             .clip(RoundedCornerShape(999.dp))
                             .background(lc.elevated)
+                            .semantics {
+                                contentDescription = coverageDesc
+                            }
                     ) {
                         val bFrac = if (total > 0) bundledCount.toFloat() / total else 0f
                         val cFrac = if (total > 0) customCount.toFloat() / total else 0f
                         val rFrac = (1f - bFrac - cFrac).coerceAtLeast(0f)
-                        if (bFrac > 0f) Box(Modifier.weight(bFrac).height(12.dp).background(if (isApple) AppleSystemColors.BlueFill else BrandPurple))
-                        if (cFrac > 0f) Box(Modifier.weight(cFrac).height(12.dp).background(if (isApple) AppleSystemColors.indigoTint() else BrandCyan))
+                        if (bFrac > 0f) Box(Modifier.weight(bFrac).height(12.dp).background(bundledColor))
+                        if (cFrac > 0f) Box(Modifier.weight(cFrac).height(12.dp).background(customColor))
                         if (rFrac > 0.001f) Box(Modifier.weight(rFrac).height(12.dp))
                     }
 
@@ -216,8 +227,8 @@ fun ArtStudioScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Text("● ${tr("W aplikacji (offline)", "Bundled offline")}: $bundledCount", style = MaterialTheme.typography.labelSmall, color = lc.accentPurple)
-                        Text("● ${tr("Wygenerowane na urządzeniu", "Generated on device")}: $customCount", style = MaterialTheme.typography.labelSmall, color = lc.accentCyan)
+                        Text("● ${tr("W aplikacji (offline)", "Bundled offline")}: $bundledCount", style = MaterialTheme.typography.labelSmall, color = if (isApple) AppleSystemColors.blueTint() else lc.accentPurple)
+                        Text("● ${tr("Wygenerowane na urządzeniu", "Generated on device")}: $customCount", style = MaterialTheme.typography.labelSmall, color = if (isApple) AppleSystemColors.indigoTint() else lc.accentCyan)
                     }
                 }
             }
@@ -269,10 +280,17 @@ fun ArtStudioScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(tr("Wymagany klucz Gemini lub OpenAI", "Gemini or OpenAI Key Needed"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = lc.accentGold)
                                     Text(
-                                        tr(
-                                            "Dodaj klucz Google AI Studio (Gemini) lub OpenAI w Ustawieniach, aby odblokować generowanie grafik 3D na żywo.",
-                                            "Add a Google AI Studio (Gemini) or OpenAI API key in Settings to unlock live 3D image generation."
-                                        ),
+                                        if (settings.activeProvider == com.engapp.lexiflow.data.local.AiProvider.CLAUDE) {
+                                            tr(
+                                                "Aktywny dostawca Claude nie generuje obrazów. Dodaj klucz Gemini lub OpenAI w Ustawieniach.",
+                                                "Claude does not support image generation. Add a Gemini or OpenAI API key in Settings."
+                                            )
+                                        } else {
+                                            tr(
+                                                "Dodaj klucz Google AI Studio (Gemini) lub OpenAI w Ustawieniach, aby odblokować generowanie grafik 3D na żywo.",
+                                                "Add a Google AI Studio (Gemini) or OpenAI API key in Settings to unlock live 3D image generation."
+                                            )
+                                        },
                                         style = MaterialTheme.typography.labelSmall,
                                         color = lc.textSecondary
                                     )

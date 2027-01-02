@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -214,15 +215,13 @@ fun WordDetailScreen(
         }
     ) { padding ->
         if (word == null) {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(padding)
-                    .padding(24.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .padding(padding),
+                contentAlignment = Alignment.Center
             ) {
-                Text(tr("Ładowanie hasła...", "Loading entry..."))
+                androidx.compose.material3.CircularProgressIndicator()
             }
             return@Scaffold
         }
@@ -231,6 +230,7 @@ fun WordDetailScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .consumeWindowInsets(padding)
                 .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
@@ -266,7 +266,10 @@ fun WordDetailScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.weight(1f).padding(end = 8.dp)
+                    ) {
                         Surface(
                             color = Color.Black.copy(alpha = 0.56f),
                             shape = RoundedCornerShape(999.dp)
@@ -295,17 +298,25 @@ fun WordDetailScreen(
                         }
                     }
                     Surface(
-                        modifier = Modifier.clickable { viewModel.generateCustom3dArt(word.id) },
+                        modifier = Modifier
+                            .heightIn(min = 44.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .clickable { viewModel.generateCustom3dArt(word.id) },
                         color = Color.Black.copy(alpha = 0.58f),
                         shape = RoundedCornerShape(999.dp)
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = if (isApple) AppleSystemColors.orangeTint() else Color(0xFFFFD54F), modifier = Modifier.size(13.dp))
-                            Text(tr("Grafika 3D AI", "AI 3D Art"), style = MaterialTheme.typography.labelSmall, color = Color.White, fontWeight = FontWeight.SemiBold)
+                            Icon(
+                                Icons.Default.AutoAwesome,
+                                contentDescription = null,
+                                tint = if (LexiTheme.isAppleNeon) Color(0xFFFF9EC7) else Color(0xFFFFD54F),
+                                modifier = Modifier.size(13.dp)
+                            )
+                            Text(tr("Grafika 3D AI", "AI 3D Art"), style = MaterialTheme.typography.labelSmall, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 1)
                         }
                     }
                 }
@@ -673,19 +684,26 @@ fun WordDetailScreen(
                                 text = tr("MOJA NOTATKA / SKOJARZENIE", "MY NOTE / MNEMONIC"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = lc.accentPurple,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f).padding(end = 8.dp)
                             )
                             if (!editingNote) {
-                                Text(
-                                    text = if (word.userNote.isBlank()) tr("+ Dodaj", "+ Add") else tr("Edytuj", "Edit"),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = lc.accentCyan,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.clickable {
+                                TextButton(
+                                    onClick = {
+                                        viewModel.feedbackEngine.click()
                                         noteDraft = word.userNote
                                         editingNote = true
                                     }
-                                )
+                                ) {
+                                    Text(
+                                        text = if (word.userNote.isBlank()) tr("+ Dodaj", "+ Add") else tr("Edytuj", "Edit"),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = lc.accentCyan,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
                             }
                         }
                         if (editingNote) {

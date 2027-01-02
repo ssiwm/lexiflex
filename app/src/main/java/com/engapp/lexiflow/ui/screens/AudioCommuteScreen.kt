@@ -159,7 +159,8 @@ fun AudioCommuteScreen(
                 ) {
                     Surface(
                         modifier = Modifier
-                            .size(44.dp)
+                            .size(48.dp)
+                            .clip(CircleShape)
                             .clickable(onClick = onBack),
                         color = lc.elevated,
                         shape = CircleShape
@@ -178,16 +179,10 @@ fun AudioCommuteScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            buildString {
-                                if (state.playlist.isNotEmpty()) {
-                                    append("${state.currentIndex + 1} / ${state.playlist.size} • +${state.completedCount * 5} ${tr("pkt", "pts")}")
-                                } else {
-                                    append(tr("Słuchanie bez rąk ($accentCode)", "Hands-free $accentCode listening"))
-                                }
-                                if (state.sleepTimerRemainingMs > 0L) {
-                                    val sec = (state.sleepTimerRemainingMs / 1000L).toInt()
-                                    append(" • 🌙 ${sec / 60}:${"%02d".format(sec % 60)}")
-                                }
+                            if (state.playlist.isNotEmpty()) {
+                                "${state.currentIndex + 1} / ${state.playlist.size} • +${state.completedCount * 5} ${tr("pkt", "pts")}"
+                            } else {
+                                tr("Słuchanie bez rąk ($accentCode)", "Hands-free $accentCode listening")
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = lc.accentCyan,
@@ -199,12 +194,15 @@ fun AudioCommuteScreen(
 
                 Box {
                     Surface(
-                        modifier = Modifier.clickable { showModeMenu = true },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { showModeMenu = true },
                         color = lc.elevated,
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
@@ -280,12 +278,35 @@ fun AudioCommuteScreen(
                 }
             }
 
+            if (state.sleepTimerRemainingMs > 0L) {
+                val sec = (state.sleepTimerRemainingMs / 1000L).toInt()
+                val sleepCol = if (isApple) AppleSystemColors.indigoTint() else lc.accentPurple
+                Surface(
+                    color = sleepCol.copy(alpha = if (lc.isDark) 0.18f else 0.12f),
+                    shape = RoundedCornerShape(999.dp),
+                    border = BorderStroke(1.dp, sleepCol.copy(alpha = 0.4f))
+                ) {
+                    Text(
+                        text = buildString {
+                            append("🌙 ${sec / 60}:${"%02d".format(sec % 60)}")
+                            if (!isActive) append(tr(" (pauza)", " (paused)"))
+                        },
+                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                        fontWeight = FontWeight.Bold,
+                        color = sleepCol,
+                        maxLines = 1,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                    )
+                }
+            }
+
             if (state.lastActionBadge.isNotBlank()) {
                 val isKnown = state.lastActionBadge.startsWith("KNOWN:")
                 val termLabel = state.lastActionBadge.substringAfter(":")
                 val errTint = if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
+                val okTint = if (isApple) AppleSystemColors.greenTint() else lc.accentCyan
                 Surface(
-                    color = if (isKnown) (if (isApple) AppleSystemColors.greenTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.16f else 0.10f) else errTint.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
+                    color = (if (isKnown) okTint else errTint).copy(alpha = if (lc.isDark) 0.16f else 0.10f),
                     shape = RoundedCornerShape(999.dp)
                 ) {
                     Text(
@@ -296,7 +317,7 @@ fun AudioCommuteScreen(
                         },
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = if (isKnown) lc.accentCyan else errTint,
+                        color = if (isKnown) okTint else errTint,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                     )
                 }
@@ -375,7 +396,7 @@ fun AudioCommuteScreen(
                                     .fillMaxWidth(0.75f)
                                     .height(7.dp)
                                     .clip(RoundedCornerShape(999.dp)),
-                                color = if (isApple) AppleSystemColors.blueTint() else BrandGold,
+                                color = stageColor,
                                 trackColor = lc.elevated
                             )
                         }
@@ -429,12 +450,42 @@ fun AudioCommuteScreen(
                             )
                         }
                     } else {
-                        Text(tr("Ładowanie playlisty...", "Loading playlist..."), color = lc.textMuted, modifier = Modifier.padding(32.dp))
+                        Column(
+                            modifier = Modifier.padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                tr("Brak słów w tej playliście", "No words in this playlist"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = lc.textPrimary,
+                                textAlign = TextAlign.Center
+                            )
+                            Text(
+                                tr(
+                                    "Wszystkie hasła zostały ukończone lub wybrany filtr jest pusty.",
+                                    "All entries are complete or this filter is empty."
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = lc.textMuted,
+                                textAlign = TextAlign.Center
+                            )
+                            com.engapp.lexiflow.ui.components.ApplePrimaryButton(
+                                onClick = {
+                                    viewModel.commuteSetPlaylist(CommutePlaylistMode.ALL_SHUFFLE)
+                                }
+                            ) {
+                                Text(tr("Przełącz na Wszystkie (losowo)", "Switch to All Shuffle"))
+                            }
+                        }
                     }
                 }
             }
 
             // Big Car/Walking Transport Controls
+            val controlsEnabled = entry != null
+            val ctrlAlpha = if (controlsEnabled) 1f else 0.4f
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(20.dp)
@@ -442,14 +493,18 @@ fun AudioCommuteScreen(
                 Surface(
                     modifier = Modifier
                         .size(58.dp)
-                        .clickable { viewModel.commutePrevious() },
-                    color = lc.elevated,
+                        .clip(CircleShape)
+                        .clickable(enabled = controlsEnabled) {
+                            viewModel.feedbackEngine.click()
+                            viewModel.commutePrevious()
+                        },
+                    color = lc.elevated.copy(alpha = ctrlAlpha),
                     shape = CircleShape,
-                    border = BorderStroke(1.dp, lc.borderStrong)
+                    border = BorderStroke(1.dp, lc.borderStrong.copy(alpha = ctrlAlpha))
                 ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.Default.SkipPrevious, contentDescription = tr("Poprzednie", "Previous"), tint = lc.textPrimary, modifier = Modifier.size(30.dp))
-                        }
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.SkipPrevious, contentDescription = tr("Poprzednie", "Previous"), tint = lc.textPrimary.copy(alpha = ctrlAlpha), modifier = Modifier.size(30.dp))
+                    }
                 }
 
                 Box(
@@ -460,7 +515,8 @@ fun AudioCommuteScreen(
                             if (isApple) AppleSystemColors.primaryGradientBrush()
                             else Brush.linearGradient(listOf(BrandPurple, BrandCyan))
                         )
-                        .clickable {
+                        .clickable(enabled = controlsEnabled) {
+                            viewModel.feedbackEngine.click()
                             if (!isActive && !askedNotifPerm &&
                                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                                 ContextCompat.checkSelfPermission(
@@ -479,7 +535,7 @@ fun AudioCommuteScreen(
                     Icon(
                         if (isActive) Icons.Default.Pause else Icons.Default.PlayArrow,
                         contentDescription = if (isActive) tr("Pauza", "Pause") else tr("Start bez rąk", "Start hands-free"),
-                        tint = Color.White,
+                        tint = Color.White.copy(alpha = ctrlAlpha),
                         modifier = Modifier.size(44.dp)
                     )
                 }
@@ -487,13 +543,17 @@ fun AudioCommuteScreen(
                 Surface(
                     modifier = Modifier
                         .size(58.dp)
-                        .clickable { viewModel.commuteNext() },
-                    color = lc.elevated,
+                        .clip(CircleShape)
+                        .clickable(enabled = controlsEnabled) {
+                            viewModel.feedbackEngine.click()
+                            viewModel.commuteNext()
+                        },
+                    color = lc.elevated.copy(alpha = ctrlAlpha),
                     shape = CircleShape,
-                    border = BorderStroke(1.dp, lc.borderStrong)
+                    border = BorderStroke(1.dp, lc.borderStrong.copy(alpha = ctrlAlpha))
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.SkipNext, contentDescription = tr("Następne", "Next"), tint = lc.textPrimary, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Default.SkipNext, contentDescription = tr("Następne", "Next"), tint = lc.textPrimary.copy(alpha = ctrlAlpha), modifier = Modifier.size(30.dp))
                     }
                 }
             }
@@ -566,7 +626,10 @@ fun AudioCommuteScreen(
                         listOf(2, 3, 5).forEach { sec ->
                             FilterChip(
                                 selected = state.config.recallPauseSec == sec,
-                                onClick = { viewModel.commuteUpdateConfig { it.copy(recallPauseSec = sec) } },
+                                onClick = {
+                                    viewModel.feedbackEngine.tick()
+                                    viewModel.commuteUpdateConfig { it.copy(recallPauseSec = sec) }
+                                },
                                 label = { Text("${sec}s") }
                             )
                         }
@@ -577,13 +640,16 @@ fun AudioCommuteScreen(
                         listOf(0.80f to "0.8×", 0.95f to "0.95×", 1.10f to "1.1×").forEach { (rate, lbl) ->
                             FilterChip(
                                 selected = kotlin.math.abs(state.config.speechRate - rate) < 0.03f,
-                                onClick = { viewModel.commuteUpdateConfig { it.copy(speechRate = rate) } },
+                                onClick = {
+                                    viewModel.feedbackEngine.tick()
+                                    viewModel.commuteUpdateConfig { it.copy(speechRate = rate) }
+                                },
                                 label = { Text(lbl) }
                             )
                         }
                     }
 
-                    Text(tr("Sleep Timer (wyłącznik czasowy)", "Sleep Timer"), style = MaterialTheme.typography.labelSmall, color = lc.textMuted)
+                    Text(tr("Wyłącznik czasowy", "Sleep Timer"), style = MaterialTheme.typography.labelSmall, color = lc.textMuted)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(0 to tr("Wył.", "Off"), 10 to "10m", 20 to "20m", 30 to "30m").forEach { (mins, lbl) ->
                             FilterChip(

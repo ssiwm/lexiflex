@@ -16,12 +16,15 @@ enum class PracticeMode(val label: String) {
     ACTIVE_RECALL("Active PL→EN"),
     SPEAKING("Speaking");
 
-    fun label(lang: AppLang): String = when (this) {
+    fun label(lang: AppLang, accent: String = "UK"): String = when (this) {
         ADAPTIVE -> lang.pick("Smart Mix", "Smart Mix")
         FLASHCARD -> lang.pick("Fiszki 3D", "Visual Recall")
         CLOZE -> lang.pick("Luki (Cloze)", "Cloze")
         COLLOCATION -> lang.pick("Kolokacje", "Collocations")
-        LISTENING -> lang.pick("Dyktando UK", "UK Spelling")
+        LISTENING -> {
+            val tag = if (accent.equals("US", ignoreCase = true)) "US" else "UK"
+            lang.pick("Dyktando $tag", "$tag Spelling")
+        }
         ACTIVE_RECALL -> lang.pick("Aktywne PL→EN", "Active PL→EN")
         SPEAKING -> lang.pick("Mówienie", "Speaking")
     }

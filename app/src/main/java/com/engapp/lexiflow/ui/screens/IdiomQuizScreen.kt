@@ -77,6 +77,7 @@ fun IdiomQuizScreen(
     onBack: () -> Unit
 ) {
     val allItems by viewModel.idiomsAndPhrasals.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
     val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val feedbackEngine = com.engapp.lexiflow.ui.feedback.LocalFeedbackEngine.current
     val normalizedType = remember(filterType) { filterType.trim().uppercase() }
@@ -130,6 +131,11 @@ fun IdiomQuizScreen(
 
     val current = questions.getOrNull(index)
 
+    var showExitConfirm by remember { mutableStateOf(false) }
+    val inProgress = questions.isNotEmpty() && current != null && (index > 0 || selected != null)
+    val requestExit: () -> Unit = { if (inProgress) showExitConfirm = true else onBack() }
+    androidx.activity.compose.BackHandler(onBack = requestExit)
+
     val isApple = LexiTheme.isApple
     val lc = LexiTheme.colors
     Scaffold(
@@ -149,7 +155,7 @@ fun IdiomQuizScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = requestExit, modifier = Modifier.size(48.dp)) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = tr("Wstecz", "Back"),
@@ -257,6 +263,13 @@ fun IdiomQuizScreen(
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        val isUsIdiom = settings.accent.equals("US", ignoreCase = true)
+                        com.engapp.lexiflow.ui.components.SpeakerPill(
+                            label = if (isUsIdiom) "🇺🇸 US" else "🇬🇧 UK",
+                            phonetic = if (isUsIdiom) current.target.phoneticUs.ifBlank { current.target.phoneticUk } else current.target.phoneticUk,
+                            onClick = { viewModel.speak(current.target.term, entry = current.target) }
                         )
                         if (!isApple) {
                             Spacer(modifier = Modifier.height(6.dp))
@@ -380,5 +393,35 @@ fun IdiomQuizScreen(
                 }
             }
         }
+    }
+
+    if (showExitConfirm) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text(tr("Zakończyć quiz?", "End quiz?")) },
+            text = {
+                Text(
+                    tr(
+                        "Masz rozpoczęty quiz (${index + 1}/${questions.size}). Czy na pewno chcesz wyjść?",
+                        "You have an active quiz (${index + 1}/${questions.size}). Are you sure you want to leave?"
+                    )
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        showExitConfirm = false
+                        onBack()
+                    }
+                ) {
+                    Text(tr("Zakończ i wyjdź", "End & Exit"), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { showExitConfirm = false }) {
+                    Text(tr("Kontynuuj", "Continue"))
+                }
+            }
+        )
     }
 }

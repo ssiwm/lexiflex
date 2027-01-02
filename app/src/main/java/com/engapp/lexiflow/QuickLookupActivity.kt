@@ -133,7 +133,10 @@ class QuickLookupActivity : ComponentActivity() {
             LaunchedEffect(selectionNonce) {
                 if (selectionNonce > 0) viewModel.clearLookupState()
             }
-            CompositionLocalProvider(LocalAppLang provides appLang) {
+            CompositionLocalProvider(
+                LocalAppLang provides appLang,
+                com.engapp.lexiflow.ui.feedback.LocalFeedbackEngine provides app.container.feedbackEngine
+            ) {
                 LexiFlowTheme(
                     themeMode = settings.themeMode,
                     uiStyle = settings.uiStyle,
@@ -197,6 +200,8 @@ private fun QuickLookupOverlay(
     val allEntries = allEntriesOrNull.orEmpty()
     val catalogLoaded = allEntriesOrNull != null
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val proState by viewModel.proAccessState.collectAsStateWithLifecycle()
+    val isProExpired = proState is com.engapp.lexiflow.domain.ProAccessState.TrialExpired
     val accentCode = if (settings.accent.equals("US", ignoreCase = true)) "US" else "UK"
     val lookupState by viewModel.lookupState.collectAsStateWithLifecycle()
     val lang = LocalAppLang.current
@@ -320,10 +325,12 @@ private fun QuickLookupOverlay(
                             }
 
                             val matched = articleAnalysis?.uniqueMatchedEntries.orEmpty()
+                            val entriesWordPl = com.engapp.lexiflow.ui.i18n.plPlural(matched.size, "hasło", "hasła", "haseł")
+                            val entriesWordEn = if (matched.size == 1) "item" else "items"
                             Text(
                                 text = tr(
-                                    "Znaleziono ${matched.size} haseł w katalogu LexiFlow",
-                                    "Found ${matched.size} item(s) in your LexiFlow catalog"
+                                    "Znaleziono ${matched.size} $entriesWordPl w katalogu LexiFlow",
+                                    "Found ${matched.size} $entriesWordEn in your LexiFlow catalog"
                                 ),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
@@ -352,7 +359,11 @@ private fun QuickLookupOverlay(
                                 }
                             }
                             GradientPillButton(
-                                text = tr("Otwórz w Czytniku artykułów →", "Open in Article Reader →"),
+                                text = if (isProExpired) {
+                                    tr("Otwórz w Czytniku (Pro) 🔒", "Open in Article Reader (Pro) 🔒")
+                                } else {
+                                    tr("Otwórz w Czytniku artykułów →", "Open in Article Reader →")
+                                },
                                 onClick = { onOpenReader(rawSelection) },
                                 heightDp = 50
                             )
@@ -455,6 +466,7 @@ private fun QuickLookupOverlay(
                                 )
                                 Surface(
                                     modifier = Modifier
+                                        .heightIn(min = 44.dp)
                                         .clip(RoundedCornerShape(12.dp))
                                         .clickable {
                                             viewModel.speak(localMatch.term, accentCode, entry = localMatch, slow = true)
@@ -463,11 +475,11 @@ private fun QuickLookupOverlay(
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolno 0.7×", "Slow 0.7×"), tint = lc.accentPurple, modifier = Modifier.size(15.dp))
+                                        Icon(Icons.Default.SlowMotionVideo, contentDescription = null, tint = lc.accentPurple, modifier = Modifier.size(15.dp))
                                         Text("0.7×", style = MaterialTheme.typography.labelMedium, color = lc.accentPurple)
                                     }
                                 }
@@ -535,12 +547,15 @@ private fun QuickLookupOverlay(
                                 ) {
                                     collocs.forEach { c ->
                                         Surface(
-                                            modifier = Modifier.clickable { viewModel.speak(c) },
+                                            modifier = Modifier
+                                                .heightIn(min = 44.dp)
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .clickable { viewModel.speak(c) },
                                             color = lc.elevated,
                                             shape = RoundedCornerShape(10.dp)
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                                             ) {
@@ -589,9 +604,9 @@ private fun QuickLookupOverlay(
                                         containerColor = if (isApple) {
                                             if (isKnown) AppleSystemColors.GreenFill else lc.elevated
                                         } else {
-                                            Color(0xFF0E7490)
+                                            if (isKnown) Color(0xFF0E7490) else lc.elevated
                                         },
-                                        contentColor = if (isApple && !isKnown) lc.textPrimary else Color.White
+                                        contentColor = if (isKnown) Color.White else lc.textPrimary
                                     )
                                 ) {
                                     Text(if (isKnown) tr("Znam ✓", "Known ✓") else tr("Już znam", "Already Knew"), fontWeight = FontWeight.Bold, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -694,11 +709,12 @@ private fun QuickLookupOverlay(
                                     OutlinedButton(
                                         onClick = { viewModel.enrichWithAi(cleaned) },
                                         modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                        shape = RoundedCornerShape(if (isApple) 999.dp else 12.dp)
+                                        shape = RoundedCornerShape(if (isApple) 999.dp else 12.dp),
+                                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 10.dp)
                                     ) {
                                         Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text(tr("Wzbogać AI", "AI Enrich"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        Text(tr("Wzbogać AI", "AI Enrich"), maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     }
                                     if (isApple && savedFeedback == null) {
                                         com.engapp.lexiflow.ui.components.ApplePrimaryButton(
@@ -749,11 +765,12 @@ private fun QuickLookupOverlay(
                                     OutlinedButton(
                                         onClick = { viewModel.enrichWithAi(cleaned) },
                                         modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                        shape = RoundedCornerShape(if (isApple) 999.dp else 12.dp)
+                                        shape = RoundedCornerShape(if (isApple) 999.dp else 12.dp),
+                                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 10.dp)
                                     ) {
                                         Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text(tr("Wzbogać AI", "AI Enrich"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        Text(tr("Wzbogać AI", "AI Enrich"), maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     }
                                     com.engapp.lexiflow.ui.components.ApplePrimaryButton(
                                         enabled = savedFeedback == null,

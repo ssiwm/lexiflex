@@ -86,6 +86,8 @@ fun PillTag(
             text = text,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
         )
     }
@@ -159,6 +161,7 @@ fun LevelBandSelector(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
+                        .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(9.dp))
                         .selectable(
                             selected = selected,
@@ -169,21 +172,23 @@ fun LevelBandSelector(
                     shape = RoundedCornerShape(9.dp),
                     border = if (selected && isApple) BorderStroke(0.5.dp, lc.borderStrong.copy(alpha = 0.45f)) else null
                 ) {
-                    CappedFontScale(maxScale = 1.20f) {
-                        Text(
-                            text = when (band) {
-                                com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B1–B2"
-                                com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C1–C2"
-                                com.engapp.lexiflow.data.local.LevelBand.ALL -> tr("B1–C2", "All B1–C2")
-                            },
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                            color = fgColor,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
-                        )
+                    Box(contentAlignment = Alignment.Center) {
+                        CappedFontScale(maxScale = 1.20f) {
+                            Text(
+                                text = when (band) {
+                                    com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B1–B2"
+                                    com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "C1–C2"
+                                    com.engapp.lexiflow.data.local.LevelBand.ALL -> tr("B1–C2", "All B1–C2")
+                                },
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                color = fgColor,
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -281,7 +286,7 @@ fun SpeakerPill(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                    contentDescription = com.engapp.lexiflow.ui.i18n.tr("Odsłuchaj $label", "Speak $label"),
+                    contentDescription = null,
                     tint = accent,
                     modifier = Modifier.size(14.dp)
                 )
@@ -289,13 +294,16 @@ fun SpeakerPill(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                color = accent
+                color = accent,
+                maxLines = 1
             )
             if (phonetic.isNotBlank()) {
                 Text(
                     text = phonetic,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

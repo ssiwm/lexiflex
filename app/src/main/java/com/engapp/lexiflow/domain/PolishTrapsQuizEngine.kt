@@ -11,11 +11,17 @@ enum class TrapQuizCategory(val label: String) {
     PREPOSITIONS_GRAMMAR("Prepositions & Grammar"),
     IDIOMS_UK("UK Idioms & Phrasals");
 
-    fun label(lang: AppLang): String = when (this) {
+    fun label(lang: AppLang, accent: String = "UK"): String = when (this) {
         ALL -> lang.pick("Wszystkie pułapki", "All Traps")
         FALSE_FRIENDS -> lang.pick("Fałszywi przyjaciele", "False Friends")
         PREPOSITIONS_GRAMMAR -> lang.pick("Przyimki i gramatyka", "Prepositions & Grammar")
-        IDIOMS_UK -> lang.pick("Idiomy i phrasale UK", "UK Idioms & Phrasals")
+        IDIOMS_UK -> {
+            if (accent.equals("US", ignoreCase = true)) {
+                lang.pick("Idiomy i phrasale", "Idioms & Phrasals")
+            } else {
+                lang.pick("Idiomy i phrasale UK", "UK Idioms & Phrasals")
+            }
+        }
     }
 }
 

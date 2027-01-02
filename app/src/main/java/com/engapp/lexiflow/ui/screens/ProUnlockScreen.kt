@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -37,6 +38,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +50,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -101,6 +104,12 @@ fun ProUnlockScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
+    LaunchedEffect(Unit) {
+        if (!billingState.isPurchasing && !billingState.isRestoring) {
+            viewModel.clearBillingMessage()
+        }
+    }
+
     DisposableEffect(lifecycleOwner) {
         viewModel.refreshBillingState()
         val observer = LifecycleEventObserver { _, event ->
@@ -120,7 +129,7 @@ fun ProUnlockScreen(
         is ProAccessState.ProUnlocked -> Triple(
             tr("LexiFlow Pro aktywne na zawsze ✓", "LexiFlow Pro Unlocked Forever ✓"),
             tr("Masz pełny dostęp do wszystkich funkcji bez żadnych ograniczeń.", "You have full lifetime access to every feature with zero limits."),
-            if (isApple) AppleSystemColors.greenTint() else KnownGreen
+            if (isApple) AppleSystemColors.greenTint() else lc.accentGreenText
         )
         is ProAccessState.TrialActive -> {
             val dayWordPl = plPlural(s.daysRemaining, "dzień", "dni", "dni")
@@ -129,7 +138,7 @@ fun ProUnlockScreen(
             Triple(
                 tr("Okres próbny: $verbPl ${s.daysRemaining} $dayWordPl", "Free Trial: ${s.daysRemaining} $dayWordEn left"),
                 tr("Korzystasz ze wszystkich funkcji za darmo przez 7 dni. Potem jednorazowy zakup bez abonamentu.", "Enjoy every feature free for 7 days. Afterwards, one-time unlock with zero subscriptions."),
-                if (isApple) AppleSystemColors.blueTint() else BrandCyan
+                if (isApple) AppleSystemColors.blueTint() else lc.accentCyan
             )
         }
         is ProAccessState.TrialExpired -> Triple(
@@ -147,7 +156,7 @@ fun ProUnlockScreen(
         ),
         Triple(
             Icons.Default.Palette,
-            tr("1 604 grafik 3D offline", "1,604 offline 3D artworks"),
+            tr("1 604 grafiki 3D offline", "1,604 offline 3D artworks"),
             tr("Unikalne ilustracje WebP zapisane w aplikacji dla trwałej pamięci wzrokowej.", "Bespoke WebP illustrations bundled offline for instant visual recall.")
         ),
         Triple(
@@ -188,6 +197,78 @@ fun ProUnlockScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = lc.bg)
             )
+        },
+        bottomBar = {
+            if (proState !is ProAccessState.ProUnlocked) {
+                Surface(
+                    color = lc.bg,
+                    tonalElevation = 0.dp
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        HorizontalDivider(thickness = 0.5.dp, color = lc.border)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            ApplePrimaryButton(
+                                onClick = {
+                                    context.findActivity()?.let { viewModel.launchProPurchase(it) }
+                                },
+                                enabled = !billingState.isPendingPurchase,
+                                isLoading = billingState.isPurchasing,
+                                modifier = Modifier.fillMaxWidth(),
+                                minHeightDp = 52
+                            ) {
+                                Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (billingState.isPendingPurchase) {
+                                        tr("Płatność oczekuje...", "Payment pending...")
+                                    } else {
+                                        tr("Odblokuj na zawsze · $priceLabel", "Unlock Forever · $priceLabel")
+                                    },
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    viewModel.feedbackEngine.tick()
+                                    viewModel.restoreProPurchases()
+                                },
+                                enabled = !billingState.isRestoring && !billingState.isPurchasing,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp),
+                                shape = RoundedCornerShape(if (isApple) 999.dp else 14.dp)
+                            ) {
+                                if (billingState.isRestoring) {
+                                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                } else {
+                                    Icon(Icons.Default.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                }
+                                Text(
+                                    text = tr("Przywróć zakup", "Restore Purchase"),
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     ) { padding ->
         Column(
@@ -296,68 +377,6 @@ fun ProUnlockScreen(
                         modifier = Modifier.padding(12.dp)
                     )
                 }
-            }
-
-            // Primary Purchase CTA
-            if (proState !is ProAccessState.ProUnlocked) {
-                ApplePrimaryButton(
-                    onClick = {
-                        viewModel.feedbackEngine.click()
-                        context.findActivity()?.let { viewModel.launchProPurchase(it) }
-                    },
-                    enabled = !billingState.isPurchasing && !billingState.isPendingPurchase,
-                    modifier = Modifier.fillMaxWidth(),
-                    minHeightDp = 54
-                ) {
-                    if (billingState.isPurchasing) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
-                            color = Color.White
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                    } else {
-                        Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                    }
-                    Text(
-                        text = if (billingState.isPendingPurchase) {
-                            tr("Płatność oczekuje...", "Payment pending...")
-                        } else {
-                            tr("Odblokuj na zawsze · $priceLabel", "Unlock Forever · $priceLabel")
-                        },
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            // Restore Purchase Button
-            OutlinedButton(
-                onClick = {
-                    viewModel.feedbackEngine.tick()
-                    viewModel.restoreProPurchases()
-                },
-                enabled = !billingState.isRestoring && !billingState.isPurchasing,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 50.dp),
-                shape = RoundedCornerShape(if (isApple) 999.dp else 14.dp)
-            ) {
-                if (billingState.isRestoring) {
-                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
-                    Spacer(modifier = Modifier.width(8.dp))
-                } else {
-                    Icon(Icons.Default.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                }
-                Text(
-                    text = tr("Przywróć zakup", "Restore Purchase"),
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
 
             Text(

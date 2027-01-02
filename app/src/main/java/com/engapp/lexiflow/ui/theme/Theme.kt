@@ -117,7 +117,9 @@ private val DarkColors = darkColorScheme(
     onSurfaceVariant = Color(0xFFA0A3B8),
     outline = Color(0xFF323240),
     error = Color(0xFFFB7185),
-    onError = Color(0xFF4C0519)
+    onError = Color(0xFF4C0519),
+    errorContainer = Color(0xFF28131A),
+    onErrorContainer = Color(0xFFFECACA)
 )
 
 @Immutable
@@ -302,7 +304,9 @@ private val AppleNeonDarkColors = darkColorScheme(
     onSurfaceVariant = Color(0xFF98989F),
     outline = Color(0xFF3C2B37),
     error = Color(0xFFFF5A78),
-    onError = Color(0xFF33040E)
+    onError = Color(0xFF33040E),
+    errorContainer = Color(0xFF28131A),
+    onErrorContainer = Color(0xFFFF9FB0)
 )
 
 private val AppleNeonLightColors = lightColorScheme(
@@ -324,7 +328,9 @@ private val AppleNeonLightColors = lightColorScheme(
     onSurfaceVariant = Color(0xFF5C5C60),
     outline = Color(0xFFDECBD6),
     error = Color(0xFFB91C3C),
-    onError = Color.White
+    onError = Color.White,
+    errorContainer = Color(0xFFFFF0F3),
+    onErrorContainer = Color(0xFF881337)
 )
 
 val AppleDarkLexiColors = LexiColors(
@@ -402,7 +408,9 @@ private val AppleDarkColors = darkColorScheme(
     onSurfaceVariant = Color(0xFF98989F),
     outline = Color(0xFF38383A),
     error = Color(0xFFFF6961),
-    onError = Color(0xFF3B0909)
+    onError = Color(0xFF3B0909),
+    errorContainer = Color(0xFF281517),
+    onErrorContainer = Color(0xFFFF9F99)
 )
 
 private val AppleLightColors = lightColorScheme(
@@ -424,7 +432,9 @@ private val AppleLightColors = lightColorScheme(
     onSurfaceVariant = Color(0xFF5C5C60),
     outline = Color(0xFFD1D1D6),
     error = Color(0xFFB81D2B),
-    onError = Color.White
+    onError = Color.White,
+    errorContainer = Color(0xFFFFF0F0),
+    onErrorContainer = Color(0xFF7F1D1D)
 )
 
 private val LightColors = lightColorScheme(
@@ -445,7 +455,9 @@ private val LightColors = lightColorScheme(
     onSurfaceVariant = Color(0xFF5A6078),
     outline = Color(0xFFD0D4E4),
     error = Color(0xFFBE123C),
-    onError = Color.White
+    onError = Color.White,
+    errorContainer = Color(0xFFFFF1F2),
+    onErrorContainer = Color(0xFF881337)
 )
 
 private val LexiTypography = Typography(

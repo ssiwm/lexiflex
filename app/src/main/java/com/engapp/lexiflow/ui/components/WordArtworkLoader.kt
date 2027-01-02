@@ -415,7 +415,9 @@ fun DiamondPointsBadge(
     val badgeDensity = androidx.compose.runtime.remember(baseDensity) {
         androidx.compose.ui.unit.Density(baseDensity.density, baseDensity.fontScale.coerceAtMost(1.15f))
     }
-    val pointsLabel = com.engapp.lexiflow.ui.i18n.tr("$points punktów", "$points points")
+    val ptsPl = com.engapp.lexiflow.ui.i18n.plPlural(points, "punkt", "punkty", "punktów")
+    val ptsEn = if (points == 1) "point" else "points"
+    val pointsLabel = com.engapp.lexiflow.ui.i18n.tr("$points $ptsPl", "$points $ptsEn")
     Surface(
         modifier = modifier.semantics(mergeDescendants = true) {
             contentDescription = pointsLabel
@@ -486,7 +488,8 @@ fun PolishFlagBadge(
 fun DailyGoalCelebrationOverlay(
     pointsEarned: Int,
     dailyGoal: Int,
-    onContinue: () -> Unit
+    onContinue: () -> Unit,
+    levelBadge: String = "B1–C2"
 ) {
     val lc = LexiTheme.colors
     val isApple = LexiTheme.isApple
@@ -680,8 +683,8 @@ fun DailyGoalCelebrationOverlay(
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
                     text = tr(
-                        "Ćwicz dalej, aby utrwalić słownictwo B1–C2",
-                        "Keep practicing to strengthen B1–C2 recall"
+                        "Ćwicz dalej, aby utrwalić słownictwo $levelBadge",
+                        "Keep practicing to strengthen $levelBadge recall"
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     color = lc.textMuted

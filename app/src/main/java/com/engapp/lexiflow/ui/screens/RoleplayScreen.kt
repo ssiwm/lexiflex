@@ -189,9 +189,10 @@ fun RoleplayScreen(
         }
     }
 
-    LaunchedEffect(state.messages.size) {
+    LaunchedEffect(state.messages.size, state.isCompleted) {
         if (state.messages.isNotEmpty()) {
-            listState.animateScrollToItem(state.messages.lastIndex)
+            val targetIdx = if (state.isCompleted) state.messages.size else state.messages.lastIndex
+            listState.animateScrollToItem(targetIdx)
         }
     }
 
@@ -305,17 +306,15 @@ fun RoleplayScreen(
                                     fontWeight = FontWeight.Bold,
                                     color = if (settings.hasActiveKey()) lc.accentCyan else lc.accentGold
                                 )
-                                if (!isApple) {
-                                    Text(
-                                        text = if (settings.hasActiveKey()) tr("Pełny dialog na żywo + ulepszenia stylu + feedback.", "Full live dialogue + style polish + coach feedback.")
-                                        else tr(
-                                            "Działa offline ze śledzeniem słów misji! Dodaj klucz AI w Ustawieniach dla dynamicznych odpowiedzi LLM.",
-                                            "Works offline with mission tracking! Add an AI key in Settings for dynamic LLM replies."
-                                        ),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = lc.textSecondary
-                                    )
-                                }
+                                Text(
+                                    text = if (settings.hasActiveKey()) tr("Pełny dialog na żywo + ulepszenia stylu + feedback.", "Full live dialogue + style polish + coach feedback.")
+                                    else tr(
+                                        "Działa offline ze śledzeniem słów misji! Dodaj klucz AI w Ustawieniach dla dynamicznych odpowiedzi LLM.",
+                                        "Works offline with mission tracking! Add an AI key in Settings for dynamic LLM replies."
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = lc.textSecondary
+                                )
                             }
                             if (!settings.hasActiveKey()) {
                                 TextButton(onClick = onOpenSettings) { Text(tr("Klucz API", "API Key")) }
@@ -849,23 +848,44 @@ fun RoleplayScreen(
                                             maxLines = 3,
                                             overflow = TextOverflow.Ellipsis
                                         )
+                                        if (micDeniedMessage != null) {
+                                            TextButton(
+                                                onClick = {
+                                                    val intent = android.content.Intent(
+                                                        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                                        android.net.Uri.fromParts("package", context.packageName, null)
+                                                    ).apply { addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK) }
+                                                    runCatching { context.startActivity(intent) }
+                                                }
+                                            ) {
+                                                Text(
+                                                    tr("Otwórz ustawienia aplikacji", "Open App Settings"),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = if (isApple) AppleSystemColors.blueTint() else lc.accentCyan
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                                 if (isDictating) {
                                     Surface(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(8.dp))
+                                            .heightIn(min = 48.dp)
+                                            .clip(RoundedCornerShape(10.dp))
                                             .clickable { viewModel.stopSpeechListening() },
                                         color = if (isApple) AppleSystemColors.RedFill else Color(0xFFBE123C),
-                                        shape = RoundedCornerShape(8.dp)
+                                        shape = RoundedCornerShape(10.dp)
                                     ) {
-                                        Text(
-                                            text = tr("Zatrzymaj", "Stop"),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = Color.White,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                        )
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Text(
+                                                text = tr("Zatrzymaj", "Stop"),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = Color.White,
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                            )
+                                        }
                                     }
                                 } else {
                                     IconButton(
@@ -882,6 +902,43 @@ fun RoleplayScreen(
                                             modifier = Modifier.size(16.dp)
                                         )
                                     }
+                                }
+                            }
+                        }
+                    }
+
+                    if (!state.error.isNullOrBlank()) {
+                        val errTint = if (isApple) AppleSystemColors.redTint() else lc.accentRoseText
+                        Surface(
+                            color = errTint.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, errTint.copy(alpha = 0.4f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 4.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = state.error.orEmpty(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = errTint,
+                                    maxLines = 3,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                TextButton(
+                                    onClick = {
+                                        val lastUser = state.messages.lastOrNull { it.fromUser }?.text
+                                        if (!lastUser.isNullOrBlank()) {
+                                            composer = lastUser
+                                        }
+                                    }
+                                ) {
+                                    Text(tr("Ponów", "Retry"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -905,9 +962,12 @@ fun RoleplayScreen(
                         )
                         Surface(
                             modifier = Modifier
-                                .size(46.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .clickable(enabled = !state.isSending) { toggleDictation() },
+                                .clickable(enabled = !state.isSending) {
+                                    viewModel.feedbackEngine.click()
+                                    toggleDictation()
+                                },
                             color = if (isDictating) (if (isApple) AppleSystemColors.RedFill else Color(0xFFBE123C))
                             else (if (isApple) AppleSystemColors.blueTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.22f else 0.14f),
                             shape = CircleShape,
@@ -935,12 +995,15 @@ fun RoleplayScreen(
                                 .clip(CircleShape)
                                 .background(
                                     when {
-                                        composer.isBlank() || state.isSending -> Brush.linearGradient(listOf(lc.elevated, lc.elevated))
+                                        state.isSending -> if (LexiTheme.isApple) AppleSystemColors.primaryGradientBrush()
+                                        else Brush.linearGradient(listOf(Color(0xFF7C3AED), Color(0xFF0E7490)))
+                                        composer.isBlank() -> Brush.linearGradient(listOf(lc.elevated, lc.elevated))
                                         LexiTheme.isApple -> AppleSystemColors.primaryGradientBrush()
                                         else -> Brush.linearGradient(listOf(Color(0xFF7C3AED), Color(0xFF0E7490)))
                                     }
                                 )
                                 .clickable(enabled = composer.isNotBlank() && !state.isSending) {
+                                    viewModel.feedbackEngine.click()
                                     viewModel.cancelSpeechListening()
                                     val outgoing = composer
                                     composer = ""

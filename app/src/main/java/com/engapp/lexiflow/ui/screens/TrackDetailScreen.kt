@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -72,6 +73,7 @@ fun TrackDetailScreen(
 ) {
     val track by viewModel.observeTrackById(trackId).collectAsStateWithLifecycle(initialValue = null)
     val words by viewModel.observeEntriesForTrack(trackId).collectAsStateWithLifecycle(initialValue = emptyList())
+    val activeBand by viewModel.activeLevelBand.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val accentCode = if (settings.accent.equals("US", ignoreCase = true)) "US" else "UK"
     val lang = LocalAppLang.current
@@ -134,36 +136,36 @@ fun TrackDetailScreen(
                             enabled = words.isNotEmpty(),
                             onClick = { showMiniLesson = true },
                             modifier = Modifier.weight(1f),
-                            heightDp = 46
+                            heightDp = 48
                         )
                         OutlinedButton(
                             onClick = { showBulkDialog = true },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                             shape = RoundedCornerShape(999.dp)
                         ) {
                             Icon(Icons.Default.UploadFile, contentDescription = null)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(tr("Import", "Import"))
+                            Text(tr("Import", "Import"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     } else {
                         Button(
                             onClick = { showMiniLesson = true },
                             enabled = words.isNotEmpty(),
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                             shape = RoundedCornerShape(14.dp)
                         ) {
                             Icon(Icons.Default.PlayArrow, contentDescription = null)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(tr("Lekcja 5 słów", "5-Word Lesson"))
+                            Text(tr("Lekcja 5 słów", "5-Word Lesson"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         OutlinedButton(
                             onClick = { showBulkDialog = true },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                             shape = RoundedCornerShape(14.dp)
                         ) {
                             Icon(Icons.Default.UploadFile, contentDescription = null)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(tr("Import masowy", "Bulk Import"))
+                            Text(tr("Import masowy", "Bulk Import"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -209,7 +211,10 @@ fun TrackDetailScreen(
             onDismissRequest = { if (!importing) showBulkDialog = false },
             title = { Text(tr("Import masowy słów", "Bulk Import Words")) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Text(
                         tr(
                             "Wklej słowa lub zwroty oddzielone przecinkami lub enterem:",
@@ -218,10 +223,15 @@ fun TrackDetailScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    val bulkPlaceholder = if (activeBand == com.engapp.lexiflow.data.local.LevelBand.B1_B2) {
+                        "reliable\ncompromise\nreluctant"
+                    } else {
+                        "perspicacious\nintransigent\nrelegate"
+                    }
                     OutlinedTextField(
                         value = rawText,
                         onValueChange = { rawText = it },
-                        placeholder = { Text("perspicacious\nintransigent\nrelegate") },
+                        placeholder = { Text(bulkPlaceholder) },
                         minLines = 4,
                         maxLines = 8,
                         modifier = Modifier.fillMaxWidth()

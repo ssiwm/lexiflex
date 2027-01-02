@@ -405,7 +405,16 @@ fun TriageScreen(
                 )
             }
 
-            if (displayedEntries.isEmpty() && orderedEntries.isNotEmpty()) {
+            if (orderedEntries.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    androidx.compose.material3.CircularProgressIndicator()
+                }
+            } else if (displayedEntries.isEmpty() && orderedEntries.isNotEmpty()) {
                 Column(
                     modifier = Modifier
                         .weight(1f)

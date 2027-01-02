@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Pause
@@ -90,6 +91,7 @@ import com.engapp.lexiflow.ui.components.AppleLargeHeader
 import com.engapp.lexiflow.ui.components.ApplePillChip
 import com.engapp.lexiflow.ui.components.AppleSectionHeader
 import com.engapp.lexiflow.ui.components.AppleSystemColors
+import com.engapp.lexiflow.ui.components.CappedFontScale
 import com.engapp.lexiflow.ui.components.DiamondPointsBadge
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
@@ -297,13 +299,15 @@ fun LearnScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .padding(end = 8.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(onClick = onOpenProfile)
                         ) {
                             ProfileAvatar(
                                 profile = settings.profile,
                                 sizeDp = 56,
                                 onClick = onOpenProfile
                             )
-                            Column(modifier = Modifier.clickable(onClick = onOpenProfile)) {
+                            Column {
                                 if (settings.profile.displayName.isNotBlank()) {
                                     Text(
                                         text = tr("Cześć, ${settings.profile.displayName}!", "Hi, ${settings.profile.displayName}!"),
@@ -405,14 +409,21 @@ fun LearnScreen(
             item(key = "trial_banner") {
                 val isExpired = proAccessState is ProAccessState.TrialExpired
                 val daysLeft = (proAccessState as? ProAccessState.TrialActive)?.daysRemaining ?: 0
-                val accent = if (isExpired) MaterialTheme.colorScheme.error else AppleSystemColors.blueTint()
+                val accent = if (isExpired) {
+                    MaterialTheme.colorScheme.error
+                } else if (LexiTheme.isApple) {
+                    AppleSystemColors.blueTint()
+                } else {
+                    lc.accentCyan
+                }
                 val title = if (isExpired) {
                     tr("Okres próbny zakończony", "Free trial ended")
                 } else {
                     val wordPl = plPlural(daysLeft, "dzień", "dni", "dni")
+                    val verbPl = plPlural(daysLeft, "Pozostał", "Pozostały", "Pozostało")
                     val wordEn = if (daysLeft == 1) "day" else "days"
                     tr(
-                        "Pozostało $daysLeft $wordPl testu",
+                        "$verbPl $daysLeft $wordPl testu",
                         "$daysLeft $wordEn left in trial"
                     )
                 }
@@ -666,6 +677,10 @@ fun LearnScreen(
 
         // Quick Active Practice Modes Row
         item {
+            val isProExpired = proAccessState is ProAccessState.TrialExpired
+            val lockIconIfExpired: @Composable (ImageVector) -> ImageVector = { defaultIcon ->
+                if (isProExpired) Icons.Default.Lock else defaultIcon
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -674,32 +689,32 @@ fun LearnScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (LexiTheme.isApple) {
-                    ApplePillChip(tr("Powtórki (${stats.dueNow})", "Reviews (${stats.dueNow})"), Icons.Default.Replay, AppleSystemColors.blueTint(), onOpenReviews)
-                    ApplePillChip(tr("Quiz Arena", "Quiz Arena"), Icons.Default.Quiz, AppleSystemColors.indigoTint(), onOpenQuizArena)
-                    ApplePillChip("Phrasal Verbs", Icons.Default.Link, AppleSystemColors.greenTint(), onOpenPhrasals)
-                    ApplePillChip(tr("Pisanie", "Writing"), Icons.Default.EditNote, AppleSystemColors.orangeTint(), onOpenWriting)
-                    ApplePillChip("Roleplay", Icons.Default.Forum, AppleSystemColors.indigoTint(), onOpenRoleplay)
-                    ApplePillChip(tr("Pułapki PL", "Polish Traps"), Icons.Default.Warning, AppleSystemColors.redTint(), onOpenPolishTraps)
-                    ApplePillChip("Audio", Icons.Default.DirectionsCar, AppleSystemColors.blueTint(), onOpenCommute)
-                    ApplePillChip(tr("Czytnik", "Reader"), Icons.AutoMirrored.Filled.Article, AppleSystemColors.greenTint(), onOpenReader)
-                    ApplePillChip("Smart Mix", Icons.Default.AutoAwesome, AppleSystemColors.blueTint(), onClick = { onStartSrs("ADAPTIVE") })
-                    ApplePillChip("Cloze", Icons.Default.Quiz, AppleSystemColors.indigoTint(), onClick = { onStartSrs("CLOZE") })
-                    ApplePillChip(tr("Kolokacje", "Collocations"), Icons.Default.Link, AppleSystemColors.greenTint(), onClick = { onStartSrs("COLLOCATION") })
-                    ApplePillChip(tr("Dyktando", "Listening"), Icons.Default.Headphones, AppleSystemColors.orangeTint(), onClick = { onStartSrs("LISTENING") })
+                    ApplePillChip(tr("Powtórki (${stats.dueNow})", "Reviews (${stats.dueNow})"), lockIconIfExpired(Icons.Default.Replay), AppleSystemColors.blueTint(), onOpenReviews)
+                    ApplePillChip(tr("Quiz Arena", "Quiz Arena"), lockIconIfExpired(Icons.Default.Quiz), AppleSystemColors.indigoTint(), onOpenQuizArena)
+                    ApplePillChip("Phrasal Verbs", lockIconIfExpired(Icons.Default.Link), AppleSystemColors.greenTint(), onOpenPhrasals)
+                    ApplePillChip(tr("Pisanie", "Writing"), lockIconIfExpired(Icons.Default.EditNote), AppleSystemColors.orangeTint(), onOpenWriting)
+                    ApplePillChip("Roleplay", lockIconIfExpired(Icons.Default.Forum), AppleSystemColors.indigoTint(), onOpenRoleplay)
+                    ApplePillChip(tr("Pułapki PL", "Polish Traps"), lockIconIfExpired(Icons.Default.Warning), AppleSystemColors.redTint(), onOpenPolishTraps)
+                    ApplePillChip("Audio", lockIconIfExpired(Icons.Default.DirectionsCar), AppleSystemColors.blueTint(), onOpenCommute)
+                    ApplePillChip(tr("Czytnik", "Reader"), lockIconIfExpired(Icons.AutoMirrored.Filled.Article), AppleSystemColors.greenTint(), onOpenReader)
+                    ApplePillChip("Smart Mix", lockIconIfExpired(Icons.Default.AutoAwesome), AppleSystemColors.blueTint(), onClick = { onStartSrs("ADAPTIVE") })
+                    ApplePillChip("Cloze", lockIconIfExpired(Icons.Default.Quiz), AppleSystemColors.indigoTint(), onClick = { onStartSrs("CLOZE") })
+                    ApplePillChip(tr("Kolokacje", "Collocations"), lockIconIfExpired(Icons.Default.Link), AppleSystemColors.greenTint(), onClick = { onStartSrs("COLLOCATION") })
+                    ApplePillChip(tr("Dyktando", "Listening"), lockIconIfExpired(Icons.Default.Headphones), AppleSystemColors.orangeTint(), onClick = { onStartSrs("LISTENING") })
                 } else {
-                    PracticeModePill(tr("Powtórki (${stats.dueNow})", "Reviews (${stats.dueNow})"), Icons.Default.Replay, BrandPurple) { onOpenReviews() }
-                    PracticeModePill(tr("Quiz Arena", "Quiz Arena"), Icons.Default.Quiz, BrandCyan) { onOpenQuizArena() }
-                    PracticeModePill("Phrasal Verbs", Icons.Default.Link, Color(0xFF10B981)) { onOpenPhrasals() }
-                    PracticeModePill(tr("Pisanie (Writing)", "Writing Lab"), Icons.Default.EditNote, Color(0xFF8B5CF6)) { onOpenWriting() }
-                    PracticeModePill(tr("AI Roleplay", "AI Roleplay"), Icons.Default.Forum, Color(0xFFA855F7)) { onOpenRoleplay() }
-                    PracticeModePill(tr("Polskie pułapki", "Polish Traps"), Icons.Default.Warning, Color(0xFFFFB830)) { onOpenPolishTraps() }
-                    PracticeModePill(tr("Audio Commute", "Audio Commute"), Icons.Default.DirectionsCar, Color(0xFF06B6D4)) { onOpenCommute() }
-                    PracticeModePill(tr("Czytnik artykułów", "Article Reader"), Icons.AutoMirrored.Filled.Article, Color(0xFFEC4899)) { onOpenReader() }
-                    PracticeModePill("Smart Mix", Icons.Default.AutoAwesome, BrandPurple) { onStartSrs("ADAPTIVE") }
-                    PracticeModePill(tr("Luki (Cloze)", "Cloze Drill"), Icons.Default.Quiz, BrandCyan) { onStartSrs("CLOZE") }
-                    PracticeModePill(tr("Kolokacje", "Collocations"), Icons.Default.Link, Color(0xFF10B981)) { onStartSrs("COLLOCATION") }
+                    PracticeModePill(tr("Powtórki (${stats.dueNow})", "Reviews (${stats.dueNow})"), lockIconIfExpired(Icons.Default.Replay), BrandPurple) { onOpenReviews() }
+                    PracticeModePill(tr("Quiz Arena", "Quiz Arena"), lockIconIfExpired(Icons.Default.Quiz), BrandCyan) { onOpenQuizArena() }
+                    PracticeModePill("Phrasal Verbs", lockIconIfExpired(Icons.Default.Link), Color(0xFF10B981)) { onOpenPhrasals() }
+                    PracticeModePill(tr("Pisanie (Writing)", "Writing Lab"), lockIconIfExpired(Icons.Default.EditNote), Color(0xFF8B5CF6)) { onOpenWriting() }
+                    PracticeModePill(tr("AI Roleplay", "AI Roleplay"), lockIconIfExpired(Icons.Default.Forum), Color(0xFFA855F7)) { onOpenRoleplay() }
+                    PracticeModePill(tr("Polskie pułapki", "Polish Traps"), lockIconIfExpired(Icons.Default.Warning), Color(0xFFFFB830)) { onOpenPolishTraps() }
+                    PracticeModePill(tr("Audio Commute", "Audio Commute"), lockIconIfExpired(Icons.Default.DirectionsCar), Color(0xFF06B6D4)) { onOpenCommute() }
+                    PracticeModePill(tr("Czytnik artykułów", "Article Reader"), lockIconIfExpired(Icons.AutoMirrored.Filled.Article), Color(0xFFEC4899)) { onOpenReader() }
+                    PracticeModePill("Smart Mix", lockIconIfExpired(Icons.Default.AutoAwesome), BrandPurple) { onStartSrs("ADAPTIVE") }
+                    PracticeModePill(tr("Luki (Cloze)", "Cloze Drill"), lockIconIfExpired(Icons.Default.Quiz), BrandCyan) { onStartSrs("CLOZE") }
+                    PracticeModePill(tr("Kolokacje", "Collocations"), lockIconIfExpired(Icons.Default.Link), Color(0xFF10B981)) { onStartSrs("COLLOCATION") }
                     val isUsLearn = settings.accent.equals("US", ignoreCase = true)
-                    PracticeModePill(if (isUsLearn) tr("Dyktando US", "US Listening") else tr("Dyktando UK", "UK Listening"), Icons.Default.Headphones, Color(0xFFF59E0B)) { onStartSrs("LISTENING") }
+                    PracticeModePill(if (isUsLearn) tr("Dyktando US", "US Listening") else tr("Dyktando UK", "UK Listening"), lockIconIfExpired(Icons.Default.Headphones), Color(0xFFF59E0B)) { onStartSrs("LISTENING") }
                 }
             }
         }
@@ -970,18 +985,22 @@ fun LearnScreen(
                                 shape = RoundedCornerShape(999.dp),
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
-                                    .padding(10.dp)
+                                    .padding(6.dp)
+                                    .heightIn(min = 44.dp)
                                     .clip(RoundedCornerShape(999.dp))
-                                    .clickable { spotlightOffset++ }
+                                    .clickable {
+                                        viewModel.feedbackEngine.tick()
+                                        spotlightOffset++
+                                    }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Icon(
                                         Icons.Default.Refresh,
-                                        contentDescription = tr("Inne słowo dnia", "Next word of the day"),
+                                        contentDescription = null,
                                         tint = Color.White,
                                         modifier = Modifier.size(14.dp)
                                     )
@@ -1004,14 +1023,17 @@ fun LearnScreen(
                                 text = spotlight.term,
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = lc.textPrimary
+                                color = lc.textPrimary,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f).padding(end = 8.dp)
                             )
                             Text(
                                 text = if (isApple) tr("Więcej", "More") else tr("Pełna karta →", "Full card →"),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (isApple) AppleSystemColors.blueTint() else lc.accentCyan,
-                                modifier = Modifier.clickable { onOpenWord(spotlight.id) }
+                                maxLines = 1
                             )
                         }
 
@@ -1027,6 +1049,7 @@ fun LearnScreen(
                             )
                             Surface(
                                 modifier = Modifier
+                                    .heightIn(min = 44.dp)
                                     .clip(RoundedCornerShape(if (isApple) 999.dp else 12.dp))
                                     .clickable {
                                         viewModel.speak(spotlight.term, entry = spotlight, slow = true)
@@ -1035,12 +1058,12 @@ fun LearnScreen(
                                 shape = RoundedCornerShape(if (isApple) 999.dp else 12.dp)
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     val slowTint = if (isApple) AppleSystemColors.blueTint() else lc.accentPurple
-                                    Icon(Icons.Default.SlowMotionVideo, contentDescription = tr("Wolno 0.7×", "Slow 0.7×"), tint = slowTint, modifier = Modifier.size(15.dp))
+                                    Icon(Icons.Default.SlowMotionVideo, contentDescription = null, tint = slowTint, modifier = Modifier.size(15.dp))
                                     Text("0.7×", style = MaterialTheme.typography.labelMedium, color = slowTint)
                                 }
                             }
@@ -1062,13 +1085,14 @@ fun LearnScreen(
                                 collocs.forEach { c ->
                                     Surface(
                                         modifier = Modifier
+                                            .heightIn(min = 44.dp)
                                             .clip(RoundedCornerShape(if (isApple) 999.dp else 10.dp))
                                             .clickable { viewModel.speak(c) },
                                         color = lc.elevated.copy(alpha = if (isApple) 0.72f else 1f),
                                         shape = RoundedCornerShape(if (isApple) 999.dp else 10.dp)
                                     ) {
                                         Row(
-                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
@@ -1285,7 +1309,14 @@ fun LearnScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        Text(twp.track.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                        Text(
+                                            twp.track.title,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f, fill = false)
+                                        )
                                         if (isPriority) {
                                             Surface(
                                                 color = BrandCyan.copy(alpha = 0.16f),
@@ -1319,14 +1350,20 @@ fun LearnScreen(
                             }
                         }
                     }
-                    Text(
-                        text = tr("Zobacz wszystkie listy (${tracks.size}) →", "View all ${tracks.size} lists →"),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = lc.accentCyan,
+                    Box(
                         modifier = Modifier
-                            .padding(top = 4.dp)
-                            .clickable(onClick = onOpenTracks)
-                    )
+                            .heightIn(min = 44.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(onClick = onOpenTracks),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = tr("Zobacz wszystkie listy (${tracks.size}) →", "View all ${tracks.size} lists →"),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = lc.accentCyan,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                        )
+                    }
                 }
             }
             }
@@ -1342,9 +1379,21 @@ private fun PracticeModePill(
     onClick: () -> Unit
 ) {
     val lc = LexiTheme.colors
-    val iconTint = if (!lc.isDark && accent == Color(0xFFFFB830)) lc.accentGold else accent
+    val iconTint = if (!lc.isDark) {
+        when (accent) {
+            Color(0xFFFFB830), Color(0xFFF59E0B) -> Color(0xFF92400E)
+            Color(0xFF06B6D4), BrandCyan -> Color(0xFF0B637A)
+            Color(0xFF10B981) -> Color(0xFF047857)
+            Color(0xFFEC4899) -> Color(0xFFBE185D)
+            Color(0xFF8B5CF6), Color(0xFFA855F7), BrandPurple -> Color(0xFF6D28D9)
+            else -> accent
+        }
+    } else accent
     Surface(
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = Modifier
+            .heightIn(min = 44.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick),
         color = iconTint.copy(alpha = if (lc.isDark) 0.16f else 0.12f),
         shape = RoundedCornerShape(14.dp),
         border = BorderStroke(1.dp, iconTint.copy(alpha = 0.4f))
@@ -1367,19 +1416,26 @@ private fun HeaderStatPill(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        modifier = modifier.clickable(onClick = onClick),
+        modifier = modifier
+            .heightIn(min = 44.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick),
         color = Color.Black.copy(alpha = 0.26f),
         shape = RoundedCornerShape(12.dp)
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = Color.White,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp)
-        )
+        CappedFontScale(maxScale = 1.20f) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp)
+                )
+            }
+        }
     }
 }

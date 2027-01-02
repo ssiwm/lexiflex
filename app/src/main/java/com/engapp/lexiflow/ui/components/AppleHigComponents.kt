@@ -37,6 +37,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Lock
+import com.engapp.lexiflow.ui.feedback.LocalFeedbackEngine
+import com.engapp.lexiflow.ui.i18n.plPlural
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.HorizontalDivider
@@ -176,21 +179,21 @@ fun AppleLargeHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         CompositionLocalProvider(LocalDensity provides headerTitleDensity) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontSize = 32.sp,
-                    lineHeight = 38.sp,
-                    letterSpacing = (-0.5).sp
-                ),
-                fontWeight = FontWeight.Bold,
-                color = lc.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 8.dp)
-            )
+        Text(
+            text = title,
+            style = MaterialTheme.typography.displaySmall.copy(
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
+                letterSpacing = (-0.5).sp
+            ),
+            fontWeight = FontWeight.Bold,
+            color = lc.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 6.dp)
+        )
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -228,17 +231,23 @@ fun AppleSectionHeader(
                 .padding(end = 8.dp)
         )
         if (!actionLabel.isNullOrBlank() && onAction != null) {
-            Text(
-                text = actionLabel,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = AppleSystemColors.blueTint(),
-                maxLines = 1,
+            Box(
                 modifier = Modifier
+                    .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(onClick = onAction)
-                    .padding(horizontal = 4.dp, vertical = 4.dp)
-            )
+                    .clickable(onClick = onAction),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = actionLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppleSystemColors.blueTint(),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
+                )
+            }
         }
     }
 }
@@ -323,6 +332,7 @@ fun ApplePillChip(
     val interaction = remember { MutableInteractionSource() }
     Surface(
         modifier = modifier
+            .heightIn(min = 44.dp)
             .bounceClick(pressedScale = 0.96f, interactionSource = interaction)
             .then(
                 if (!lc.isDark) Modifier.shadow(
@@ -563,24 +573,36 @@ fun AppleActivityRingsCard(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
-                    RingMetricRow(
-                        label = tr("Punkty", "Points"),
-                        value = "$todayPoints",
-                        target = "/ $dailyPointGoal",
-                        accent = red
-                    )
-                    RingMetricRow(
-                        label = tr("Powtórki", "Reviews"),
-                        value = "$todayReviews",
-                        target = "/ $dailyReviewGoal",
-                        accent = green
-                    )
-                    RingMetricRow(
-                        label = tr("Seria", "Streak"),
-                        value = tr("$streakDays d", "${streakDays}d"),
-                        target = "· ${knownCount + learningCount}/$totalCount",
-                        accent = blue
-                    )
+                    val streakDaysWordPl = plPlural(streakDays, "dzień", "dni", "dni")
+                    val streakDaysWordEn = if (streakDays == 1) "day" else "days"
+                    CappedFontScale(maxScale = 1.20f) {
+                        RingMetricRow(
+                            label = tr("Punkty", "Points"),
+                            value = "$todayPoints",
+                            target = "/ $dailyPointGoal",
+                            accent = red
+                        )
+                    }
+                    CappedFontScale(maxScale = 1.20f) {
+                        RingMetricRow(
+                            label = tr("Powtórki", "Reviews"),
+                            value = "$todayReviews",
+                            target = "/ $dailyReviewGoal",
+                            accent = green
+                        )
+                    }
+                    CappedFontScale(maxScale = 1.20f) {
+                        RingMetricRow(
+                            label = tr("Seria", "Streak"),
+                            value = tr("$streakDays d", "${streakDays}d"),
+                            target = "· ${knownCount + learningCount}/$totalCount",
+                            accent = blue,
+                            semanticOverride = tr(
+                                "Seria $streakDays $streakDaysWordPl, odkryto ${knownCount + learningCount} z $totalCount haseł",
+                                "Streak $streakDays $streakDaysWordEn, uncovered ${knownCount + learningCount} of $totalCount entries"
+                            )
+                        )
+                    }
                 }
             }
 
@@ -621,11 +643,18 @@ private fun RingMetricRow(
     label: String,
     value: String,
     target: String,
-    accent: Color
+    accent: Color,
+    semanticOverride: String? = null
 ) {
     val lc = LexiTheme.colors
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (semanticOverride != null) Modifier.semantics(mergeDescendants = true) {
+                    contentDescription = semanticOverride
+                } else Modifier
+            ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -672,6 +701,7 @@ private fun AppleStatPill(
     val pillShape = RoundedCornerShape(14.dp)
     Surface(
         modifier = modifier
+            .heightIn(min = 48.dp)
             .bounceClick(pressedScale = 0.96f, interactionSource = interaction)
             .clip(pillShape)
             .clickable(
@@ -682,25 +712,27 @@ private fun AppleStatPill(
         color = lc.elevated.copy(alpha = if (lc.isDark) 0.75f else 0.70f),
         shape = pillShape
     ) {
-        Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(1.dp)
-        ) {
-            Text(
-                text = "$count",
-                style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-                fontWeight = FontWeight.Bold,
-                color = tint,
-                maxLines = 1
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = lc.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+        CappedFontScale(maxScale = 1.20f) {
+            Column(
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(1.dp)
+            ) {
+                Text(
+                    text = "$count",
+                    style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                    fontWeight = FontWeight.Bold,
+                    color = tint,
+                    maxLines = 1
+                )
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = lc.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
@@ -751,11 +783,15 @@ fun ApplePrimaryButton(
     val isApple = LexiTheme.isApple
     val isAppleNeon = LexiTheme.isAppleNeon
     val lc = LexiTheme.colors
+    val feedback = LocalFeedbackEngine.current
     val effectiveEnabled = enabled && !isLoading
     val keepActiveVisual = enabled || isLoading
     if (!isApple) {
         androidx.compose.material3.Button(
-            onClick = onClick,
+            onClick = {
+                feedback?.click()
+                onClick()
+            },
             enabled = effectiveEnabled,
             modifier = modifier.heightIn(min = minHeightDp.dp),
             shape = RoundedCornerShape(12.dp),
@@ -807,7 +843,10 @@ fun ApplePrimaryButton(
                     role = androidx.compose.ui.semantics.Role.Button,
                     interactionSource = interaction,
                     indication = androidx.compose.foundation.LocalIndication.current,
-                    onClick = onClick
+                    onClick = {
+                        feedback?.click()
+                        onClick()
+                    }
                 )
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.Center,
@@ -830,7 +869,8 @@ data class GlassNavItem(
     val route: String,
     val label: String,
     val icon: ImageVector,
-    val badgeCount: Int = 0
+    val badgeCount: Int = 0,
+    val isLocked: Boolean = false
 )
 
 /**
@@ -896,23 +936,29 @@ fun LiquidGlassBottomBar(
             ) {
                 items.forEach { item ->
                     val selected = selectedRoute == item.route
-                    val tint = if (selected) activeAccent else lc.textMuted
+                    val tint = when {
+                        selected -> activeAccent
+                        item.isLocked -> lc.textMuted.copy(alpha = 0.62f)
+                        else -> lc.textMuted
+                    }
                     val interaction = remember { MutableInteractionSource() }
-                    val badgeDesc = if (item.badgeCount > 0) {
-                        com.engapp.lexiflow.ui.i18n.tr(
+                    val statusDesc = when {
+                        item.isLocked -> com.engapp.lexiflow.ui.i18n.tr("Pro, zablokowane", "Pro, locked")
+                        item.badgeCount > 0 -> com.engapp.lexiflow.ui.i18n.tr(
                             "${item.badgeCount} do powtórki",
                             "${item.badgeCount} due"
                         )
-                    } else null
+                        else -> null
+                    }
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(999.dp))
                             .background(if (selected) activePillBg else Color.Transparent)
                             .then(
-                                if (badgeDesc != null) {
+                                if (statusDesc != null) {
                                     Modifier.semantics {
-                                        contentDescription = "${item.label}, $badgeDesc"
+                                        contentDescription = "${item.label}, $statusDesc"
                                     }
                                 } else Modifier
                             )
@@ -931,7 +977,34 @@ fun LiquidGlassBottomBar(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
-                                if (item.badgeCount > 0) {
+                                if (item.isLocked) {
+                                    BadgedBox(
+                                        badge = {
+                                            Box(
+                                                modifier = Modifier
+                                                    .clearAndSetSemantics {}
+                                                    .size(13.dp)
+                                                    .clip(androidx.compose.foundation.shape.CircleShape)
+                                                    .background(lc.elevated),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.Lock,
+                                                    contentDescription = null,
+                                                    tint = activeAccent,
+                                                    modifier = Modifier.size(9.dp)
+                                                )
+                                            }
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = item.icon,
+                                            contentDescription = null,
+                                            tint = tint,
+                                            modifier = Modifier.size(21.dp)
+                                        )
+                                    }
+                                } else if (item.badgeCount > 0) {
                                     BadgedBox(
                                         badge = {
                                             Badge(modifier = Modifier.clearAndSetSemantics {}) {

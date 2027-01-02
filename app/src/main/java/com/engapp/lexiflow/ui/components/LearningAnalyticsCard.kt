@@ -25,11 +25,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.engapp.lexiflow.domain.CefrProgress
 import com.engapp.lexiflow.domain.LearningAnalyticsSummary
+import com.engapp.lexiflow.ui.i18n.plPlural
 import com.engapp.lexiflow.ui.i18n.tr
 import com.engapp.lexiflow.ui.theme.BrandCyan
 import com.engapp.lexiflow.data.local.LevelBand
@@ -71,78 +74,94 @@ fun LearningAnalyticsCard(
                     color = (if (isApple) AppleSystemColors.blueTint() else BrandCyan).copy(alpha = if (lc.isDark) 0.18f else 0.12f),
                     shape = RoundedCornerShape(999.dp)
                 ) {
-                    Text(
-                        text = summary.retentionPercent?.let {
-                            "$it% ${tr("skuteczność", "retention")}"
-                        } ?: "${summary.masteryPercent}% ${tr("opanowane", "mastered")}",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isApple) AppleSystemColors.blueTint() else lc.accentCyan,
-                        maxLines = 1,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                    )
+                    CappedFontScale(maxScale = 1.15f) {
+                        Text(
+                            text = summary.retentionPercent?.let {
+                                "$it% ${tr("skuteczność", "retention")}"
+                            } ?: "${summary.masteryPercent}% ${tr("opanowane", "mastered")}",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isApple) AppleSystemColors.blueTint() else lc.accentCyan,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                        )
+                    }
                 }
             }
 
             // 30-day activity heatmap (5 rows x 6 cols)
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val reviewsWordPl = plPlural(summary.totalReviewsLast30, "powtórka", "powtórki", "powtórek")
+            val reviewsWordEn = if (summary.totalReviewsLast30 == 1) "review" else "reviews"
+            val summaryText = tr(
+                "${summary.activeDaysLast30}/30 dni • ${summary.totalReviewsLast30} $reviewsWordPl • ${summary.totalPointsLast30} pkt",
+                "${summary.activeDaysLast30}/30 days • ${summary.totalReviewsLast30} $reviewsWordEn • ${summary.totalPointsLast30} pts"
+            )
+            val activityDesc = tr("Aktywność 30 dni: $summaryText", "30-day activity: $summaryText")
+            Column(
+                modifier = Modifier.semantics(mergeDescendants = true) {
+                    contentDescription = activityDesc
+                },
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 Text(
                     text = tr("Aktywność (30 dni)", "Activity (30 days)"),
                     style = MaterialTheme.typography.labelSmall,
                     color = lc.textMuted
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for (row in 0 until 5) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            for (col in 0 until 6) {
-                                val cell = summary.heatmap30Days.getOrNull(row * 6 + col)
-                                val cellColor = if (isApple) {
-                                    if (LexiTheme.isAppleNeon) {
-                                        when (cell?.intensity ?: 0) {
-                                            4 -> Color(0xFFD61F74)
-                                            3 -> Color(0xFF7E22CE)
-                                            2 -> Color(0xFFFF5CA8).copy(alpha = if (lc.isDark) 0.42f else 0.30f)
-                                            1 -> Color(0xFFC084FC).copy(alpha = if (lc.isDark) 0.24f else 0.18f)
-                                            else -> lc.matrixEmpty
+                CappedFontScale(maxScale = 1.15f) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        for (row in 0 until 5) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                for (col in 0 until 6) {
+                                    val cell = summary.heatmap30Days.getOrNull(row * 6 + col)
+                                    val cellColor = if (isApple) {
+                                        if (LexiTheme.isAppleNeon) {
+                                            when (cell?.intensity ?: 0) {
+                                                4 -> Color(0xFFD61F74)
+                                                3 -> Color(0xFF7E22CE)
+                                                2 -> Color(0xFFFF5CA8).copy(alpha = if (lc.isDark) 0.42f else 0.30f)
+                                                1 -> Color(0xFFC084FC).copy(alpha = if (lc.isDark) 0.24f else 0.18f)
+                                                else -> lc.matrixEmpty
+                                            }
+                                        } else {
+                                            when (cell?.intensity ?: 0) {
+                                                4 -> AppleSystemColors.BlueFill
+                                                3 -> AppleSystemColors.BlueFill.copy(alpha = if (lc.isDark) 0.90f else 0.88f)
+                                                2 -> AppleSystemColors.blueTint().copy(alpha = if (lc.isDark) 0.45f else 0.35f)
+                                                1 -> AppleSystemColors.blueTint().copy(alpha = if (lc.isDark) 0.24f else 0.18f)
+                                                else -> lc.matrixEmpty
+                                            }
                                         }
                                     } else {
                                         when (cell?.intensity ?: 0) {
-                                            4 -> AppleSystemColors.BlueFill
-                                            3 -> AppleSystemColors.BlueFill.copy(alpha = if (lc.isDark) 0.90f else 0.88f)
-                                            2 -> AppleSystemColors.blueTint().copy(alpha = if (lc.isDark) 0.45f else 0.35f)
-                                            1 -> AppleSystemColors.blueTint().copy(alpha = if (lc.isDark) 0.24f else 0.18f)
+                                            4 -> Color(0xFF0E7490)
+                                            3 -> Color(0xFF0C667E)
+                                            2 -> BrandPurple.copy(alpha = if (lc.isDark) 0.58f else 0.45f)
+                                            1 -> BrandPurple.copy(alpha = if (lc.isDark) 0.30f else 0.22f)
                                             else -> lc.matrixEmpty
                                         }
                                     }
-                                } else {
-                                    when (cell?.intensity ?: 0) {
-                                        4 -> Color(0xFF0E7490)
-                                        3 -> Color(0xFF0C667E)
-                                        2 -> BrandPurple.copy(alpha = if (lc.isDark) 0.58f else 0.45f)
-                                        1 -> BrandPurple.copy(alpha = if (lc.isDark) 0.30f else 0.22f)
-                                        else -> lc.matrixEmpty
-                                    }
-                                }
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 24.dp)
-                                        .clip(RoundedCornerShape(5.dp))
-                                        .background(cellColor)
-                                        .padding(vertical = 2.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    if (cell != null && cell.intensity > 0) {
-                                        Text(
-                                            text = "${cell.dayOfMonth}",
-                                            style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-                                            color = if (cell.intensity >= 3) Color.White else lc.textPrimary,
-                                            fontWeight = FontWeight.Bold,
-                                            maxLines = 1
-                                        )
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(28.dp)
+                                            .clip(RoundedCornerShape(5.dp))
+                                            .background(cellColor),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        if (cell != null && cell.intensity > 0) {
+                                            Text(
+                                                text = "${cell.dayOfMonth}",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                                                color = if (cell.intensity >= 3) Color.White else lc.textPrimary,
+                                                fontWeight = FontWeight.Bold,
+                                                maxLines = 1
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -150,23 +169,52 @@ fun LearningAnalyticsCard(
                     }
                 }
                 Text(
-                    text = tr(
-                        "${summary.activeDaysLast30}/30 dni • ${summary.totalReviewsLast30} powtórek • ${summary.totalPointsLast30} pkt",
-                        "${summary.activeDaysLast30}/30 days • ${summary.totalReviewsLast30} reviews • ${summary.totalPointsLast30} pts"
-                    ),
+                    text = summaryText,
                     style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                     color = lc.textSecondary
                 )
             }
 
-            // CEFR progress bars (render only bands present in active catalog)
+            // CEFR progress bars (4 distinct WCAG-safe colors per palette)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val bands = listOf(
-                    summary.b1 to (if (isApple) AppleSystemColors.greenTint() else Color(0xFF10B981)),
-                    summary.b2 to (if (isApple) AppleSystemColors.blueTint() else BrandCyan),
-                    summary.c1 to (if (isApple) AppleSystemColors.indigoTint() else Color(0xFF6366F1)),
-                    summary.c2 to (if (isApple) AppleSystemColors.orangeTint() else BrandPurple)
-                ).filter { (prog, _) ->
+                val bands = if (isApple && LexiTheme.isAppleNeon) {
+                    if (lc.isDark) {
+                        listOf(
+                            summary.b1 to Color(0xFF34D399),
+                            summary.b2 to Color(0xFFFF5CA8),
+                            summary.c1 to Color(0xFFC084FC),
+                            summary.c2 to Color(0xFFFFB340)
+                        )
+                    } else {
+                        listOf(
+                            summary.b1 to Color(0xFF047857),
+                            summary.b2 to Color(0xFFB81862),
+                            summary.c1 to Color(0xFF6D28D9),
+                            summary.c2 to Color(0xFF9A3412)
+                        )
+                    }
+                } else if (isApple) {
+                    listOf(
+                        summary.b1 to AppleSystemColors.greenTint(),
+                        summary.b2 to AppleSystemColors.blueTint(),
+                        summary.c1 to AppleSystemColors.indigoTint(),
+                        summary.c2 to AppleSystemColors.orangeTint()
+                    )
+                } else if (lc.isDark) {
+                    listOf(
+                        summary.b1 to Color(0xFF10B981),
+                        summary.b2 to BrandCyan,
+                        summary.c1 to Color(0xFF818CF8),
+                        summary.c2 to BrandPurple
+                    )
+                } else {
+                    listOf(
+                        summary.b1 to Color(0xFF047857),
+                        summary.b2 to Color(0xFF0B637A),
+                        summary.c1 to Color(0xFF4338CA),
+                        summary.c2 to Color(0xFF6D28D9)
+                    )
+                }.filter { (prog, _) ->
                     prog.total > 0 && activeBand.matchesCefr(prog.level)
                 }
                 bands.forEach { (progress, color) ->
@@ -190,20 +238,24 @@ fun LearningAnalyticsCard(
                     ) {
                         summary.weakestWords.forEach { w ->
                             Surface(
-                                modifier = if (onOpenWord != null) Modifier.clip(RoundedCornerShape(10.dp)).clickable { onOpenWord(w.id) } else Modifier,
+                                modifier = if (onOpenWord != null) {
+                                    Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp)).clickable { onOpenWord(w.id) }
+                                } else Modifier,
                                 color = weakColor.copy(alpha = if (lc.isDark) 0.16f else 0.10f),
                                 shape = RoundedCornerShape(10.dp),
                                 border = if (isApple) null else BorderStroke(1.dp, RoseError.copy(alpha = 0.42f))
                             ) {
-                                Text(
-                                    text = "${w.term} · ${w.srsLapses}×",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = weakColor,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
-                                )
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(
+                                        text = "${w.term} · ${w.srsLapses}×",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = weakColor,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                    )
+                                }
                             }
                         }
                     }

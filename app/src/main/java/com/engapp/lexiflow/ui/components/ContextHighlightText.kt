@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -343,20 +344,25 @@ fun ExampleSentenceBox(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     if (exampleCount > 1 && onNextExample != null) {
-                        Surface(
+                        Box(
                             modifier = Modifier
+                                .heightIn(min = 44.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .clickable(onClick = onNextExample),
-                            color = lc.elevated,
-                            shape = RoundedCornerShape(999.dp)
+                            contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "${exampleIndex + 1}/$exampleCount ↻",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = lc.textSecondary,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
+                            Surface(
+                                color = lc.elevated,
+                                shape = RoundedCornerShape(999.dp)
+                            ) {
+                                Text(
+                                    text = "${exampleIndex + 1}/$exampleCount ↻",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = lc.textSecondary,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
                         }
                     }
                     if (onSpeak != null) {

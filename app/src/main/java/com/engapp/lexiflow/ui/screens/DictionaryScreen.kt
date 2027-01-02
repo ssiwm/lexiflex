@@ -120,8 +120,8 @@ fun DictionaryScreen(
         if (settingsLoaded && activeFilter !in visibleFilters) activeFilter = DictFilter.ALL
     }
 
-    val filtered by androidx.compose.runtime.produceState(
-        initialValue = emptyList<com.engapp.lexiflow.data.local.VocabEntryEntity>(),
+    val filteredOrNull by androidx.compose.runtime.produceState<List<com.engapp.lexiflow.data.local.VocabEntryEntity>?>(
+        initialValue = null,
         entries, query, activeFilter, activeSort
     ) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
@@ -133,6 +133,7 @@ fun DictionaryScreen(
             )
         }
     }
+    val filtered = filteredOrNull.orEmpty()
 
     Scaffold(
         containerColor = LexiTheme.colors.bg,
@@ -415,7 +416,13 @@ fun DictionaryScreen(
                     }
                 }
 
-                if (filtered.isEmpty()) {
+                if (filteredOrNull == null) {
+                    item {
+                        Box(modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator()
+                        }
+                    }
+                } else if (filtered.isEmpty()) {
                     item {
                         EmptyStateCard(
                             title = tr("Brak wyników", "No matches"),

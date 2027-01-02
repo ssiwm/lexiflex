@@ -201,8 +201,15 @@ fun QuizArenaScreen(
     val effectivePool = frozenPool.ifEmpty { filteredPool }
     val effectiveAll = frozenAll.ifEmpty { scopeSource.ifEmpty { allEntries } }
 
+    var showExitConfirm by remember { mutableStateOf(false) }
+    val requestQuitArena: () -> Unit = {
+        val m = activeMode
+        val activeRun = m != null && !finished &&
+            (answeredCount > 0 || m == QuizMode.BLITZ_60S || m == QuizMode.DAILY_CHALLENGE || matchMistakes > 0 || matchedInRound.isNotEmpty())
+        if (activeRun) showExitConfirm = true else activeMode = null
+    }
     BackHandler(enabled = activeMode != null) {
-        activeMode = null
+        requestQuitArena()
     }
 
     LaunchedEffect(activeMode, filteredPool, scopeSource, allEntries, crossRefs, settingsLoaded) {
@@ -214,11 +221,12 @@ fun QuizArenaScreen(
         }
     }
 
+    val mcqAccent = if (settings.accent.equals("US", ignoreCase = true)) "US" else "UK"
     val mcqQuestions by produceState<List<com.engapp.lexiflow.domain.ArenaMcqQuestion>?>(
         initialValue = null,
         key1 = activeMode,
         key2 = effectivePool to effectiveAll,
-        key3 = sessionSeed to lang
+        key3 = Triple(sessionSeed, lang, mcqAccent)
     ) {
         val m = activeMode
         if (m == null || m == QuizMode.MATCH_PAIRS) {
@@ -231,11 +239,12 @@ fun QuizArenaScreen(
                         pool = effectivePool,
                         allEntries = effectiveAll,
                         daySeed = java.time.LocalDate.now().toEpochDay().toInt(),
-                        lang = lang
+                        lang = lang,
+                        accent = mcqAccent
                     )
                 }
                 else -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                    QuizArenaEngine.buildMcqQuestions(m, effectivePool, effectiveAll, m.defaultQuestions, sessionSeed, lang)
+                    QuizArenaEngine.buildMcqQuestions(m, effectivePool, effectiveAll, m.defaultQuestions, sessionSeed, lang, mcqAccent)
                 }
             }
         }
@@ -971,7 +980,7 @@ fun QuizArenaScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconButton(onClick = { activeMode = null }) {
+                    IconButton(onClick = requestQuitArena, modifier = Modifier.size(48.dp)) {
                         Icon(Icons.Default.Close, contentDescription = tr("Zamknij", "Close"), tint = lc.textPrimary)
                     }
                     Text(
@@ -1127,7 +1136,7 @@ fun QuizArenaScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        IconButton(onClick = { activeMode = null }) {
+                        IconButton(onClick = requestQuitArena, modifier = Modifier.size(48.dp)) {
                             Icon(Icons.Default.Close, contentDescription = tr("Zamknij", "Close"), tint = lc.textPrimary)
                         }
                         Row(
@@ -1305,7 +1314,7 @@ fun QuizArenaScreen(
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(16.dp))
+                                    .clip(RoundedCornerShape(14.dp))
                                     .clickable(enabled = selectedOption == null) {
                                         selectedOption = opt
                                         answeredCount++
@@ -1402,6 +1411,36 @@ fun QuizArenaScreen(
             }
             }
         }
+    }
+
+    if (showExitConfirm) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text(tr("Zakończyć quiz?", "Quit quiz?")) },
+            text = {
+                Text(
+                    tr(
+                        "Masz rozpoczętą rundę w Quiz Arenie. Czy na pewno chcesz przerwać i wrócić do menu?",
+                        "You have an active Quiz Arena round. Are you sure you want to quit to the menu?"
+                    )
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        showExitConfirm = false
+                        activeMode = null
+                    }
+                ) {
+                    Text(tr("Zakończ", "Quit"), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { showExitConfirm = false }) {
+                    Text(tr("Kontynuuj", "Continue"))
+                }
+            }
+        )
     }
 }
 
@@ -1560,7 +1599,7 @@ private fun MatchTile(
                 fontWeight = FontWeight.Bold,
                 color = if (matched) lc.accentGreenText else lc.textPrimary,
                 textAlign = TextAlign.Center,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
             if (!subtitle.isNullOrBlank() && !matched) {
