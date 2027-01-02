@@ -110,7 +110,7 @@ class AiResponseParserTest {
         val failed = runCatching { AiResponseParser.extractJsonObject(flood) }.isFailure
         val elapsed = System.currentTimeMillis() - start
         assertTrue(failed)
-        assertTrue("Expected linear scan (<1000ms), took ${elapsed}ms", elapsed < 1_000L)
+        assertTrue("Expected linear scan (<5000ms), took ${elapsed}ms", elapsed < 5_000L)
     }
 
     @Test

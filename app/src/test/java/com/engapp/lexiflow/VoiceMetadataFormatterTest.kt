@@ -36,7 +36,7 @@ class VoiceMetadataFormatterTest {
             accent = "UK",
             index = 1
         )
-        assertEquals("♀ Oliver (High, Online)".replace("♀", "♂"), oliver.label)
+        assertEquals("♂ Oliver (High, Online)", oliver.label)
         assertEquals("♂ Oliver", oliver.displayName)
         assertEquals("Wysoka · Online · męski", oliver.subtitle(AppLang.PL))
         assertEquals("High · Online · male", oliver.subtitle(AppLang.EN))

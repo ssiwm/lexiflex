@@ -82,14 +82,16 @@ fun PillTag(
         contentColor = contentColor,
         shape = RoundedCornerShape(999.dp)
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-        )
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+            )
+        }
     }
 }
 
@@ -217,8 +219,8 @@ fun EntryTypeBadge(entryType: String, modifier: Modifier = Modifier) {
 @Composable
 fun KnowledgeChip(
     state: String,
-    onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null
 ) {
     val lc = LexiTheme.colors
     val isApple = LexiTheme.isApple
@@ -258,9 +260,9 @@ fun KnowledgeChip(
 @Composable
 fun SpeakerPill(
     label: String,
-    phonetic: String = "",
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    phonetic: String = ""
 ) {
     val isApple = LexiTheme.isApple
     val lc = LexiTheme.colors

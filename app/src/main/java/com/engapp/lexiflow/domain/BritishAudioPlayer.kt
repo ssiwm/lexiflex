@@ -85,6 +85,7 @@ class BritishAudioPlayer(
         baseHttpClientProvider().newBuilder()
             .connectTimeout(6, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
+            .callTimeout(20, TimeUnit.SECONDS)
             .followRedirects(false)
             .followSslRedirects(false)
             .dns(ArticleWebFetcher.createValidatingDns())
@@ -658,6 +659,7 @@ class BritishAudioPlayer(
                     return@withContext PlayOutcome.SUPERSEDED
                 }
                 var createdPlayer: MediaPlayer? = null
+                val preparedRef = java.util.concurrent.atomic.AtomicBoolean(false)
                 var prepared = false
                 var registered = false
                 try {
@@ -690,7 +692,9 @@ class BritishAudioPlayer(
                         }
                         setOnErrorListener { mp, _, _ ->
                             failed.set(true)
-                            runCatching { file.delete() }
+                            if (!preparedRef.get()) {
+                                runCatching { file.delete() }
+                            }
                             val ownsRelease = synchronized(playerLock) {
                                 if (activePlayer === mp && activePlayerToken == token) {
                                     activePlayer = null
@@ -711,6 +715,7 @@ class BritishAudioPlayer(
                         prepare()
                     }
                     prepared = true
+                    preparedRef.set(true)
                     val superseded: MediaPlayer?
                     val oldDeferred: CompletableDeferred<Unit>?
                     val shouldStart: Boolean

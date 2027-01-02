@@ -392,15 +392,15 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                 ReviewsHubScreen(
                     viewModel = viewModel,
                     onStartSrs = { mode, deck, limit, tid ->
-                        navController.navigate("srs_session?mode=$mode&deck=$deck&limit=$limit&trackId=$tid")
+                        navigateGated("srs_session?mode=$mode&deck=$deck&limit=$limit&trackId=$tid")
                     },
                     onOpenWord = { id -> navController.navigate("word/$id") },
-                    onOpenCommute = { navController.navigate("audio_commute") },
+                    onOpenCommute = { navigateGated("audio_commute") },
                     onOpenIdioms = { navigateTopLevel("idioms") },
-                    onOpenPhrasals = { navController.navigate("phrasals") },
-                    onOpenWriting = { navController.navigate("writing?wordId=-1") },
-                    onOpenRoleplay = { navController.navigate("roleplay") },
-                    onOpenQuizArena = { navController.navigate("quiz_arena") },
+                    onOpenPhrasals = { navigateGated("phrasals") },
+                    onOpenWriting = { navigateGated("writing?wordId=-1") },
+                    onOpenRoleplay = { navigateGated("roleplay") },
+                    onOpenQuizArena = { navigateGated("quiz_arena") },
                     onOpenSettings = { navController.navigate("settings") }
                 )
             }
@@ -491,8 +491,8 @@ fun LexiNavHost(viewModel: LexiViewModel) {
                     initialWordId = if (startId > 0) startId else null,
                     onBack = { navController.popBackStack() },
                     onOpenWord = { id -> navController.navigate("word/$id") },
-                    onPracticeWriting = { id -> navController.navigate("writing?wordId=$id") },
-                    onOpenArtStudio = { navController.navigate("art_studio") }
+                    onPracticeWriting = { id -> navigateGated("writing?wordId=$id") },
+                    onOpenArtStudio = { navigateGated("art_studio") }
                 )
             }
             composable(

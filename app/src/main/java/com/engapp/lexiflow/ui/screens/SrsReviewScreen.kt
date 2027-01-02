@@ -199,7 +199,7 @@ fun SrsReviewScreen(
     var imageRevealed by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showPolish by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
     var showRatingRow by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var showCelebration by remember { mutableStateOf(false) }
+    var showCelebration by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var celebratedOnce by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
     var showExitConfirm by remember { mutableStateOf(false) }
@@ -837,7 +837,7 @@ fun SrsReviewScreen(
                                         color = Color.White,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp)
                                     )
                                 }
                             }
@@ -1401,7 +1401,7 @@ fun SrsReviewScreen(
                                                     modifier = Modifier.fillMaxWidth(),
                                                     minHeightDp = 48
                                                 ) {
-                                                    Text(tr("Sprawdź", "Check"), fontWeight = FontWeight.Bold, maxLines = 1)
+                                                    Text(tr("Sprawdź", "Check"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                 }
                                                 OutlinedButton(
                                                     onClick = {
@@ -1440,7 +1440,7 @@ fun SrsReviewScreen(
                                                     modifier = Modifier.weight(1.3f),
                                                     minHeightDp = 48
                                                 ) {
-                                                    Text(tr("Sprawdź", "Check"), fontWeight = FontWeight.Bold, maxLines = 1)
+                                                    Text(tr("Sprawdź", "Check"), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                 }
                                             }
                                         }

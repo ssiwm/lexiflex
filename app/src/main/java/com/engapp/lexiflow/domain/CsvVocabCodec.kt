@@ -14,7 +14,8 @@ data class CsvVocabRow(
     val exampleSentence: String = "",
     val collocations: List<String> = emptyList(),
     val cefrLevel: String = "C1",
-    val userNote: String = ""
+    val userNote: String = "",
+    val phoneticUs: String = ""
 )
 
 data class CsvImportSummary(
@@ -315,6 +316,7 @@ object CsvVocabCodec {
         val rows = mutableListOf<CsvVocabRow>()
         val seenTerms = mutableSetOf<String>()
         var headerChecked = false
+        var thirdColIsUs = false
         var skippedInvalid = 0
 
         for (cols in records) {
@@ -333,7 +335,11 @@ object CsvVocabCodec {
                     col1.startsWith("tłumacz") ||
                     col1.startsWith("tlumacz")
                 val firstLineHeader = first.lineSequence().firstOrNull()?.trim().orEmpty().lowercase()
-                if ((first.lowercase() in HEADER_NAMES || firstLineHeader in HEADER_NAMES) && looksLikeHeaderCol1) continue
+                if ((first.lowercase() in HEADER_NAMES || firstLineHeader in HEADER_NAMES) && looksLikeHeaderCol1) {
+                    val col2Header = cleanCol(cols.getOrNull(2)).lowercase()
+                    thirdColIsUs = col2Header == "phonetic_us" || col2Header.contains("ipa_us") || col2Header == "us_ipa"
+                    continue
+                }
             }
             if (first.isBlank() || first.length > 80) {
                 skippedInvalid++
@@ -343,7 +349,9 @@ object CsvVocabCodec {
             if (!seenTerms.add(key)) continue
 
             val translationPl = cleanCol(cols.getOrNull(1)).take(160)
-            val phoneticUk = cleanCol(cols.getOrNull(2)).take(60)
+            val col2Phonetic = cleanCol(cols.getOrNull(2)).take(60)
+            val phoneticUk = if (thirdColIsUs) "" else col2Phonetic
+            val phoneticUs = if (thirdColIsUs) col2Phonetic else ""
             val definitionEn = cleanCol(cols.getOrNull(3)).take(400)
             val exampleSentence = cleanCol(cols.getOrNull(4)).take(360)
             val collocations = cleanCol(cols.getOrNull(5))
@@ -364,7 +372,8 @@ object CsvVocabCodec {
                     exampleSentence = exampleSentence,
                     collocations = collocations,
                     cefrLevel = cefr,
-                    userNote = note
+                    userNote = note,
+                    phoneticUs = phoneticUs
                 )
             )
         }

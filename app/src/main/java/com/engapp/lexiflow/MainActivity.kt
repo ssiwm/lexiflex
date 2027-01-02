@@ -68,6 +68,11 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         val container = (application as? LexiFlowApp)?.container ?: return
         container.repository.refreshTimeDependentStats()
+        val currentLang = lexiViewModel?.settings?.value?.resolvedLang()
+            ?: com.engapp.lexiflow.ui.i18n.AppLang.PL
+        if (container.billingManager.hasPendingAckRetry()) {
+            container.billingManager.refreshPurchases(userInitiated = false, lang = currentLang)
+        }
         lifecycleScope.launch(Dispatchers.IO) {
             container.settingsStore.ensureTrialStartedAndHeartbeat()
         }

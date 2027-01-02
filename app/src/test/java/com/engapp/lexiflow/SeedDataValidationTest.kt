@@ -73,6 +73,7 @@ class SeedDataValidationTest {
             assertTrue("Invalid entryType in ${entry.term}", entry.entryType in validTypes)
             assertTrue("Invalid cefrLevel in ${entry.term}", entry.cefrLevel in validLevels)
             assertTrue("Empty phoneticUk in ${entry.term}", entry.phoneticUk.isNotBlank())
+            assertTrue("Empty phoneticUs in ${entry.term}", entry.phoneticUs.isNotBlank())
             assertTrue("Empty definitionEn in ${entry.term}", entry.definitionEn.isNotBlank())
             assertTrue("Raw backtick in definitionEn of ${entry.term}", !entry.definitionEn.contains('`'))
             assertTrue("Empty translationPl in ${entry.term}", entry.translationPl.isNotBlank())
@@ -103,7 +104,7 @@ class SeedDataValidationTest {
         assertEquals(1000, seenRanks.size)
         assertTrue("Expected >= 150 entries with polishTrap, got $trapCount", trapCount >= 150)
         assertTrue("Expected >= 999 bespoke 1:1 artworks bundled, got $bespokeArtCount", bespokeArtCount >= 999)
-        assertEquals(19, com.engapp.lexiflow.data.local.SeedImporter.SEED_VERSION)
+        assertEquals(20, com.engapp.lexiflow.data.local.SeedImporter.SEED_VERSION)
         assertEquals(1980, com.engapp.lexiflow.data.local.SeedImporter.MIN_EXPECTED_ENTRIES)
 
         expectedTracks.forEach { tid ->
@@ -165,6 +166,7 @@ class SeedDataValidationTest {
             assertTrue("Invalid entryType in ${entry.term}", entry.entryType in validTypes)
             assertTrue("Invalid cefrLevel ${entry.cefrLevel} in ${entry.term}", entry.cefrLevel in validLevels)
             assertTrue("Empty phoneticUk in ${entry.term}", entry.phoneticUk.isNotBlank())
+            assertTrue("Empty phoneticUs in ${entry.term}", entry.phoneticUs.isNotBlank())
             assertTrue("Empty definitionEn in ${entry.term}", entry.definitionEn.isNotBlank())
             assertTrue("Raw backtick in definitionEn of ${entry.term}", !entry.definitionEn.contains('`'))
             assertTrue("Empty translationPl in ${entry.term}", entry.translationPl.isNotBlank())
@@ -193,6 +195,19 @@ class SeedDataValidationTest {
         }
 
         assertEquals(2000, c12Terms.size + seenTerms.size)
+        val c12UserFacingTrademarks = Regex(
+            "\\b(BBC|Financial Times|The Economist|The Guardian|Cambridge Proficiency|WordUp)\\b"
+        )
+        for (entry in c12Seed.entries) {
+            val userBlob = listOf(
+                entry.term, entry.definitionEn, entry.nuanceNote, entry.polishTrap,
+                entry.examples.joinToString(" ") { it.sentence }
+            ).joinToString(" ")
+            assertTrue(
+                "User-facing trademark in C1-C2 entry ${entry.term}: ${c12UserFacingTrademarks.find(userBlob)?.value}",
+                !c12UserFacingTrademarks.containsMatchIn(userBlob)
+            )
+        }
         assertEquals(1000, seenRanks.size)
         val b12BespokeArtCount = b12Seed.entries.count { it.artAssetKey.isNotBlank() }
         assertTrue("Expected >= 581 B1-B2 bespoke artworks bundled, got $b12BespokeArtCount", b12BespokeArtCount >= 581)

@@ -353,10 +353,11 @@ fun QuizArenaScreen(
     }
 
     // 60s Blitz auto-advance after answering
-    LaunchedEffect(selectedOption, activeMode, qIndex, finished, mcqReady) {
+    LaunchedEffect(selectedOption, activeMode, qIndex, finished, mcqReady, showExitConfirm) {
         val loaded = mcqQuestions
-        if (activeMode == QuizMode.BLITZ_60S && selectedOption != null && !finished && loaded != null && loaded.isNotEmpty()) {
+        if (activeMode == QuizMode.BLITZ_60S && selectedOption != null && !finished && !showExitConfirm && loaded != null && loaded.isNotEmpty()) {
             delay(420L)
+            if (showExitConfirm || finished) return@LaunchedEffect
             selectedOption = null
             if (qIndex + 1 < loaded.size) {
                 qIndex++
@@ -919,12 +920,14 @@ fun QuizArenaScreen(
                                         color = (if (LexiTheme.isApple) AppleSystemColors.redTint() else RoseError).copy(alpha = if (lc.isDark) 0.12f else 0.10f),
                                         shape = RoundedCornerShape(999.dp)
                                     ) {
-                                        Text(
-                                            text = entry.term,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = lc.accentRoseText,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                        )
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Text(
+                                                text = entry.term,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = lc.accentRoseText,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -1264,12 +1267,15 @@ fun QuizArenaScreen(
                                         }
                                     } else if (q.showImage && q.entry.visualMetaphor.isNotBlank()) {
                                         Surface(
-                                            modifier = Modifier.clip(RoundedCornerShape(999.dp)).clickable { showHint = !showHint },
+                                            modifier = Modifier
+                                                .heightIn(min = 44.dp)
+                                                .clip(RoundedCornerShape(999.dp))
+                                                .clickable { showHint = !showHint },
                                             color = (if (LexiTheme.isApple) AppleSystemColors.orangeTint() else BrandGold).copy(alpha = 0.16f),
                                             shape = RoundedCornerShape(999.dp)
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                                             ) {

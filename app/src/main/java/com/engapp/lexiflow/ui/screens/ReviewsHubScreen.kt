@@ -152,8 +152,8 @@ fun ReviewsHubScreen(
         allEntries.count { it.entryType == com.engapp.lexiflow.data.local.EntryType.PHRASAL_VERB }
     }
     val idiomsTotal = idiomsOnlyCount + phrasalsOnlyCount
-    val analytics by androidx.compose.runtime.produceState(
-        initialValue = remember { ProgressAnalytics.compute(globalEntries, studyLogs, todayEpoch, activeBand = activeBand) },
+    val analytics by androidx.compose.runtime.produceState<com.engapp.lexiflow.domain.LearningAnalyticsSummary?>(
+        initialValue = null,
         globalEntries, studyLogs, todayEpoch, activeBand
     ) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
@@ -477,12 +477,14 @@ fun ReviewsHubScreen(
 
         // 2b. 30-Day Heatmap, CEFR Mastery & Weakest Words
         item {
-            LearningAnalyticsCard(
-                summary = analytics,
-                activeBand = activeBand,
-                onOpenWord = onOpenWord,
-                showWeakestWords = true
-            )
+            analytics?.let { loaded ->
+                LearningAnalyticsCard(
+                    summary = loaded,
+                    activeBand = activeBand,
+                    onOpenWord = onOpenWord,
+                    showWeakestWords = true
+                )
+            }
         }
 
         // 3. Smart Decks Grid (2x3)
@@ -622,8 +624,8 @@ fun ReviewsHubScreen(
                         ) {
                             Text(
                                 tr(
-                                    "Centrum Quizów — Blitz 60s, Grafiki 3D, Pary, ${when (activeBand) { com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "FCE"; com.engapp.lexiflow.data.local.LevelBand.ALL -> "FCE–CPE"; com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "CPE" }}",
-                                    "Quiz Arena — 60s Blitz, 3D Art, Pairs, ${when (activeBand) { com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "FCE"; com.engapp.lexiflow.data.local.LevelBand.ALL -> "FCE–CPE"; com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "CPE" }}"
+                                    "Centrum Quizów — Blitz 60s, Grafiki 3D, Pary, ${when (activeBand) { com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B2"; com.engapp.lexiflow.data.local.LevelBand.ALL -> "B2–C2"; com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "CPE" }}",
+                                    "Quiz Arena — 60s Blitz, 3D Art, Pairs, ${when (activeBand) { com.engapp.lexiflow.data.local.LevelBand.B1_B2 -> "B2"; com.engapp.lexiflow.data.local.LevelBand.ALL -> "B2–C2"; com.engapp.lexiflow.data.local.LevelBand.C1_C2 -> "CPE" }}"
                                 ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = lc.textPrimary,

@@ -63,9 +63,11 @@ class SeedCatalogExerciseQualityTest {
         // Check words previously vulnerable to mid-word substring swaps
         val targets = catalog.filter { it.term.lowercase() in setOf("caveat", "alacrity", "ubiquitous", "nuance", "dither", "polemic") }
         assertTrue(targets.isNotEmpty())
+        var checked = 0
         for (entry in targets) {
             for (seed in 0..2) {
                 val q = PracticeExerciseGenerator.buildCollocationQuestion(entry, catalog, seed = seed) ?: continue
+                checked++
                 val distractors = q.options.filter { !it.equals(q.correctCollocation, ignoreCase = true) }
                 val correctHasIng = q.correctCollocation.contains("${entry.term}ing", ignoreCase = true)
                 val correctHasD = q.correctCollocation.contains("${entry.term}d", ignoreCase = true)
@@ -79,6 +81,7 @@ class SeedCatalogExerciseQualityTest {
                 }
             }
         }
+        assertTrue("Expected at least one collocation question checked", checked > 0)
     }
 
     @Test
@@ -198,7 +201,7 @@ class SeedCatalogExerciseQualityTest {
             count = 5,
             seed = 1
         )
-        assertTrue(questions.size <= 5)
+        assertEquals("All-duplicate translations should safely yield 0 Blitz questions", 0, questions.size)
     }
 
     @Test
@@ -218,6 +221,7 @@ class SeedCatalogExerciseQualityTest {
         val catalog = loadRealCatalog()
         val philanthropy = catalog.firstOrNull { it.term.equals("philanthropy", ignoreCase = true) }
         org.junit.Assert.assertNotNull("Expected 'philanthropy' in catalog", philanthropy)
+        var sawLibrariesSentence = false
         for (seed in 0..3) {
             val q = QuizArenaEngine.buildMcqQuestions(
                 mode = com.engapp.lexiflow.domain.QuizMode.UPGRADE_B2_C2,
@@ -228,9 +232,11 @@ class SeedCatalogExerciseQualityTest {
             ).firstOrNull()
             org.junit.Assert.assertNotNull("Expected UPGRADE_B2_C2 question for philanthropy seed=$seed", q)
             if (q!!.promptTitle.contains("libraries;")) {
+                sawLibrariesSentence = true
                 assertTrue("Middle text deleted in philanthropy: ${q.promptTitle}", q.promptTitle.contains("builds libraries; performative"))
             }
         }
+        assertTrue("Expected at least one seed to pick 'libraries;' example for philanthropy", sawLibrariesSentence)
         val engageWith = catalog.firstOrNull { it.term.equals("engage with", ignoreCase = true) }
         org.junit.Assert.assertNotNull("Expected 'engage with' in catalog", engageWith)
         val simple = QuizArenaEngine.extractSimpleB2Phrase(engageWith!!)
@@ -241,12 +247,15 @@ class SeedCatalogExerciseQualityTest {
     fun realCatalogCollocationDistractorsMatchPosOrEntryType() {
         val catalog = loadRealCatalog()
         val sample = catalog.take(100)
+        var checked = 0
         for (entry in sample) {
             val q = PracticeExerciseGenerator.buildCollocationQuestion(entry, catalog, seed = 0) ?: continue
+            checked++
             val distractors = q.options.filter { !it.equals(q.correctCollocation, ignoreCase = true) }
             assertEquals("Expected 3 distractors for ${entry.term}", 3, distractors.size)
             assertEquals("Expected distinct distractors for ${entry.term}", 3, distractors.map { it.lowercase() }.distinct().size)
         }
+        assertTrue("Expected >= 50 collocation questions checked, got $checked", checked >= 50)
     }
 
     @Test
@@ -329,8 +338,8 @@ class SeedCatalogExerciseQualityTest {
             val firstBlank = cloze!!.maskedSentence.indexOf(blanks)
             val secondBlank = cloze.maskedSentence.indexOf(blanks, firstBlank + blanks.length)
             assertTrue(
-                "Expected separable phrasal verb to preserve direct object between blanks or match cleanly: ${cloze.maskedSentence}",
-                secondBlank > firstBlank || cloze.maskedSentence.contains(blanks)
+                "Expected separable phrasal verb to preserve direct object between blanks: ${cloze.maskedSentence}",
+                secondBlank > firstBlank
             )
             assertTrue(
                 "Active recall should accept surfaceForm '${cloze.surfaceForm}'",
@@ -408,7 +417,8 @@ class SeedCatalogExerciseQualityTest {
             examplesJson = encodeExamples(listOf(com.engapp.lexiflow.data.local.ExampleSentence("Test", "One red herring hid another red herring.")))
         )
         val dupCloze = PracticeExerciseGenerator.buildClozeQuestion(dupTwoWord, catalog + dupTwoWord, seed = 0)
-        assertFalse("Duplicate 2-word term must not concat: ${dupCloze?.surfaceForm}", dupCloze?.surfaceForm == "red herring red herring")
+        org.junit.Assert.assertNotNull("Expected non-null cloze for dupTwoWord", dupCloze)
+        assertFalse("Duplicate 2-word term must not concat: ${dupCloze!!.surfaceForm}", dupCloze.surfaceForm == "red herring red herring")
 
         // PolishTrapsQuizEngine R6 checks
         val bailMasked = PolishTrapsQuizEngine.maskTargetInTrap(

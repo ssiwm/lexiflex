@@ -118,11 +118,12 @@ fun PolishTrapsQuizScreen(
     }
     val questions = questionsOrNull.orEmpty()
 
-    var index by androidx.compose.runtime.saveable.rememberSaveable(selectedCategory, roundSeed) { mutableIntStateOf(0) }
-    var selectedOption by androidx.compose.runtime.saveable.rememberSaveable(selectedCategory, roundSeed) { mutableStateOf<String?>(null) }
-    var score by androidx.compose.runtime.saveable.rememberSaveable(selectedCategory, roundSeed) { mutableIntStateOf(0) }
-    var streak by androidx.compose.runtime.saveable.rememberSaveable(selectedCategory, roundSeed) { mutableIntStateOf(0) }
+    var index by androidx.compose.runtime.saveable.rememberSaveable(activeBand.key, selectedCategory, roundSeed) { mutableIntStateOf(0) }
+    var selectedOption by androidx.compose.runtime.saveable.rememberSaveable(activeBand.key, selectedCategory, roundSeed) { mutableStateOf<String?>(null) }
+    var score by androidx.compose.runtime.saveable.rememberSaveable(activeBand.key, selectedCategory, roundSeed) { mutableIntStateOf(0) }
+    var streak by androidx.compose.runtime.saveable.rememberSaveable(activeBand.key, selectedCategory, roundSeed) { mutableIntStateOf(0) }
     val missedIds = androidx.compose.runtime.saveable.rememberSaveable(
+        activeBand.key,
         selectedCategory,
         roundSeed,
         saver = androidx.compose.runtime.saveable.listSaver<androidx.compose.runtime.snapshots.SnapshotStateList<Long>, Long>(
@@ -261,9 +262,10 @@ fun PolishTrapsQuizScreen(
                                 )
                             } else {
                                 val missedNoun = com.engapp.lexiflow.ui.i18n.plPlural(missedIds.size, "pułapka", "pułapki", "pułapek")
+                                val missedEn = if (missedIds.size == 1) "trap" else "traps"
                                 tr(
                                     "Błędnych odpowiedzi: ${missedIds.size} ($missedNoun) — wrzuć je do kolejki SRS na powtórkę.",
-                                    "You missed ${missedIds.size} trap(s) — add them to your SRS queue for review."
+                                    "You missed ${missedIds.size} $missedEn — add them to your SRS queue for review."
                                 )
                             },
                             style = MaterialTheme.typography.bodyMedium,

@@ -768,10 +768,14 @@ fun WordDetailScreen(
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = lc.textMuted,
-                                modifier = Modifier.clickable {
-                                    noteDraft = ""
-                                    editingNote = true
-                                }
+                                modifier = Modifier
+                                    .heightIn(min = 44.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable {
+                                        noteDraft = ""
+                                        editingNote = true
+                                    }
+                                    .padding(vertical = 10.dp)
                             )
                         }
                     }
@@ -802,10 +806,13 @@ fun WordDetailScreen(
                                 val spoken = item.substringBefore("(").trim()
                                 val linkedId = catalogTermToId[spoken.lowercase()]?.takeIf { it != word.id }
                                 Surface(
-                                    modifier = Modifier.clickable {
-                                        if (linkedId != null) onOpenWord(linkedId)
-                                        else viewModel.speak(spoken)
-                                    },
+                                    modifier = Modifier
+                                        .heightIn(min = 44.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .clickable {
+                                            if (linkedId != null) onOpenWord(linkedId)
+                                            else viewModel.speak(spoken)
+                                        },
                                     color = if (linkedId != null) {
                                         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                                     } else {
@@ -1110,12 +1117,15 @@ fun WordDetailScreen(
                                         } else {
                                             val isSelected = inspectedExternalSyn.equals(syn, ignoreCase = true)
                                             Surface(
-                                                modifier = Modifier.clickable {
-                                                    viewModel.speak(syn)
-                                                    inspectedExternalSyn = syn
-                                                    savedSynFeedback = null
-                                                    viewModel.clearLookupState()
-                                                },
+                                                modifier = Modifier
+                                                    .heightIn(min = 44.dp)
+                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .clickable {
+                                                        viewModel.speak(syn)
+                                                        inspectedExternalSyn = syn
+                                                        savedSynFeedback = null
+                                                        viewModel.clearLookupState()
+                                                    },
                                                 color = if (isSelected) lc.elevated else MaterialTheme.colorScheme.surfaceVariant,
                                                 shape = RoundedCornerShape(12.dp),
                                                 border = BorderStroke(

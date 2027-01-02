@@ -32,7 +32,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicBoolean
 
 data class BillingUiState(
     val isConnected: Boolean = false,
@@ -59,17 +63,33 @@ class PlayBillingManager(
     private var proProductDetails: ProductDetails? = null
     @Volatile
     private var reconnectAttempt = 0
-    @Volatile
-    private var connecting = false
+    private val connecting = AtomicBoolean(false)
     @Volatile
     private var lastLang: AppLang = AppLang.PL
     @Volatile
     private var pendingAckRetry = false
+    @Volatile
+    private var purchaseFlowActive = false
+    @Volatile
+    private var ackInFlight = false
+    private val purchaseMutex = Mutex()
 
     private sealed interface ProductQueryResult {
         data class Loaded(val details: ProductDetails) : ProductQueryResult
         data object NotFound : ProductQueryResult
         data class Error(val responseCode: Int) : ProductQueryResult
+    }
+
+    internal sealed interface AckResult {
+        data object Ok : AckResult
+        data class TransientError(val responseCode: Int) : AckResult
+        data class PermanentError(val responseCode: Int) : AckResult
+    }
+
+    init {
+        scope.launch {
+            lastLang = SettingsStore.readCachedLang(appContext)
+        }
     }
 
     private val billingClient: BillingClient = BillingClient.newBuilder(appContext)
@@ -91,12 +111,11 @@ class PlayBillingManager(
             }
             return
         }
-        if (connecting) return
-        connecting = true
+        if (!connecting.compareAndSet(false, true)) return
         try {
             billingClient.startConnection(object : BillingClientStateListener {
                 override fun onBillingSetupFinished(result: BillingResult) {
-                    connecting = false
+                    connecting.set(false)
                     if (result.responseCode == BillingResponseCode.OK) {
                         reconnectAttempt = 0
                         _state.update { it.copy(isConnected = true) }
@@ -110,13 +129,14 @@ class PlayBillingManager(
                 }
 
                 override fun onBillingServiceDisconnected() {
-                    connecting = false
+                    connecting.set(false)
+                    purchaseFlowActive = false
                     _state.update { it.copy(isConnected = false, isPurchasing = false) }
                     scheduleReconnect()
                 }
             })
         } catch (_: Throwable) {
-            connecting = false
+            connecting.set(false)
             _state.update { it.copy(isConnected = false) }
         }
     }
@@ -128,7 +148,7 @@ class PlayBillingManager(
         val delayMs = (2_000L shl attempt).coerceAtMost(8_000L)
         scope.launch {
             delay(delayMs)
-            if (!billingClient.isReady && !connecting) {
+            if (!billingClient.isReady && !connecting.get()) {
                 startConnection()
             }
         }
@@ -194,7 +214,7 @@ class PlayBillingManager(
         }
     }
 
-    private suspend fun refreshPurchasesInternal(userInitiated: Boolean, lang: AppLang) {
+    private suspend fun refreshPurchasesInternal(userInitiated: Boolean, lang: AppLang) = purchaseMutex.withLock {
         if (userInitiated) {
             _state.update { it.copy(isRestoring = true, statusMessage = null, isError = false) }
         }
@@ -208,7 +228,7 @@ class PlayBillingManager(
                 _state.update {
                     it.copy(
                         isRestoring = false,
-                        isPurchasing = false,
+                        isPurchasing = if (purchaseFlowActive) it.isPurchasing else false,
                         statusMessage = if (userInitiated) {
                             lang.pick(
                                 "Nie udało się sprawdzić zakupów w Google Play (kod ${res.billingResult.responseCode}).",
@@ -218,7 +238,7 @@ class PlayBillingManager(
                         isError = if (userInitiated) true else it.isError
                     )
                 }
-                return
+                return@withLock
             }
             val matching = res.purchasesList.filter { p ->
                 @Suppress("DEPRECATION")
@@ -229,26 +249,32 @@ class PlayBillingManager(
             val pending = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PENDING }
 
             if (purchased != null) {
-                val ackOk = acknowledgeIfNeeded(purchased)
-                pendingAckRetry = !ackOk
+                val ackResult = acknowledgeIfNeeded(purchased)
+                pendingAckRetry = ackResult is AckResult.TransientError
                 settingsStore.setProUnlocked(true)
+                purchaseFlowActive = false
                 _state.update {
                     it.copy(
                         isRestoring = false,
                         isPurchasing = false,
                         isPendingPurchase = false,
                         statusMessage = when {
-                            !ackOk -> lang.pick(
+                            ackResult is AckResult.TransientError -> lang.pick(
                                 "Odblokowano LexiFlow Pro! Potwierdzenie w Google Play zostanie ponowione automatycznie po powrocie do sieci.",
                                 "LexiFlow Pro unlocked! Google Play confirmation will retry automatically when back online."
+                            )
+                            ackResult is AckResult.PermanentError -> lang.pick(
+                                "Odblokowano LexiFlow Pro, ale potwierdzenie zakupu w Google Play zwróciło błąd (kod ${ackResult.responseCode}). Skontaktuj się ze wsparciem.",
+                                "LexiFlow Pro unlocked, but Google Play confirmation returned an error (code ${ackResult.responseCode}). Please contact support."
                             )
                             userInitiated -> lang.pick("Przywrócono zakup LexiFlow Pro! ✓", "LexiFlow Pro purchase restored! ✓")
                             else -> it.statusMessage
                         },
-                        isError = false
+                        isError = ackResult is AckResult.PermanentError
                     )
                 }
             } else if (pending != null) {
+                purchaseFlowActive = false
                 _state.update {
                     it.copy(
                         isRestoring = false,
@@ -263,12 +289,14 @@ class PlayBillingManager(
                 }
             } else {
                 // Confirmed OK response from Google Play with zero owned Pro purchase
-                pendingAckRetry = false
-                settingsStore.setProUnlocked(false)
+                if (!ackInFlight) {
+                    pendingAckRetry = false
+                    settingsStore.setProUnlocked(false)
+                }
                 _state.update {
                     it.copy(
                         isRestoring = false,
-                        isPurchasing = false,
+                        isPurchasing = if (purchaseFlowActive) it.isPurchasing else false,
                         isPendingPurchase = false,
                         statusMessage = if (userInitiated) {
                             lang.pick(
@@ -286,7 +314,7 @@ class PlayBillingManager(
             _state.update {
                 it.copy(
                     isRestoring = false,
-                    isPurchasing = false,
+                    isPurchasing = if (purchaseFlowActive) it.isPurchasing else false,
                     statusMessage = if (userInitiated) {
                         lang.pick(
                             "Wystąpił błąd podczas przywracania zakupu.",
@@ -318,19 +346,23 @@ class PlayBillingManager(
         }
         val details = proProductDetails
         if (details == null) {
+            val activityRef = WeakReference(activity)
             _state.update { it.copy(isPurchasing = true, statusMessage = null, isError = false) }
             scope.launch {
                 when (val q = queryProProductDetails()) {
                     is ProductQueryResult.Loaded -> {
                         withContext(Dispatchers.Main.immediate) {
-                            if (activity.isFinishing || activity.isDestroyed) {
+                            val act = activityRef.get()
+                            if (act == null || act.isFinishing || act.isDestroyed) {
+                                purchaseFlowActive = false
                                 _state.update { it.copy(isPurchasing = false) }
                             } else {
-                                launchBillingFlowInternal(activity, q.details, lang)
+                                launchBillingFlowInternal(act, q.details, lang)
                             }
                         }
                     }
                     is ProductQueryResult.NotFound -> {
+                        purchaseFlowActive = false
                         _state.update {
                             it.copy(
                                 isPurchasing = false,
@@ -343,6 +375,7 @@ class PlayBillingManager(
                         }
                     }
                     is ProductQueryResult.Error -> {
+                        purchaseFlowActive = false
                         _state.update {
                             it.copy(
                                 isPurchasing = false,
@@ -367,13 +400,15 @@ class PlayBillingManager(
         lang: AppLang
     ) {
         if (activity.isFinishing || activity.isDestroyed) {
+            purchaseFlowActive = false
             _state.update { it.copy(isPurchasing = false) }
             return
         }
+        purchaseFlowActive = true
         _state.update { it.copy(isPurchasing = true, statusMessage = null, isError = false) }
         try {
-            val offerToken = details.oneTimePurchaseOfferDetailsList
-                ?.firstOrNull()
+            val offers = details.oneTimePurchaseOfferDetailsList.orEmpty()
+            val offerToken = (offers.firstOrNull { it.offerTags.isNullOrEmpty() } ?: offers.firstOrNull())
                 ?.offerToken
             val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
                 .setProductDetails(details)
@@ -386,6 +421,7 @@ class PlayBillingManager(
                 .build()
             val result = billingClient.launchBillingFlow(activity, flowParams)
             if (result.responseCode != BillingResponseCode.OK) {
+                purchaseFlowActive = false
                 _state.update {
                     it.copy(
                         isPurchasing = false,
@@ -398,6 +434,7 @@ class PlayBillingManager(
                 }
             }
         } catch (_: Throwable) {
+            purchaseFlowActive = false
             _state.update {
                 it.copy(
                     isPurchasing = false,
@@ -412,6 +449,7 @@ class PlayBillingManager(
     }
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
+        purchaseFlowActive = false
         val lang = lastLang
         when (result.responseCode) {
             BillingResponseCode.OK -> {
@@ -425,46 +463,51 @@ class PlayBillingManager(
                     return
                 }
                 scope.launch {
-                    val purchased = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PURCHASED }
-                    val pending = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PENDING }
-                    when {
-                        purchased != null -> {
-                            val ackOk = acknowledgeIfNeeded(purchased)
-                            pendingAckRetry = !ackOk
-                            settingsStore.setProUnlocked(true)
-                            _state.update {
-                                it.copy(
-                                    isPurchasing = false,
-                                    isPendingPurchase = false,
-                                    statusMessage = if (ackOk) {
-                                        lang.pick(
-                                            "Dziękujemy! LexiFlow Pro jest teraz odblokowane na zawsze. ✓",
-                                            "Thank you! LexiFlow Pro is now unlocked forever. ✓"
-                                        )
-                                    } else {
-                                        lang.pick(
-                                            "Zakup odebrany! Potwierdzenie w Google Play zostanie dokończone automatycznie po połączeniu z siecią.",
-                                            "Purchase received! Google Play confirmation will finish automatically when back online."
-                                        )
-                                    },
-                                    isError = false
-                                )
+                    purchaseMutex.withLock {
+                        val purchased = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+                        val pending = matching.firstOrNull { it.purchaseState == Purchase.PurchaseState.PENDING }
+                        when {
+                            purchased != null -> {
+                                val ackResult = acknowledgeIfNeeded(purchased)
+                                pendingAckRetry = ackResult is AckResult.TransientError
+                                settingsStore.setProUnlocked(true)
+                                _state.update {
+                                    it.copy(
+                                        isPurchasing = false,
+                                        isPendingPurchase = false,
+                                        statusMessage = when (ackResult) {
+                                            is AckResult.Ok -> lang.pick(
+                                                "Dziękujemy! LexiFlow Pro jest teraz odblokowane na zawsze. ✓",
+                                                "Thank you! LexiFlow Pro is now unlocked forever. ✓"
+                                            )
+                                            is AckResult.TransientError -> lang.pick(
+                                                "Zakup odebrany! Potwierdzenie w Google Play zostanie dokończone automatycznie po połączeniu z siecią.",
+                                                "Purchase received! Google Play confirmation will finish automatically when back online."
+                                            )
+                                            is AckResult.PermanentError -> lang.pick(
+                                                "Zakup odebrany, ale potwierdzenie w Google Play zwróciło błąd (kod ${ackResult.responseCode}). Skontaktuj się ze wsparciem.",
+                                                "Purchase received, but Google Play confirmation returned an error (code ${ackResult.responseCode}). Please contact support."
+                                            )
+                                        },
+                                        isError = ackResult is AckResult.PermanentError
+                                    )
+                                }
                             }
-                        }
-                        pending != null -> {
-                            _state.update {
-                                it.copy(
-                                    isPurchasing = false,
-                                    isPendingPurchase = true,
-                                    statusMessage = lang.pick(
-                                        "Płatność oczekuje na zaksięgowanie w Google Play.",
-                                        "Your payment is pending settlement in Google Play."
-                                    ),
-                                    isError = false
-                                )
+                            pending != null -> {
+                                _state.update {
+                                    it.copy(
+                                        isPurchasing = false,
+                                        isPendingPurchase = true,
+                                        statusMessage = lang.pick(
+                                            "Płatność oczekuje na zaksięgowanie w Google Play.",
+                                            "Your payment is pending settlement in Google Play."
+                                        ),
+                                        isError = false
+                                    )
+                                }
                             }
+                            else -> _state.update { it.copy(isPurchasing = false) }
                         }
-                        else -> _state.update { it.copy(isPurchasing = false) }
                     }
                 }
             }
@@ -490,29 +533,40 @@ class PlayBillingManager(
         }
     }
 
-    private suspend fun acknowledgeIfNeeded(purchase: Purchase): Boolean {
-        if (purchase.isAcknowledged) return true
-        val params = AcknowledgePurchaseParams.newBuilder()
-            .setPurchaseToken(purchase.purchaseToken)
-            .build()
-        val backoffMs = longArrayOf(0L, 500L, 1_500L)
-        for (attempt in backoffMs.indices) {
-            if (backoffMs[attempt] > 0L) delay(backoffMs[attempt])
-            try {
-                val ackResult = billingClient.acknowledgePurchase(params)
-                if (ackResult.responseCode == BillingResponseCode.OK) return true
-                val transient = ackResult.responseCode == BillingResponseCode.SERVICE_UNAVAILABLE ||
-                    ackResult.responseCode == BillingResponseCode.SERVICE_DISCONNECTED ||
-                    ackResult.responseCode == BillingResponseCode.NETWORK_ERROR ||
-                    ackResult.responseCode == BillingResponseCode.ERROR
-                if (!transient) return false
-            } catch (ce: CancellationException) {
-                throw ce
-            } catch (_: Throwable) {
-                // Retry on next backoff step
+    private suspend fun acknowledgeIfNeeded(purchase: Purchase): AckResult {
+        if (purchase.isAcknowledged) return AckResult.Ok
+        ackInFlight = true
+        try {
+            val params = AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(purchase.purchaseToken)
+                .build()
+            val backoffMs = longArrayOf(0L, 500L, 1_500L)
+            var lastCode = BillingResponseCode.ERROR
+            for (attempt in backoffMs.indices) {
+                if (backoffMs[attempt] > 0L) delay(backoffMs[attempt])
+                try {
+                    val ackResult = billingClient.acknowledgePurchase(params)
+                    if (ackResult.responseCode == BillingResponseCode.OK) return AckResult.Ok
+                    lastCode = ackResult.responseCode
+                    if (!isTransientAckError(lastCode)) return AckResult.PermanentError(lastCode)
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: Throwable) {
+                    lastCode = BillingResponseCode.ERROR
+                }
             }
+            return AckResult.TransientError(lastCode)
+        } finally {
+            ackInFlight = false
         }
-        return false
+    }
+
+    internal companion object {
+        fun isTransientAckError(responseCode: Int): Boolean =
+            responseCode == BillingResponseCode.SERVICE_UNAVAILABLE ||
+                responseCode == BillingResponseCode.SERVICE_DISCONNECTED ||
+                responseCode == BillingResponseCode.NETWORK_ERROR ||
+                responseCode == BillingResponseCode.ERROR
     }
 
     fun hasPendingAckRetry(): Boolean = pendingAckRetry

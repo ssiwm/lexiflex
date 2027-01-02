@@ -437,13 +437,16 @@ class QuizArenaEngineTest {
             makeEntry(id = 905, term = "ephemeral", pl = "ulotny", level = "C2", syns = listOf("fleeting", "transient")),
             makeEntry(id = 906, term = "austere", pl = "surowy", level = "C1", syns = listOf("stark", "spartan"))
         )
+        var checked = 0
         for (seed in 0..15) {
             val qs = QuizArenaEngine.buildMcqQuestions(QuizMode.SYNONYMS_REGISTER, listOf(pool[0]), pool, count = 1, seed = seed)
             val q = qs.firstOrNull() ?: continue
+            checked++
             val wrong = q.options.filter { it != q.correctOption }
             assertFalse("Shared-synonym term 'pellucid' must not be a wrong distractor for 'lucid': ${q.options}", wrong.any { it.equals("pellucid", ignoreCase = true) })
             assertFalse("Shared synonym 'clear' must not be a wrong distractor for 'lucid': ${q.options}", wrong.any { it.equals("clear", ignoreCase = true) })
             assertFalse("Shared synonym 'transparent' must not be a wrong distractor for 'lucid': ${q.options}", wrong.any { it.equals("transparent", ignoreCase = true) })
         }
+        assertTrue("Expected at least one SYNONYMS_REGISTER question checked", checked > 0)
     }
 }

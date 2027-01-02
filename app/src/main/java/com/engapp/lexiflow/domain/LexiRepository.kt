@@ -39,6 +39,8 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -79,7 +81,13 @@ class LexiRepository(
         clockPulseFlow.value = System.currentTimeMillis()
     }
 
-    suspend fun ensureSeeded() = seedImporter.syncSeedCatalog()
+    private val _catalogReadyFlow = MutableStateFlow(false)
+    val catalogReadyFlow: StateFlow<Boolean> = _catalogReadyFlow.asStateFlow()
+
+    suspend fun ensureSeeded() {
+        seedImporter.syncSeedCatalog()
+        _catalogReadyFlow.value = true
+    }
 
     val settingsFlow: Flow<AppSettings> = settingsStore.settingsFlow
     val allEntriesFlow: Flow<List<VocabEntryEntity>> = dao.observeAllEntries()
@@ -478,7 +486,7 @@ class LexiRepository(
                         term = cleanTerm,
                         phoneticUk = phoneticUk,
                         phoneticUs = phoneticUs,
-                        audioUkUrl = audioUkUrl,
+                        audioUkUrl = audioUkUrl.takeIf { BackupCodec.isValidSyntacticPublicHttpsUrl(it) }.orEmpty(),
                         partOfSpeech = partOfSpeech.ifBlank { "noun" },
                         cefrLevel = cefrLevel.ifBlank { defaultCefr },
                         registerTag = registerTag.ifBlank { "Neutral" },
@@ -866,10 +874,10 @@ class LexiRepository(
                 candidates.add(
                     VocabEntryEntity(
                         term = row.term.trim(),
-                        phoneticUk = row.phoneticUk,
-                        phoneticUs = row.phoneticUk,
+                        phoneticUk = row.phoneticUk.ifBlank { row.phoneticUs },
+                        phoneticUs = row.phoneticUs.ifBlank { row.phoneticUk },
                         partOfSpeech = "word",
-                        cefrLevel = row.cefrLevel.ifBlank { "C1" },
+                        cefrLevel = row.cefrLevel.ifBlank { defaultCefr },
                         registerTag = "Neutral",
                         entryType = entryType,
                         definitionEn = row.definitionEn.ifBlank { "Imported from CSV/Anki deck." },

@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -627,7 +628,9 @@ fun RoleplayScreen(
                                             color = lc.elevated,
                                             shape = RoundedCornerShape(8.dp)
                                         ) {
-                                            Text("+ $c", style = MaterialTheme.typography.labelSmall, color = lc.accentCyan, modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp))
+                                            Box(contentAlignment = Alignment.Center) {
+                                                Text("+ $c", style = MaterialTheme.typography.labelSmall, color = lc.accentCyan, modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp))
+                                            }
                                         }
                                     }
                                 }
@@ -937,11 +940,15 @@ fun RoleplayScreen(
                                 TextButton(
                                     onClick = {
                                         val failed = state.lastFailedMessage
-                                            ?: state.messages.lastOrNull { it.fromUser }?.text
                                         if (!failed.isNullOrBlank()) {
-                                            composer = failed
+                                            if (composer.isBlank()) {
+                                                viewModel.sendRoleplayMessage(failed)
+                                            } else {
+                                                viewModel.sendRoleplayMessage(failed)
+                                            }
+                                        } else {
+                                            viewModel.clearRoleplayError()
                                         }
-                                        viewModel.clearRoleplayError()
                                     }
                                 ) {
                                     Text(tr("Ponów", "Retry"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
@@ -1039,7 +1046,7 @@ fun RoleplayScreen(
         var roleDraft by rememberSaveable { mutableStateOf("") }
         var settingDraft by rememberSaveable { mutableStateOf("") }
         var registerDraft by rememberSaveable { mutableStateOf("Executive") }
-        val registers = listOf("Executive", "Interview", "Academic", "Native UK", "Diplomacy")
+        val registers = listOf("Executive", "Interview", "Academic", if (isUsAccent) "Native US" else "Native UK", "Diplomacy")
         val suggestedWords = remember(toLearnEntries, allEntries, activeBand) {
             (toLearnEntries + allEntries)
                 .filter { activeBand.matchesEntry(it) }
@@ -1186,7 +1193,7 @@ fun RoleplayScreen(
                             fontWeight = FontWeight.Bold
                         )
                     }
-                    items(transcript, key = { it.id }) { msg ->
+                    itemsIndexed(transcript, key = { idx, msg -> "${idx}_${msg.id}" }) { _, msg ->
                         Surface(
                             color = if (msg.fromUser) (if (isApple) AppleSystemColors.indigoTint() else BrandPurple).copy(alpha = if (lc.isDark) 0.16f else 0.10f) else lc.elevated,
                             shape = RoundedCornerShape(12.dp),

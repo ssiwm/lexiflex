@@ -79,8 +79,7 @@ data class LookupUiState(
 data class WritingUiState(
     val isAnalyzing: Boolean = false,
     val latestEvaluation: WritingEvaluation? = null,
-    val error: String? = null,
-    val lastFailedMessage: String? = null
+    val error: String? = null
 )
 
 data class SettingsTestState(
@@ -113,8 +112,7 @@ data class ArtBatchState(
     val total: Int = 0,
     val currentTerm: String = "",
     val lastSavedPath: String = "",
-    val error: String? = null,
-    val lastFailedMessage: String? = null
+    val error: String? = null
 )
 
 data class AudioWarmupState(
@@ -162,8 +160,7 @@ data class ArticleFetchUiState(
     val fetchedTitle: String = "",
     val fetchedBody: String = "",
     val sourceUrl: String = "",
-    val error: String? = null,
-    val lastFailedMessage: String? = null
+    val error: String? = null
 )
 
 data class ArticleAudioState(
@@ -218,11 +215,13 @@ class LexiViewModel(
         viewModelScope.launch {
             val removed = britishAudioPlayer.clearAudioCache()
             _audioCacheStats.value = britishAudioPlayer.getCacheStats()
+            val mp3Pl = com.engapp.lexiflow.ui.i18n.plPlural(removed, "plik", "pliki", "plików")
+            val mp3En = if (removed == 1) "file" else "files"
             _audioWarmupState.value = AudioWarmupState(
                 isRunning = false,
                 message = lang().pick(
-                    "Usunięto $removed plików MP3 z pamięci podręcznej.",
-                    "Cleared $removed cached MP3 files."
+                    "Usunięto $removed $mp3Pl MP3 z pamięci podręcznej.",
+                    "Cleared $removed cached MP3 $mp3En."
                 )
             )
         }
@@ -262,8 +261,10 @@ class LexiViewModel(
         )
     )
 
-    val catalogLoaded: StateFlow<Boolean> = repository.allEntriesFlow
-        .map { true }
+    val catalogLoaded: StateFlow<Boolean> = combine(
+        repository.allEntriesFlow,
+        repository.catalogReadyFlow
+    ) { entries, ready -> ready || entries.isNotEmpty() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     fun launchProPurchase(activity: android.app.Activity) {
@@ -835,9 +836,11 @@ class LexiViewModel(
             repository.appendAiExamples(wordId)
                 .onSuccess { added ->
                     if (enrichDetailWordId == wordId) {
+                        val exPl = com.engapp.lexiflow.ui.i18n.plPlural(added, "nowy przykład", "nowe przykłady", "nowych przykładów")
+                        val exEn = if (added == 1) "fresh AI example" else "fresh AI examples"
                         _aiEnrichDetailState.value = lang().pick(
-                            "Dodano $added nowe przykłady AI.",
-                            "Added $added fresh AI example(s)."
+                            "Dodano $added $exPl AI.",
+                            "Added $added $exEn."
                         )
                     }
                 }

@@ -20,8 +20,8 @@ android {
         applicationId = "com.engapp.lexiflow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 59
-        versionName = "1.51.1"
+        versionCode = 60
+        versionName = "1.51.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -59,7 +59,9 @@ android {
     val allowDebugReleaseSigning = providers.gradleProperty("allowDebugReleaseSigning")
         .orNull?.equals("true", ignoreCase = true) == true
     val isBundleReleaseRequested = gradle.startParameter.taskNames.any {
-        it.substringAfterLast(':').equals("bundleRelease", ignoreCase = true)
+        val task = it.substringAfterLast(':')
+        task.equals("bundleRelease", ignoreCase = true) ||
+            task.equals("assembleRelease", ignoreCase = true)
     }
 
     if (hasPartialOrConfiguredSigning && !hasReleaseSigning) {

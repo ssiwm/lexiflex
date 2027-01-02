@@ -2396,10 +2396,11 @@ fun SettingsScreen(
                                 } else {
                                     tr("Zapisano kopię zapasową", "Backup saved")
                                 }
+                                val sdEn = if (fb.studyDays == 1) "study day" else "study days"
                                 "$prefix (${fb.sizeKb} KB): ${
                                     tr(
                                         "${fb.trackedWords} ${plPlural(fb.trackedWords, "słowo SRS", "słowa SRS", "słów SRS")}, ${fb.customWords} ${plPlural(fb.customWords, "własne", "własne", "własnych")}, ${fb.studyDays} ${plPlural(fb.studyDays, "dzień historii", "dni historii", "dni historii")}.",
-                                        "${fb.trackedWords} SRS words, ${fb.customWords} custom, ${fb.studyDays} study days."
+                                        "${fb.trackedWords} ${if (fb.trackedWords == 1) "SRS word" else "SRS words"}, ${fb.customWords} custom, ${fb.studyDays} $sdEn."
                                     )
                                 }" to LexiTheme.colors.accentGreenText
                             }
@@ -2410,7 +2411,7 @@ fun SettingsScreen(
                                 } else ""
                                 tr(
                                     "Przywrócono kopię v${s.version}: ${s.progressRestored} ${plPlural(s.progressRestored, "słowo SRS", "słowa SRS", "słów SRS")}, ${s.customWordsRestored} ${plPlural(s.customWordsRestored, "własne", "własne", "własnych")}, ${s.studyDaysRestored} ${plPlural(s.studyDaysRestored, "dzień historii", "dni historii", "dni historii")}, ${s.writingRestored} ${plPlural(s.writingRestored, "wpis pisania", "wpisy pisania", "wpisów pisania")}$settingsNote.",
-                                    "Restored v${s.version} backup: ${s.progressRestored} SRS words, ${s.customWordsRestored} custom, ${s.studyDaysRestored} study days, ${s.writingRestored} writing entries$settingsNote."
+                                    "Restored v${s.version} backup: ${s.progressRestored} ${if (s.progressRestored == 1) "SRS word" else "SRS words"}, ${s.customWordsRestored} custom, ${s.studyDaysRestored} ${if (s.studyDaysRestored == 1) "study day" else "study days"}, ${s.writingRestored} ${if (s.writingRestored == 1) "writing entry" else "writing entries"}$settingsNote."
                                 ) to LexiTheme.colors.accentGreenText
                             }
                             is BackupFeedbackState.Error -> {
@@ -2450,10 +2451,10 @@ fun SettingsScreen(
                     val pkgInfo = remember(context) {
                         runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     }
-                    val verName = pkgInfo?.versionName ?: "1.51.1"
+                    val verName = pkgInfo?.versionName ?: "1.51.2"
                     val verCode = pkgInfo?.let {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
-                    } ?: 59L
+                    } ?: 60L
                     Text(
                         text = "LexiFlow B1–C2  v$verName (build $verCode)",
                         style = MaterialTheme.typography.titleSmall,

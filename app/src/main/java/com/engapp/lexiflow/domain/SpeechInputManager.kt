@@ -110,7 +110,7 @@ class SpeechInputManager(context: Context) {
                     _state.value = _state.value.copy(
                         isListening = false,
                         rmsDb = 0f,
-                        errorMessage = mapErrorMessage(error, lang)
+                        errorMessage = mapErrorMessage(error, lang, localeTag)
                     )
                 }
 
@@ -242,7 +242,7 @@ class SpeechInputManager(context: Context) {
         }
     }
 
-    private fun mapErrorMessage(error: Int, lang: AppLang): String = when (error) {
+    private fun mapErrorMessage(error: Int, lang: AppLang, localeTag: String = "en-GB"): String = when (error) {
         SpeechRecognizer.ERROR_NO_MATCH ->
             lang.pick("Nie udało się rozpoznać wypowiedzi — spróbuj ponownie.", "Couldn't match speech — try again.")
         SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
@@ -250,7 +250,10 @@ class SpeechInputManager(context: Context) {
         SpeechRecognizer.ERROR_AUDIO ->
             lang.pick("Problem z rejestracją audio z mikrofonu.", "Audio recording error on microphone.")
         SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
-            lang.pick("Brak połączenia do rozpoznawania mowy (zainstaluj pakiet en-GB offline lub użyj Shadowingu).", "Network error for speech recognition (install offline en-GB pack or use Shadowing).")
+            lang.pick(
+                "Brak połączenia do rozpoznawania mowy (zainstaluj pakiet $localeTag offline lub użyj Shadowingu).",
+                "Network error for speech recognition (install offline $localeTag pack or use Shadowing)."
+            )
         SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
             lang.pick("Brak uprawnienia do mikrofonu.", "Microphone permission is required.")
         SpeechRecognizer.ERROR_RECOGNIZER_BUSY ->

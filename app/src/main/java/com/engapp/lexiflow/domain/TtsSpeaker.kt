@@ -458,6 +458,12 @@ class TtsSpeaker(context: Context) {
                         _isReady.value = false
                         boundEnginePackage = ""
                         readySignal = CompletableDeferred()
+                        synchronized(stateLock) {
+                            stopSeq.incrementAndGet()
+                            speakSeq.incrementAndGet()
+                            pendingSpeak = null
+                            activeUtteranceId = null
+                        }
                         s to prevSig
                     }
                     if (!oldSignal.isCompleted) oldSignal.complete(false)

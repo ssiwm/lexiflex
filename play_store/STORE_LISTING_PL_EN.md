@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.51.1 / build 59**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.51.2 / build 60**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,709** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.51.1`) | **403** | 500 | OK |
+| `en-GB` | Release Notes (`v1.51.2`) | **374** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,606** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.51.1`) | **405** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.51.2`) | **377** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.51.1` (`versionCode = 59`) |
+| **Version** | `1.51.2` (`versionCode = 60`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -93,12 +93,12 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.51.1 (build 59)` (limit: 500 chars)
+### Release Notes — `v1.51.2 (build 60)` (limit: 500 chars)
 ```text
-• Fixed Roleplay crash on Retry after network errors & hardened Google Play Billing (UI-thread launch, retryable acknowledgment, safe restore state).
-• Closed cold-start paywall bypass on external intents & refreshed trial state on resume.
-• Fixed Shadowing dark-mode contrast, Neon lock badge sizing, SRS Back & Quiz timer dialogs.
-• Full UK/US parity across quizzes, AI coach, CSV & widget scaling.
+• Hardened Google Play Billing (serialized state, retryable ack on resume, permanent vs transient errors).
+• Fixed Audio Commute focus resume, sleep-timer pause handling & TTS rebind cleanup.
+• Fixed Blitz auto-advance behind quit dialog, Roleplay retry draft safety & pill centering.
+• Full CSV UK/US IPA round-trip, catalog trademark cleanup & mid-session trial gating.
 ```
 
 ---
@@ -158,10 +158,10 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.51.1 (build 59)` (limit: 500 znaków)
+### Informacje o wersji — `v1.51.2 (build 60)` (limit: 500 znaków)
 ```text
-• Naprawiono błąd „Ponów” w Roleplay oraz wzmocniono Google Play Billing (wątek UI, ponawianie potwierdzenia zakupu, brak blokady przycisków).
-• Uszczelniono kontrolę dostępu Pro przy starcie z widżetu/powiadomień i odświeżanie okresu próbnego.
-• Poprawiono kontrast Shadowing, rozmiar kłódki Neon, Back w SRS oraz pauzę timera w quizach.
-• Pełna spójność UK/US w quizach, AI, CSV i skalowaniu widżetu.
+• Wzmocniono Google Play Billing (serializacja stanu, ponawianie ack przy wznowieniu, rozdzielenie błędów).
+• Poprawiono wznawianie Audio Commute po AudioFocus, timer snu i zmianę silnika TTS.
+• Naprawiono auto-przewijanie Blitz za dialogiem wyjścia, szkic Roleplay i centrowanie etykiet.
+• Poprawny round-trip CSV UK/US, neutralizacja marek w katalogu i bramki Pro w sesji.
 ```

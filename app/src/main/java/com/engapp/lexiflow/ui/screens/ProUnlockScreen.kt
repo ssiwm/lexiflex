@@ -150,8 +150,8 @@ fun ProUnlockScreen(
     val perks = listOf(
         Triple(
             Icons.AutoMirrored.Filled.MenuBook,
-            tr("2 000 haseł B1–C2 + 20 ścieżek", "2,000 B1-C2 entries + 20 tracks"),
-            tr("Pełne pakiety B1–B2 i C1–C2, idiomy, phrasal verbs i pułapki PL.", "Full B1-B2 and C1-C2 packs, idioms, phrasal verbs & Polish traps.")
+            tr("2 000 haseł B1–C2 + 20 ścieżek", "2,000 B1–C2 entries + 20 tracks"),
+            tr("Pełne pakiety B1–B2 i C1–C2, idiomy, phrasal verbs i pułapki PL.", "Full B1–B2 and C1–C2 packs, idioms, phrasal verbs & Polish traps.")
         ),
         Triple(
             Icons.Default.Palette,

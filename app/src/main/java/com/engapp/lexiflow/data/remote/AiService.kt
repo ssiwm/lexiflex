@@ -369,6 +369,12 @@ class AiService(
         )
     }
 
+    internal fun sanitizeImagePrompt(raw: String): String =
+        raw
+            .replace(Regex("(?i)\\b(?:Pixar|DreamWorks|Disney)(?:-style)?\\b"), "stylized 3D animated storybook")
+            .replace(Regex("\\s{2,}"), " ")
+            .trim()
+
     suspend fun generateIllustrationBytes(
         term: String,
         definition: String,
@@ -388,8 +394,9 @@ class AiService(
             )
         }
         val prompt = if (imagePrompt.isNotBlank()) {
+            val cleaned = sanitizeImagePrompt(imagePrompt)
             val suffix = "square 1:1 composition, strictly NO text, NO letters, NO words, NO logos."
-            if (imagePrompt.contains("no text", ignoreCase = true)) imagePrompt else "$imagePrompt, $suffix"
+            if (cleaned.contains("no text", ignoreCase = true)) cleaned else "$cleaned, $suffix"
         } else {
             buildString {
                 append("Stylized 3D animated storybook illustration, stylized 3D animated film quality render, ")

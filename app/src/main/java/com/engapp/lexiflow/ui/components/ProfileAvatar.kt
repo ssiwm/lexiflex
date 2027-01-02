@@ -49,8 +49,8 @@ fun profileAvatarIcon(avatarId: String): ImageVector? = when (avatarId) {
 @Composable
 fun ProfileAvatar(
     profile: UserProfile,
-    sizeDp: Int = 52,
     modifier: Modifier = Modifier,
+    sizeDp: Int = 52,
     onClick: (() -> Unit)? = null
 ) {
     val palette = ProfileCatalog.paletteByKey(profile.avatarColorKey)

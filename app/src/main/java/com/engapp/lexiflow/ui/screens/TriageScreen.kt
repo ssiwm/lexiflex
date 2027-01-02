@@ -666,10 +666,10 @@ fun TriageScreen(
                                         color = if (isApple) AppleSystemColors.blueTint() else lc.textSecondary,
                                         textDecoration = if (isApple) TextDecoration.None else TextDecoration.Underline,
                                         modifier = Modifier
-                                            .heightIn(min = 44.dp)
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(8.dp))
                                             .clickable { onOpenWord(entry.id) }
-                                            .padding(horizontal = 8.dp, vertical = 10.dp)
+                                            .heightIn(min = 44.dp)
+                                            .padding(horizontal = 10.dp, vertical = 10.dp)
                                     )
                                 }
                                 Row(

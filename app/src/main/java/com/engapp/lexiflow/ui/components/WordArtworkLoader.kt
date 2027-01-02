@@ -191,9 +191,9 @@ fun WordIllustrationImage(
 fun WordIllustrationImage(
     term: String,
     visualScene: String,
+    modifier: Modifier = Modifier,
     artAssetKey: String = "",
     customImagePath: String = "",
-    modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
     blurred: Boolean = false,
     contentDescription: String? = null

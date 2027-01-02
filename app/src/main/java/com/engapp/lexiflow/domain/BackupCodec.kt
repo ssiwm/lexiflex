@@ -692,8 +692,9 @@ object BackupCodec {
                 val incObj = JsonParser.parseString(validQuizJson).asJsonObject
                 incObj.entrySet().forEach { (k, el) ->
                     if (k.isNotBlank() && el != null && el.isJsonPrimitive && el.asJsonPrimitive.isNumber) {
-                        val v = runCatching { el.asInt }.getOrNull()
-                        if (v != null && v >= 0) {
+                        val vLong = runCatching { el.asLong }.getOrNull()
+                        if (vLong != null && vLong >= 0L) {
+                            val v = vLong.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
                             val prev = out[k] ?: 0
                             if (v > prev) out[k] = v
                         }

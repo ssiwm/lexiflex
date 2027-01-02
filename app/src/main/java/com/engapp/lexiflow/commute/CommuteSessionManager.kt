@@ -266,17 +266,21 @@ class CommuteSessionManager(
         sleepTimerJob = scope.launch {
             var lastTickMs = android.os.SystemClock.elapsedRealtime()
             while (_state.value.sleepTimerRemainingMs > 0L) {
+                val sBefore = _state.value
+                if (!sBefore.isPlaying) return@launch
+                if (sBefore.isPaused) {
+                    val resumed = _state.first { !it.isPlaying || !it.isPaused }
+                    if (!resumed.isPlaying) return@launch
+                    lastTickMs = android.os.SystemClock.elapsedRealtime()
+                    continue
+                }
                 delay(1_000L)
                 val nowMs = android.os.SystemClock.elapsedRealtime()
                 val elapsed = (nowMs - lastTickMs).coerceAtLeast(0L)
                 lastTickMs = nowMs
                 val s = _state.value
-                if (!s.isPlaying) {
-                    return@launch
-                }
-                if (s.isPaused) {
-                    continue
-                }
+                if (!s.isPlaying) return@launch
+                if (s.isPaused) continue
                 val remaining = (s.sleepTimerRemainingMs - elapsed).coerceAtLeast(0L)
                 _state.value = s.copy(sleepTimerRemainingMs = remaining)
             }
@@ -292,6 +296,7 @@ class CommuteSessionManager(
         val current = _state.value.currentEntry ?: return
         val badgeKey = "KNOWN:${current.term}"
         if (_state.value.lastActionBadge == badgeKey) return
+        val expectedSeq = loadSeq.get()
         _state.value = _state.value.copy(lastActionBadge = badgeKey)
         scope.launch {
             try {
@@ -304,6 +309,7 @@ class CommuteSessionManager(
                 }
                 return@launch
             }
+            if (loadSeq.get() != expectedSeq) return@launch
             val s = _state.value
             val removedIdx = s.playlist.indexOfFirst { it.id == current.id }
             val updatedList = s.playlist.filterNot { it.id == current.id }
@@ -408,6 +414,7 @@ class CommuteSessionManager(
 
     fun pause(fromTransientFocusLoss: Boolean = false) {
         if (!_state.value.isPlaying && !isStarting()) return
+        val wasNotPlaying = !_state.value.isPlaying
         if (!fromTransientFocusLoss) pausedByTransientFocus = false
         loadSeq.incrementAndGet()
         startJob?.cancel()
@@ -415,8 +422,18 @@ class CommuteSessionManager(
         playbackJob?.cancel()
         playbackJob = null
         britishAudioPlayer.stop()
-        if (!fromTransientFocusLoss) {
+        if (!fromTransientFocusLoss || wasNotPlaying) {
             abandonAudioFocus()
+        }
+        if (wasNotPlaying) {
+            _state.value = _state.value.copy(
+                isPlaying = false,
+                isPaused = false,
+                isTransientFocusPause = false,
+                stage = CommuteStage.IDLE,
+                pauseRemainingMs = 0L
+            )
+            return
         }
         _state.value = _state.value.copy(
             isPlaying = true,
@@ -692,10 +709,24 @@ class CommuteSessionManager(
                             if (pausedByTransientFocus && _state.value.isPlaying && _state.value.isPaused) {
                                 pausedByTransientFocus = false
                                 onSessionStarting?.invoke()
+                                val fgsOk = startForegroundServiceSafely()
+                                if (!fgsOk) {
+                                    abandonAudioFocus()
+                                    _state.value = _state.value.copy(
+                                        isPlaying = false,
+                                        isPaused = false,
+                                        isTransientFocusPause = false,
+                                        stage = CommuteStage.IDLE
+                                    )
+                                    stopForegroundServiceSafely()
+                                    notifyService()
+                                    return@launch
+                                }
                                 _state.value = _state.value.copy(
                                     isPaused = false,
                                     isTransientFocusPause = false
                                 )
+                                ensureSleepTimerRunning()
                                 notifyService()
                                 restartLoopAtCurrent()
                             }

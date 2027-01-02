@@ -112,7 +112,8 @@ class UiUxDomainParityTest {
         val parsed = CsvVocabCodec.parseCsvOrTsv(csvUs)
         assertEquals(1, parsed.size)
         assertEquals("schedule", parsed.first().term)
-        assertEquals("/ˈskedʒuːl/", parsed.first().phoneticUk)
+        assertEquals("", parsed.first().phoneticUk)
+        assertEquals("/ˈskedʒuːl/", parsed.first().phoneticUs)
     }
 
     @Test
