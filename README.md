@@ -2,7 +2,7 @@
 
 Natywna aplikacja Android do nauki języka angielskiego (**B1–B2** oraz **C1–C2**, wymowa brytyjska `en-GB` i amerykańska `en-US`), stworzona w **Kotlin**, **Jetpack Compose**, **Material 3**, **Room** i **DataStore**.
 
-**Aktualna wersja:** `v1.50.0` (build `56`) · `minSdk 26` · `targetSdk 36` · Room `v7` · `SEED_VERSION = 19` (**1580** unikalnych ilustracji haseł + **24** tła tematyczne = **1604** grafik WebP offline) · 7-dniowy trial + jednorazowy zakup `lexiflow_pro_unlock` (`19,99 zł` przez Google Play Billing v7)
+**Aktualna wersja:** `v1.50.1` (build `57`) · `minSdk 26` · `targetSdk 36` · Room `v7` · `SEED_VERSION = 19` (**1580** unikalnych ilustracji haseł + **24** tła tematyczne = **1604** grafik WebP offline) · 7-dniowy trial + jednorazowy zakup `lexiflow_pro_unlock` (`19,99 zł` przez Google Play Billing v9)
 
 ## Główne funkcje
 

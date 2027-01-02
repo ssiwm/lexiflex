@@ -2,8 +2,6 @@
 <resources>
     <style name="Theme.LexiFlow" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#FFF5F5F7</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <style name="Theme.LexiFlow.Translucent" parent="android:Theme.Material.NoActionBar">
@@ -12,7 +10,5 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:backgroundDimAmount">0.55</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>

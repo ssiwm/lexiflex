@@ -70,6 +70,7 @@ class PlayBillingManager(
                 .enableOneTimeProducts()
                 .build()
         )
+        .enableAutoServiceReconnection()
         .build()
 
     fun startConnection() {
@@ -140,7 +141,10 @@ class PlayBillingManager(
                     it.productId == TrialAndProPolicy.PRO_PRODUCT_ID
                 }
                 proProductDetails = details
-                val price = details?.oneTimePurchaseOfferDetails?.formattedPrice.orEmpty()
+                val price = details?.oneTimePurchaseOfferDetailsList
+                    ?.firstOrNull()
+                    ?.formattedPrice
+                    .orEmpty()
                 _state.update {
                     it.copy(
                         formattedPrice = price,
@@ -317,9 +321,15 @@ class PlayBillingManager(
         lang: AppLang
     ) {
         _state.update { it.copy(isPurchasing = true, statusMessage = null, isError = false) }
-        val productParams = BillingFlowParams.ProductDetailsParams.newBuilder()
+        val offerToken = details.oneTimePurchaseOfferDetailsList
+            ?.firstOrNull()
+            ?.offerToken
+        val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
             .setProductDetails(details)
-            .build()
+        if (!offerToken.isNullOrBlank()) {
+            productParamsBuilder.setOfferToken(offerToken)
+        }
+        val productParams = productParamsBuilder.build()
         val flowParams = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(productParams))
             .build()

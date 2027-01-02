@@ -1,6 +1,6 @@
 # Google Play Store Listing — LexiFlow B1–C2 (PL / EN)
 
-> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.50.0 / build 56**).  
+> Ready-to-paste metadata for **LexiFlow B1–C2** (`com.engapp.lexiflow`, **v1.50.1 / build 57**).  
 > Character counts below are verified against Google Play Console limits using Python (`len()` on exact pasted strings).
 
 ### Verified Character Counts
@@ -10,11 +10,11 @@
 | `en-GB` | App Name | **14** | 30 | OK |
 | `en-GB` | Short Description | **75** | 80 | OK |
 | `en-GB` | Full Description | **3,709** | 4,000 | OK |
-| `en-GB` | Release Notes (`v1.50.0`) | **417** | 500 | OK |
+| `en-GB` | Release Notes (`v1.50.1`) | **417** | 500 | OK |
 | `pl-PL` | Nazwa aplikacji | **14** | 30 | OK |
 | `pl-PL` | Krótki opis | **68** | 80 | OK |
 | `pl-PL` | Pełny opis | **3,606** | 4,000 | OK |
-| `pl-PL` | Informacje o wersji (`v1.50.0`) | **421** | 500 | OK |
+| `pl-PL` | Informacje o wersji (`v1.50.1`) | **421** | 500 | OK |
 
 ---
 
@@ -23,7 +23,7 @@
 | Field | Value |
 | --- | --- |
 | **Package Name** | `com.engapp.lexiflow` |
-| **Version** | `1.50.0` (`versionCode = 56`) |
+| **Version** | `1.50.1` (`versionCode = 57`) |
 | **Category** | `Education` |
 | **Content Rating Target** | IARC 13+ / Teen |
 | **Tags (up to 5)** | `Education`, `Language learning`, `Vocabulary`, `Offline`, `Study` |
@@ -93,10 +93,10 @@ Switch between Glass Minimal and Neon Pulse styles, light and dark modes, adjust
 Note: LexiFlow requires Android 8.0 (API 26) or newer. Optional online dictionary lookup, article fetching, and AI coaching require an internet connection and (for AI) your own provider API key.
 ```
 
-### Release Notes — `v1.50.0 (build 56)` (limit: 500 chars)
+### Release Notes — `v1.50.1 (build 57)` (limit: 500 chars)
 ```text
 • Free 7-day full-access trial across all modules (Reviews, Tracks, Idioms, Phrasals, Quiz Arena, Audio Commute, Article Reader, Writing Lab & Roleplay).
-• Optional one-time Pro unlock (19.99 PLN) via Google Play Billing v7 — no subscriptions and no ads.
+• Optional one-time Pro unlock (19.99 PLN) via Google Play Billing v9 — no subscriptions and no ads.
 • Learn, Dictionary, Word Detail, Settings & Profile remain free forever.
 • Added LexiFlow Pro license card with one-tap purchase & Restore Purchases in Settings.
 ```
@@ -158,10 +158,10 @@ Wybieraj między stylami Glass Minimal i Neon Pulse, motywem jasnym lub ciemnym,
 Wymagania: Android 8.0 (API 26) lub nowszy. Opcjonalny słownik online, pobieranie artykułów oraz funkcje AI wymagają połączenia z internetem (a funkcje AI własnego klucza API).
 ```
 
-### Informacje o wersji — `v1.50.0 (build 56)` (limit: 500 znaków)
+### Informacje o wersji — `v1.50.1 (build 57)` (limit: 500 znaków)
 ```text
 • Darmowy 7-dniowy pełny dostęp do wszystkich modułów (Powtórki, Ścieżki, Idiomy, Phrasale, Quiz Arena, Audio Commute, Czytnik, Writing Lab i Roleplay).
-• Opcjonalne jednorazowe odblokowanie Pro (19,99 zł) przez Google Play Billing v7 — bez subskrypcji i bez reklam.
+• Opcjonalne jednorazowe odblokowanie Pro (19,99 zł) przez Google Play Billing v9 — bez subskrypcji i bez reklam.
 • Nauka, Słownik, Szczegóły słowa, Ustawienia i Profil zostają darmowe na zawsze.
 • Nowa karta licencji LexiFlow Pro oraz „Przywróć zakup” w Ustawieniach.
 ```
